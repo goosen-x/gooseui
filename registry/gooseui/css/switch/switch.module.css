@@ -1,0 +1,70 @@
+.root {
+  --switch-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  inline-size: 44px;
+  block-size: 24px;
+  border-radius: 999px;
+
+  &[data-size="sm"] { inline-size: 33px; block-size: 18px; }
+  &[data-size="lg"] { inline-size: 59px; block-size: 32px; }
+
+  &:has(.input:focus-visible) {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .root {
+    --switch-ease: linear(0, 0.16 6%, 0.5 14%, 0.8 22%, 0.98 30%, 1.07 38%, 1.09 45%, 1.06 53%, 1.02 62%, 0.995 72%, 1 85%, 1);
+  }
+}
+
+.input,
+.icon {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.input {
+  margin: 0;
+  appearance: none;
+  border-radius: 999px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+
+  &:disabled { cursor: not-allowed; }
+}
+
+.icon {
+  pointer-events: none;
+  overflow: visible;
+
+  .input:disabled ~ & { opacity: 0.5; }
+}
+
+.track {
+  fill: var(--input);
+  transition: fill 200ms;
+
+  .input:checked ~ .icon & { fill: var(--primary); }
+  .input[aria-invalid="true"] ~ .icon & { stroke: var(--destructive); stroke-width: 2; }
+}
+
+.thumb {
+  fill: #fff;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
+  transition: transform 250ms var(--switch-ease), width 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  .input:checked ~ .icon & { transform: translateX(20px); }
+  .input:active:not(:disabled) ~ .icon & { width: 24px; }
+  .input:checked:active:not(:disabled) ~ .icon & { transform: translateX(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb { transition: none; }
+}

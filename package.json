@@ -15,7 +15,8 @@
     "validate:nav": "tsx scripts/validate-navigation.ts",
     "prepare": "husky",
     "test:components": "node scripts/check-components.mjs",
-    "check:browser": "node scripts/check-browser-checks.mjs"
+    "check:browser": "node scripts/check-browser-checks.mjs",
+    "html:build": "tsx scripts/generate-html-snippets.tsx"
   },
   "dependencies": {
     "clsx": "^2.1.1",

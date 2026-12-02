@@ -1,0 +1,25 @@
+{
+  "slug": "theme-toggle",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": 2600,
+  "jsAfter": 3400,
+  "dependencies": [],
+  "registryDependencies": ["@gooseui/button", "@gooseui/theme-view-transition"],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/theme-toggle.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["view-transitions"],
+  "breaking": [
+    "none for existing usage: transition defaults to \"none\" and the theme still changes instantly",
+    "new props: transition, duration, easing",
+    "new registry dependency @gooseui/theme-view-transition (no extra npm packages)"
+  ],
+  "how": {
+    "en": "Optional View Transition around onThemeChange (fade, scale, slide, circle, wipe, blur, diamond); instant change without the API or with reduced motion",
+    "ru": "Необязательный View Transition вокруг onThemeChange (fade, scale, slide, circle, wipe, blur, diamond); без API и при reduced motion тема меняется сразу"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "progress",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/progress.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "role=progressbar with aria values; the indeterminate stripe is a CSS animation",
+    "ru": "role=progressbar с aria-значениями; полоса неопределённого состояния на CSS-анимации"
+  }
+}

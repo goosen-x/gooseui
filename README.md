@@ -1,24 +1,26 @@
 <div align="center">
 
-<img src="public/favicon/favicon-color.svg" width="96" height="96" alt="GooseUI logo">
+<img src="https://raw.githubusercontent.com/goosen-x/gooseui/main/public/favicon/favicon-color.svg" width="96" height="96" alt="GooseUI logo">
 
 # GooseUI
 
 **shadcn/ui components that ship as little JavaScript as possible.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6?style=flat)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6?style=flat)](https://github.com/goosen-x/gooseui/blob/main/LICENSE)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-18181b?style=flat)](https://ui.shadcn.com/docs/directory)
 [![Website](https://img.shields.io/badge/site-gooseui.pro-059669?style=flat)](https://gooseui.pro)
 [![GitHub stars](https://img.shields.io/github/stars/goosen-x/gooseui?style=flat&color=6b7280)](https://github.com/goosen-x/gooseui/stargazers)
 
 [Documentation](https://gooseui.pro/docs) · [Components](https://gooseui.pro/docs/components) · [Русская версия](https://gooseui.pro/ru)
 
+Also on [shadcn directory](https://ui.shadcn.com/docs/directory?q=gooseui) · [21st.dev](https://21st.dev/@gooseui/library/gooseui) · [Shoogle](https://shoogle.dev/directory/gooseui)
+
 <br>
 
 <a href="https://gooseui.pro">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
-    <img src=".github/assets/hero-light.png" alt="GooseUI home page" width="860">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/goosen-x/gooseui/main/.github/assets/hero-dark.png">
+    <img src="https://raw.githubusercontent.com/goosen-x/gooseui/main/.github/assets/hero-light.png" alt="GooseUI home page" width="860">
   </picture>
 </a>
 
@@ -102,8 +104,8 @@ Built with Next.js 16, React 19, Tailwind CSS v4, next-intl and Biome.
 
 ## Contributing
 
-Bug reports and pull requests are welcome. For a new component, follow the checklist in [`CLAUDE.md`](CLAUDE.md): registry item, docs page in English and Russian, navigation entry and a card preview. Open an issue first if the change is large.
+Bug reports and pull requests are welcome. For a new component, follow the checklist in [`CLAUDE.md`](https://github.com/goosen-x/gooseui/blob/main/CLAUDE.md): registry item, docs page in English and Russian, navigation entry and a card preview. Open an issue first if the change is large.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/goosen-x/gooseui/blob/main/LICENSE)

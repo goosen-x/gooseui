@@ -51,6 +51,17 @@ const nextConfig: NextConfig = {
   // Async Autocomplete was renamed to Searchbar
   // Thumbnail Gallery was merged into Carousel (CarouselThumbnails);
   // Install Prompt (PWA) became Notification Prompt
+  // Markdown-версии страниц для языковых моделей (llms.txt): /docs/components/switch.md → app/md/…
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/docs/:kind(components|effects|hooks)/:slug([a-z0-9-]+)\\.md",
+          destination: "/md/:kind/:slug",
+        },
+      ],
+    }
+  },
   async redirects() {
     return [
       {

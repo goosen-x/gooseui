@@ -178,6 +178,11 @@ export const REGISTRY_ITEMS: RegistryItem[] = [
   { slug: "ics", name: "ics", type: "lib" },
   { slug: "phone-countries", name: "phone-countries", type: "lib" },
   {
+    slug: "theme-view-transition",
+    name: "theme-view-transition",
+    type: "lib",
+  },
+  {
     slug: "use-deferred-interaction",
     name: "useDeferredInteraction",
     type: "hook",

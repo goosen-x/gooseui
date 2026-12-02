@@ -38,10 +38,10 @@
 
 ## Задачи для реализации
 
-- [ ] Пилот: вкладка «HTML» и копирование для 5 компонентов без JS — Accordion, Tabs, Switch, Hint, Marquee.
-- [ ] Пилот с поведением: 1–2 компонента с ванильным скриптом на `data-*` (например, Dialog и Copy Button).
+- [x] Пилот (26.11): вкладки React / HTML в Usage у Switch, Details Accordion, Marquee, Tabs, Hint (`components/docs/usage-code.tsx`).
+- [x] Со скриптом: Tabs (переключение `data-state` и `hidden`) и Hint (запасной путь без `interestfor`). Dialog и Copy Button — следующими.
 - [ ] Решить между вариантами 1 и 2 по итогам пилота.
-- [ ] Генерация HTML из React-компонентов при сборке (renderToStaticMarkup), чтобы не писать разметку руками.
+- [x] Генерация HTML из React (renderToStaticMarkup): `pnpm html:build` → `components/docs/html-snippets.generated.ts`. Проверено на чистой странице с Tailwind из CDN: все пять работают без React.
 - [ ] Страница «Использование без React» в документации.
 - [ ] Раздел «Фреймворки» по образцу https://preline.co/docs/frameworks.html (см. ниже).
 
@@ -79,6 +79,8 @@
 - Sandpack / CodeSandbox на странице — нет: страница станет тяжёлой.
 
 ## Заметки
+
+Разбор позиционирования «ИИ против конструкторов» и план шагов (26.11): `docs/research/ai-vs-builders-positioning.md`.
 
 Связано с позиционированием «минимум JavaScript» (README, `gooseui-min-js-direction`). Агентам пригодится вместе с `llms.txt` и страницей про MCP (shadcn MCP уже умеет работать с `@gooseui`).
 

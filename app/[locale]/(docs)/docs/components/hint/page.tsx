@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { HintCompare, HintDemo, HintSides, HintTruncated } from "./demo"
@@ -191,19 +191,22 @@ export default async function Page({ params }: Props) {
         </DocsSection>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/hint" />
+          <CodeInstall slug="hint" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
           <p className="mb-4 text-sm text-muted-foreground">{t.usageText}</p>
-          <CodeBlock>{`import { Copy } from "lucide-react"
+          <UsageCode
+            slug="hint"
+            react={`import { Copy } from "lucide-react"
 import { Hint } from "@/components/ui/hint"
 
 <Hint content="Copy">
   <button type="button" aria-label="Copy">
     <Copy />
   </button>
-</Hint>`}</CodeBlock>
+</Hint>`}
+          />
         </DocsSection>
 
         <DocsSection id="examples" title={t.examples}>

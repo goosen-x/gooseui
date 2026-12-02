@@ -1,0 +1,25 @@
+{
+  "slug": "table",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "scroll-driven-animations",
+    "scroll-buttons",
+    "scrollbar-width"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Plain table markup; edge fades via a scroll-driven animation and arrows via ::scroll-button()",
+    "ru": "Простая разметка таблицы; затухания по краям через scroll-driven animation, стрелки через ::scroll-button()"
+  }
+}

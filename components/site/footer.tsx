@@ -10,6 +10,7 @@ const en = {
   product: "Product",
   resources: "Resources",
   community: "Community",
+  findUs: "Find us on",
   components: "Components",
   effects: "Effects",
   blocks: "Blocks",
@@ -26,6 +27,7 @@ const content: Dict<typeof en> = {
     product: "Продукт",
     resources: "Ресурсы",
     community: "Сообщество",
+    findUs: "Нас можно найти",
     components: "Компоненты",
     effects: "Эффекты",
     blocks: "Блоки",
@@ -36,6 +38,20 @@ const content: Dict<typeof en> = {
       "Библиотека компонентов с открытым кодом для современных веб-приложений на React.",
     license: "Открытый код.",
   },
+}
+
+/** Знак shadcn/ui (Simple Icons, CC0); цвет текста, чтобы работал в обеих темах. */
+function ShadcnLogo() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className="size-4 text-foreground"
+    >
+      <path d="M22.219 11.784 11.784 22.219c-.407.407-.407 1.068 0 1.476.407.407 1.068.407 1.476 0L23.695 13.26c.407-.408.407-1.069 0-1.476-.408-.407-1.069-.407-1.476 0ZM20.132.305.305 20.132c-.407.407-.407 1.068 0 1.476.408.407 1.069.407 1.476 0L21.608 1.781c.407-.407.407-1.068 0-1.476-.408-.407-1.069-.407-1.476 0Z" />
+    </svg>
+  )
 }
 
 export function SiteFooter() {
@@ -54,6 +70,36 @@ export function SiteFooter() {
     community: [
       { title: "GitHub", href: siteConfig.links.github },
       { title: t.contact, href: `mailto:${siteConfig.email}` },
+    ],
+    // Каталоги, где опубликован GooseUI (названия не переводятся)
+    directories: [
+      {
+        title: "shadcn directory",
+        href: "https://ui.shadcn.com/docs/directory?q=gooseui",
+        icon: <ShadcnLogo />,
+      },
+      {
+        title: "21st.dev",
+        href: "https://21st.dev/@gooseui/library/gooseui",
+        icon: (
+          <img
+            src="/logos/directories/21st.png"
+            alt=""
+            className="size-4 rounded-[3px]"
+          />
+        ),
+      },
+      {
+        title: "Shoogle",
+        href: "https://shoogle.dev/directory/gooseui",
+        icon: (
+          <img
+            src="/logos/directories/shoogle.png"
+            alt=""
+            className="size-4 rounded-[3px]"
+          />
+        ),
+      },
     ],
   }
 
@@ -80,7 +126,7 @@ export function SiteFooter() {
           </div>
 
           {/* Link columns - grouped together on the right */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-16 lg:gap-20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 md:gap-12 xl:gap-16">
             {/* Product */}
             <div>
               <p className="font-semibold mb-4">{t.product}</p>
@@ -127,6 +173,26 @@ export function SiteFooter() {
                       rel="noreferrer"
                       className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
+                      {link.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Find us on */}
+            <div>
+              <p className="font-semibold mb-4">{t.findUs}</p>
+              <ul className="space-y-3">
+                {footerLinks.directories.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.icon}
                       {link.title}
                     </a>
                   </li>

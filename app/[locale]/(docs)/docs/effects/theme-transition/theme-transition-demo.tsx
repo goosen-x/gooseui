@@ -1,26 +1,32 @@
 "use client"
 
 import { useLocale } from "next-intl"
+import { useTheme } from "next-themes"
+import { useEffect, useState } from "react"
 import {
   getTransitionOrigin,
-  ThemeTransitionToggle,
   type ThemeTransitionVariant,
   useThemeTransition,
 } from "@/registry/gooseui/effects/theme-transition"
 import { Button } from "@/registry/gooseui/ui/button"
+import { ThemeToggle } from "@/registry/gooseui/ui/theme-toggle"
 
-const variants: ThemeTransitionVariant[] = ["circle", "fade", "scale", "slide"]
+const variants: ThemeTransitionVariant[] = [
+  "circle",
+  "diamond",
+  "wipe",
+  "blur",
+  "fade",
+  "scale",
+  "slide",
+]
 
 const texts = {
   en: {
-    toggle: "Ready-made toggle",
-    toLight: "Switch to light theme",
-    toDark: "Switch to dark theme",
+    toggle: "Ready-made ThemeToggle",
   },
   ru: {
-    toggle: "Готовая кнопка",
-    toLight: "Включить светлую тему",
-    toDark: "Включить тёмную тему",
+    toggle: "Готовый ThemeToggle",
   },
 }
 
@@ -41,6 +47,9 @@ function VariantButton({ variant }: { variant: ThemeTransitionVariant }) {
 export function ThemeTransitionDemo() {
   const locale = useLocale() as keyof typeof texts
   const t = texts[locale] ?? texts.en
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   return (
     <div className="flex flex-col items-center gap-6">
@@ -51,8 +60,14 @@ export function ThemeTransitionDemo() {
       </div>
       <div className="flex items-center gap-3 text-sm text-muted-foreground">
         <span>{t.toggle}</span>
-        <ThemeTransitionToggle
-          labels={{ toLight: t.toLight, toDark: t.toDark }}
+        <ThemeToggle
+          theme={
+            mounted ? (resolvedTheme === "dark" ? "dark" : "light") : undefined
+          }
+          onThemeChange={setTheme}
+          transition="circle"
+          duration={600}
+          disabled={!mounted}
         />
       </div>
     </div>

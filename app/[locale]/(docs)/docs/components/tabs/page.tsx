@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import {
   TabsAccountDemo,
   TabsIconsDemo,
@@ -62,10 +62,12 @@ export default async function Page({ params }: Props) {
           <TabsAccountDemo />
         </DocsSection>
         <DocsSection id="installation" title={sections[2][1]}>
-          <InstallCommand packageName="@gooseui/tabs" />
+          <CodeInstall slug="tabs" />
         </DocsSection>
         <DocsSection id="usage" title={sections[3][1]}>
-          <CodeBlock>{`import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+          <UsageCode
+            slug="tabs"
+            react={`import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 
 <Tabs defaultValue="profile">
   <TabsList aria-label="Account settings">
@@ -74,7 +76,8 @@ export default async function Page({ params }: Props) {
   </TabsList>
   <TabsContent value="profile">…</TabsContent>
   <TabsContent value="password">…</TabsContent>
-</Tabs>`}</CodeBlock>
+</Tabs>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[4][1]}>
           <h3 className="mb-3 text-lg font-semibold">

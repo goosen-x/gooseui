@@ -1,0 +1,23 @@
+{
+  "slug": "circular-text",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/effects/circular-text.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "individual-transforms"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Server component: text split into graphemes with Intl.Segmenter, each letter rotated by 360deg / n * i in CSS, the ring turns with the rotate property, no client JS",
+    "ru": "Серверный компонент: текст режется на графемы через Intl.Segmenter, каждая буква поворачивается на 360deg / n * i в CSS, кольцо вращается свойством rotate, без клиентского JS"
+  }
+}

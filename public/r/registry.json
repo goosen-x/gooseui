@@ -223,6 +223,24 @@
       ]
     },
     {
+      "name": "switch-css",
+      "type": "registry:ui",
+      "title": "Switch (CSS Modules)",
+      "description": "The Switch styled with a CSS Module instead of Tailwind classes. Uses the GooseUI color tokens.",
+      "files": [
+        {
+          "path": "registry/gooseui/css/switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch/switch.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/switch/switch.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/switch/switch.module.css"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -1440,10 +1458,22 @@
       ]
     },
     {
+      "name": "theme-view-transition",
+      "type": "registry:lib",
+      "title": "Theme View Transition",
+      "description": "Runs a theme change inside a View Transition with the fade, scale, slide, circle, wipe, blur and diamond variants. Falls back to an instant change without the API or with reduced motion.",
+      "files": [
+        {
+          "path": "registry/gooseui/lib/theme-view-transition.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "theme-transition",
       "type": "registry:ui",
       "title": "Theme Transition",
-      "description": "Animated theme switch with the View Transitions API.",
+      "description": "Animated theme switch with the View Transitions API: fade, scale, slide, circle, wipe, blur and diamond variants, a next-themes hook and a ThemeToggle wrapper.",
       "dependencies": [
         "next-themes"
       ],
@@ -1452,6 +1482,10 @@
           "path": "registry/gooseui/effects/theme-transition.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "@gooseui/theme-toggle",
+        "@gooseui/theme-view-transition"
       ]
     },
     {
@@ -1689,9 +1723,10 @@
       "name": "theme-toggle",
       "type": "registry:ui",
       "title": "Theme Toggle",
-      "description": "Theme Toggle is a button that switches between light and dark themes with a sun and moon animation. The component knows nothing about a theme provider: it takes the current theme in theme and reports a change through onThemeChange. That lets you wire it to next-themes or any store of your own. It is built on Button, the icon size comes from the size prop, and the animation turns off under prefers-reduced-motion.",
+      "description": "Theme Toggle is a button that switches between light and dark themes with a sun and moon animation. The component knows nothing about a theme provider: it takes the current theme in theme and reports a change through onThemeChange. That lets you wire it to next-themes or any store of your own. It is built on Button, the icon size comes from the size prop, and the animation turns off under prefers-reduced-motion. The transition prop adds a View Transitions API animation of the whole page (fade, scale, slide, circle, wipe, blur, diamond); without the API or with reduced motion the theme changes instantly.",
       "registryDependencies": [
-        "@gooseui/button"
+        "@gooseui/button",
+        "@gooseui/theme-view-transition"
       ],
       "files": [
         {

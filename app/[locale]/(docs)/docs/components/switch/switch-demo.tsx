@@ -30,12 +30,22 @@ const content: Dict<typeof en> = {
   },
 }
 
+// По-русски «включён/включена/включены» согласуется с подписью.
+const RU_STATE: Record<string, [string, string]> = {
+  Уведомления: ["включены", "выключены"],
+  "Тёмная тема": ["включена", "выключена"],
+  Звук: ["включён", "выключен"],
+}
+
 function useNotify() {
-  const t = content[useLocale() as Locale]
-  return (label: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    customToast.success(`${label}: ${e.currentTarget.checked ? t.on : t.off}`, {
+  const locale = useLocale() as Locale
+  const t = content[locale]
+  return (label: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const [on, off] = (locale === "ru" && RU_STATE[label]) || [t.on, t.off]
+    customToast.success(`${label}: ${e.currentTarget.checked ? on : off}`, {
       duration: 2000,
     })
+  }
 }
 
 export function PreviewDemo() {

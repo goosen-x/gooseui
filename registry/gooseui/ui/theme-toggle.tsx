@@ -2,6 +2,11 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import {
+  getTransitionOrigin,
+  startThemeTransition,
+  type ThemeTransitionVariant,
+} from "@/registry/gooseui/lib/theme-view-transition"
 import { Button } from "@/registry/gooseui/ui/button"
 
 const iconProps = {
@@ -83,18 +88,32 @@ const styles = `
 `
 
 type Theme = "light" | "dark"
+type ThemeToggleTransition = "none" | ThemeTransitionVariant
 interface ThemeToggleProps
   extends Omit<React.ComponentProps<typeof Button>, "onChange" | "size"> {
   /** Можно не передавать до монтирования: иконка берётся из класса .dark. */
   theme?: Theme
   onThemeChange: (theme: Theme) => void
   size?: number
+  /**
+   * Как сменяется тема. "none" переключает мгновенно; остальные значения
+   * идут через View Transitions API, а без него (или при
+   * prefers-reduced-motion) тема меняется сразу.
+   */
+  transition?: ThemeToggleTransition
+  /** Длительность перехода в мс (если transition не "none"). */
+  duration?: number
+  /** CSS-функция плавности перехода (если transition не "none"). */
+  easing?: string
 }
 
 function ThemeToggle({
   theme,
   onThemeChange,
   size = 24,
+  transition = "none",
+  duration,
+  easing,
   className,
   onClick,
   ...props
@@ -124,7 +143,17 @@ function ThemeToggle({
         const isDark = pending
           ? document.documentElement.classList.contains("dark")
           : dark
-        onThemeChange(isDark ? "light" : "dark")
+        const next: Theme = isDark ? "light" : "dark"
+        if (transition === "none") {
+          onThemeChange(next)
+          return
+        }
+        startThemeTransition(() => onThemeChange(next), {
+          variant: transition,
+          duration,
+          easing,
+          origin: getTransitionOrigin(event),
+        })
       }}
       {...props}
     >
@@ -167,4 +196,4 @@ function ThemeToggle({
   )
 }
 
-export { ThemeToggle, type ThemeToggleProps }
+export { ThemeToggle, type ThemeToggleProps, type ThemeToggleTransition }

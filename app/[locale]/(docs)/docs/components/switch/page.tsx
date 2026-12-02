@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Switch } from "@/registry/gooseui/ui/switch"
@@ -128,10 +128,13 @@ export default async function SwitchPage({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/switch" />
+          <CodeInstall slug="switch" />
         </DocsSection>
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import { Switch } from "@/components/ui/switch"\nimport { Label } from "@/components/ui/label"\n\n<Switch id="airplane" name="airplane" defaultChecked />\n<Label htmlFor="airplane">Airplane mode</Label>`}</CodeBlock>
+          <UsageCode
+            slug="switch"
+            react={`import { Switch } from "@/components/ui/switch"\nimport { Label } from "@/components/ui/label"\n\n<Switch id="airplane" name="airplane" defaultChecked />\n<Label htmlFor="airplane">Airplane mode</Label>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={t.examples}>
           <div className="space-y-8">

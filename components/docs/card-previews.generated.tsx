@@ -20,6 +20,14 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  alert: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/alert/card-preview"),
+    { ssr: false },
+  ),
+  avatar: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/avatar/card-preview"),
+    { ssr: false },
+  ),
   "avatar-group": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/avatar-group/card-preview"),
@@ -105,6 +113,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import(
         "@/app/[locale]/(docs)/docs/components/details-accordion/card-preview"
       ),
+    { ssr: false },
+  ),
+  "device-frame": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/device-frame/card-preview"),
     { ssr: false },
   ),
   dialog: dynamic(
@@ -219,6 +232,14 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/phone-input/card-preview"),
     { ssr: false },
   ),
+  popover: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/popover/card-preview"),
+    { ssr: false },
+  ),
+  progress: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/progress/card-preview"),
+    { ssr: false },
+  ),
   "progress-ring": dynamic(
     () =>
       import(
@@ -289,6 +310,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/rotary-dial/card-preview"),
     { ssr: false },
   ),
+  "scratch-card": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/scratch-card/card-preview"),
+    { ssr: false },
+  ),
   "scroll-container": dynamic(
     () =>
       import(
@@ -344,6 +370,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/skeleton/card-preview"),
     { ssr: false },
   ),
+  spinner: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/spinner/card-preview"),
+    { ssr: false },
+  ),
   "stacking-cards": dynamic(
     () =>
       import(
@@ -368,8 +398,17 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/step-wizard/card-preview"),
     { ssr: false },
   ),
+  "story-player": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/story-player/card-preview"),
+    { ssr: false },
+  ),
   switch: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/switch/card-preview"),
+    { ssr: false },
+  ),
+  table: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/table/card-preview"),
     { ssr: false },
   ),
   tabs: dynamic(
@@ -438,6 +477,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import(
         "@/app/[locale]/(docs)/docs/components/video-synced-steps/card-preview"
       ),
+    { ssr: false },
+  ),
+  "circular-text": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/effects/circular-text/card-preview"),
     { ssr: false },
   ),
   "click-sparks": dynamic(

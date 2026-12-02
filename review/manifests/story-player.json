@@ -1,0 +1,28 @@
+{
+  "slug": "story-player",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/story-player.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/story-player.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "inert",
+    "intersection-observer"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Server markup; segment progress and Ken Burns are CSS animations driven by --story-duration, a small client island only handles taps, hold, keys, visibility and video",
+    "ru": "Серверная разметка; прогресс сегментов и Ken Burns это CSS-анимации с --story-duration, маленький клиентский остров только ловит тапы, удержание, клавиши, видимость и видео"
+  }
+}

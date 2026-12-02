@@ -1,0 +1,27 @@
+{
+  "slug": "theme-transition",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": 2000,
+  "jsAfter": 4100,
+  "dependencies": ["next-themes"],
+  "registryDependencies": ["@gooseui/theme-toggle", "@gooseui/theme-view-transition"],
+  "files": [
+    {
+      "path": "registry/gooseui/effects/theme-transition.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["view-transitions"],
+  "breaking": [
+    "ThemeTransitionToggle is deprecated and now a thin wrapper over ThemeToggle (Button, ghost, icon size): no border, sun in light mode and moon in dark mode instead of the reverse",
+    "ThemeTransitionToggle props are now ThemeToggle props (Button props, size, transition-free) plus variant, duration, easing, labels; it is no longer disabled before mount",
+    "new variants: wipe, blur, diamond",
+    "useThemeTransition, getTransitionOrigin and the types are unchanged but now come from @gooseui/theme-view-transition (re-exported here)",
+    "new registry dependencies: @gooseui/theme-toggle, @gooseui/theme-view-transition"
+  ],
+  "how": {
+    "en": "View Transition with injected per-variant CSS; the hook wraps next-themes, the toggle is ThemeToggle with transition set",
+    "ru": "View Transition с CSS под выбранный вариант, который добавляется на время анимации; хук оборачивает next-themes, кнопка это ThemeToggle с transition"
+  }
+}

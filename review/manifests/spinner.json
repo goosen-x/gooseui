@@ -1,0 +1,21 @@
+{
+  "slug": "spinner",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/spinner.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "role=status with sr-only text and an inline SVG that spins with CSS",
+    "ru": "role=status со скрытым текстом и inline SVG, которое крутится на CSS"
+  }
+}

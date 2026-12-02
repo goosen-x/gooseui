@@ -1,0 +1,30 @@
+{
+  "slug": "device-frame",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/device-frame.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/device-frame.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "container-queries",
+    "transforms3d",
+    "registered-custom-properties",
+    "intersection-observer"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Server markup; the phone is CSS layers sized in cqw, bobbing, lift and intro are CSS; a small client island only writes tilt and drag into CSS variables from one rAF and flips data attributes",
+    "ru": "Серверная разметка; телефон это CSS-слои в cqw, покачивание, подъём и вступление на CSS; маленький клиентский остров только пишет наклон и перетаскивание в CSS-переменные из одного rAF и ставит data-атрибуты"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "avatar",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/avatar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "The image is a background layer over the fallback, so a loading or failed image shows the fallback without onError",
+    "ru": "Картинка нарисована фоном поверх запасного варианта, поэтому пока она грузится или если не загрузилась, виден fallback без onError"
+  }
+}

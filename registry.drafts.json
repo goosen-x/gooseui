@@ -18,6 +18,20 @@
       ]
     },
     {
+      "name": "circular-text",
+      "type": "registry:ui",
+      "title": "Circular Text",
+      "description": "Text laid out on a circle that slowly rotates around any content, split into graphemes on the server, no client JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/effects/circular-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -62,6 +76,24 @@
         },
         {
           "path": "registry/gooseui/ui/data-table.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "device-frame",
+      "type": "registry:ui",
+      "title": "Device Frame",
+      "description": "A 3D phone mockup drawn with CSS layers: metal finishes, bezel, Dynamic Island, side buttons, glass glare and contact shadow, with tilt, lift, float, drag and intro, and any content on the screen.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/device-frame.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/device-frame.client.tsx",
           "type": "registry:ui"
         }
       ]
@@ -121,6 +153,24 @@
       ]
     },
     {
+      "name": "scratch-card",
+      "type": "registry:ui",
+      "title": "Scratch Card",
+      "description": "Content under an erasable canvas layer, like a scratch-off ticket, with foil, silver, gold and holographic finishes, flakes, shimmer, keyboard reveal and an imperative ref.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/scratch-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/scratch-card.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -139,6 +189,24 @@
       ]
     },
     {
+      "name": "story-player",
+      "type": "registry:ui",
+      "title": "Story Player",
+      "description": "Stories-style player: a 9:16 card with segmented progress, tap zones, hold to pause, photo and video slides, fade/slide/blur transitions, Ken Burns drift and an imperative ref.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/story-player.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/story-player.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tag-input",
       "type": "registry:ui",
       "title": "Tag Input",
@@ -150,6 +218,98 @@
       "files": [
         {
           "path": "registry/gooseui/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Rich content in a native popover next to its trigger, placed with CSS anchor positioning and a small script fallback.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/popover.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "User image with a fallback that stays visible while the image loads or when it fails. No JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Plain table markup with a scroll container, edge fades and native scroll buttons. No JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Linear progress bar with value, max and an indeterminate state. No JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Loading indicator with role=status and hidden text for screen readers. No JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Callout with an optional icon, a title and a description, in default and destructive variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/alert.tsx",
           "type": "registry:ui"
         }
       ]

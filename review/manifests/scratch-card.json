@@ -1,0 +1,25 @@
+{
+  "slug": "scratch-card",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/scratch-card.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/scratch-card.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Server markup with an inert content block; a small client island paints and erases the layer on a 2D canvas, flakes use rAF only while they exist",
+    "ru": "Серверная разметка с inert-контентом; маленький клиентский остров рисует и стирает слой на 2D canvas, хлопья используют rAF только пока они есть"
+  }
+}

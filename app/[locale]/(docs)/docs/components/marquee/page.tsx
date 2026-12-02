@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -250,14 +250,16 @@ export default async function MarqueePage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/marquee" />
+          <CodeInstall slug="marquee" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Marquee } from "@/components/ui/marquee"
+          <UsageCode
+            slug="marquee"
+            react={`import { Marquee } from "@/components/ui/marquee"
 
 export default function Example() {
   return (
@@ -267,7 +269,8 @@ export default function Example() {
       <img src="/logos/three.svg" alt="Three" className="h-8" />
     </Marquee>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

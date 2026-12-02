@@ -168,6 +168,10 @@ export const BASELINE_CHECKS = {
     test: () =>
       typeof HTMLElement !== "undefined" && "inert" in HTMLElement.prototype,
   },
+  "intersection-observer": {
+    label: "IntersectionObserver",
+    test: () => inWindow("IntersectionObserver"),
+  },
   "interpolate-size": {
     label: "interpolate-size",
     css: ["interpolate-size", "allow-keywords"],
@@ -276,6 +280,10 @@ export const BASELINE_CHECKS = {
   "text-wrap-pretty": {
     label: "text-wrap: pretty",
     css: ["text-wrap", "pretty"],
+  },
+  transforms3d: {
+    label: "3D transforms",
+    css: ["transform-style", "preserve-3d"],
   },
   "transition-behavior": {
     label: "transition-behavior",

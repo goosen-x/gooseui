@@ -1,0 +1,25 @@
+{
+  "slug": "alert",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/alert.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "has"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Static markup; the icon column appears via :has() when an icon is present",
+    "ru": "Статичная разметка; колонка под иконку появляется через :has(), если иконка есть"
+  }
+}

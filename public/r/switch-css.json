@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-css",
+  "title": "Switch (CSS Modules)",
+  "description": "The Switch styled with a CSS Module instead of Tailwind classes. Uses the GooseUI color tokens.",
+  "files": [
+    {
+      "path": "registry/gooseui/css/switch/switch.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./switch.module.css\"\n\nexport type SwitchProps = Omit<\n  React.ComponentProps<\"input\">,\n  \"size\" | \"type\"\n> & {\n  size?: \"sm\" | \"default\" | \"lg\"\n}\n\n/** Тот же Switch, что в реестре, только стили в switch.module.css вместо классов Tailwind. */\nexport function Switch({ className, size = \"default\", ...props }: SwitchProps) {\n  return (\n    <span\n      data-slot=\"switch\"\n      data-size={size}\n      className={[styles.root, className].filter(Boolean).join(\" \")}\n    >\n      <input\n        {...props}\n        type=\"checkbox\"\n        role=\"switch\"\n        className={styles.input}\n      />\n      <svg viewBox=\"0 0 44 24\" aria-hidden=\"true\" className={styles.icon}>\n        <rect width=\"44\" height=\"24\" rx=\"12\" className={styles.track} />\n        <rect\n          x=\"2\"\n          y=\"2\"\n          width=\"20\"\n          height=\"20\"\n          rx=\"10\"\n          className={styles.thumb}\n        />\n      </svg>\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/switch/switch.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/switch/switch.module.css",
+      "content": ".root {\n  --switch-ease: cubic-bezier(0.34, 1.56, 0.64, 1);\n  position: relative;\n  display: inline-grid;\n  flex-shrink: 0;\n  inline-size: 44px;\n  block-size: 24px;\n  border-radius: 999px;\n\n  &[data-size=\"sm\"] { inline-size: 33px; block-size: 18px; }\n  &[data-size=\"lg\"] { inline-size: 59px; block-size: 32px; }\n\n  &:has(.input:focus-visible) {\n    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);\n  }\n}\n\n@supports (transition-timing-function: linear(0, 1)) {\n  .root {\n    --switch-ease: linear(0, 0.16 6%, 0.5 14%, 0.8 22%, 0.98 30%, 1.07 38%, 1.09 45%, 1.06 53%, 1.02 62%, 0.995 72%, 1 85%, 1);\n  }\n}\n\n.input,\n.icon {\n  grid-area: 1 / 1;\n  inline-size: 100%;\n  block-size: 100%;\n}\n\n.input {\n  margin: 0;\n  appearance: none;\n  border-radius: 999px;\n  background: transparent;\n  outline: none;\n  cursor: pointer;\n\n  &:disabled { cursor: not-allowed; }\n}\n\n.icon {\n  pointer-events: none;\n  overflow: visible;\n\n  .input:disabled ~ & { opacity: 0.5; }\n}\n\n.track {\n  fill: var(--input);\n  transition: fill 200ms;\n\n  .input:checked ~ .icon & { fill: var(--primary); }\n  .input[aria-invalid=\"true\"] ~ .icon & { stroke: var(--destructive); stroke-width: 2; }\n}\n\n.thumb {\n  fill: #fff;\n  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));\n  transition: transform 250ms var(--switch-ease), width 200ms cubic-bezier(0.2, 0, 0, 1);\n\n  .input:checked ~ .icon & { transform: translateX(20px); }\n  .input:active:not(:disabled) ~ .icon & { width: 24px; }\n  .input:checked:active:not(:disabled) ~ .icon & { transform: translateX(16px); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .track,\n  .thumb { transition: none; }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/switch/switch.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -13,7 +13,7 @@ type Props = { params: Promise<{ locale: string }> }
 const en = {
   description: "Animated theme switch with the View Transitions API",
   intro:
-    "Switches the next-themes theme inside a View Transition. Four variants are built in: fade, scale, slide, and circle, where the new theme grows out of the click point. The transition styles are injected only for the duration of the animation and removed afterwards. Where the API is missing or reduced motion is on, the theme changes instantly.",
+    'Switches the next-themes theme inside a View Transition. Seven variants are built in: fade, scale, slide, wipe, blur, circle and diamond, where the new theme grows out of the click point. For a ready-made button use ThemeToggle with transition="..."; ThemeTransitionToggle is kept only for compatibility. The transition styles are injected only for the duration of the animation and removed afterwards. Where the API is missing or reduced motion is on, the theme changes instantly.',
   browserSupport: "Browser Support",
   supportDescription0: "Animates the theme change.",
   browserSupportText:
@@ -29,7 +29,7 @@ const en = {
     "useThemeTransition returns everything useTheme does, plus setTheme with an origin point and toggleTheme.",
   variantTitle: "Choosing a variant",
   variantText:
-    "Pass variant, duration and easing to the hook or the toggle. Without an origin the circle grows from the viewport center.",
+    "Pass variant, duration and easing to the hook, or transition, duration and easing to ThemeToggle. Without an origin the circle and the diamond grow from the viewport center. wipe reveals the new theme from left to right, blur dissolves the old one.",
   menuTitle: "Theme menu",
   menuText:
     "setTheme accepts any theme name, including system. getTransitionOrigin turns a click into a point and uses the element center for keyboard presses.",
@@ -45,6 +45,8 @@ const en = {
   propEasing: "CSS easing function",
   propLabels: "Accessible labels of the toggle",
   propClassName: "Additional CSS classes of the toggle",
+  deprecatedText:
+    "ThemeTransitionToggle is deprecated: it is a thin wrapper over ThemeToggle wired to next-themes. Its props are variant, duration, easing, labels and the other ThemeToggle props.",
   hook: "useThemeTransition",
   hookReturns:
     "Accepts { variant, duration, easing } and returns the useTheme result with setTheme(theme, origin?) and toggleTheme(origin?).",
@@ -55,7 +57,7 @@ const content: Dict<typeof en> = {
   ru: {
     description: "Анимированная смена темы через View Transitions API",
     intro:
-      "Меняет тему next-themes внутри View Transition. Есть четыре варианта: fade, scale, slide и circle, где новая тема раскрывается кругом из точки клика. Стили перехода добавляются только на время анимации и потом удаляются. Если API нет или включён reduced motion, тема меняется сразу.",
+      'Меняет тему next-themes внутри View Transition. Есть семь вариантов: fade, scale, slide, wipe, blur, circle и diamond, где новая тема раскрывается из точки клика. Для готовой кнопки берите ThemeToggle с transition="..."; ThemeTransitionToggle оставлен только для совместимости. Стили перехода добавляются только на время анимации и потом удаляются. Если API нет или включён reduced motion, тема меняется сразу.',
     browserSupport: "Поддержка браузеров",
     supportDescription0: "Анимирует смену темы.",
     browserSupportText:
@@ -71,7 +73,7 @@ const content: Dict<typeof en> = {
       "useThemeTransition возвращает всё то же, что useTheme, плюс setTheme с точкой начала и toggleTheme.",
     variantTitle: "Выбор варианта",
     variantText:
-      "Передайте variant, duration и easing в хук или в кнопку. Если точку не передать, круг раскрывается из центра окна.",
+      "Передайте variant, duration и easing в хук или transition, duration и easing в ThemeToggle. Если точку не передать, круг и ромб раскрываются из центра окна. wipe открывает новую тему слева направо, blur растворяет старую.",
     menuTitle: "Меню тем",
     menuText:
       "setTheme принимает любое имя темы, в том числе system. getTransitionOrigin превращает клик в точку, а при нажатии с клавиатуры берёт центр элемента.",
@@ -87,6 +89,8 @@ const content: Dict<typeof en> = {
     propEasing: "CSS-функция плавности",
     propLabels: "Подписи кнопки для скринридера",
     propClassName: "Дополнительные CSS-классы кнопки",
+    deprecatedText:
+      "ThemeTransitionToggle устарел: это тонкая обёртка над ThemeToggle, подключённая к next-themes. Её пропсы: variant, duration, easing, labels и остальные пропсы ThemeToggle.",
     hook: "useThemeTransition",
     hookReturns:
       "Принимает { variant, duration, easing } и возвращает результат useTheme с setTheme(theme, origin?) и toggleTheme(origin?).",
@@ -118,7 +122,7 @@ export default async function ThemeTransitionPage({ params }: Props) {
   const rows: [string, string, string, string][] = [
     [
       "variant",
-      '"fade" | "scale" | "slide" | "circle"',
+      '"fade" | "scale" | "slide" | "circle" | "wipe" | "blur" | "diamond"',
       '"circle"',
       t.propVariant,
     ],
@@ -166,13 +170,21 @@ export default async function ThemeTransitionPage({ params }: Props) {
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { ThemeTransitionToggle } from "@/components/ui/theme-transition"
+          <CodeBlock>{`"use client"
+
+import { useTheme } from "next-themes"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 // Inside a next-themes <ThemeProvider attribute="class">
 export function Header() {
+  const { resolvedTheme, setTheme } = useTheme()
   return (
     <header className="flex justify-end p-4">
-      <ThemeTransitionToggle />
+      <ThemeToggle
+        theme={resolvedTheme === "dark" ? "dark" : "light"}
+        onThemeChange={setTheme}
+        transition="circle"
+      />
     </header>
   )
 }`}</CodeBlock>
@@ -211,7 +223,13 @@ export function ThemeSwitch() {
               <p className="text-sm text-muted-foreground mb-4">
                 {t.variantText}
               </p>
-              <CodeBlock>{`<ThemeTransitionToggle variant="slide" duration={700} easing="cubic-bezier(.7,0,.3,1)" />
+              <CodeBlock>{`<ThemeToggle
+  theme={theme}
+  onThemeChange={setTheme}
+  transition="wipe"
+  duration={700}
+  easing="cubic-bezier(.7,0,.3,1)"
+/>
 
 const { toggleTheme } = useThemeTransition({ variant: "fade", duration: 300 })`}</CodeBlock>
             </div>
@@ -270,6 +288,7 @@ const { setTheme } = useThemeTransition({ variant: "circle" })
             <code className="font-mono text-xs text-foreground">{t.hook}</code>{" "}
             {t.hookReturns}
           </p>
+          <p className="text-sm text-muted-foreground">{t.deprecatedText}</p>
         </div>
       </div>
     </DocsPage>
