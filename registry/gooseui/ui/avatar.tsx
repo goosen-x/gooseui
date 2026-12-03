@@ -9,9 +9,17 @@ import { cn } from "@/lib/utils"
  * visible without onLoad/onError handlers.
  */
 
-export type AvatarProps = React.ComponentProps<"span">
+export type AvatarProps = React.ComponentProps<"span"> & {
+  /** Hover effect: a ring around the avatar and a slight zoom of the image */
+  hoverEffect?: boolean
+}
 
-function Avatar({ className, children, ...props }: AvatarProps) {
+function Avatar({
+  className,
+  children,
+  hoverEffect = true,
+  ...props
+}: AvatarProps) {
   // When an image with alt text is present it already names the avatar, so the
   // initials are hidden from screen readers to avoid reading the name twice
   let labelled = false
@@ -27,8 +35,10 @@ function Avatar({ className, children, ...props }: AvatarProps) {
   return (
     <span
       data-slot="avatar"
+      data-hover={hoverEffect || undefined}
       className={cn(
-        "relative flex size-8 shrink-0 select-none overflow-hidden rounded-full",
+        "group/avatar relative flex size-8 shrink-0 select-none overflow-hidden rounded-full",
+        "transition-shadow duration-200 data-hover:hover:ring-2 data-hover:hover:ring-ring/60 data-hover:hover:ring-offset-2 data-hover:hover:ring-offset-background",
         className,
       )}
       {...props}
@@ -71,6 +81,7 @@ function AvatarImage({
       aria-hidden={alt ? undefined : true}
       className={cn(
         "absolute inset-0 z-10 size-full bg-cover bg-center bg-no-repeat",
+        "transition-transform duration-300 ease-out motion-safe:group-data-hover/avatar:group-hover/avatar:scale-110 motion-reduce:transition-none",
         className,
       )}
       style={{
@@ -91,6 +102,7 @@ function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
       data-slot="avatar-fallback"
       className={cn(
         "flex size-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground",
+        "transition-colors duration-200 group-data-hover/avatar:group-hover/avatar:bg-accent group-data-hover/avatar:group-hover/avatar:text-accent-foreground",
         className,
       )}
       {...props}

@@ -3,6 +3,10 @@ import { setRequestLocale } from "next-intl/server"
 import { DocsContentWrapper } from "@/components/docs/docs-content-wrapper"
 import { DocsHeader } from "@/components/docs-header"
 import { DocsSidebar } from "@/components/docs-sidebar"
+import {
+  BrushIcon,
+  ThemeSunMoonIcon,
+} from "@/components/site/theme-toolbar-icons"
 import { ThemeCustomizerToolbar } from "@/components/theme-customizer"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { ScrollToTopText } from "@/registry/gooseui/ui/scroll-to-top"
@@ -39,8 +43,16 @@ export default async function DocsLayout({
         </div>
       </SidebarInset>
       {ReviewPanel && <ReviewPanel />}
-      <ThemeCustomizerToolbar className="max-lg:bottom-[calc(1rem+var(--review-panel-h,0px))]" />
-      <ScrollToTopText threshold={300} className="hidden sm:flex" />
+      <ThemeCustomizerToolbar
+        className="max-lg:bottom-[calc(1rem+var(--review-panel-h,0px))]"
+        themeIcon={<ThemeSunMoonIcon className="size-5" />}
+        customizeIcon={<BrushIcon className="size-5" />}
+      />
+      <ScrollToTopText
+        threshold={300}
+        label={locale === "ru" ? "Вверх" : "Back to top"}
+        className="hidden sm:flex"
+      />
     </SidebarProvider>
   )
 }

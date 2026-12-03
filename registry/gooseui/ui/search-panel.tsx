@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
 import { HighlightText } from "@/registry/gooseui/effects/highlight-text"
 import {
@@ -210,6 +211,83 @@ const css = `
 .gooseui-search-panel-reveal,.gooseui-search-panel-item,.gooseui-search-panel-status{transition:none!important}
 }`
 
+/* -------------------------------------------------------------------------------------------------
+ * Morph (command variant, morph prop)
+ * -------------------------------------------------------------------------------------------------*/
+
+// The trigger morphs into the palette through the View Transitions API: the
+// shared box grows from the trigger, the icon and the label move into the
+// input, the results fade in after. Names are unique per instance.
+type MorphPart = "box" | "icon" | "text"
+type MorphParts = Partial<Record<MorphPart, Element | null | undefined>>
+
+const MORPH_PARTS: MorphPart[] = ["box", "icon", "text"]
+
+/** The old image fades out before the new one fades in, so the trigger label
+ * and the placeholder never show at the same time. */
+const morphCss = (id: string) => `
+::view-transition-group(${id}-box){border-radius:var(--gsp-morph-radius,0.75rem);background:var(--gsp-morph-bg,var(--background));box-shadow:var(--gsp-morph-shadow,none)}
+::view-transition-image-pair(${id}-box){overflow:clip;border-radius:inherit}
+::view-transition-old(${id}-box),::view-transition-new(${id}-box),::view-transition-old(${id}-text),::view-transition-new(${id}-text){inline-size:auto;block-size:auto}
+::view-transition-old(${id}-text),::view-transition-new(${id}-text){inset-block-start:50%;translate:0 -50%}
+::view-transition-old(${id}-box),::view-transition-old(${id}-text){animation-duration:100ms;animation-timing-function:ease-out}
+::view-transition-new(${id}-box),::view-transition-new(${id}-text){animation-duration:180ms;animation-delay:100ms;animation-timing-function:ease-out}
+html[data-gooseui-search-morph]::view-transition-old(root),html[data-gooseui-search-morph]::view-transition-new(root){animation:revert;mix-blend-mode:revert;animation-duration:250ms;animation-timing-function:ease-out}
+`
+
+function setMorphNames(parts: MorphParts, id: string, on: boolean) {
+  for (const part of MORPH_PARTS) {
+    const el = parts[part]
+    if (el instanceof HTMLElement || el instanceof SVGElement) {
+      el.style.viewTransitionName = on ? `${id}-${part}` : ""
+    }
+  }
+}
+
+const isRendered = (el: Element) => el.getClientRects().length > 0
+
+/** Trigger parts: the element itself, its first icon and a visible [data-search-panel-label] */
+function getTriggerParts(wrap: HTMLElement | null): MorphParts | null {
+  const box = wrap?.firstElementChild
+  if (!(box instanceof HTMLElement) || !isRendered(box)) return null
+  return {
+    box,
+    icon: box.querySelector("svg"),
+    text: Array.from(box.querySelectorAll("[data-search-panel-label]")).find(
+      isRendered,
+    ),
+  }
+}
+
+function getPanelParts(dialog: HTMLDialogElement | null): MorphParts | null {
+  const box = dialog?.open ? dialog.querySelector(":scope > div") : null
+  const input = box?.querySelector("input")
+  if (!box || !input) return null
+  return { box, icon: input.previousElementSibling, text: input }
+}
+
+/** The box pseudo-element copies the look of the palette */
+function setMorphLook(parts: MorphParts | null) {
+  if (!(parts?.box instanceof HTMLElement)) return
+  const style = getComputedStyle(parts.box)
+  const root = document.documentElement.style
+  root.setProperty("--gsp-morph-bg", style.backgroundColor)
+  root.setProperty("--gsp-morph-radius", style.borderRadius)
+  root.setProperty("--gsp-morph-shadow", style.boxShadow)
+}
+
+function clearMorphLook() {
+  const root = document.documentElement
+  delete root.dataset.gooseuiSearchMorph
+  for (const name of ["bg", "radius", "shadow"]) {
+    root.style.removeProperty(`--gsp-morph-${name}`)
+  }
+}
+
+const canMorph = () =>
+  "startViewTransition" in document &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
 /**
  * Animated container: opens and closes with a fade and a height transition.
  * The last content is kept while closing so it can fade out.
@@ -308,6 +386,8 @@ interface SearchPanelProps extends React.ComponentProps<"div"> {
   onScopeChange?: (scope: string) => void
   /** Label of the command palette trigger */
   triggerLabel?: string
+  /** Shows the ⌘K hint in the built-in trigger */
+  triggerHint?: boolean
   /** Accessible label of the clear button */
   clearLabel?: string
   /** Controlled open state of the command palette */
@@ -318,6 +398,12 @@ interface SearchPanelProps extends React.ComponentProps<"div"> {
   hotkey?: boolean
   /** Replaces the built-in command palette trigger, pass null to render no trigger */
   trigger?: React.ReactNode
+  /**
+   * Command variant: the trigger morphs into the palette through the View
+   * Transitions API. A custom trigger morphs too: its first svg moves into the
+   * input together with an element marked data-search-panel-label.
+   */
+  morph?: boolean
 }
 
 function SearchPanel({
@@ -333,11 +419,13 @@ function SearchPanel({
   defaultScope = "all",
   onScopeChange,
   triggerLabel = "Search...",
+  triggerHint = true,
   clearLabel = "Clear search",
   open,
   onOpenChange,
   hotkey = true,
   trigger,
+  morph = false,
   ...props
 }: SearchPanelProps) {
   const [query, setQueryState] = React.useState(value || "")
@@ -348,6 +436,7 @@ function SearchPanel({
   const setIsOpen = React.useCallback(
     (next: boolean | ((current: boolean) => boolean)) => {
       const value = typeof next === "function" ? next(isOpenRef.current) : next
+      if (value === isOpenRef.current) return
       setInnerOpen(value)
       onOpenChange?.(value)
     },
@@ -358,6 +447,13 @@ function SearchPanel({
   const dialogRef = React.useRef<HTMLDialogElement>(null)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const isCommand = variant === "command"
+  const morphId = `gsp-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
+  const triggerWrapRef = React.useRef<HTMLSpanElement>(null)
+  const morphing = React.useRef(false)
+  // With morph the palette follows isOpen one step later, inside a view transition
+  const [shown, setShown] = React.useState(isOpen)
+  const isMorph = isCommand && morph
+  const visible = isMorph ? shown : isOpen
 
   const setQuery = React.useCallback(
     (next: string) => {
@@ -422,9 +518,66 @@ function SearchPanel({
   React.useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
-    if (isOpen && !dialog.open) dialog.showModal()
-    if (!isOpen && dialog.open) dialog.close()
-  }, [isOpen])
+    if (visible && !dialog.open) dialog.showModal()
+    if (!visible && dialog.open) dialog.close()
+  }, [visible])
+
+  // Morph: open and close the palette inside a view transition
+  React.useEffect(() => {
+    if (!isMorph || shown === isOpen) return
+    const next = isOpen
+    const dialog = dialogRef.current
+    const trigger = triggerWrapRef.current?.firstElementChild
+    const commit = () => {
+      setShown(next)
+      if (trigger instanceof HTMLElement) {
+        trigger.style.visibility = next ? "hidden" : ""
+      }
+    }
+    // The focus goes back to the trigger when nothing else took it
+    const settle = () => {
+      if (next && dialog && !dialog.open) dialog.showModal()
+      if (next) return
+      if (dialog?.open) dialog.close()
+      const active = document.activeElement
+      if (
+        (!active || active === document.body) &&
+        trigger instanceof HTMLElement
+      ) {
+        trigger.focus({ preventScroll: true })
+      }
+    }
+    const from = next
+      ? getTriggerParts(triggerWrapRef.current)
+      : getPanelParts(dialog)
+    if (!from || morphing.current || !canMorph()) {
+      commit()
+      if (!next) queueMicrotask(settle)
+      return
+    }
+    morphing.current = true
+    const root = document.documentElement
+    root.dataset.gooseuiSearchMorph = next ? "open" : "close"
+    if (!next) setMorphLook(from)
+    setMorphNames(from, morphId, true)
+    let to: MorphParts | null = null
+    const vt = document.startViewTransition(() => {
+      setMorphNames(from, morphId, false)
+      flushSync(commit)
+      settle()
+      to = next
+        ? getPanelParts(dialog)
+        : getTriggerParts(triggerWrapRef.current)
+      if (next) setMorphLook(to)
+      if (to) setMorphNames(to, morphId, true)
+    })
+    vt.ready.catch(() => {})
+    vt.finished.finally(() => {
+      if (to) setMorphNames(to, morphId, false)
+      clearMorphLook()
+      morphing.current = false
+    })
+  }, [isMorph, isOpen, shown, morphId])
 
   // Cmd/Ctrl+K toggles the palette
   React.useEffect(() => {
@@ -500,35 +653,58 @@ function SearchPanel({
   )
 
   if (isCommand) {
-    return (
-      <SearchPanelContext.Provider value={contextValue}>
-        {trigger === undefined ? (
-          <button
-            type="button"
-            onClick={() => setIsOpen(true)}
-            aria-haspopup="dialog"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-          >
-            <SearchIcon />
-            <span>{triggerLabel}</span>
+    const triggerNode =
+      trigger === undefined ? (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-haspopup="dialog"
+          aria-keyshortcuts={hotkey ? "Meta+K Control+K" : undefined}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <SearchIcon />
+          <span data-search-panel-label="">{triggerLabel}</span>
+          {triggerHint && (
             <KbdGroup className="ml-auto">
               <Kbd>
                 <CommandIcon />
               </Kbd>
               <Kbd>K</Kbd>
             </KbdGroup>
-          </button>
+          )}
+        </button>
+      ) : (
+        trigger
+      )
+    return (
+      <SearchPanelContext.Provider value={contextValue}>
+        {isMorph ? (
+          <span ref={triggerWrapRef} className="contents">
+            <style
+              href={`gooseui-search-panel-${morphId}`}
+              precedence="default"
+            >
+              {morphCss(morphId)}
+            </style>
+            {triggerNode}
+          </span>
         ) : (
-          trigger
+          triggerNode
         )}
         <dialog
           ref={dialogRef}
+          onCancel={(e) => {
+            // Escape closes through the morph instead of instantly
+            if (!isMorph) return
+            e.preventDefault()
+            setIsOpen(false)
+          }}
           onClose={() => setIsOpen(false)}
           onClick={(e) => e.target === e.currentTarget && setIsOpen(false)}
           aria-label={placeholder}
           className="mx-auto mb-3 mt-3 max-h-[calc(100dvh-1.5rem)] w-full max-w-[calc(100%-1.5rem)] overflow-visible bg-transparent p-0 backdrop:bg-black/50 [--gsp-gap:0.75rem] sm:mb-4 sm:mt-[max(12vh,1rem)] sm:max-h-[calc(100dvh-max(12vh,1rem)-1rem)] sm:max-w-[calc(100%-2rem)] sm:[--gsp-gap:max(12vh,1rem)]"
         >
-          {isOpen && (
+          {visible && (
             <div
               onKeyDown={onPanelKeyDown}
               className={cn(

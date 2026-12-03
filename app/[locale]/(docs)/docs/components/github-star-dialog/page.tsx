@@ -11,142 +11,152 @@ import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
   GitHubStarDialogDemo,
-  GitHubStarDialogGoalReachedDemo,
+  GitHubStarDialogGoalDemo,
   GitHubStarDialogLiveDemo,
 } from "./github-star-dialog-demo"
 
 const en = {
-  auditFeature0Description: "Displays the modal dialog",
-  auditFeature1Description: "Animates the initial appearance",
-  auditFeature2Description: "Animates closing",
-  auditFeature3Description: "Locks page scrolling while open",
-  auditFeature4Description: "Styles the dialog backdrop",
-  auditFeature5Description: "Shapes the dialog animation",
-  auditFeature6Description: "Improves prompt text wrapping",
   browserSupport: "Browser Support",
-  supportDescription0: "Displays the star prompt.",
-  supportDescription1: "Fades in the dialog.",
-  supportDescription2: "Fades out the dialog.",
-  browserSupportText:
-    "<dialog> is Baseline widely available, @starting-style and transition-behavior are Baseline newly. Where they are missing, the dialog still opens and closes, just without the fade.",
+  featDialog: "Displays the modal dialog",
+  featStartingStyle: "Animates the entry",
+  featTransitionBehavior: "Animates closing",
+  featHas: "Locks page scrolling while open",
+  featBackdrop: "Dims and blurs the page behind",
+  featMasks: "Cuts the aurora into a dot grid",
+  featBlend: "Blends the film grain",
+  featColorMix: "Tints the counter glow with the theme color",
+  featTextWrap: "Improves text wrapping",
   description:
-    "Modal asking to star the repository: night-sky header and a progress bar toward the star goal",
+    "Modal asking to star the repository: aurora dot background, a counter that ticks up and a star burst on click",
+  intro:
+    "Modal asking to star your open source project. A big counter ticks up to the current star count over an aurora of glowing dots, the title offers the next place (“Be the 34th”), and the GitHub button bursts into stars. It is a native <dialog>: the browser handles the focus trap, Escape and the top layer. The aurora is pure CSS (blurred blobs under a dot-grid mask plus film grain), inspired by Aurora Dots and Film Grain from Glint UI. JavaScript fetches the star count, ticks the counter, opens the dialog on a trigger or a timer and remembers the choice in localStorage.",
   preview: "Preview",
+  previewHint: "Click the button to open the dialog.",
   installation: "Installation",
   usage: "Usage",
   examples: "Examples",
   props: "Props",
   features: "Features",
-  modalAskingToStarYour:
-    "Modal asking to star your open source project. Shows the current star count from the GitHub API and a progress bar toward the goal. It is a native <dialog>: the browser handles the focus trap, Escape and the top layer, and the entry and exit animations run on @starting-style. JavaScript only fetches the star count, opens the dialog on a trigger or a timer and remembers dismissal in localStorage.",
-  clickTheButtonToOpen: "Click the button to open the dialog.",
+  goal: "Goal",
+  goalText:
+    "Pass goal to show a slim progress bar under the counter. Its label is goalText.",
+  translation: "Translation",
+  translationText:
+    "Every text is a prop. Titles, the badge and the description accept functions that get the number and its formatted form, so you can handle plurals and ordinals in any language. locale formats the numbers.",
   autoOpen: "Auto-open",
-  theDialogOpensOnce20:
+  autoOpenText:
     "The dialog opens once, 20 seconds after the page loads. If the user dismisses it or clicks the GitHub button, it will not open on its own again.",
-  goalReached: "Goal reached",
-  whenTheCounterPassesThe:
-    'When the counter passes the goal, the bar fills up and the counter shows "Goal reached!".',
   liveStarCount: "Live star count",
-  withoutInitialstarsThe:
+  liveStarCountText:
     "Without initialStars the count is fetched from the GitHub API. Unauthenticated requests are limited to 60 per hour per IP, so in production pass a cached value from the server.",
   controlledMode: "Controlled mode",
-  repositoryOwnerOnGithub: "Repository owner on GitHub",
-  repositoryNameOnGithub: "Repository name on GitHub",
-  starGoalForTheTitle: "Star goal for the title and progress bar",
-  starCountToUseInstead: "Star count to use instead of a GitHub request",
-  dialogTitle: "Dialog title",
-  textBelowTheTitle: "Text below the title",
-  badgeInTheHeaderPass: "Badge in the header. Pass null to hide it",
-  secondaryButtonText: "Secondary button text",
-  primaryButtonText: "Primary button text",
-  elementThatOpensThe:
-    "Element that opens the dialog. It receives an onClick handler",
-  controlledOpenState: "Controlled open state",
-  openStateChangeHandler: "Open state change handler",
-  openAutomaticallyOnMount: "Open automatically on mount",
-  delayBeforeAutoOpenMs: "Delay before auto-open, ms",
-  localstorageKeyAfter:
-    "localStorage key. After dismissal or a star, auto-open stops",
-  calledWhenTheGithub: "Called when the GitHub button is clicked",
-  additionalClassesForThe: "Additional classes for the dialog content",
-  liveStarCountFromThe:
-    "Live star count from the GitHub API with a loading skeleton",
-  animatedProgressBarWithA:
-    "Animated progress bar with a star at the current value",
-  headerWithATwinkling: "Header with a twinkling night sky and constellations",
-  autoOpenWithADelay:
-    "Auto-open with a delay and dismissal remembered via localStorage",
-  builtOnRadixDialogFocus:
-    "Native <dialog>: focus trap, close on Escape and backdrop click",
-  respectsPrefersReduced: "Respects prefers-reduced-motion",
+  pOwner: "Repository owner on GitHub",
+  pRepo: "Repository name on GitHub",
+  pGoal: "Star goal. When set, a progress bar toward it appears",
+  pInitialStars: "Star count to use instead of a GitHub request",
+  pLocale: "Locale for number formatting",
+  pTitle:
+    "Dialog title. A function gets the next number and its formatted form",
+  pDescription:
+    "Text below the title. A function gets the next number and its formatted form",
+  pBadge:
+    "Pill under the counter. A function gets the star count and its formatted form. null hides it",
+  pThanks: "Title after the GitHub button is clicked",
+  pGoalText:
+    "Label next to the progress bar. Gets the stars left and the formatted goal",
+  pProgressLabel: "Accessible name of the progress bar",
+  pCloseLabel: "Accessible name of the close button",
+  pDismiss: "Secondary button text",
+  pCta: "Primary button text",
+  pTrigger: "Element that opens the dialog. It receives an onClick handler",
+  pOpen: "Controlled open state",
+  pOnOpenChange: "Open state change handler",
+  pDefaultOpen: "Open automatically on mount",
+  pDelay: "Delay before auto-open, ms",
+  pStorageKey: "localStorage key. After dismissal or a star, auto-open stops",
+  pOnStar: "Called when the GitHub button is clicked",
+  pClassName: "Additional classes for the dialog",
+  f1: "Aurora of glowing dots and film grain in pure CSS, no WebGL",
+  f2: "Counter ticks up to the live star count from the GitHub API",
+  f3: "“Be the Nth” title with correct ordinals, star burst on click",
+  f4: "Every text is a prop, with functions for plurals and ordinals",
+  f5: "Auto-open with a delay and dismissal remembered via localStorage",
+  f6: "Native <dialog>: focus trap, close on Escape and backdrop click",
+  f7: "Respects prefers-reduced-motion: the aurora and the counter stand still",
 }
 
 const content: Dict<typeof en> = {
   en,
   ru: {
-    auditFeature0Description: "Показывает модальное окно",
-    auditFeature1Description: "Анимирует появление",
-    auditFeature2Description: "Анимирует закрытие",
-    auditFeature3Description: "Блокирует прокрутку страницы при открытии",
-    auditFeature4Description: "Оформляет подложку диалога",
-    auditFeature5Description: "Задаёт кривую анимации диалога",
-    auditFeature6Description: "Улучшает перенос текста приглашения",
     browserSupport: "Поддержка браузеров",
-    supportDescription0: "Показывает окно с предложением поставить звезду.",
-    supportDescription1: "Плавно показывает окно.",
-    supportDescription2: "Плавно скрывает окно.",
-    browserSupportText:
-      "<dialog> в статусе Baseline widely, @starting-style и transition-behavior в статусе Baseline newly. Где их нет, окно всё так же открывается и закрывается, только без плавного появления.",
+    featDialog: "Показывает модальное окно",
+    featStartingStyle: "Анимирует появление",
+    featTransitionBehavior: "Анимирует закрытие",
+    featHas: "Блокирует прокрутку страницы при открытии",
+    featBackdrop: "Затемняет и размывает страницу позади",
+    featMasks: "Нарезает сияние на сетку точек",
+    featBlend: "Смешивает зерно плёнки с фоном",
+    featColorMix: "Красит свечение счётчика в цвет темы",
+    featTextWrap: "Улучшает перенос текста",
     description:
-      "Модальное окно с просьбой поставить звезду репозиторию: шапка с ночным небом и прогресс-бар до цели по звёздам",
+      "Модальное окно с просьбой поставить звезду репозиторию: фон из светящихся точек, дотикивающий счётчик и звёздный салют по клику",
+    intro:
+      "Модальное окно с просьбой поставить звезду вашему проекту с открытым кодом. Крупный счётчик дотикивает до текущего числа звёзд поверх сияния из светящихся точек, заголовок предлагает следующее место («Станьте 34-м»), а кнопка GitHub рассыпается звёздами. Это нативный <dialog>: ловушку фокуса, Escape и верхний слой даёт браузер. Сияние сделано на чистом CSS (размытые пятна под маской-сеткой точек и зерно плёнки), по мотивам Aurora Dots и Film Grain из Glint UI. JavaScript загружает число звёзд, ведёт счётчик, открывает окно по триггеру или таймеру и запоминает выбор в localStorage.",
     preview: "Превью",
+    previewHint: "Нажмите на кнопку, чтобы открыть диалог.",
     installation: "Установка",
     usage: "Использование",
     examples: "Примеры",
     props: "Пропсы",
     features: "Возможности",
-    modalAskingToStarYour:
-      "Модальное окно с просьбой поставить звезду вашему проекту с открытым кодом. Показывает актуальное число звёзд из GitHub API и прогресс-бар до цели. Это нативный <dialog>: ловушку фокуса, Escape и верхний слой даёт браузер, а появление и исчезновение анимирует @starting-style. JavaScript только загружает число звёзд, открывает окно по триггеру или таймеру и запоминает закрытие в localStorage.",
-    clickTheButtonToOpen: "Нажмите на кнопку, чтобы открыть диалог.",
+    goal: "Цель",
+    goalText:
+      "Передайте goal, и под счётчиком появится тонкий прогресс-бар. Подпись к нему задаёт goalText.",
+    translation: "Перевод",
+    translationText:
+      "Каждый текст задаётся пропсом. Заголовок, плашка и описание принимают функции, которые получают число и его отформатированный вид, так что склонения и порядковые числа решаются на любом языке. locale форматирует числа.",
     autoOpen: "Автооткрытие",
-    theDialogOpensOnce20:
+    autoOpenText:
       "Диалог открывается один раз, через 20 секунд после загрузки страницы. Если пользователь закрыл его или нажал кнопку GitHub, сам он больше не откроется.",
-    goalReached: "Цель достигнута",
-    whenTheCounterPassesThe:
-      "Когда счётчик проходит цель, прогресс-бар заполняется, а счётчик показывает «Goal reached!».",
     liveStarCount: "Актуальное число звёзд",
-    withoutInitialstarsThe:
+    liveStarCountText:
       "Без initialStars число берётся из GitHub API. Запросы без авторизации ограничены 60 в час на IP, поэтому в продакшене передавайте кешированное значение с сервера.",
     controlledMode: "Управляемый режим",
-    repositoryOwnerOnGithub: "Владелец репозитория на GitHub",
-    repositoryNameOnGithub: "Название репозитория на GitHub",
-    starGoalForTheTitle: "Цель по звёздам для заголовка и прогресс-бара",
-    starCountToUseInstead: "Число звёзд вместо запроса к GitHub",
-    dialogTitle: "Заголовок диалога",
-    textBelowTheTitle: "Текст под заголовком",
-    badgeInTheHeaderPass: "Плашка в шапке. Передайте null, чтобы скрыть",
-    secondaryButtonText: "Текст второстепенной кнопки",
-    primaryButtonText: "Текст основной кнопки",
-    elementThatOpensThe:
+    pOwner: "Владелец репозитория на GitHub",
+    pRepo: "Название репозитория на GitHub",
+    pGoal: "Цель по звёздам. Если задана, появляется прогресс-бар",
+    pInitialStars: "Число звёзд вместо запроса к GitHub",
+    pLocale: "Локаль для форматирования чисел",
+    pTitle:
+      "Заголовок. Функция получает следующий номер и его отформатированный вид",
+    pDescription:
+      "Текст под заголовком. Функция получает следующий номер и его отформатированный вид",
+    pBadge:
+      "Плашка под счётчиком. Функция получает число звёзд и его отформатированный вид. null скрывает",
+    pThanks: "Заголовок после нажатия кнопки GitHub",
+    pGoalText:
+      "Подпись у прогресс-бара. Получает остаток до цели и отформатированную цель",
+    pProgressLabel: "Доступное имя прогресс-бара",
+    pCloseLabel: "Доступное имя кнопки закрытия",
+    pDismiss: "Текст второстепенной кнопки",
+    pCta: "Текст основной кнопки",
+    pTrigger:
       "Элемент, который открывает диалог. Ему добавляется обработчик onClick",
-    controlledOpenState: "Управляемое состояние открытия",
-    openStateChangeHandler: "Обработчик изменения состояния открытия",
-    openAutomaticallyOnMount: "Открыть автоматически при монтировании",
-    delayBeforeAutoOpenMs: "Задержка перед автооткрытием, мс",
-    localstorageKeyAfter:
+    pOpen: "Управляемое состояние открытия",
+    pOnOpenChange: "Обработчик изменения состояния открытия",
+    pDefaultOpen: "Открыть автоматически при монтировании",
+    pDelay: "Задержка перед автооткрытием, мс",
+    pStorageKey:
       "Ключ localStorage. После закрытия или звезды автооткрытие прекращается",
-    calledWhenTheGithub: "Вызывается при клике на кнопку GitHub",
-    additionalClassesForThe: "Дополнительные классы для содержимого диалога",
-    liveStarCountFromThe:
-      "Актуальное число звёзд из GitHub API со скелетоном загрузки",
-    animatedProgressBarWithA:
-      "Анимированный прогресс-бар со звездой на текущем значении",
-    headerWithATwinkling: "Шапка с мерцающим ночным небом и созвездиями",
-    autoOpenWithADelay:
-      "Автооткрытие с задержкой и запоминанием закрытия через localStorage",
-    builtOnRadixDialogFocus:
-      "Нативный <dialog>: ловушка фокуса, закрытие по Escape и клику по фону",
-    respectsPrefersReduced: "Учитывает prefers-reduced-motion",
+    pOnStar: "Вызывается при клике на кнопку GitHub",
+    pClassName: "Дополнительные классы для диалога",
+    f1: "Сияние из светящихся точек и зерно плёнки на чистом CSS, без WebGL",
+    f2: "Счётчик дотикивает до актуального числа звёзд из GitHub API",
+    f3: "Заголовок «Станьте N-м» и звёздный салют по клику",
+    f4: "Все тексты задаются пропсами, с функциями для склонений и порядковых",
+    f5: "Автооткрытие с задержкой и запоминанием закрытия через localStorage",
+    f6: "Нативный <dialog>: ловушка фокуса, закрытие по Escape и клику по фону",
+    f7: "Учитывает prefers-reduced-motion: сияние и счётчик стоят на месте",
   },
 }
 
@@ -167,7 +177,6 @@ export default async function GitHubStarDialogPage({ params }: Props) {
   const t = content[locale as Locale]
   const toc = [
     { id: "browser-support", title: t.browserSupport, level: 2 },
-
     { id: "preview", title: t.preview, level: 2 },
     { id: "installation", title: t.installation, level: 2 },
     { id: "usage", title: t.usage, level: 2 },
@@ -180,43 +189,27 @@ export default async function GitHubStarDialogPage({ params }: Props) {
     <DocsPage toc={toc}>
       <div className="space-y-8">
         <DocsPageNav title="GitHub Star Dialog" />
-        <p className="text-muted-foreground">{t.modalAskingToStarYour}</p>
+        <p className="text-muted-foreground">{t.intro}</p>
 
         <BrowserSupport
           title={t.browserSupport}
           features={[
-            {
-              featureId: "dialog",
-              description: t.auditFeature0Description,
-            },
-            {
-              featureId: "starting-style",
-              description: t.auditFeature1Description,
-            },
+            { featureId: "dialog", description: t.featDialog },
+            { featureId: "starting-style", description: t.featStartingStyle },
             {
               featureId: "transition-behavior",
-              description: t.auditFeature2Description,
+              description: t.featTransitionBehavior,
             },
-            {
-              featureId: "has",
-              description: t.auditFeature3Description,
-            },
-            {
-              featureId: "backdrop",
-              description: t.auditFeature4Description,
-            },
-            {
-              featureId: "linear-easing",
-              description: t.auditFeature5Description,
-            },
-            {
-              featureId: "text-wrap-pretty",
-              description: t.auditFeature6Description,
-            },
+            { featureId: "has", description: t.featHas },
+            { featureId: "backdrop", description: t.featBackdrop },
+            { featureId: "masks", description: t.featMasks },
+            { featureId: "mix-blend-mode", description: t.featBlend },
+            { featureId: "color-mix", description: t.featColorMix },
+            { featureId: "text-wrap-pretty", description: t.featTextWrap },
           ]}
         />
 
-        <DocsPreview description={t.clickTheButtonToOpen}>
+        <DocsPreview description={t.previewHint}>
           <GitHubStarDialogDemo />
         </DocsPreview>
 
@@ -226,7 +219,6 @@ export default async function GitHubStarDialogPage({ params }: Props) {
 
         <DocsSection id="usage" title={t.usage}>
           <CodeBlock>{`import { Button } from "@/components/ui/button"
-
 import { GitHubStarDialog } from "@/components/ui/github-star-dialog"
 
 export default function Page() {
@@ -234,7 +226,6 @@ export default function Page() {
     <GitHubStarDialog
       owner="goosen-x"
       repo="gooseui"
-      goal={1000}
       trigger={<Button>Support us</Button>}
     />
   )
@@ -244,10 +235,41 @@ export default function Page() {
         <DocsSection id="examples" title={t.examples}>
           <div className="space-y-8">
             <div className="space-y-3">
-              <h3 className="text-lg font-medium">{t.autoOpen}</h3>
+              <h3 className="text-lg font-medium">{t.goal}</h3>
+              <p className="text-sm text-muted-foreground">{t.goalText}</p>
+              <div className="flex justify-center rounded-lg bg-muted/30 py-8">
+                <GitHubStarDialogGoalDemo />
+              </div>
+              <CodeBlock>{`<GitHubStarDialog
+  owner="goosen-x"
+  repo="gooseui"
+  goal={50}
+  goalText={(remaining, goal) => remaining > 0 ? \`\${remaining} to \${goal}\` : "Goal reached!"}
+/>`}</CodeBlock>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="text-lg font-medium">{t.translation}</h3>
               <p className="text-sm text-muted-foreground">
-                {t.theDialogOpensOnce20}
+                {t.translationText}
               </p>
+              <CodeBlock>{`<GitHubStarDialog
+  owner="goosen-x"
+  repo="gooseui"
+  locale="de-DE"
+  title={(next, formatted) => \`Werde Nummer \${formatted}\`}
+  badge={(stars, formatted) => \`\${formatted} Sterne bisher\`}
+  description="Jeder Stern hilft anderen, das Projekt zu finden."
+  thanksText="Danke!"
+  closeLabel="Schließen"
+  dismissText="Später"
+  ctaText="Auf GitHub markieren"
+/>`}</CodeBlock>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="text-lg font-medium">{t.autoOpen}</h3>
+              <p className="text-sm text-muted-foreground">{t.autoOpenText}</p>
               <CodeBlock>{`<GitHubStarDialog
   owner="goosen-x"
   repo="gooseui"
@@ -258,27 +280,9 @@ export default function Page() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium">{t.goalReached}</h3>
-              <p className="text-sm text-muted-foreground">
-                {t.whenTheCounterPassesThe}
-              </p>
-              <div className="flex justify-center rounded-lg bg-muted/30 py-8">
-                <GitHubStarDialogGoalReachedDemo />
-              </div>
-              <CodeBlock>{`<GitHubStarDialog
-  owner="goosen-x"
-  repo="gooseui"
-  goal={500}
-  title="We hit 500 stars!"
-  description="Thank you. Every star helps more developers discover the library."
-  badge="Thank you ✦"
-/>`}</CodeBlock>
-            </div>
-
-            <div className="space-y-3">
               <h3 className="text-lg font-medium">{t.liveStarCount}</h3>
               <p className="text-sm text-muted-foreground">
-                {t.withoutInitialstarsThe}
+                {t.liveStarCountText}
               </p>
               <div className="flex justify-center rounded-lg bg-muted/30 py-8">
                 <GitHubStarDialogLiveDemo />
@@ -310,110 +314,116 @@ const { stargazers_count } = await res.json()
         <DocsSection id="props" title={t.props}>
           <DocsPropsTable
             props={[
-              {
-                name: "owner",
-                type: "string",
-                description: t.repositoryOwnerOnGithub,
-              },
-              {
-                name: "repo",
-                type: "string",
-                description: t.repositoryNameOnGithub,
-              },
-              {
-                name: "goal",
-                type: "number",
-                default: "1000",
-                description: t.starGoalForTheTitle,
-              },
+              { name: "owner", type: "string", description: t.pOwner },
+              { name: "repo", type: "string", description: t.pRepo },
+              { name: "goal", type: "number", description: t.pGoal },
               {
                 name: "initialStars",
                 type: "number",
-                description: t.starCountToUseInstead,
+                description: t.pInitialStars,
+              },
+              {
+                name: "locale",
+                type: "string",
+                default: '"en-US"',
+                description: t.pLocale,
               },
               {
                 name: "title",
-                type: "ReactNode",
-                default: '"Help us reach {goal} stars"',
-                description: t.dialogTitle,
+                type: "ReactNode | (next, formatted) => ReactNode",
+                default: '"Be the {next}th"',
+                description: t.pTitle,
               },
               {
                 name: "description",
-                type: "ReactNode",
-                description: t.textBelowTheTitle,
+                type: "ReactNode | (next, formatted) => ReactNode",
+                description: t.pDescription,
               },
               {
                 name: "badge",
+                type: "ReactNode | (stars, formatted) => ReactNode | null",
+                default: '"{stars} people have already starred"',
+                description: t.pBadge,
+              },
+              {
+                name: "thanksText",
                 type: "ReactNode",
-                default: '"Open source · Free forever"',
-                description: t.badgeInTheHeaderPass,
+                default: '"Thank you!"',
+                description: t.pThanks,
+              },
+              {
+                name: "goalText",
+                type: "ReactNode | (remaining, goal) => ReactNode",
+                default: '"{remaining} to go"',
+                description: t.pGoalText,
+              },
+              {
+                name: "progressLabel",
+                type: "string",
+                default: '"Stars progress"',
+                description: t.pProgressLabel,
+              },
+              {
+                name: "closeLabel",
+                type: "string",
+                default: '"Close"',
+                description: t.pCloseLabel,
               },
               {
                 name: "dismissText",
                 type: "ReactNode",
                 default: '"Maybe later"',
-                description: t.secondaryButtonText,
+                description: t.pDismiss,
               },
               {
                 name: "ctaText",
                 type: "ReactNode",
                 default: '"Star on GitHub"',
-                description: t.primaryButtonText,
+                description: t.pCta,
               },
               {
                 name: "trigger",
                 type: "ReactElement",
-                description: t.elementThatOpensThe,
+                description: t.pTrigger,
               },
-              {
-                name: "open",
-                type: "boolean",
-                description: t.controlledOpenState,
-              },
+              { name: "open", type: "boolean", description: t.pOpen },
               {
                 name: "onOpenChange",
                 type: "(open: boolean) => void",
-                description: t.openStateChangeHandler,
+                description: t.pOnOpenChange,
               },
               {
                 name: "defaultOpen",
                 type: "boolean",
                 default: "false",
-                description: t.openAutomaticallyOnMount,
+                description: t.pDefaultOpen,
               },
               {
                 name: "delay",
                 type: "number",
                 default: "0",
-                description: t.delayBeforeAutoOpenMs,
+                description: t.pDelay,
               },
               {
                 name: "storageKey",
                 type: "string",
-                description: t.localstorageKeyAfter,
+                description: t.pStorageKey,
               },
-              {
-                name: "onStar",
-                type: "() => void",
-                description: t.calledWhenTheGithub,
-              },
-              {
-                name: "className",
-                type: "string",
-                description: t.additionalClassesForThe,
-              },
+              { name: "onStar", type: "() => void", description: t.pOnStar },
+              { name: "className", type: "string", description: t.pClassName },
             ]}
           />
         </DocsSection>
 
         <DocsSection id="features" title={t.features}>
           <ul className="list-inside list-disc space-y-2 text-muted-foreground">
-            <li>{t.liveStarCountFromThe}</li>
-            <li>{t.animatedProgressBarWithA}</li>
-            <li>{t.headerWithATwinkling}</li>
-            <li>{t.autoOpenWithADelay}</li>
-            <li>{t.builtOnRadixDialogFocus}</li>
-            <li>{t.respectsPrefersReduced}</li>
+            <li>{t.f1}</li>
+            <li>{t.f2}</li>
+            <li>{t.f3}</li>
+            <li>{t.f4}</li>
+            <li>{t.f5}</li>
+            <li>{t.f6}</li>
+            <li>{t.f7}</li>
           </ul>
         </DocsSection>
       </div>

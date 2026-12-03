@@ -1,0 +1,16 @@
+{
+  "slug": "aspect-ratio",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/gooseui/ui/aspect-ratio.tsx", "type": "registry:ui" }],
+  "features": ["aspect-ratio"],
+  "breaking": [],
+  "how": {
+    "en": "The CSS aspect-ratio property on a wrapper; direct media children fill it",
+    "ru": "CSS-свойство aspect-ratio на обёртке; прямые медиа-потомки заполняют блок"
+  }
+}

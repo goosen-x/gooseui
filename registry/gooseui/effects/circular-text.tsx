@@ -94,7 +94,7 @@ export function CircularText({
     "--gooseui-ct-n": Math.max(count, 1),
     "--gooseui-ct-duration": duration,
     // Default font size follows the diameter; textClassName can override it
-    fontSize: `${Math.round(size * 0.09 * 100) / 100}px`,
+    fontSize: `${Math.round(size * 0.11 * 100) / 100}px`,
     ...style,
   } as CSSProperties
 

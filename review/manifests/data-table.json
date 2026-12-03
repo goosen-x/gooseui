@@ -5,7 +5,10 @@
   "jsBefore": null,
   "jsAfter": null,
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "@gooseui/input-group",
+    "@gooseui/checkbox"
+  ],
   "files": [
     {
       "path": "registry/gooseui/ui/data-table.tsx",

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Progress } from "@/registry/gooseui/ui/progress"
+import { SlidingNumber } from "@/registry/gooseui/ui/sliding-number"
 
 export function ProgressUploadDemo({
   label,
@@ -35,7 +36,13 @@ export function ProgressUploadDemo({
       <div className="flex justify-between text-sm">
         <span id="progress-upload-label">{label}</span>
         <span className="tabular-nums text-muted-foreground">
-          {value === 100 ? done : `${value}%`}
+          {value === 100 ? (
+            done
+          ) : (
+            <span className="inline-flex items-baseline">
+              <SlidingNumber value={value} />%
+            </span>
+          )}
         </span>
       </div>
       <Progress value={value} aria-labelledby="progress-upload-label" />

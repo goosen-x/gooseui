@@ -5,10 +5,25 @@ import { cn } from "@/lib/utils"
 
 // Native <dialog>: the browser gives focus trapping, Esc and the top layer.
 // Entry and exit run on @starting-style + transition-behavior: allow-discrete.
-// JavaScript only fetches the star count, opens on a timer and remembers
-// the choice in localStorage.
+//
+// The background is inspired by Aurora Dots and Film Grain from Glint UI (MIT),
+// https://github.com/gabbygab18/glint-ui. Their version is a WebGL shader; this
+// one is pure CSS: blurred color blobs drift on keyframes and a dot-grid mask
+// cuts them into lit dots. A second layer with bigger dots only catches the
+// blob cores, so dots in the light look larger. A tiny SVG noise adds grain.
+//
+// JavaScript fetches the star count, ticks the counter, opens on a trigger or
+// a timer and remembers the choice in localStorage.
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
 const css = `
 .gooseui-gsd {
+  --gsd-stage: #06080c;
+  --gsd-aurora-1: var(--primary);
+  --gsd-aurora-2: #22d3ee;
+  --gsd-aurora-3: #a78bfa;
+  --gsd-aurora-4: #fbbf24;
+  background: var(--gsd-stage);
   opacity: 0;
   scale: 0.95;
   transition:
@@ -17,15 +32,9 @@ const css = `
     overlay 0.2s allow-discrete,
     display 0.2s allow-discrete;
 }
-.gooseui-gsd[open] {
-  opacity: 1;
-  scale: 1;
-}
+.gooseui-gsd[open] { opacity: 1; scale: 1; }
 @starting-style {
-  .gooseui-gsd[open] {
-    opacity: 0;
-    scale: 0.95;
-  }
+  .gooseui-gsd[open] { opacity: 0; scale: 0.95; }
 }
 .gooseui-gsd::backdrop {
   background: rgb(0 0 0 / 0);
@@ -37,7 +46,7 @@ const css = `
     display 0.2s allow-discrete;
 }
 .gooseui-gsd[open]::backdrop {
-  background: rgb(0 0 0 / 0.4);
+  background: rgb(0 0 0 / 0.45);
   backdrop-filter: blur(2px);
 }
 @starting-style {
@@ -46,65 +55,104 @@ const css = `
     backdrop-filter: blur(0);
   }
 }
-html:has(.gooseui-gsd[open]) {
-  overflow: hidden;
+html:has(.gooseui-gsd[open]) { overflow: hidden; }
+
+.gooseui-gsd-base {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.1) 1px, transparent 1.4px);
+  background-size: 14px 14px;
 }
-.gooseui-gsd-sparkle {
-  animation: gooseui-gsd-twinkle 3s ease-in-out infinite;
+.gooseui-gsd-dots {
+  mask-image: radial-gradient(circle, #000 1.2px, transparent 1.6px);
+  mask-size: 14px 14px;
 }
-.gooseui-gsd-hero {
-  animation: gooseui-gsd-pop 0.7s
-    linear(0, 0.35 10%, 0.8 22%, 1.12 34%, 1.16 40%, 1.06 52%, 0.98 64%, 1.01 80%, 1) 0.1s both;
+.gooseui-gsd-dots-lg {
+  mask-image: radial-gradient(circle, #000 2.1px, transparent 2.6px);
+  mask-size: 14px 14px;
 }
-.gooseui-gsd-float {
-  animation: gooseui-gsd-float 3s ease-in-out infinite;
+.gooseui-gsd-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(28px);
+  will-change: transform;
 }
-.gooseui-gsd-fill,
-.gooseui-gsd-marker {
-  transition:
-    width 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
-    left 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
-    scale 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+.gooseui-gsd-b1 {
+  width: 75%; height: 38%; left: -10%; top: 8%;
+  background: radial-gradient(closest-side, var(--gsd-aurora-1) 20%, transparent);
+  animation: gooseui-gsd-drift1 16s ease-in-out infinite alternate;
+}
+.gooseui-gsd-b2 {
+  width: 75%; height: 36%; right: -15%; top: 12%;
+  background: radial-gradient(closest-side, var(--gsd-aurora-2) 20%, transparent);
+  animation: gooseui-gsd-drift2 19s ease-in-out infinite alternate;
+}
+.gooseui-gsd-b3 {
+  width: 85%; height: 34%; left: 0%; top: 30%;
+  background: radial-gradient(closest-side, var(--gsd-aurora-3) 20%, transparent);
+  animation: gooseui-gsd-drift3 22s ease-in-out infinite alternate;
+}
+.gooseui-gsd-b4 {
+  width: 40%; height: 22%; left: 40%; top: 2%;
+  background: radial-gradient(closest-side, var(--gsd-aurora-4) 20%, transparent);
+  opacity: 0.7;
+  animation: gooseui-gsd-drift2 25s ease-in-out infinite alternate-reverse;
+}
+.gooseui-gsd-core .gooseui-gsd-blob { scale: 0.55; filter: blur(18px); }
+.gooseui-gsd-fade {
+  background: linear-gradient(to bottom, transparent 40%, rgb(6 8 12 / 0.7) 66%, var(--gsd-stage) 100%);
+}
+.gooseui-gsd-grain {
+  background-image: ${GRAIN};
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: 0.1;
+}
+.gooseui-gsd-number {
+  text-shadow:
+    0 0 2rem color-mix(in oklab, var(--primary) 70%, transparent),
+    0 0 4rem rgb(34 211 238 / 0.35);
 }
 .gooseui-gsd-fill {
   width: var(--progress);
-}
-.gooseui-gsd-marker {
-  left: var(--progress);
-  scale: var(--marker);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 @starting-style {
-  .gooseui-gsd[open] .gooseui-gsd-fill {
-    width: 0;
+  .gooseui-gsd[open] .gooseui-gsd-fill { width: 0; }
+}
+.gooseui-gsd-bit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  animation: gooseui-gsd-burst 0.9s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+@keyframes gooseui-gsd-drift1 {
+  from { transform: translate(0, 0) rotate(-8deg); }
+  to { transform: translate(35%, 25%) rotate(10deg); }
+}
+@keyframes gooseui-gsd-drift2 {
+  from { transform: translate(0, 0) rotate(6deg); }
+  to { transform: translate(-40%, 30%) rotate(-12deg); }
+}
+@keyframes gooseui-gsd-drift3 {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(15%, -45%) rotate(14deg); }
+}
+@keyframes gooseui-gsd-burst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--r));
   }
-  .gooseui-gsd[open] .gooseui-gsd-marker {
-    left: 0;
-    scale: 0;
-  }
-}
-@keyframes gooseui-gsd-twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 0.9; }
-}
-@keyframes gooseui-gsd-pop {
-  from { opacity: 0; scale: 0.4; rotate: -30deg; }
-  30% { opacity: 1; }
-  to { opacity: 1; scale: 1; rotate: 0deg; }
-}
-@keyframes gooseui-gsd-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gooseui-gsd,
   .gooseui-gsd::backdrop,
-  .gooseui-gsd-fill,
-  .gooseui-gsd-marker {
+  .gooseui-gsd-fill {
     transition: none;
   }
-  .gooseui-gsd-sparkle,
-  .gooseui-gsd-hero,
-  .gooseui-gsd-float {
+  .gooseui-gsd-blob,
+  .gooseui-gsd-bit {
     animation: none;
   }
 }
@@ -170,103 +218,81 @@ function GitHubIcon({ className }: { className?: string }) {
 }
 
 // ============================================================================
-// Night sky header
+// Aurora stage
 // ============================================================================
 
-const CONSTELLATIONS: [number, number][][] = [
-  [
-    [36, 128],
-    [62, 62],
-    [118, 86],
-  ],
-  [
-    [254, 112],
-    [306, 62],
-    [380, 118],
-  ],
-]
-
-const SPARKLES: { x: number; y: number; r: number; delay: number }[] = [
-  { x: 20, y: 40, r: 1, delay: 0 },
-  { x: 92, y: 24, r: 1.6, delay: 1.2 },
-  { x: 150, y: 132, r: 1.2, delay: 0.6 },
-  { x: 176, y: 30, r: 0.9, delay: 2.1 },
-  { x: 228, y: 22, r: 1.4, delay: 0.3 },
-  { x: 236, y: 70, r: 1, delay: 1.7 },
-  { x: 282, y: 140, r: 1.1, delay: 0.9 },
-  { x: 342, y: 26, r: 1.5, delay: 2.4 },
-  { x: 372, y: 82, r: 0.9, delay: 1.4 },
-  { x: 388, y: 150, r: 1.2, delay: 0.2 },
-  { x: 128, y: 150, r: 0.8, delay: 1.9 },
-  { x: 10, y: 150, r: 1, delay: 2.7 },
-]
-
-function NightSky({ badge }: { badge?: React.ReactNode }) {
+function AuroraBlobs() {
   return (
-    <div className="relative h-40 overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#2a2f5a_0%,#12152b_55%,#07080f_100%)]">
-      <svg
-        className="absolute inset-0 size-full"
-        viewBox="0 0 400 160"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        {CONSTELLATIONS.map((points) => (
-          <g key={points.join()}>
-            <polyline
-              points={points.map((p) => p.join(",")).join(" ")}
-              fill="none"
-              stroke="white"
-              strokeOpacity={0.3}
-              strokeDasharray="2 3"
-            />
-            {points.map(([x, y]) => (
-              <circle
-                key={`${x}-${y}`}
-                cx={x}
-                cy={y}
-                r={2.6}
-                fill="white"
-                style={{ filter: "drop-shadow(0 0 3px rgba(255,255,255,.9))" }}
-              />
-            ))}
-          </g>
-        ))}
-        {SPARKLES.map((s) => (
-          <circle
-            key={`${s.x}-${s.y}`}
-            className="gooseui-gsd-sparkle"
-            cx={s.x}
-            cy={s.y}
-            r={s.r}
-            fill="white"
-            opacity={0.2}
-            style={{ animationDelay: `${s.delay}s` }}
-          />
-        ))}
-      </svg>
+    <>
+      <span className="gooseui-gsd-blob gooseui-gsd-b1" />
+      <span className="gooseui-gsd-blob gooseui-gsd-b2" />
+      <span className="gooseui-gsd-blob gooseui-gsd-b3" />
+      <span className="gooseui-gsd-blob gooseui-gsd-b4" />
+    </>
+  )
+}
 
-      <div className="gooseui-gsd-hero absolute top-5 left-[calc(50%-2.25rem)]">
-        <div className="gooseui-gsd-float">
-          <HeroLogo />
-        </div>
+/** Dim dot grid, lit dots, bigger dots in the cores, bottom fade, grain */
+function AuroraStage() {
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="gooseui-gsd-base absolute inset-0" />
+      {/* Faint unmasked glow, so the light also bleeds between the dots */}
+      <div className="absolute inset-0 overflow-hidden opacity-35">
+        <AuroraBlobs />
       </div>
-
-      {badge && (
-        <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur-sm">
-          {badge}
-        </span>
-      )}
+      <div className="gooseui-gsd-dots absolute inset-0 overflow-hidden">
+        <AuroraBlobs />
+      </div>
+      <div className="gooseui-gsd-dots-lg gooseui-gsd-core absolute inset-0 overflow-hidden">
+        <AuroraBlobs />
+      </div>
+      <div className="gooseui-gsd-fade absolute inset-0" />
+      <div className="gooseui-gsd-grain absolute inset-0" />
     </div>
   )
 }
 
-function HeroLogo() {
+// ============================================================================
+// Confetti
+// ============================================================================
+
+const CONFETTI_COLORS = ["#fbbf24", "#fde68a", "#22d3ee", "var(--primary)"]
+
+const BITS = Array.from({ length: 18 }, (_, i) => {
+  const angle = (i / 18) * Math.PI * 2 + (i % 2 ? 0.2 : 0)
+  const dist = 70 + ((i * 37) % 60)
+  return {
+    dx: `${Math.round(Math.cos(angle) * dist * 1.3)}px`,
+    dy: `${Math.round(Math.sin(angle) * dist - 30)}px`,
+    r: `${(i % 2 ? 1 : -1) * (120 + i * 20)}deg`,
+    size: 10 + ((i * 7) % 10),
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+  }
+})
+
+function StarBurst() {
   return (
-    <div className="relative flex size-[4.5rem] items-center justify-center rounded-full border border-white/25 bg-white/10 text-white shadow-[0_0_2rem_rgba(255,255,255,.25)] backdrop-blur-sm">
-      <GitHubIcon className="size-10 drop-shadow-[0_0_0.5rem_rgba(255,255,255,.5)]" />
-      <span className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow-[0_0_0.75rem_rgba(250,204,21,.7)] ring-2 ring-[#12152b]">
-        <StarIcon className="size-4 fill-current" strokeWidth={1.5} />
-      </span>
+    <div aria-hidden="true">
+      {BITS.map((b) => (
+        <svg
+          key={`${b.dx}${b.dy}`}
+          className="gooseui-gsd-bit"
+          width={b.size}
+          height={b.size}
+          viewBox="0 0 24 24"
+          style={
+            {
+              "--dx": b.dx,
+              "--dy": b.dy,
+              "--r": b.r,
+              fill: b.color,
+            } as React.CSSProperties
+          }
+        >
+          <path d={STAR_PATH} />
+        </svg>
+      ))}
     </div>
   )
 }
@@ -322,6 +348,55 @@ function writeStorage(key: string | undefined, value: string) {
   }
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+}
+
+/** Ticks from `from` to `to` once `active` turns true, eased */
+function useTicker(active: boolean, from: number, to: number) {
+  const [value, setValue] = React.useState(to)
+  React.useEffect(() => {
+    if (!active) return
+    if (prefersReducedMotion()) {
+      setValue(to)
+      return
+    }
+    setValue(from)
+    let frame = 0
+    const start = performance.now() + 150
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 1200))
+      setValue(Math.round(from + (to - from) * (1 - (1 - t) ** 3)))
+      if (t < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [active, from, to])
+  return value
+}
+
+/** 1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st, 112th */
+function ordinal(n: number, format: (n: number) => string) {
+  const mod100 = n % 100
+  const suffix =
+    mod100 >= 11 && mod100 <= 13
+      ? "th"
+      : (({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ??
+        "th")
+  return `${format(n)}${suffix}`
+}
+
+type Render<A extends unknown[]> =
+  | React.ReactNode
+  | ((...args: A) => React.ReactNode)
+
+function render<A extends unknown[]>(value: Render<A>, ...args: A) {
+  return typeof value === "function" ? value(...args) : value
+}
+
 // ============================================================================
 // GitHubStarDialog
 // ============================================================================
@@ -331,16 +406,32 @@ interface GitHubStarDialogProps {
   owner: string
   /** GitHub repository name */
   repo: string
-  /** Star goal shown in the title and progress bar */
+  /** Star goal. When set, a slim progress bar toward it is shown under the counter */
   goal?: number
   /** Override fetched star count (SSR, tests, rate limits) */
   initialStars?: number
-  /** Dialog title. Defaults to "Help us reach {goal} stars" */
-  title?: React.ReactNode
-  /** Text under the title */
-  description?: React.ReactNode
-  /** Pill text in the night sky header. Pass null to hide */
-  badge?: React.ReactNode
+  /** Locale for number formatting, e.g. "ru". Defaults to "en-US" */
+  locale?: string
+  /**
+   * Dialog title. Defaults to "Be the {next}th", where next = stars + 1.
+   * A function gets the next number and its formatted form
+   */
+  title?: Render<[next: number, formatted: string]>
+  /** Text under the title. A function gets the next number and its formatted form */
+  description?: Render<[next: number, formatted: string]>
+  /**
+   * Pill under the counter. Defaults to "{stars} people have already starred".
+   * A function gets the star count and its formatted form. Pass null to hide
+   */
+  badge?: Render<[stars: number, formatted: string]> | null
+  /** Title after the GitHub button is clicked */
+  thanksText?: React.ReactNode
+  /** Text next to the progress bar. Gets stars left and the formatted goal */
+  goalText?: Render<[remaining: number, goal: string]>
+  /** Accessible name of the progress bar */
+  progressLabel?: string
+  /** Accessible name of the close button */
+  closeLabel?: string
   /** Secondary button text */
   dismissText?: React.ReactNode
   /** Primary button text */
@@ -368,11 +459,16 @@ interface GitHubStarDialogProps {
 function GitHubStarDialog({
   owner,
   repo,
-  goal = 1000,
+  goal,
   initialStars,
+  locale = "en-US",
   title,
-  description = "If these components saved you time, a star on GitHub takes a second and helps other developers find the project.",
-  badge = "Open source · Free forever",
+  description,
+  badge,
+  thanksText = "Thank you!",
+  goalText,
+  progressLabel = "Stars progress",
+  closeLabel = "Close",
   dismissText = "Maybe later",
   ctaText = "Star on GitHub",
   trigger,
@@ -391,6 +487,14 @@ function GitHubStarDialog({
   const isControlled = openProp !== undefined
   const open = isControlled ? openProp : uncontrolledOpen
   const { stars, isLoading } = useGitHubStars(owner, repo, initialStars)
+  const [starred, setStarred] = React.useState(false)
+  const [burst, setBurst] = React.useState(0)
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  const format = React.useCallback(
+    (n: number) => n.toLocaleString(locale),
+    [locale],
+  )
 
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -410,28 +514,71 @@ function GitHubStarDialog({
   React.useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
+    if (open && !dialog.open) {
+      setStarred(false)
+      dialog.showModal()
+    }
     if (!open && dialog.open) dialog.close()
   }, [open])
+
+  React.useEffect(() => () => clearTimeout(closeTimer.current), [])
 
   // Esc, the close buttons and a backdrop click close the dialog natively.
   // If React still thinks it is open, the user dismissed it.
   const handleClose = () => {
+    clearTimeout(closeTimer.current)
     if (!open) return
-    writeStorage(storageKey, "dismissed")
+    if (!starred) writeStorage(storageKey, "dismissed")
     setOpen(false)
   }
 
   const handleStar = () => {
     writeStorage(storageKey, "starred")
     onStar?.()
-    setOpen(false)
+    setStarred(true)
+    if (prefersReducedMotion()) {
+      setOpen(false)
+      return
+    }
+    setBurst((b) => b + 1)
+    clearTimeout(closeTimer.current)
+    closeTimer.current = setTimeout(() => setOpen(false), 1100)
   }
 
   const count = stars ?? 0
-  const progress = Math.min(100, goal > 0 ? (count / goal) * 100 : 0)
-  const remaining = Math.max(0, goal - count)
-  const format = (n: number) => n.toLocaleString("en-US")
+  const next = count + 1
+  const shown = useTicker(
+    open && stars !== null,
+    Math.max(0, count - 25),
+    count,
+  )
+
+  const titleNode = starred
+    ? thanksText
+    : title !== undefined
+      ? render(title, next, format(next))
+      : `Be the ${ordinal(next, format)}`
+  const descriptionNode =
+    description !== undefined
+      ? render(description, next, format(next))
+      : `Every star lifts the project in GitHub search. Yours will be number ${format(next)}.`
+  const badgeNode =
+    badge === null
+      ? null
+      : badge !== undefined
+        ? render(badge, count, format(count))
+        : `${format(count)} ${count === 1 ? "person has" : "people have"} already starred`
+
+  const progress = goal ? Math.min(100, (count / goal) * 100) : 0
+  const remaining = goal ? Math.max(0, goal - count) : 0
+  const goalNode =
+    goal === undefined
+      ? null
+      : goalText !== undefined
+        ? render(goalText, remaining, format(goal))
+        : remaining > 0
+          ? `${format(remaining)} to go`
+          : "Goal reached!"
 
   const triggerElement = React.isValidElement(trigger)
     ? React.cloneElement(trigger, {
@@ -441,6 +588,9 @@ function GitHubStarDialog({
         },
       })
     : null
+
+  const ghostButton =
+    "inline-flex cursor-pointer items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/40"
 
   return (
     <>
@@ -459,111 +609,101 @@ function GitHubStarDialog({
           if (event.target === event.currentTarget) event.currentTarget.close()
         }}
         className={cn(
-          "gooseui-gsd fixed inset-0 m-auto h-fit max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-3xl border bg-background p-0 text-foreground shadow-2xl outline-none",
+          "gooseui-gsd fixed inset-0 m-auto h-fit max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-[26rem] overflow-hidden rounded-3xl border border-white/10 p-0 text-white shadow-2xl outline-none",
           className,
         )}
       >
-        <div className="relative">
-          <NightSky badge={badge} />
+        <AuroraStage />
 
+        <div className="relative px-7 pt-14 pb-6 text-center">
           <form method="dialog">
             <button
               type="submit"
-              className="absolute top-3 right-3 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-white/60 bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-              aria-label="Close"
+              aria-label={closeLabel}
+              className={cn(
+                ghostButton,
+                "absolute top-3 right-3 size-8 rounded-full",
+              )}
             >
               <CloseIcon className="size-4" />
             </button>
           </form>
 
-          <div className="px-6 pt-6 pb-5 text-center">
-            <h2 id={titleId} className="text-2xl font-bold tracking-tight">
-              {title ?? (
-                <>
-                  Help us reach{" "}
-                  <span className="text-amber-500">{format(goal)}</span> stars
-                </>
-              )}
-            </h2>
-            <p
-              id={descriptionId}
-              className="mt-2 text-sm text-pretty text-muted-foreground"
-            >
-              {description}
+          <div
+            className="gooseui-gsd-number text-[6.5rem] leading-none font-black tracking-tighter tabular-nums"
+            aria-hidden="true"
+          >
+            {isLoading ? (
+              <span className="inline-block h-[0.8em] w-[1.4em] animate-pulse rounded-2xl bg-white/10 align-middle motion-reduce:animate-none" />
+            ) : stars === null ? (
+              "—"
+            ) : (
+              format(starred ? next : shown)
+            )}
+          </div>
+
+          {badgeNode !== null && stars !== null && (
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/75 backdrop-blur-sm">
+              <StarIcon className="size-3.5 fill-amber-400 text-amber-400" />
+              {badgeNode}
             </p>
+          )}
 
-            <div className="mt-5 text-left">
-              <div className="mb-2 flex items-center justify-between text-sm">
-                <span className="flex items-center gap-1.5 font-semibold tabular-nums">
-                  <StarIcon className="size-4 fill-amber-400 text-amber-400" />
-                  {isLoading ? (
-                    <span className="inline-block h-4 w-8 animate-pulse rounded bg-muted" />
-                  ) : stars !== null ? (
-                    format(stars)
-                  ) : (
-                    "—"
-                  )}
-                </span>
-                {!isLoading && stars !== null && (
-                  <span className="text-muted-foreground tabular-nums">
-                    {remaining > 0
-                      ? `${format(remaining)} to go`
-                      : "Goal reached!"}
-                  </span>
-                )}
-              </div>
-
+          {goal !== undefined && stars !== null && (
+            <div className="mx-auto mt-4 flex max-w-[16rem] items-center gap-2 text-xs text-white/60 tabular-nums">
               <div
-                className="relative h-2.5 rounded-full bg-muted"
+                className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={goal}
                 aria-valuenow={count}
-                aria-label="Stars progress"
-                style={
-                  {
-                    "--progress": `${isLoading ? 0 : progress}%`,
-                    "--marker": isLoading ? 0 : 1,
-                  } as React.CSSProperties
-                }
+                aria-label={progressLabel}
+                style={{ "--progress": `${progress}%` } as React.CSSProperties}
               >
-                <div className="gooseui-gsd-fill absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-300" />
-                <div className="gooseui-gsd-marker absolute top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <StarIcon
-                    className="size-5 fill-amber-400 text-amber-500 drop-shadow-[0_0_0.25rem_rgba(251,191,36,0.7)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
+                <div className="gooseui-gsd-fill absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-cyan-400 to-amber-300" />
               </div>
+              <span>{goalNode}</span>
             </div>
-          </div>
+          )}
 
-          <form
-            method="dialog"
-            className="flex flex-col-reverse gap-2 border-t bg-muted/40 px-6 py-4 sm:flex-row sm:items-center"
+          <h2
+            id={titleId}
+            className="mt-10 text-3xl font-bold tracking-tight text-balance"
           >
-            <button
-              type="submit"
-              className="h-10 cursor-pointer whitespace-nowrap rounded-lg px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            >
-              {dismissText}
-            </button>
+            {titleNode}
+          </h2>
+          <p
+            id={descriptionId}
+            className="mx-auto mt-2 max-w-[18rem] text-sm text-pretty text-white/60"
+          >
+            {descriptionNode}
+          </p>
+
+          <div className="relative mt-7">
             <a
               href={`https://github.com/${owner}/${repo}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleStar}
-              className="group inline-flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-foreground pr-1 pl-4 text-sm font-medium text-background transition-[opacity,scale] hover:opacity-90 active:scale-[0.98]"
+              className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-6 text-base font-semibold text-zinc-950 shadow-[0_0_2rem_-0.25rem_rgb(34_211_238/0.45)] transition-[background-color,scale] hover:bg-white/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/50 active:scale-[0.98]"
             >
-              <GitHubIcon className="size-4 shrink-0" />
+              <GitHubIcon className="size-5 shrink-0" />
               <span className="truncate">{ctaText}</span>
-              {stars !== null && (
-                <span className="ml-auto flex h-8 shrink-0 items-center gap-1 rounded-md bg-background/15 px-2 text-xs tabular-nums">
-                  <StarIcon className="size-3.5 transition-colors group-hover:fill-amber-400 group-hover:text-amber-400" />
-                  {format(stars)}
-                </span>
-              )}
+              <StarIcon
+                className="size-4 shrink-0 fill-amber-400 text-amber-500"
+                strokeWidth={1.5}
+              />
             </a>
+            {burst > 0 && <StarBurst key={burst} />}
+          </div>
+
+          <form method="dialog" className="mt-2">
+            <button
+              type="submit"
+              className={cn(ghostButton, "h-9 px-4 text-sm font-medium")}
+            >
+              {dismissText}
+            </button>
           </form>
         </div>
       </dialog>

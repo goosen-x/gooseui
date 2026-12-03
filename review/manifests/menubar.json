@@ -1,0 +1,34 @@
+{
+  "slug": "menubar",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/menubar.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/menubar.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "One native popover=auto menu per trigger, placed under it with anchor positioning; a small island adds arrow-key movement between menus and items, hover switching, typeahead and checkbox/radio state",
+    "ru": "Одно нативное меню popover=auto на триггер, ставится под ним через anchor positioning; маленький остров добавляет стрелки между меню и пунктами, переключение по наведению, поиск по буквам и состояние флажков"
+  }
+}

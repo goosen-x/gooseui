@@ -388,6 +388,7 @@ export function SearchPanelDemo({ catalog }: { catalog: CatalogItem[] }) {
             <SearchPanel
               key="command"
               variant="command"
+              morph
               placeholder={t.commandPlaceholder}
               triggerLabel={t.trigger}
               hotkey={false}
@@ -398,7 +399,7 @@ export function SearchPanelDemo({ catalog }: { catalog: CatalogItem[] }) {
                   onClick={() => setCommandOpen(true)}
                 >
                   <Search className="size-4" />
-                  {t.trigger}
+                  <span data-search-panel-label="">{t.trigger}</span>
                 </Button>
               }
               open={commandOpen}

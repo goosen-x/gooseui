@@ -166,6 +166,11 @@ function ComponentsNav({ pathname }: { pathname: string }) {
             <span className="min-w-0 flex-1 truncate">
               {navTitle(item, locale)}
             </span>
+            {isDev && item.inDevelopment && (
+              <span className="shrink-0 rounded-sm bg-warning/15 px-1.5 py-0.5 text-[10px] font-medium text-warning">
+                {locale === "ru" ? "в разработке" : "in dev"}
+              </span>
+            )}
             {isDev && <ReviewStatusDot status={item.reviewStatus} />}
           </Link>
         </SidebarMenuSubButton>

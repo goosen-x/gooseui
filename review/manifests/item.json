@@ -1,0 +1,13 @@
+{
+  "slug": "item",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/gooseui/ui/item.tsx", "type": "registry:ui" }],
+  "features": [],
+  "breaking": [],
+  "how": { "en": "Static markup; with href the root element becomes an <a>", "ru": "Статичная разметка; с href корневой элемент становится <a>" }
+}

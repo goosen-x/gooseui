@@ -1,0 +1,29 @@
+{
+  "slug": "sidebar",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/sidebar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "has",
+    "container-queries",
+    "details"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Two checkboxes inside the trigger read with :has() on the wrapper, groups are <details>, wide/narrow layout by container query; no JavaScript",
+    "ru": "Два чекбокса в триггере, читаются через :has() на обёртке, группы — <details>, широкая и узкая раскладка по container query; без JavaScript"
+  }
+}

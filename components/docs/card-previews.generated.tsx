@@ -24,6 +24,16 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/alert/card-preview"),
     { ssr: false },
   ),
+  "alert-dialog": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/alert-dialog/card-preview"),
+    { ssr: false },
+  ),
+  "aspect-ratio": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/aspect-ratio/card-preview"),
+    { ssr: false },
+  ),
   avatar: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/avatar/card-preview"),
     { ssr: false },
@@ -56,8 +66,21 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  "button-group": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/button-group/card-preview"),
+    { ssr: false },
+  ),
+  calendar: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/calendar/card-preview"),
+    { ssr: false },
+  ),
   carousel: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/carousel/card-preview"),
+    { ssr: false },
+  ),
+  chart: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/chart/card-preview"),
     { ssr: false },
   ),
   collapsible: dynamic(
@@ -124,6 +147,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/dialog/card-preview"),
     { ssr: false },
   ),
+  drawer: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/drawer/card-preview"),
+    { ssr: false },
+  ),
   "dropdown-menu": dynamic(
     () =>
       import(
@@ -135,11 +162,19 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/dropzone/card-preview"),
     { ssr: false },
   ),
+  empty: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/empty/card-preview"),
+    { ssr: false },
+  ),
   "fade-scroller": dynamic(
     () =>
       import(
         "@/app/[locale]/(docs)/docs/components/fade-scroller/card-preview"
       ),
+    { ssr: false },
+  ),
+  field: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/field/card-preview"),
     { ssr: false },
   ),
   "floating-label-input": dynamic(
@@ -149,6 +184,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  form: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/form/card-preview"),
+    { ssr: false },
+  ),
   "gantt-chart": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/gantt-chart/card-preview"),
@@ -156,6 +195,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   ),
   gauge: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/gauge/card-preview"),
+    { ssr: false },
+  ),
+  "github-star-dialog": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/github-star-dialog/card-preview"
+      ),
     { ssr: false },
   ),
   hint: dynamic(
@@ -174,11 +220,20 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/image-viewer/card-preview"),
     { ssr: false },
   ),
+  "input-group": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/input-group/card-preview"),
+    { ssr: false },
+  ),
   "install-command": dynamic(
     () =>
       import(
         "@/app/[locale]/(docs)/docs/components/install-command/card-preview"
       ),
+    { ssr: false },
+  ),
+  item: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/item/card-preview"),
     { ssr: false },
   ),
   kbd: dynamic(
@@ -201,6 +256,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/masonry-grid/card-preview"),
     { ssr: false },
   ),
+  menubar: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/menubar/card-preview"),
+    { ssr: false },
+  ),
   "notification-prompt": dynamic(
     () =>
       import(
@@ -218,6 +277,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   "otp-input": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/otp-input/card-preview"),
+    { ssr: false },
+  ),
+  pagination: dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/pagination/card-preview"),
     { ssr: false },
   ),
   "paint-roller-loader": dynamic(
@@ -291,6 +355,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  resizable: dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/resizable/card-preview"),
+    { ssr: false },
+  ),
   "responsive-hint": dynamic(
     () =>
       import(
@@ -350,6 +419,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   ),
   sheet: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/sheet/card-preview"),
+    { ssr: false },
+  ),
+  sidebar: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/sidebar/card-preview"),
     { ssr: false },
   ),
   "signature-pad": dynamic(

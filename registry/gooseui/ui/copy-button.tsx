@@ -34,53 +34,92 @@ const DEFAULT_LABELS: CopyButtonLabels = { copy: "Copy", copied: "Copied" }
 
 const ease = "ease-out motion-reduce:transition-none"
 
-const svgProps = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-} as const
+// Copy icon that turns into a check mark while copied, CSS only. Paths:
+// Lucide (ISC). The back sheet slides onto the front one and merges with it,
+// the outline of the front sheet flows into a tick (one path holds both
+// shapes, the visible dash moves along it, like the GooseUI Checkbox), and
+// the tick pops to the centre at 1.5x with the stroke width compensated.
+// Back: the tick shrinks and flows back into the sheet, the back sheet slides
+// out. The state comes from data-copied on the button.
+const ON = `[data-slot="copy-button"][data-copied]`
+const ICON_STYLES = `
+.gooseui-copy-back {
+  transition:
+    transform 320ms cubic-bezier(0.65, 0, 0.35, 1) 520ms,
+    opacity 0s linear 520ms;
+}
+${ON} .gooseui-copy-back {
+  transform: translate(6px, 6px);
+  opacity: 0;
+  transition:
+    transform 320ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0s linear 320ms;
+}
+.gooseui-copy-front {
+  stroke-width: 2;
+  stroke-dasharray: 52.57 999;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dasharray 500ms ease-out 120ms,
+    stroke-dashoffset 500ms ease-out 120ms,
+    stroke-width 220ms ease-out;
+}
+${ON} .gooseui-copy-front {
+  stroke-width: 1.3333;
+  stroke-dasharray: 15.42 999;
+  stroke-dashoffset: -56.94;
+  transition:
+    stroke-dasharray 500ms ease-out 280ms,
+    stroke-dashoffset 500ms ease-out 280ms,
+    stroke-width 420ms ease-out 620ms;
+}
+.gooseui-copy-pop {
+  transform-box: view-box;
+  transform-origin: 16.55px 15px;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+${ON} .gooseui-copy-pop {
+  transform: translate(-4.55px, -3.5px) scale(1.5);
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 620ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gooseui-copy-back,
+  .gooseui-copy-front,
+  .gooseui-copy-pop {
+    transition: none !important;
+  }
+}
+`
 
-/** Copy and check icons stacked in one slot; the check draws in while the button has `data-copied`. */
 function CopyIcon({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn("relative inline-block size-4 shrink-0", className)}
-    >
+    <>
+      <style href="gooseui-copy-button" precedence="default">
+        {ICON_STYLES}
+      </style>
       <svg
-        {...svgProps}
-        className={cn(
-          "absolute inset-0 size-full origin-center transition-[opacity,scale] duration-200",
-          ease,
-          "group-data-copied/copy:scale-[0.6] group-data-copied/copy:opacity-0",
-        )}
-      >
-        <rect width="14" height="14" x="8" y="8" rx="2" />
-        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-      </svg>
-      <svg
-        {...svgProps}
-        className={cn(
-          "absolute inset-0 size-full origin-center scale-[0.6] opacity-0 transition-[opacity,scale] duration-200",
-          ease,
-          "group-data-copied/copy:scale-100 group-data-copied/copy:opacity-100",
-        )}
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={cn("shrink-0 overflow-visible", className)}
       >
         <path
-          d="M20 6 9 17l-5-5"
-          pathLength={1}
-          strokeDasharray={1}
-          className={cn(
-            "[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-250",
-            ease,
-            "group-data-copied/copy:[stroke-dashoffset:0]",
-          )}
+          className="gooseui-copy-back"
+          d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
         />
+        <g className="gooseui-copy-pop">
+          <path
+            className="gooseui-copy-front"
+            d="M8 11.5V20a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v1.5l7 7 7-7"
+          />
+        </g>
       </svg>
-    </span>
+    </>
   )
 }
 

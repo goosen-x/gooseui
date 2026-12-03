@@ -242,18 +242,66 @@ const content: Dict<typeof en> = {
 }
 
 const photoShapes = [
-  { ratio: "3 / 4", hue: 220 },
-  { ratio: "4 / 3", hue: 35 },
-  { ratio: "2 / 3", hue: 260 },
-  { ratio: "1 / 1", hue: 140 },
-  { ratio: "3 / 5", hue: 330 },
-  { ratio: "16 / 9", hue: 45 },
-  { ratio: "4 / 5", hue: 200 },
-  { ratio: "3 / 2", hue: 290 },
-  { ratio: "9 / 16", hue: 15 },
-  { ratio: "5 / 4", hue: 110 },
-  { ratio: "2 / 3", hue: 25 },
-  { ratio: "1 / 1", hue: 165 },
+  {
+    ratio: "3 / 4",
+    hue: 220,
+    src: "https://images.unsplash.com/photo-1531248754726-cf131af6835f?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "4 / 3",
+    hue: 35,
+    src: "https://images.unsplash.com/photo-1601845699868-271441551717?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "2 / 3",
+    hue: 260,
+    src: "https://images.unsplash.com/photo-1751989802391-c3f8d586d851?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "1 / 1",
+    hue: 140,
+    src: "https://images.unsplash.com/photo-1637066812277-e73be8ba1fac?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "3 / 5",
+    hue: 330,
+    src: "https://images.unsplash.com/photo-1552993873-0dd1110e025f?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "16 / 9",
+    hue: 45,
+    src: "https://images.unsplash.com/photo-1578043401430-70c453f7f50e?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "4 / 5",
+    hue: 200,
+    src: "https://images.unsplash.com/photo-1742316946714-b06b7cb98e53?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "3 / 2",
+    hue: 290,
+    src: "https://images.unsplash.com/photo-1600759487717-62bbb608106e?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "9 / 16",
+    hue: 15,
+    src: "https://images.unsplash.com/photo-1707635649895-242ea947e888?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "5 / 4",
+    hue: 110,
+    src: "https://images.unsplash.com/photo-1557093793-d149a38a1be8?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "2 / 3",
+    hue: 25,
+    src: "https://images.unsplash.com/photo-1644401920454-c2d601f09d4f?w=600&q=70&auto=format&fit=crop",
+  },
+  {
+    ratio: "1 / 1",
+    hue: 165,
+    src: "https://images.unsplash.com/photo-1536575367754-a8a6c27eed81?w=600&q=70&auto=format&fit=crop",
+  },
 ]
 const noteHues = [85, 200, 330, 140, 260, 45, 15, 85, 200]
 const heights = [120, 200, 90, 160, 240, 110, 180, 130, 210, 100, 150, 190]
@@ -375,13 +423,15 @@ export default async function MasonryGridPage({ params }: Props) {
                 return (
                   <MasonryItem as="li" key={title}>
                     <figure className="group relative overflow-hidden rounded-xl border">
-                      <div
-                        role="img"
-                        aria-label={title}
-                        className="w-full transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                      <img
+                        src={shape.src}
+                        alt={title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
                         style={{
                           aspectRatio: shape.ratio,
-                          background: `linear-gradient(160deg, oklch(0.78 0.12 ${shape.hue}), oklch(0.45 0.14 ${shape.hue + 40}))`,
+                          backgroundColor: `oklch(0.6 0.1 ${shape.hue})`,
                         }}
                       />
                       <span className="absolute top-2 left-2 rounded-md bg-black/45 px-1.5 py-0.5 font-mono text-xs text-white tabular-nums">

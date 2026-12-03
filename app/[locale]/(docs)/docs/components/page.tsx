@@ -112,23 +112,6 @@ function getComponentPreviews(
         <Expand className="absolute top-2 right-2 size-3 text-white/70" />
       </div>
     ),
-    "github-star-dialog": (
-      <div className="w-full max-w-[11.25rem] overflow-hidden rounded-xl border bg-card shadow-sm">
-        <div className="flex h-12 items-center justify-center bg-[#12152b]">
-          <span className="text-xl text-yellow-400 drop-shadow-[0_0_0.375rem_rgba(250,204,21,0.7)]">
-            ★
-          </span>
-        </div>
-        <div className="space-y-1.5 p-2">
-          <p className="text-center text-[0.625rem] font-semibold">
-            {t.starHelp} <span className="text-amber-500">{t.starCount}</span>
-          </p>
-          <div className="h-1 rounded-full bg-muted">
-            <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300" />
-          </div>
-        </div>
-      </div>
-    ),
     "promo-banner": (
       <div className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-pink-600 px-3 py-2 text-white">
         <span className="text-xs font-bold">{t.sale}</span>
@@ -251,8 +234,6 @@ const en = {
   enterText: "Enter text...",
   alps: "Swiss Alps",
   clickExpand: "Click to expand",
-  starHelp: "Help us reach",
-  starCount: "1,000",
   sale: "SALE 50% OFF",
   success: "Success",
   saved: "Changes saved",
@@ -282,8 +263,6 @@ const content: Content = {
     enterText: "Введите текст...",
     alps: "Швейцарские Альпы",
     clickExpand: "Нажмите, чтобы раскрыть",
-    starHelp: "Поможем набрать",
-    starCount: "1 000",
     sale: "СКИДКА 50%",
     success: "Успешно",
     saved: "Изменения сохранены",

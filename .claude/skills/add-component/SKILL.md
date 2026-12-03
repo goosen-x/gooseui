@@ -78,10 +78,10 @@ Item kinds:
 
 ### Draft, acceptance, publication
 
-- A new slug has no entry in `review/decisions.json`, so in production `proxy.ts` rewrites its docs page to `__unpublished__` (404), and it is hidden from sidebar, catalogs, search and sitemap. In `pnpm dev` it is visible with a "Draft" badge, and `/review` (dev only) shows the review panel.
+- A new slug has no entry in `review/decisions.json`, so in production `proxy.ts` rewrites its docs page to `__unpublished__` (404), and it is hidden from sidebar, catalogs, search and sitemap. In `pnpm dev` it is visible with a "Draft" badge, and the review panel at the bottom of each docs page (dev only) accepts or rejects it.
 - Drafts are built separately: `pnpm registry:build:drafts` writes to `public/r-drafts` (gitignored). `pnpm registry:build` and CI never include them.
 - Do not add a draft to `lib/config/registry.ts` (`REGISTRY_ITEMS`): its `/r/{slug}.json` does not exist yet.
-- Do not mark an item accepted yourself and do not push to production. Only the owner accepts, in `/review` (it writes `status: "accepted"` to `review/decisions.json`). Hand the draft over for review and stop.
+- Do not mark an item accepted yourself and do not push to production. Only the owner accepts, in the review panel on the docs page (it writes `status: "accepted"` to `review/decisions.json`). Hand the draft over for review and stop.
 - After acceptance (only when asked):
   1. Move the item from `registry.drafts.json` to `registry.json`.
   2. Add `{ slug, name, type }` to `REGISTRY_ITEMS` in `lib/config/registry.ts`.

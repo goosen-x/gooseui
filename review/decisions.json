@@ -309,7 +309,7 @@
       "comment": ""
     },
     "github-star-dialog": {
-      "status": "revise",
+      "status": "accepted",
       "comment": ""
     },
     "scroll-container": {
@@ -452,10 +452,6 @@
       "status": "accepted",
       "comment": ""
     },
-    "masonry-grid": {
-      "status": "accepted",
-      "comment": ""
-    },
     "combobox": {
       "status": "accepted",
       "comment": ""
@@ -473,6 +469,114 @@
       "comment": ""
     },
     "avatar-group": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "button-group": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "calendar": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "field": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "form": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "input-group": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "avatar": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "device-frame": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "item": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "chart": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "data-table": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "table": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "story-player": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "alert": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "progress": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "menubar": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "pagination": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "popover": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "aspect-ratio": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "sidebar": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "scratch-card": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "circular-text": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "spinner": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "drawer": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "resizable": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "alert-dialog": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "empty": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "masonry-grid": {
       "status": "accepted",
       "comment": ""
     }

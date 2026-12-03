@@ -19,7 +19,10 @@ export default async function MarketingLayout({
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />
-      <ScrollToTopProgress threshold={400} />
+      <ScrollToTopProgress
+        threshold={400}
+        label={locale === "ru" ? "Вверх" : "Back to top"}
+      />
     </div>
   )
 }

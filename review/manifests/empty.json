@@ -1,0 +1,23 @@
+{
+  "slug": "empty",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/empty.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Static markup: a centred column with an icon, title, description and actions. EmptyIcon draws six line icons whose parts move on CSS keyframes, with loop, hover and reduced-motion rest pose",
+    "ru": "Статичная разметка: центрированная колонка с иконкой, заголовком, описанием и действиями. EmptyIcon рисует шесть линейных иконок, у которых части двигаются на CSS-кейфреймах: цикл, по наведению, поза покоя при «уменьшить движение»"
+  }
+}

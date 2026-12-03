@@ -1,0 +1,21 @@
+{
+  "slug": "field",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": ["@gooseui/label"],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/field.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["user-pseudos", "has"],
+  "breaking": [],
+  "how": {
+    "en": "Static markup; the error is shown by CSS through :user-invalid on the control (:has() on the group), no state",
+    "ru": "Статичная разметка; ошибка показывается CSS через :user-invalid у поля (:has() на группе), без состояния"
+  }
+}

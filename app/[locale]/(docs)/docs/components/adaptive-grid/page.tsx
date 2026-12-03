@@ -9,6 +9,11 @@ import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { AdaptiveCard, AdaptiveGrid } from "@/registry/gooseui/ui/adaptive-grid"
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/registry/gooseui/ui/resizable"
 
 const en = {
   browserSupport: "Browser Support",
@@ -218,10 +223,15 @@ export default async function AdaptiveGridPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Desktop: the left pane resizes with native CSS (resize: horizontal) */}
+          {/* Desktop: drag the separator to resize the panes */}
           <div className="hidden md:block">
-            <div className="flex min-h-[30rem] w-full overflow-hidden rounded-lg border bg-muted/30">
-              <div className="w-3/4 min-w-[30%] max-w-[85%] flex-none resize-x overflow-auto border-r p-4">
+            <ResizablePanelGroup className="min-h-[30rem] overflow-hidden rounded-lg border bg-muted/30">
+              <ResizablePanel
+                defaultSize={75}
+                minSize={30}
+                maxSize={85}
+                className="p-4"
+              >
                 <div className="h-full">
                   <AdaptiveGrid className="w-full">
                     <AdaptiveCard
@@ -244,8 +254,9 @@ export default async function AdaptiveGridPage({ params }: Props) {
                     </AdaptiveCard>
                   </AdaptiveGrid>
                 </div>
-              </div>
-              <div className="min-w-0 flex-1 overflow-auto p-4">
+              </ResizablePanel>
+              <ResizableHandle withHandle />
+              <ResizablePanel defaultSize={25} className="p-4">
                 <div className="h-full">
                   <div className="flex flex-col gap-4">
                     <AdaptiveCard title={t.narrowCard}>
@@ -259,8 +270,8 @@ export default async function AdaptiveGridPage({ params }: Props) {
                     </AdaptiveCard>
                   </div>
                 </div>
-              </div>
-            </div>
+              </ResizablePanel>
+            </ResizablePanelGroup>
           </div>
         </div>
 

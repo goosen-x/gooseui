@@ -1,10 +1,16 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/gooseui/ui/button"
+import { Checkbox } from "@/registry/gooseui/ui/checkbox"
 import {
   DataTableController,
   type DataTableSorting,
 } from "@/registry/gooseui/ui/data-table.client"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/registry/gooseui/ui/input-group"
 import { Select, SelectOption } from "@/registry/gooseui/ui/select"
 
 export type {
@@ -189,7 +195,8 @@ const css = `
 @media (scripting: none) {
   [data-slot="data-table-pagination"],
   [data-slot="data-table-search"],
-  [data-slot="data-table-select-all"] { display: none; }
+  [data-slot="data-table-select-all"],
+  label:has(> [data-slot="data-table-select-all"]) { display: none; }
   [data-sort-column] { pointer-events: none; }
 }
 
@@ -396,9 +403,6 @@ function SortIcons() {
   )
 }
 
-const checkboxClass =
-  "size-4 cursor-pointer align-middle accent-primary outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50"
-
 const pageButtonClass =
   "inline-flex size-8 cursor-pointer items-center justify-center rounded-md border bg-background text-foreground shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:size-4"
 
@@ -542,29 +546,27 @@ function DataTable<T>({
           className="flex flex-wrap items-center gap-2"
         >
           {searchable ? (
-            <div
-              data-slot="data-table-search"
-              className="relative w-full max-w-xs"
-            >
-              <svg
-                {...svg}
-                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
+            <div data-slot="data-table-search" className="w-full max-w-xs">
               <label htmlFor={searchId} className="sr-only">
                 {labels.search}
               </label>
-              <input
-                id={searchId}
-                type="search"
-                data-table-search=""
-                placeholder={labels.searchPlaceholder}
-                autoComplete="off"
-                disabled={loading}
-                className="h-8 w-full rounded-md border border-input bg-transparent pr-3 pl-8 text-sm shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 dark:bg-input/30"
-              />
+              <InputGroup className="h-8">
+                <InputGroupAddon className="pr-0">
+                  <svg {...svg} className="size-4">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                </InputGroupAddon>
+                <InputGroupInput
+                  id={searchId}
+                  type="search"
+                  data-table-search=""
+                  placeholder={labels.searchPlaceholder}
+                  autoComplete="off"
+                  disabled={loading}
+                  className="pl-2 text-sm md:text-sm"
+                />
+              </InputGroup>
             </div>
           ) : null}
           {toolbar}
@@ -606,12 +608,12 @@ function DataTable<T>({
                       data-pin={pinFirst ? "select" : undefined}
                       className="w-(--dt-select-w) min-w-(--dt-select-w) px-3 py-2 text-left"
                     >
-                      <input
-                        type="checkbox"
+                      <Checkbox
+                        size="sm"
                         data-slot="data-table-select-all"
                         aria-label={labels.selectAll}
                         disabled={loading || total === 0}
-                        className={checkboxClass}
+                        className="align-middle"
                       />
                     </th>
                   ) : null}
@@ -734,14 +736,14 @@ function DataTable<T>({
                               data-pin={pinFirst ? "select" : undefined}
                               className="px-3 py-3"
                             >
-                              <input
-                                type="checkbox"
+                              <Checkbox
+                                size="sm"
                                 name={selectName}
                                 value={id}
                                 data-row-select=""
                                 defaultChecked={selected.has(id)}
                                 aria-label={labels.selectRow}
-                                className={checkboxClass}
+                                className="align-middle"
                               />
                             </td>
                           ) : null}

@@ -27,11 +27,11 @@ import {
 } from "@/lib/config/docs-navigation"
 import { siteConfig } from "@/lib/config/navigation"
 import { cn } from "@/lib/utils"
-import { Kbd, KbdGroup } from "@/registry/gooseui/ui/kbd"
 import {
   SearchPanel,
   SearchPanelCommands,
   type SearchResult,
+  useSearchPanel,
 } from "@/registry/gooseui/ui/search-panel"
 
 type Section = "pages" | "components" | "effects" | "hooks"
@@ -54,8 +54,7 @@ const POPULAR = [
 ]
 
 const en = {
-  searchDocsLong: "Search docs...",
-  searchShort: "Search...",
+  search: "Search",
   placeholder: "Search docs, components, hooks...",
   popular: "Popular",
   sections: {
@@ -88,9 +87,8 @@ const en = {
 const content: Dict<typeof en> = {
   en,
   ru: {
-    searchDocsLong: "Поиск в доках...",
-    searchShort: "Поиск...",
-    placeholder: "Поиск по докам, компонентам, хукам...",
+    search: "Поиск",
+    placeholder: "Поиск по документам, компонентам, хукам…",
     popular: "Популярное",
     sections: {
       pages: "Страницы",
@@ -139,6 +137,15 @@ const entries: Entry[] = SECTIONS.flatMap((section) =>
 // Все открытые триггеры поиска на странице: ⌘K обрабатывает один, видимый
 const triggers = new Set<HTMLElement>()
 
+// Сбрасывает запрос, когда окно закрылось (содержимое палитры размонтируется)
+function ResetQueryOnClose() {
+  const { setQuery } = useSearchPanel()
+  const setQueryRef = useRef(setQuery)
+  setQueryRef.current = setQuery
+  useEffect(() => () => setQueryRef.current(""), [])
+  return null
+}
+
 function isTypingTarget(target: EventTarget | null) {
   return (
     (target instanceof HTMLElement && target.isContentEditable) ||
@@ -157,17 +164,7 @@ export function SiteSearch() {
   const { resolvedTheme, setTheme } = useTheme()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
-  // Смена key сбрасывает введённый запрос после закрытия окна
-  const [session, setSession] = useState(0)
   const [query, setQuery] = useState("")
-
-  const handleOpenChange = useCallback((next: boolean) => {
-    setOpen(next)
-    if (!next) {
-      setSession((value) => value + 1)
-      setQuery("")
-    }
-  }, [])
 
   useEffect(() => {
     const trigger = triggerRef.current
@@ -270,55 +267,49 @@ export function SiteSearch() {
   ]
 
   return (
-    <>
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-        className={cn(
-          "inline-flex items-center gap-2 rounded-md border border-input",
-          "bg-muted/50 px-3 py-1.5 text-sm text-muted-foreground",
-          "shadow-sm transition-colors cursor-pointer",
-          "hover:bg-accent hover:text-accent-foreground",
-          "md:w-40 lg:w-56",
-        )}
-      >
-        <SearchIcon className="size-4" />
-        <span className="hidden truncate whitespace-nowrap lg:inline-flex">
-          {t.searchDocsLong}
-        </span>
-        <span className="inline-flex whitespace-nowrap lg:hidden">
-          {t.searchShort}
-        </span>
-        <KbdGroup className="ml-auto hidden sm:inline-flex">
-          <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
-          <Kbd>K</Kbd>
-        </KbdGroup>
-      </button>
-
-      <SearchPanel
-        key={session}
-        variant="command"
-        open={open}
-        onOpenChange={handleOpenChange}
-        hotkey={false}
-        trigger={null}
-        onQueryChange={setQuery}
-        placeholder={t.placeholder}
-        clearLabel={t.clearLabel}
-      >
-        <SearchPanelCommands
-          commands={commands}
-          results={results}
-          defaultResults={popular}
-          labels={t.labels}
-          noResultsMessage={t.noResults}
-          onSelect={(result) => {
-            if (result.href) router.push(result.href)
-          }}
-        />
-      </SearchPanel>
-    </>
+    <SearchPanel
+      variant="command"
+      morph
+      open={open}
+      onOpenChange={setOpen}
+      hotkey={false}
+      trigger={
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+K Control+K"
+          title={`${t.search} (${isMac ? "⌘K" : "Ctrl+K"})`}
+          onClick={() => setOpen(true)}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-md border border-input",
+            "bg-muted/50 px-3 py-1.5 text-sm text-muted-foreground",
+            "shadow-sm transition-colors cursor-pointer",
+            "hover:bg-accent hover:text-accent-foreground",
+            "md:w-28 lg:w-36",
+          )}
+        >
+          <SearchIcon className="size-4" />
+          <span data-search-panel-label="" className="whitespace-nowrap">
+            {t.search}
+          </span>
+        </button>
+      }
+      onQueryChange={setQuery}
+      placeholder={t.placeholder}
+      clearLabel={t.clearLabel}
+    >
+      <ResetQueryOnClose />
+      <SearchPanelCommands
+        commands={commands}
+        results={results}
+        defaultResults={popular}
+        labels={t.labels}
+        noResultsMessage={t.noResults}
+        onSelect={(result) => {
+          if (result.href) router.push(result.href)
+        }}
+      />
+    </SearchPanel>
   )
 }

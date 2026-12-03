@@ -323,7 +323,7 @@
       "name": "github-star-dialog",
       "type": "registry:ui",
       "title": "GitHub Star Dialog",
-      "description": "Modal asking users to star a GitHub repository, with a night sky header, live star count and progress bar towards a goal.",
+      "description": "Modal asking users to star a GitHub repository: CSS aurora dot background with film grain, a counter that ticks up to the live star count, a \"Be the Nth\" title and a star burst on click.",
       "files": [
         {
           "path": "registry/gooseui/ui/github-star-dialog.tsx",

@@ -15,11 +15,20 @@ import {
   navTitle,
 } from "@/lib/config/docs-navigation"
 import { type CatalogItem, SearchPanelDemo } from "./search-panel-demo"
+import { SearchPanelMorphDemo } from "./search-panel-morph-demo"
 
 const en = {
   preview: "Preview",
   auditFeature0Description: "Displays the modal dialog",
   auditFeature1Description: "Styles the search dialog backdrop",
+  auditFeatureMorphDescription:
+    "Morphs the trigger into the palette (morph prop), without it the palette just opens",
+  n6Morph: "6. Morph",
+  morphText:
+    "With morph the trigger grows into the palette through the View Transitions API: the shared box expands from the button, the search icon and the label move into the input, the results fade in after. Escape, a click outside or a picked result shrink it back into the button. With reduced motion or without View Transitions the palette opens as usual. A custom trigger morphs too: its first svg becomes the icon, mark the label with data-search-panel-label.",
+  triggerHintText: "Shows the ⌘K hint in the built-in trigger",
+  morphPropText:
+    "Command variant: the trigger morphs into the palette through View Transitions",
   description:
     "Versatile search component with 5 variants: instant search, command palette, scoped search, contextual suggestions, and federated multi-source search.",
   aFlexibleSearchComponent:
@@ -143,6 +152,14 @@ const content: Dict<typeof en> = {
     onOpenChangeText: "Вызывается, когда палитра открывается или закрывается",
     hotkeyText: "⌘/Ctrl+K переключает палитру, false оставляет сочетание вам",
     triggerText: "Заменяет встроенную кнопку, null не рисует кнопку вовсе",
+    auditFeatureMorphDescription:
+      "Превращает кнопку в палитру (проп morph), без поддержки палитра просто открывается",
+    n6Morph: "6. Морф",
+    morphText:
+      "С morph кнопка вырастает в палитру через View Transitions API: общий контейнер растёт из кнопки, лупа и подпись переезжают в поле ввода, результаты проявляются следом. Escape, клик снаружи или выбор результата сжимают окно обратно в кнопку. При reduced motion или без View Transitions палитра открывается как обычно. Своя кнопка тоже морфит: её первый svg становится лупой, подпись отметьте атрибутом data-search-panel-label.",
+    triggerHintText: "Показывает подсказку ⌘K во встроенной кнопке",
+    morphPropText:
+      "Вариант command: кнопка превращается в палитру через View Transitions",
     clearLabelText: "Доступное имя кнопки очистки",
     defaultResultsText:
       "Группы результатов до ввода запроса: пользователь сразу видит, что искать",
@@ -216,6 +233,7 @@ export default async function SearchPanelPage({ params }: Props) {
     { id: "installation", title: t.installation, level: 2 },
     { id: "usage", title: t.usage, level: 2 },
     { id: "variants", title: t.variants, level: 2 },
+    { id: "morph", title: t.n6Morph, level: 3 },
     { id: "props", title: t.props, level: 2 },
     { id: "features", title: t.features, level: 2 },
   ]
@@ -237,6 +255,10 @@ export default async function SearchPanelPage({ params }: Props) {
             {
               featureId: "backdrop",
               description: t.auditFeature1Description,
+            },
+            {
+              featureId: "view-transitions",
+              description: t.auditFeatureMorphDescription,
             },
           ]}
         />
@@ -364,6 +386,37 @@ export default function MySearch() {
   />
 </SearchPanel>`}</CodeBlock>
             </div>
+
+            <div>
+              <h3 id="morph" className="text-lg font-medium mb-3 scroll-m-20">
+                {t.n6Morph}
+              </h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                {t.morphText}
+              </p>
+              <div className="mb-4 rounded-lg bg-muted/30 p-6">
+                <SearchPanelMorphDemo />
+              </div>
+              <CodeBlock>{`<SearchPanel variant="command" morph placeholder="Search docs...">
+  <SearchPanelCommands results={results} />
+</SearchPanel>
+
+// Custom trigger: the first svg and the marked label move into the input
+<SearchPanel
+  variant="command"
+  morph
+  open={open}
+  onOpenChange={setOpen}
+  trigger={
+    <button type="button" onClick={() => setOpen(true)}>
+      <SearchIcon />
+      <span data-search-panel-label>Search docs...</span>
+    </button>
+  }
+>
+  <SearchPanelCommands results={results} />
+</SearchPanel>`}</CodeBlock>
+            </div>
           </div>
         </DocsSection>
 
@@ -417,6 +470,12 @@ export default function MySearch() {
                 description: t.triggerLabelText,
               },
               {
+                name: "triggerHint",
+                type: "boolean",
+                default: "true",
+                description: t.triggerHintText,
+              },
+              {
                 name: "clearLabel",
                 type: "string",
                 default: '"Clear search"',
@@ -442,6 +501,12 @@ export default function MySearch() {
                 name: "trigger",
                 type: "ReactNode | null",
                 description: t.triggerText,
+              },
+              {
+                name: "morph",
+                type: "boolean",
+                default: "false",
+                description: t.morphPropText,
               },
             ]}
           />

@@ -1,0 +1,16 @@
+{
+  "slug": "chart",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/gooseui/ui/chart.tsx", "type": "registry:ui" }],
+  "features": ["has"],
+  "breaking": [],
+  "how": {
+    "en": "Server-rendered SVG, per-point and per-bar tooltips rendered on the server and revealed by CSS :hover and :focus-visible, draw-in animation, hidden data table",
+    "ru": "SVG на сервере, подсказки у каждой точки и столбца рендерятся на сервере и показываются CSS по :hover и :focus-visible, анимация прорисовки, скрытая таблица данных"
+  }
+}

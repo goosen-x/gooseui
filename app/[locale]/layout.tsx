@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 import { SiteToaster } from "@/components/site-toaster"
+import { StarPrompt } from "@/components/star-prompt"
 import { ThemeProvider } from "@/components/theme-provider"
 import { YandexMetrika } from "@/components/yandex-metrika"
 import { pick } from "@/i18n/dict"
@@ -126,6 +127,7 @@ export default async function LocaleLayout({
           >
             {children}
             <SiteToaster />
+            <StarPrompt />
           </ThemeProvider>
         </NextIntlClientProvider>
         <YandexMetrika />

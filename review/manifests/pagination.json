@@ -1,0 +1,13 @@
+{
+  "slug": "pagination",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": ["lucide-react"],
+  "registryDependencies": ["@gooseui/button"],
+  "files": [{ "path": "registry/gooseui/ui/pagination.tsx", "type": "registry:ui" }],
+  "features": [],
+  "breaking": [],
+  "how": { "en": "Plain links; the page window with ellipsis is computed on the server", "ru": "Обычные ссылки; окно страниц с многоточием считается на сервере" }
+}

@@ -37,13 +37,13 @@ export function DocsHeader() {
           </div>
           <Suspense
             fallback={
-              <GitHubStarsSkeleton className="hidden sm:flex lg:max-xl:min-w-0 lg:max-xl:[&>span]:hidden" />
+              <GitHubStarsSkeleton className="hidden shrink-0 sm:flex" />
             }
           >
             <GitHubStars
               owner="goosen-x"
               repo="gooseui"
-              className="hidden sm:flex lg:max-xl:min-w-0 lg:max-xl:[&>span]:hidden"
+              className="hidden shrink-0 sm:flex"
             />
           </Suspense>
           <LanguageSwitcher className="hidden lg:inline-flex" />

@@ -1,0 +1,13 @@
+{
+  "slug": "button-group",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [{ "path": "registry/gooseui/ui/button-group.tsx", "type": "registry:ui" }],
+  "features": [],
+  "breaking": [],
+  "how": { "en": "Shared corners and seams are CSS on the direct children", "ru": "Общие скругления и швы — CSS на прямых потомках" }
+}

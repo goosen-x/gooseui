@@ -1,0 +1,255 @@
+import { setRequestLocale } from "next-intl/server"
+import { BrowserSupport } from "@/components/docs/browser-support"
+import { CodeBlock } from "@/components/docs/code-block"
+import { DocsPage } from "@/components/docs/docs-page"
+import { DocsPageNav } from "@/components/docs/docs-page-nav"
+import { DocsPropsTable } from "@/components/docs/docs-props-table"
+import { InstallCommand } from "@/components/docs/install-command"
+import type { Dict } from "@/i18n/dict"
+import type { Locale } from "@/i18n/routing"
+import { FormDemo } from "./form-demo"
+
+type Props = { params: Promise<{ locale: string }> }
+
+const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
+
+const en = {
+  title: "Form",
+  description: "Form on native browser validation, no form library",
+  intro:
+    'A form element with spacing, built with Field. Validation is native: required, minLength, pattern, type="email". The browser stops the submit, focuses the first bad field and Field shows the error. No react-hook-form, no state. Server component; handle the submit with action or with onSubmit from a client component.',
+  browserSupport: "Browser Support",
+  supportUserInvalid:
+    "Errors appear only after the user touched a field, not on page load. Without it the errors stay hidden; the submit is still blocked by the browser",
+  preview: "Preview",
+  installation: "Installation",
+  usage: "Usage",
+  examples: "Examples",
+  name: "Name",
+  nameError: "At least 2 characters",
+  email: "Email",
+  emailError: "Enter a valid email, for example name@example.com",
+  handle: "Handle (optional)",
+  handleHint: "3 to 16 characters: a-z, 0-9, underscore.",
+  handleError: "Use 3 to 16 characters: a-z, 0-9, underscore",
+  terms: "I accept the terms",
+  submit: "Send",
+  reset: "Reset",
+  sent: "Form sent",
+  actionTitle: "Server action",
+  actionText:
+    "Pass action; the form is a plain server component and works without JavaScript.",
+  rulesTitle: "Constraint attributes",
+  rulesText:
+    "Rules live in HTML attributes of the control. The browser checks them before submit.",
+  props: "Props",
+  pOnSubmit:
+    "Runs after native validation passed; call preventDefault to handle it in the browser",
+  pAction: "Server action or URL the form is sent to",
+  pNoValidate: "Turns the browser validation off (not recommended)",
+  pClassName: "Additional CSS classes",
+}
+
+const content: Dict<typeof en> = {
+  en,
+  ru: {
+    title: "Form",
+    description: "Форма на нативной валидации браузера, без библиотек форм",
+    intro:
+      'Элемент form с отступами, собирается из Field. Валидация нативная: required, minLength, pattern, type="email". Браузер останавливает отправку, фокусирует первое неверное поле, а Field показывает ошибку. Без react-hook-form и без состояния. Серверный компонент; отправку обрабатывайте через action или через onSubmit из клиентского компонента.',
+    browserSupport: "Поддержка браузеров",
+    supportUserInvalid:
+      "Ошибки появляются только после того, как пользователь тронул поле, а не при загрузке страницы. Без него ошибки остаются скрытыми; отправку браузер всё равно блокирует",
+    preview: "Превью",
+    installation: "Установка",
+    usage: "Использование",
+    examples: "Примеры",
+    name: "Имя",
+    nameError: "Минимум 2 символа",
+    email: "Email",
+    emailError: "Введите корректный email, например name@example.com",
+    handle: "Ник (необязательно)",
+    handleHint: "От 3 до 16 символов: a-z, 0-9, нижнее подчёркивание.",
+    handleError: "Нужно от 3 до 16 символов: a-z, 0-9, нижнее подчёркивание",
+    terms: "Принимаю условия",
+    submit: "Отправить",
+    reset: "Сбросить",
+    sent: "Форма отправлена",
+    actionTitle: "Серверный action",
+    actionText:
+      "Передайте action; форма остаётся серверным компонентом и работает без JavaScript.",
+    rulesTitle: "Атрибуты ограничений",
+    rulesText:
+      "Правила лежат в HTML-атрибутах поля. Браузер проверяет их перед отправкой.",
+    props: "Пропсы",
+    pOnSubmit:
+      "Срабатывает после успешной нативной валидации; вызовите preventDefault, чтобы обработать в браузере",
+    pAction: "Серверный action или URL, куда уходит форма",
+    pNoValidate: "Отключает валидацию браузера (не рекомендуется)",
+    pClassName: "Дополнительные CSS-классы",
+  },
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  const t = content[locale as Locale]
+  return { title: t.title, description: t.description }
+}
+
+export default async function FormPage({ params }: Props) {
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = content[locale as Locale]
+
+  const toc = [
+    { id: "browser-support", title: t.browserSupport, level: 2 },
+    { id: "preview", title: t.preview, level: 2 },
+    { id: "installation", title: t.installation, level: 2 },
+    { id: "usage", title: t.usage, level: 2 },
+    { id: "examples", title: t.examples, level: 2 },
+    { id: "props", title: t.props, level: 2 },
+  ]
+
+  return (
+    <DocsPage toc={toc}>
+      <div className="space-y-8">
+        <DocsPageNav title={t.title} />
+
+        <p className="text-muted-foreground">{t.intro}</p>
+
+        <BrowserSupport
+          title={t.browserSupport}
+          features={[
+            { featureId: "user-pseudos", description: t.supportUserInvalid },
+          ]}
+        />
+
+        <div className="space-y-4">
+          <h2 id="preview" className={h2}>
+            {t.preview}
+          </h2>
+          <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-12">
+            <FormDemo
+              t={{
+                name: t.name,
+                nameError: t.nameError,
+                email: t.email,
+                emailError: t.emailError,
+                handle: t.handle,
+                handleHint: t.handleHint,
+                handleError: t.handleError,
+                terms: t.terms,
+                submit: t.submit,
+                reset: t.reset,
+                sent: t.sent,
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h2 id="installation" className={h2}>
+            {t.installation}
+          </h2>
+          <InstallCommand packageName="@gooseui/form" />
+        </div>
+
+        <div className="space-y-4">
+          <h2 id="usage" className={h2}>
+            {t.usage}
+          </h2>
+          <CodeBlock>{`"use client"
+
+import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Form, FormActions } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+
+export default function Example() {
+  return (
+    <Form
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        console.log(Object.fromEntries(data))
+      }}
+    >
+      <Field>
+        <FieldLabel htmlFor="email">Email</FieldLabel>
+        <Input id="email" name="email" type="email" required />
+        <FieldError>Enter a valid email</FieldError>
+      </Field>
+      <FormActions>
+        <Button type="submit">Send</Button>
+      </FormActions>
+    </Form>
+  )
+}`}</CodeBlock>
+        </div>
+
+        <div className="space-y-4">
+          <h2 id="examples" className={h2}>
+            {t.examples}
+          </h2>
+
+          <div className="space-y-8">
+            <div>
+              <h3 className="mb-3 text-lg font-medium">{t.actionTitle}</h3>
+              <p className="mb-4 text-sm text-muted-foreground">
+                {t.actionText}
+              </p>
+              <CodeBlock>{`async function subscribe(formData: FormData) {
+  "use server"
+  await save(String(formData.get("email")))
+}
+
+<Form action={subscribe}>
+  <Field>
+    <FieldLabel htmlFor="email">Email</FieldLabel>
+    <Input id="email" name="email" type="email" required />
+    <FieldError>Enter a valid email</FieldError>
+  </Field>
+  <Button type="submit">Subscribe</Button>
+</Form>`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="mb-3 text-lg font-medium">{t.rulesTitle}</h3>
+              <p className="mb-4 text-sm text-muted-foreground">
+                {t.rulesText}
+              </p>
+              <CodeBlock>{`<Input required />                         // must not be empty
+<Input type="email" />                     // email format
+<Input type="url" />                       // URL format
+<Input minLength={2} maxLength={40} />     // text length
+<Input type="number" min={1} max={10} />   // number range
+<Input pattern="[a-z0-9_]{3,16}" />        // regular expression`}</CodeBlock>
+            </div>
+          </div>
+        </div>
+
+        <DocsPropsTable
+          props={[
+            {
+              name: "onSubmit",
+              type: "(event: FormEvent) => void",
+              description: t.pOnSubmit,
+            },
+            {
+              name: "action",
+              type: "string | ((formData: FormData) => void)",
+              description: t.pAction,
+            },
+            {
+              name: "noValidate",
+              type: "boolean",
+              default: "false",
+              description: t.pNoValidate,
+            },
+            { name: "className", type: "string", description: t.pClassName },
+          ]}
+        />
+      </div>
+    </DocsPage>
+  )
+}

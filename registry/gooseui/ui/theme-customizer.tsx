@@ -574,12 +574,15 @@ function ToolbarButton({
   ariaLabel,
   className,
   expanded,
+  iconTrigger,
 }: {
   children: React.ReactNode
   onClick?: () => void
   ariaLabel?: string
   className?: string
   expanded?: boolean
+  /** Mark the button as a trigger for animated icons inside it (hover / focus) */
+  iconTrigger?: boolean
 }) {
   return (
     <button
@@ -587,6 +590,7 @@ function ToolbarButton({
       onClick={onClick}
       aria-label={ariaLabel}
       aria-expanded={expanded}
+      data-icon-trigger={iconTrigger ? "" : undefined}
       className={cn(
         "relative flex size-9 shrink-0 cursor-pointer select-none appearance-none items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]",
         className,
@@ -597,7 +601,45 @@ function ToolbarButton({
   )
 }
 
-export function ThemeCustomizerToolbar({ className, inline }: VariantProps) {
+type ToolbarProps = VariantProps & {
+  /**
+   * Custom icon for the theme button. The button then toggles the theme
+   * itself, the icon shows the state (for example an animated sun / moon).
+   */
+  themeIcon?: React.ReactNode
+  /**
+   * Custom icon for the color button. The button gets data-icon-trigger, so
+   * an animated icon inside it plays on hover and focus.
+   */
+  customizeIcon?: React.ReactNode
+}
+
+function ToolbarThemeButton({ children }: { children: React.ReactNode }) {
+  const { resolvedTheme, setTheme } = useTheme()
+  const mounted = useMounted()
+  const dark = mounted && resolvedTheme === "dark"
+  return (
+    <ToolbarButton
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      ariaLabel={
+        mounted
+          ? dark
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+          : "Toggle theme"
+      }
+    >
+      {children}
+    </ToolbarButton>
+  )
+}
+
+export function ThemeCustomizerToolbar({
+  className,
+  inline,
+  themeIcon,
+  customizeIcon,
+}: ToolbarProps) {
   const { activeColor, setColor } = useThemeColor()
   const [isOpen, setIsOpen] = React.useState(false)
   const containerRef = React.useRef<HTMLDivElement>(null)
@@ -624,14 +666,19 @@ export function ThemeCustomizerToolbar({ className, inline }: VariantProps) {
           <div className="p-2">
             {!isOpen ? (
               <div className="flex items-center space-x-1">
-                <ThemeToggleButton className="size-9 rounded-lg" />
+                {themeIcon ? (
+                  <ToolbarThemeButton>{themeIcon}</ToolbarThemeButton>
+                ) : (
+                  <ThemeToggleButton className="size-9 rounded-lg" />
+                )}
                 <ToolbarButton
                   onClick={() => setIsOpen(true)}
                   ariaLabel="Open color picker"
                   expanded={false}
-                  className="gooseui-tc-wiggle"
+                  className={customizeIcon ? undefined : "gooseui-tc-wiggle"}
+                  iconTrigger={!!customizeIcon}
                 >
-                  <BrushCleaningIcon className="size-5" />
+                  {customizeIcon ?? <BrushCleaningIcon className="size-5" />}
                 </ToolbarButton>
               </div>
             ) : (

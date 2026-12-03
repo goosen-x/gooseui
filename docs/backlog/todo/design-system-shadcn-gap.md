@@ -31,39 +31,39 @@
 Размер: S — до пары часов, M — день, L — несколько дней.
 
 ### Формы
-- [ ] **select / native-select** — нативный `<select>`, кастомный вид через `appearance: base-select` как улучшение (M)
-- [ ] **combobox** — `<input list>` + `<datalist>` (S); со своим списком на popover (L)
-- [ ] **field** — подпись, поле, подсказка, ошибка; ошибки через `:user-invalid`. Заменяет удалённый Smart Form (S)
-- [ ] **input-group** — поле с префиксом/суффиксом, `<fieldset>` + CSS (S)
-- [ ] **form** — формы на нативной валидации, без react-hook-form (S)
-- [ ] **button-group** — группа кнопок, flex и общие скругления (S)
+- [x] **select / native-select** (черновик, ждёт приёмки) — нативный `<select>`, кастомный вид через `appearance: base-select` как улучшение (M)
+- [x] **combobox** (черновик, ждёт приёмки) — `<input list>` + `<datalist>` (S); со своим списком на popover (L)
+- [x] **field** (черновик, ждёт приёмки) — подпись, поле, подсказка, ошибка; ошибки через `:user-invalid`. Заменяет удалённый Smart Form (S)
+- [x] **input-group** (черновик, ждёт приёмки) — поле с префиксом/суффиксом, `<fieldset>` + CSS (S)
+- [x] **form** (черновик, ждёт приёмки) — формы на нативной валидации, без react-hook-form (S)
+- [x] **button-group** (черновик, ждёт приёмки) — группа кнопок, flex и общие скругления (S)
 
 ### Оверлеи
-- [ ] **popover** — атрибут `popover` + `popovertarget`, anchor positioning как улучшение (S)
-- [ ] **alert-dialog** — `<dialog role="alertdialog">` (S)
-- [ ] **drawer** — `<dialog>` снизу, закрытие свайпом (M)
-- [ ] **context-menu** — `popover` + немного JS на `contextmenu` (M)
-- [ ] **menubar** — набор popover-меню (M)
+- [x] **popover** (черновик, ждёт приёмки) — атрибут `popover` + `popovertarget`, anchor positioning как улучшение (S)
+- [x] **alert-dialog** (черновик, ждёт приёмки) — `<dialog role="alertdialog">` (S)
+- [x] **drawer** (черновик, ждёт приёмки) — `<dialog>` снизу, закрытие свайпом (M)
+- [x] **context-menu** (черновик, ждёт приёмки) — `popover` + немного JS на `contextmenu` (M)
+- [x] **menubar** (черновик, ждёт приёмки) — набор popover-меню (M)
 
 ### Навигация
-- [ ] **pagination** — ссылки `<a>` + CSS (S)
-- [ ] **sidebar** — `<aside>` + `<details>` / чекбокс; основа есть в `components/ui/sidebar.tsx` сайта (L)
+- [x] **pagination** (черновик, ждёт приёмки) — ссылки `<a>` + CSS (S)
+- [x] **sidebar** (черновик, ждёт приёмки) — `<aside>` + `<details>` / чекбокс; основа есть в `components/ui/sidebar.tsx` сайта (L)
 
 ### Данные
-- [ ] **table** — `<table>` + CSS, сортировка как улучшение (S)
-- [ ] **avatar** — `<img>` + запасной вариант с инициалами на CSS (S)
-- [ ] **item** — строка списка: иконка, текст, действие (S)
-- [ ] **empty** — пустое состояние (S)
-- [ ] **chart** — SVG + CSS-переменные; основа есть в radar-chart, gauge, activity-heatmap (L)
-- [ ] **calendar** — `<table>` + минимум JS; основа есть в booking-calendar (L)
+- [x] **table** (черновик, ждёт приёмки) — `<table>` + CSS, сортировка как улучшение (S)
+- [x] **avatar** (черновик, ждёт приёмки) — `<img>` + запасной вариант с инициалами на CSS (S)
+- [x] **item** (черновик, ждёт приёмки) — строка списка: иконка, текст, действие (S)
+- [x] **empty** (черновик, ждёт приёмки) — пустое состояние (S)
+- [x] **chart** (черновик, ждёт приёмки) — SVG + CSS-переменные; основа есть в radar-chart, gauge, activity-heatmap (L)
+- [x] **calendar** (черновик, ждёт приёмки) — `<table>` + минимум JS; основа есть в booking-calendar (L)
 
 ### Обратная связь
-- [ ] **alert** — `role="alert"` + CSS, варианты как у badge (S)
-- [ ] **spinner** — чистый CSS (S)
+- [x] **alert** (черновик, ждёт приёмки) — `role="alert"` + CSS, варианты как у badge (S)
+- [x] **spinner** (черновик, ждёт приёмки) — чистый CSS (S)
 
 ### Раскладка
-- [ ] **aspect-ratio** — CSS `aspect-ratio` (S)
-- [ ] **resizable** — CSS `resize`; настоящий split pane требует JS (M)
+- [x] **aspect-ratio** (черновик, ждёт приёмки) — CSS `aspect-ratio` (S)
+- [x] **resizable** (черновик, ждёт приёмки) — CSS `resize`; настоящий split pane требует JS (M)
 
 ## Порядок
 

@@ -30,7 +30,7 @@ export async function SiteHeader() {
             owner="goosen-x"
             repo="gooseui"
             initialStars={stars}
-            className="hidden sm:flex"
+            className="hidden shrink-0 sm:flex"
           />
           <LanguageSwitcher className="hidden lg:inline-flex" />
           <MobileNav />

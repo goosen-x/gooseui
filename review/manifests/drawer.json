@@ -1,0 +1,33 @@
+{
+  "slug": "drawer",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/drawer.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/drawer.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "dialog",
+    "invoker-commands",
+    "dialog-closedby",
+    "starting-style",
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Native modal dialog with closedby=any and Invoker Commands; a small island adds the swipe down and fallbacks for browsers without them",
+    "ru": "Нативный модальный dialog с closedby=any и Invoker Commands; маленький остров добавляет свайп вниз и запасные пути для браузеров без них"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "resizable",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/resizable.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/resizable.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Panels are flex children sized by flex-grow (CSS); a small island rewrites two neighbouring sizes on pointer drag and arrow keys and keeps ARIA values in sync",
+    "ru": "Панели — flex-элементы с размером через flex-grow (CSS); маленький остров переписывает два соседних размера при перетаскивании и стрелках и ведёт значения ARIA"
+  }
+}

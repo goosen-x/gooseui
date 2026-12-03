@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 
 const STYLES = `@layer components {
 [data-slot=table-wrapper] { position: relative; timeline-scope: --gooseui-table; }
-[data-slot=table-container] { scrollbar-color: auto; scrollbar-width: auto; }
+[data-slot=table-container] { scrollbar-color: auto; scrollbar-width: auto; scroll-behavior: smooth; }
 [data-slot=table-container]::-webkit-scrollbar { width: 10px; height: 10px; }
 [data-slot=table-container]::-webkit-scrollbar-track,
 [data-slot=table-container]::-webkit-scrollbar-corner { background: transparent; }

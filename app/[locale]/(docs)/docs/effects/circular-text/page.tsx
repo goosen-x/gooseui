@@ -38,11 +38,11 @@ const en = {
     "direction reverses the turn, duration sets seconds per revolution, pauseOnHover stops the ring under the pointer, with CSS only. With reduced motion the ring stays still.",
   graphemeTitle: "Emoji and graphemes",
   graphemeText:
-    "Intl.Segmenter splits text by user-perceived characters. A family, a flag and a thumb with a skin tone each take one place on the circle instead of falling apart. Without Intl.Segmenter the server falls back to Array.from.",
+    "Intl.Segmenter splits text by user-perceived characters. Each flag is two regional-indicator code points, yet it takes one place on the circle instead of falling apart into two letters. The same goes for a family emoji or a skin tone. Without Intl.Segmenter the server falls back to Array.from.",
   props: "Props",
   propText: "Full text, also read by screen readers as one piece",
   propChildren: "Content in the center of the circle",
-  propSize: "Diameter in px. The default font size is size * 0.09",
+  propSize: "Diameter in px. The default font size is size * 0.11",
   propDuration: "Seconds per full turn",
   propDirection: "Direction of rotation",
   propPause: "Pause the rotation while the pointer is over the component",
@@ -77,11 +77,11 @@ const content: Dict<typeof en> = {
       "direction меняет направление, duration задаёт секунды на оборот, pauseOnHover останавливает кольцо под курсором средствами CSS. При reduced motion кольцо неподвижно.",
     graphemeTitle: "Эмодзи и графемы",
     graphemeText:
-      "Intl.Segmenter режет текст по воспринимаемым символам. Семья, флаг и палец с оттенком кожи занимают по одному месту на окружности и не разваливаются. Без Intl.Segmenter сервер использует Array.from.",
+      "Intl.Segmenter режет текст по воспринимаемым символам. Каждый флаг состоит из двух кодовых точек, но занимает одно место на окружности и не распадается на две буквы. Так же целыми остаются эмодзи семьи и оттенки кожи. Без Intl.Segmenter сервер использует Array.from.",
     props: "Пропсы",
     propText: "Полный текст, скринридеры читают его цельным куском",
     propChildren: "Содержимое в центре круга",
-    propSize: "Диаметр в px. Размер шрифта по умолчанию равен size * 0.09",
+    propSize: "Диаметр в px. Размер шрифта по умолчанию равен size * 0.11",
     propDuration: "Секунд на полный оборот",
     propDirection: "Направление вращения",
     propPause: "Останавливать вращение при наведении курсора",
@@ -158,7 +158,7 @@ export default async function CircularTextPage({ params }: Props) {
 
 export default function Example() {
   return (
-    <CircularText text="Discover your dream property ✨" size={170}>
+    <CircularText text="Discover your dream property · " size={200} textClassName="text-[22px] font-medium">
       <ArrowUpRight aria-hidden="true" />
     </CircularText>
   )
@@ -180,7 +180,7 @@ export default function Example() {
   text="Scroll to explore the library"
   separator=" • "
   size={180}
-  textClassName="text-[11px] font-medium uppercase tracking-[0.15em]"
+  textClassName="text-[13px] font-medium uppercase tracking-[0.15em]"
 >
   <Button asChild size="icon" className="size-14 rounded-full">
     <a href="#installation" aria-label="Scroll to the installation section">
@@ -212,9 +212,10 @@ export default function Example() {
                 <CircularTextGraphemeDemo locale={l} />
               </div>
               <CodeBlock className="mt-4">{`<CircularText
-  text="Family 👨‍👩‍👧‍👦 flag 🇯🇵 thumbs 👍🏽 sparks ✨ "
+  text="🇯🇵 🇺🇸 🇬🇧 🇫🇷 🇩🇪 🇮🇹 🇪🇸 🇧🇷 🇨🇦 🇰🇷 🇮🇳 🇲🇽 🇦🇺 🇳🇱 🇸🇪 🇹🇷 "
   size={200}
   duration={24}
+  textClassName="text-2xl"
 />`}</CodeBlock>
             </div>
           </div>

@@ -1,0 +1,21 @@
+{
+  "slug": "form",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": ["@gooseui/field"],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/form.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["user-pseudos"],
+  "breaking": [],
+  "how": {
+    "en": "A plain form element with native validation; Field shows the errors through :user-invalid",
+    "ru": "Обычный form с нативной валидацией; ошибки показывает Field через :user-invalid"
+  }
+}

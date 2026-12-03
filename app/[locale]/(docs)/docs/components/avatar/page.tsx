@@ -45,6 +45,8 @@ const en = {
   pSrc: "Image URL. AvatarImage renders nothing without it (AvatarImage)",
   pAlt: "Accessible name, e.g. the person's name. Leave empty for a decorative image (AvatarImage)",
   pChildren: "Fallback content, usually initials or an icon (AvatarFallback)",
+  pHoverEffect:
+    "On Avatar: on hover a ring appears and the image zooms in slightly; the fallback switches to the accent color. Pass false to turn it off",
   pClassName: "Additional CSS classes. Avatar is size-8 and round by default",
   features: "Features",
   featureList: [
@@ -86,6 +88,8 @@ const content: Dict<typeof en> = {
     pAlt: "Доступное имя, например имя человека. Пусто для декоративной картинки (AvatarImage)",
     pChildren:
       "Содержимое запасного варианта, обычно инициалы или иконка (AvatarFallback)",
+    pHoverEffect:
+      "У Avatar: при наведении появляется кольцо, а фото слегка приближается; у запасного варианта меняется цвет на accent. false отключает эффект",
     pClassName:
       "Дополнительные CSS-классы. По умолчанию Avatar size-8 и круглый",
     features: "Возможности",
@@ -263,6 +267,12 @@ export default function Example() {
               name: "children",
               type: "React.ReactNode",
               description: t.pChildren,
+            },
+            {
+              name: "hoverEffect",
+              type: "boolean",
+              default: "true",
+              description: t.pHoverEffect,
             },
             { name: "className", type: "string", description: t.pClassName },
           ]}

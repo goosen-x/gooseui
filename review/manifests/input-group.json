@@ -1,0 +1,26 @@
+{
+  "slug": "input-group",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/input-group.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "focus-within",
+    "has"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Server component, no JavaScript: :focus-within ring, custom search clear button and CSS clear feedback",
+    "ru": "Серверный компонент без JavaScript: кольцо через :focus-within, свой крестик очистки и CSS-анимация"
+  }
+}

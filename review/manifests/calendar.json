@@ -1,0 +1,19 @@
+{
+  "slug": "calendar",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": ["@gooseui/button"],
+  "files": [
+    { "path": "registry/gooseui/ui/calendar.tsx", "type": "registry:ui" },
+    { "path": "registry/gooseui/ui/calendar.client.tsx", "type": "registry:ui" }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "A table with role grid; a small client island holds month state, selection and arrow keys",
+    "ru": "Таблица с role grid; небольшой клиентский остров держит месяц, выбор и стрелки"
+  }
+}
