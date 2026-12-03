@@ -221,7 +221,7 @@ type Props = { params: Promise<{ locale: string }> }
 const en = {
   metaTitle: "Components",
   description:
-    "Beautifully designed components built with Radix UI and Tailwind CSS. Copy and paste into your apps. Open source.",
+    "Components on native HTML and CSS with Tailwind CSS v4. Server-first, with as little JavaScript as possible. Install with the shadcn CLI. Open source.",
   new: "New",
   draft: "Draft",
   preview: "Preview",
@@ -250,7 +250,7 @@ const content: Content = {
   ru: {
     metaTitle: "Компоненты",
     description:
-      "Красиво оформленные компоненты на Radix UI и Tailwind CSS. Копируйте в свои приложения. Открытый код.",
+      "Компоненты на нативном HTML и CSS с Tailwind CSS v4. Серверные по умолчанию, с минимумом JavaScript. Ставятся через shadcn CLI. Открытый код.",
     new: "Новое",
     draft: "Черновик",
     preview: "Превью",

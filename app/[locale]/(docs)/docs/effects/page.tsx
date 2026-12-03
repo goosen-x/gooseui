@@ -53,7 +53,7 @@ const comingSoon = [
 const en = {
   metaTitle: "Effects",
   description:
-    "Visual effects and animations to enhance your UI. Add polish and delight to your applications.",
+    "Text, scroll and decorative effects. Most of the motion is CSS: scroll-driven animations, View Transitions, keyframes.",
   isNew: "NEW",
   draft: "Draft",
   preview: "Preview",
@@ -70,7 +70,7 @@ const content: Dict<Content> = {
   ru: {
     metaTitle: "Эффекты",
     description:
-      "Визуальные эффекты и анимации для вашего интерфейса. Добавьте приложению лоска и изюминки.",
+      "Эффекты для текста, прокрутки и декора. Движение по большей части на CSS: scroll-driven animations, View Transitions, keyframes.",
     isNew: "НОВОЕ",
     draft: "Черновик",
     preview: "Превью",

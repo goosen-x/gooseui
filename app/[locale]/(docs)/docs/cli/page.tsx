@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server"
+import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
+import { DocsSection } from "@/components/docs/docs-section"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
@@ -8,33 +10,69 @@ import type { Locale } from "@/i18n/routing"
 import { getAvailableComponents } from "@/lib/config/docs-navigation"
 import { getInstallPackageName } from "@/lib/config/registry"
 import { Badge } from "@/registry/gooseui/ui/badge"
+import registry from "@/registry.json"
 
-// Get components from single source of truth
-const availableComponents = getAvailableComponents()
+// Только то, что реально лежит в опубликованном реестре (public/r): черновики из
+// registry.drafts.json через @gooseui/<slug> не ставятся.
+const published = new Set(registry.items.map((item) => item.name))
+const availableComponents = getAvailableComponents().filter((item) =>
+  published.has(item.slug),
+)
 
 type Props = { params: Promise<{ locale: string }> }
 
+const pm = (args: string) => ({
+  npm: `npx shadcn@latest ${args}`,
+  pnpm: `pnpm dlx shadcn@latest ${args}`,
+  yarn: `yarn dlx shadcn@latest ${args}`,
+  bun: `bunx --bun shadcn@latest ${args}`,
+})
+
+const many = ["button", "tabs", "details-accordion"]
+  .map(getInstallPackageName)
+  .join(" ")
+
 const en = {
-  description: "Using shadcn CLI to install components",
-  addOne: "Adding a Component",
-  addOneText: "Use the add command to install a component:",
-  addMany: "Adding Multiple Components",
-  addManyText: "You can install multiple components at once:",
-  available: "Available Components",
-  availableText: "List of all available components:",
+  description:
+    "GooseUI has no CLI of its own. Components install with the shadcn CLI.",
+  addOne: "Add a component",
+  addOneText:
+    "The add command copies the component into your project and installs what it depends on:",
+  addMany: "Add several components",
+  addManyText: "List several names in one command:",
+  preview: "Look before installing",
+  previewText:
+    "view prints the registry item with its files and dependencies. add --dry-run shows what would be written, without touching the project.",
+  search: "Search the registry",
+  searchText: "List GooseUI items or filter them by name:",
+  update: "Update a component",
+  updateText:
+    "The code is copied, so it doesn't update by itself. To see how your copy differs from the current version, run add with --diff. To replace it, run add with --overwrite.",
+  available: "Available components",
+  availableText: "Everything in the registry right now:",
   new: "New",
 }
 
 const content: Dict<typeof en> = {
   en,
   ru: {
-    description: "Установка компонентов через shadcn CLI",
-    addOne: "Добавление компонента",
-    addOneText: "Установите компонент командой add:",
-    addMany: "Добавление нескольких компонентов",
-    addManyText: "Можно установить сразу несколько компонентов:",
+    description:
+      "Своего CLI у GooseUI нет. Компоненты ставятся через shadcn CLI.",
+    addOne: "Добавить компонент",
+    addOneText:
+      "Команда add копирует компонент в проект и ставит то, от чего он зависит:",
+    addMany: "Добавить несколько компонентов",
+    addManyText: "Перечислите несколько имён в одной команде:",
+    preview: "Посмотреть до установки",
+    previewText:
+      "view выводит элемент реестра с файлами и зависимостями. add --dry-run показывает, что будет записано, и ничего не меняет в проекте.",
+    search: "Поиск по реестру",
+    searchText: "Список элементов GooseUI или поиск по имени:",
+    update: "Обновить компонент",
+    updateText:
+      "Код скопирован в проект, поэтому сам он не обновляется. Чтобы увидеть, чем ваша копия отличается от текущей версии, запустите add с --diff. Чтобы заменить её, запустите add с --overwrite.",
     available: "Доступные компоненты",
-    availableText: "Список всех доступных компонентов:",
+    availableText: "Всё, что сейчас есть в реестре:",
     new: "Новое",
   },
 }
@@ -49,55 +87,51 @@ export default async function CLIPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = content[locale as Locale]
+  const button = getInstallPackageName("button")
   const toc = [
     { id: "adding-a-component", title: t.addOne, level: 2 },
     { id: "adding-multiple-components", title: t.addMany, level: 2 },
+    { id: "preview", title: t.preview, level: 2 },
+    { id: "search", title: t.search, level: 2 },
+    { id: "update", title: t.update, level: 2 },
     { id: "available-components", title: t.available, level: 2 },
   ]
 
   return (
     <DocsPage toc={toc}>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <DocsPageNav title="CLI" />
         <p className="text-lg text-muted-foreground">{t.description}</p>
 
-        <div className="space-y-4">
-          <h2
-            id="adding-a-component"
-            className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
-          >
-            {t.addOne}
-          </h2>
+        <DocsSection id="adding-a-component" title={t.addOne}>
           <p className="leading-7">{t.addOneText}</p>
-          <InstallCommand packageName={getInstallPackageName("button")} />
-        </div>
+          <InstallCommand packageName={button} />
+        </DocsSection>
 
-        <div className="space-y-4">
-          <h2
-            id="adding-multiple-components"
-            className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
-          >
-            {t.addMany}
-          </h2>
+        <DocsSection id="adding-multiple-components" title={t.addMany}>
           <p className="leading-7">{t.addManyText}</p>
-          <InstallCommand
-            packageName=""
-            commands={{
-              npm: `npx shadcn@latest add ${getInstallPackageName("button")} ${getInstallPackageName("card")} ${getInstallPackageName("input")}`,
-              pnpm: `pnpm dlx shadcn@latest add ${getInstallPackageName("button")} ${getInstallPackageName("card")} ${getInstallPackageName("input")}`,
-              yarn: `npx shadcn@latest add ${getInstallPackageName("button")} ${getInstallPackageName("card")} ${getInstallPackageName("input")}`,
-              bun: `bunx --bun shadcn@latest add ${getInstallPackageName("button")} ${getInstallPackageName("card")} ${getInstallPackageName("input")}`,
-            }}
-          />
-        </div>
+          <InstallCommand packageName="" commands={pm(`add ${many}`)} />
+        </DocsSection>
 
-        <div className="space-y-4">
-          <h2
-            id="available-components"
-            className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
-          >
-            {t.available}
-          </h2>
+        <DocsSection id="preview" title={t.preview}>
+          <p className="leading-7">{t.previewText}</p>
+          <CodeBlock>{`npx shadcn@latest view ${button}
+npx shadcn@latest add ${button} --dry-run`}</CodeBlock>
+        </DocsSection>
+
+        <DocsSection id="search" title={t.search}>
+          <p className="leading-7">{t.searchText}</p>
+          <CodeBlock>{`npx shadcn@latest search @gooseui
+npx shadcn@latest search @gooseui -q timer`}</CodeBlock>
+        </DocsSection>
+
+        <DocsSection id="update" title={t.update}>
+          <p className="leading-7">{t.updateText}</p>
+          <CodeBlock>{`npx shadcn@latest add ${button} --diff
+npx shadcn@latest add ${button} --overwrite`}</CodeBlock>
+        </DocsSection>
+
+        <DocsSection id="available-components" title={t.available}>
           <p className="leading-7">{t.availableText}</p>
           <div className="grid gap-2">
             {availableComponents.map((component) => (
@@ -120,7 +154,7 @@ export default async function CLIPage({ params }: Props) {
               </Link>
             ))}
           </div>
-        </div>
+        </DocsSection>
       </div>
     </DocsPage>
   )

@@ -47,9 +47,10 @@ Prefer another package manager? Use `pnpm dlx`, `yarn dlx` or `bunx --bun` inste
 | Principle | What it means |
 |---|---|
 | **Server first** | About 40% of the registry sends no JavaScript at all. The rest loads only the script it needs, and `measure-js` reports the weight of every item. |
-| **No runtime dependencies** | Only `react` and `cn`. No Radix, no Motion, no icon packages: icons are inline SVG. |
+| **Almost no dependencies** | Most items import only `react` and `cn`. No Radix, no Motion. The exceptions: `class-variance-authority` (Button, Toggle, Toggle Group, Typography), `lucide-react` (Dialog, Details Accordion, Breadcrumb), `next-themes` (Theme Customizer, Theme Transition). |
 | **Baseline** | Core behaviour relies on Baseline features. Newer CSS (anchor positioning, `interestfor`, `corner-shape`) is a progressive enhancement with a fallback. Every docs page shows a support table and checks your browser. |
 | **Works without JavaScript** | Accordion, tabs, switch, hint, skeletons, marquee and the language switcher keep working with JavaScript disabled. |
+| **Plain HTML too** | Switch, Details Accordion, Marquee, Tabs and Hint also come as HTML + CSS without React: pick HTML in the Installation section of their docs page. |
 | **Theme tokens** | Colors come from shadcn CSS variables, so dark mode and the theme customizer apply to everything. |
 | **Accessible** | Keyboard support, focus rings, ARIA states and `prefers-reduced-motion` in every animated item. |
 

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "A box that keeps a fixed width to height ratio using the CSS aspect-ratio property. Server component.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/aspect-ratio.tsx",
+      "content": "import type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Box with a fixed aspect ratio. Server component, no JavaScript: it is the\n * CSS `aspect-ratio` property. Direct <img>, <video>, <iframe>, <picture> and\n * <canvas> children fill the box and are cropped with `object-fit`.\n */\n\nexport type AspectRatioProps = React.ComponentProps<\"div\"> & {\n  /** Width divided by height: 16 / 9, \"16/9\" or \"4 / 3\". Default 1 */\n  ratio?: number | string\n  /** How a direct media child fits the box */\n  fit?: \"cover\" | \"contain\" | \"fill\"\n}\n\nconst FIT = {\n  cover: \"[&>img]:object-cover [&>video]:object-cover\",\n  contain: \"[&>img]:object-contain [&>video]:object-contain\",\n  fill: \"[&>img]:object-fill [&>video]:object-fill\",\n} as const\n\nfunction AspectRatio({\n  ratio = 1,\n  fit = \"cover\",\n  className,\n  style,\n  ...props\n}: AspectRatioProps) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      className={cn(\n        \"relative w-full overflow-hidden [&>canvas]:size-full [&>iframe]:size-full [&>img]:size-full [&>picture]:block [&>picture]:size-full [&>picture>img]:size-full [&>picture>img]:object-cover [&>video]:size-full\",\n        FIT[fit],\n        className,\n      )}\n      style={{ aspectRatio: String(ratio), ...style }}\n      {...props}\n    />\n  )\n}\n\nexport { AspectRatio }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -6,7 +6,7 @@ You are a coding agent, and your person pointed you here to add GooseUI to their
 
 Read `package.json` and the config files, then pick the case that fits:
 
-- **Next.js** (app or pages router) or **Vite + React**, with React 18 or 19: go on.
+- **Next.js** (app or pages router) or **Vite + React**, with React 19: go on. React 18 is not enough: components rely on `<style precedence>` and `ref` as a prop.
 - **An empty folder**: do not create anything yet. Ask your person whether to start a Vite app (`npm create vite@latest . -- --template react-ts`, then `npm install`). Go on only after they say yes.
 - **Tailwind CSS v3** (a `tailwind.config.js` and `@tailwind base;` in the CSS): stop and ask your person whether to move to Tailwind v4 first. GooseUI components are written for v4.
 - **No React** (plain HTML, Vue, Svelte, Astro without React): stop and tell your person that GooseUI is for React here. Do not install anything.

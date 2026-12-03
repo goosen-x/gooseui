@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form",
+  "title": "Form",
+  "description": "Form on native browser validation, composed with Field; no form library.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/field"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/form.tsx",
+      "content": "import type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Form on native validation: required, minLength, pattern, type=\"email\".\n * Server component, no JavaScript, no form library. The browser blocks the\n * submit and points at the first invalid control; Field shows the error text\n * through :user-invalid. Compose it with Field:\n *\n *   <Form action={…}>\n *     <Field>…</Field>\n *     <FormActions><Button type=\"submit\">Send</Button></FormActions>\n *   </Form>\n *\n * Pass `onSubmit` from a client component when the submit is handled in the\n * browser; native validation runs before it fires.\n */\n\nfunction Form({ className, ...props }: React.ComponentProps<\"form\">) {\n  return (\n    <form\n      data-slot=\"form\"\n      className={cn(\"flex w-full flex-col gap-6\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction FormActions({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"form-actions\"\n      className={cn(\"flex flex-wrap items-center gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Form, FormActions }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

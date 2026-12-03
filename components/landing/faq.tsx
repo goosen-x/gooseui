@@ -41,8 +41,8 @@ const faqs: { question: Localized; answer: Localized }[] = [
       ru: "Какие технологии используются?",
     },
     answer: {
-      en: "React, TypeScript, Tailwind CSS, Radix UI for accessibility, and CSS variables for theming. All modern and well-maintained.",
-      ru: "React, TypeScript, Tailwind CSS, Radix UI для доступности и CSS-переменные для тем. Всё современное и активно поддерживается.",
+      en: "React 19, TypeScript and Tailwind CSS v4 on top of native HTML: <details>, <dialog>, popover, :has(), scroll-driven animations and View Transitions. No Radix and no Motion. Colors come from shadcn CSS variables.",
+      ru: "React 19, TypeScript и Tailwind CSS v4 поверх нативного HTML: <details>, <dialog>, popover, :has(), scroll-driven animations и View Transitions. Без Radix и Motion. Цвета из CSS-переменных shadcn.",
     },
   },
   {
