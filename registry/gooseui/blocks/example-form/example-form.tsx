@@ -17,7 +17,7 @@ import { Textarea } from "@/registry/gooseui/ui/textarea"
 
 const exampleFormSchema = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   message: z.string().min(1),
 })
 
@@ -50,7 +50,7 @@ export function ExampleForm() {
         setState({
           ...state,
           errors: Object.fromEntries(
-            Object.entries(result.error.flatten().fieldErrors).map(
+            Object.entries(z.flattenError(result.error).fieldErrors).map(
               ([key, value]) => [key, value?.[0] ?? ""],
             ),
           ) as Record<keyof typeof state.errors, string>,

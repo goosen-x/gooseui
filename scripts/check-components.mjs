@@ -5,7 +5,10 @@ import { createRequire } from "node:module"
 import ts from "typescript"
 
 const require = createRequire(import.meta.url)
-const { chromium } = require("/Users/dmitryborisenko/.npm/_npx/7f4967a1621aa3dc/node_modules/playwright-core")
+const { chromium } = require("playwright-core")
+// Chrome by default, CHECK_BROWSER_CHANNEL=chromium uses the browser from `pnpm exec playwright-core install chromium`
+const channel = process.env.CHECK_BROWSER_CHANNEL ?? "chrome"
+const baseUrl = (process.env.CHECK_BASE_URL ?? "http://localhost:3003").replace(/\/$/, "")
 const root = process.cwd()
 const registry = JSON.parse(readFileSync("registry.json", "utf8")).items
 const manifests = Object.fromEntries(readdirSync("review/manifests").filter((f) => f.endsWith(".json")).map((f) => { const m = JSON.parse(readFileSync(`review/manifests/${f}`, "utf8")); return [m.slug, m] }))
@@ -75,8 +78,8 @@ for (const item of registry) {
     for (const call of dialogCalls(name, readFileSync(path.join(dir, name), "utf8"))) add(item.name, `Системный диалог вместо тоста: ${call}() в ${path.join(dir, name)}`)
   }
 }
-const axe = "/Users/dmitryborisenko/.npm/_npx/8003d8991b0d346b/node_modules/axe-core/axe.min.js"
-const browser = await chromium.launch({ channel: "chrome", headless: true })
+const axe = require.resolve("axe-core/axe.min.js")
+const browser = await chromium.launch({ ...(channel === "chromium" ? {} : { channel }), headless: true })
 const deadline = setTimeout(() => {
   writeFileSync("review/results.json", `${JSON.stringify(results, null, 2)}\n`)
   console.error("Общий таймаут проверки: сохранены частичные результаты")
@@ -93,7 +96,7 @@ async function runPage(item, locale, width, js = true, theme = "light") {
   const record = (message) => { if (!/<path> attribute d.*undefined/i.test(message) && !/favicon\.ico/.test(message) && !/status of 403/.test(message)) errors.push(message.slice(0, 300)) }
   page.on("pageerror", (error) => record(`pageerror: ${error.message}`))
   page.on("console", (msg) => { if (msg.type() === "error" || /hydrat/i.test(msg.text())) record(`console: ${msg.text()}`) })
-  const url = `http://localhost:3003${locale === "ru" ? "/ru" : ""}${navBySlug.get(item.name)}`
+  const url = `${baseUrl}${locale === "ru" ? "/ru" : ""}${navBySlug.get(item.name)}`
   try {
     let response
     for (let attempt = 0; attempt < 2; attempt++) {
