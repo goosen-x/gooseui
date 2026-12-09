@@ -18,13 +18,17 @@ export interface HeaderMorphingLink {
 export interface HeaderMorphingProps {
   /** Brand name next to the logo. */
   brand?: string
-  /** Logo image URL. By default a small inline "B" mark. */
+  /** Custom logo (svg, img, text). By default a mark with the brand's first letter. */
+  logo?: React.ReactNode
+  /** @deprecated Use `logo`. Logo image URL. */
   logoSrc?: string
   links?: HeaderMorphingLink[]
   ctaLabel?: string
   ctaHref?: string
   /** Scroll distance in px over which the header becomes compact. */
   compactThreshold?: number
+  /** Scroll element to follow. By default the nearest scrolling ancestor (or the page). */
+  scrollContainer?: React.RefObject<HTMLElement | null>
   /** Use "div" when the header lives inside a scroll container demo. */
   as?: "header" | "div"
   className?: string
@@ -35,10 +39,6 @@ export interface HeaderMorphingProps {
     children: React.ReactNode
   }) => React.ReactNode
 }
-
-const DEFAULT_LOGO = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#8b5cf6" fill-opacity=".2"/><text x="24" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#8b5cf6">B</text></svg>',
-)}`
 
 const DEFAULT_LINKS: HeaderMorphingLink[] = [
   { label: "Features", href: "#features" },
@@ -56,17 +56,19 @@ const defaultRenderLink: NonNullable<HeaderMorphingProps["renderLink"]> = ({
 /* -------------------------------------------------------------------------- */
 
 /**
- * Sticky header that shrinks while the page scrolls: padding, logo height and
- * nav spacing follow the scroll position. Pure CSS (scroll-driven animations),
- * no JavaScript. Without browser support the header stays full size.
+ * Sticky header that shrinks while the page scrolls: padding, logo size, nav
+ * spacing and a border with shadow follow the scroll position. Scroll-driven CSS
+ * animations in Chromium, a small scroll listener with transitions elsewhere.
  */
 export function HeaderMorphing({
   brand = "Brand",
-  logoSrc = DEFAULT_LOGO,
+  logo,
+  logoSrc,
   links = DEFAULT_LINKS,
   ctaLabel = "Get started",
   ctaHref = "#get-started",
   compactThreshold = 80,
+  scrollContainer,
   as,
   className,
   renderLink = defaultRenderLink,
@@ -75,6 +77,7 @@ export function HeaderMorphing({
     <MorphingHeader
       as={as}
       compactThreshold={compactThreshold}
+      scrollContainer={scrollContainer}
       className={className}
     >
       <div className="flex items-center justify-between gap-4">
@@ -83,12 +86,21 @@ export function HeaderMorphing({
           className: "flex cursor-pointer items-center gap-3",
           children: (
             <>
-              <MorphingLogo
-                src={logoSrc}
-                alt=""
-                fullSize={48}
-                compactSize={32}
-              />
+              {logoSrc ? (
+                <MorphingLogo src={logoSrc} fullSize={48} compactSize={32} />
+              ) : (
+                <MorphingLogo
+                  fullSize={48}
+                  compactSize={32}
+                  className={
+                    logo
+                      ? undefined
+                      : "rounded-lg bg-primary text-primary-foreground"
+                  }
+                >
+                  {logo ?? brand.charAt(0).toUpperCase()}
+                </MorphingLogo>
+              )}
               <span className="font-semibold">{brand}</span>
             </>
           ),

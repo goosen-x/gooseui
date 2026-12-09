@@ -15,7 +15,7 @@ const en = {
   examples: "Examples",
   props: "Props",
   aRetro7SegmentLed:
-    "A retro 7-segment LED digital clock built with CSS gradients. Features customizable colors, optional seconds display, and scalable size.",
+    "A retro 7-segment LED digital clock drawn in SVG. Size follows font-size and color follows text color, so it works in light and dark themes.",
   withoutSeconds: "Without seconds",
   customColors: "Custom colors",
   n12HourFormat: "12-hour format",
@@ -26,9 +26,8 @@ const en = {
   description2: "Description",
   showSecondsDigits: "Show seconds digits",
   n24HourFormat: "24-hour format",
-  ledSegmentColor: "LED segment color",
-  sizeScaleFactor: "Size scale factor",
-  additionalClasses: "Additional classes",
+  timeZoneDesc: "IANA time zone, e.g. Europe/Berlin",
+  additionalClasses: "text-* sets size and color (text-primary by default)",
 }
 
 const content: Dict<typeof en> = {
@@ -42,7 +41,7 @@ const content: Dict<typeof en> = {
     examples: "Примеры",
     props: "Пропсы",
     aRetro7SegmentLed:
-      "Ретро-часы на 7-сегментных LED-индикаторах, построенные на CSS-градиентах. Настраиваемые цвета, необязательные секунды и масштабируемый размер.",
+      "Ретро-часы на 7-сегментных LED-индикаторах, на SVG. Размер задаётся font-size, цвет текстом, поэтому часы работают в светлой и тёмной теме.",
     withoutSeconds: "Без секунд",
     customColors: "Свои цвета",
     n12HourFormat: "12-часовой формат",
@@ -53,9 +52,9 @@ const content: Dict<typeof en> = {
     description2: "Описание",
     showSecondsDigits: "Показывать цифры секунд",
     n24HourFormat: "24-часовой формат",
-    ledSegmentColor: "Цвет LED-сегментов",
-    sizeScaleFactor: "Коэффициент масштаба",
-    additionalClasses: "Дополнительные классы",
+    timeZoneDesc: "Часовой пояс IANA, например Europe/Berlin",
+    additionalClasses:
+      "text-* задаёт размер и цвет (по умолчанию text-primary)",
   },
 }
 
@@ -97,7 +96,7 @@ export default async function DigitalClockPage({ params }: Props) {
             {t.preview}
           </h2>
           <div className="flex justify-center py-8 bg-muted/30 rounded-lg overflow-hidden">
-            <DigitalClock scale={0.5} />
+            <DigitalClock />
             <span className="sr-only">Digital Clock</span>
           </div>
         </div>
@@ -141,7 +140,7 @@ export default function Example() {
             <div className="space-y-3">
               <h3 className="text-lg font-medium">{t.withoutSeconds}</h3>
               <div className="flex justify-center py-8 bg-muted/30 rounded-lg overflow-hidden">
-                <DigitalClock showSeconds={false} scale={0.5} />
+                <DigitalClock showSeconds={false} className="text-4xl" />
               </div>
               <CodeBlock>{`<DigitalClock showSeconds={false} />`}</CodeBlock>
             </div>
@@ -151,29 +150,26 @@ export default function Example() {
               <div className="flex flex-wrap justify-center gap-4 py-8 bg-muted/30 rounded-lg overflow-hidden">
                 <DigitalClock
                   showSeconds={false}
-                  color="#00BFFF"
-                  scale={0.35}
+                  className="text-3xl text-sky-500"
                 />
                 <DigitalClock
                   showSeconds={false}
-                  color="#FF6B6B"
-                  scale={0.35}
+                  className="text-3xl text-rose-500"
                 />
                 <DigitalClock
                   showSeconds={false}
-                  color="#FFD93D"
-                  scale={0.35}
+                  className="text-3xl text-amber-500"
                 />
               </div>
-              <CodeBlock>{`<DigitalClock color="#00BFFF" />
-<DigitalClock color="#FF6B6B" />
-<DigitalClock color="#FFD93D" />`}</CodeBlock>
+              <CodeBlock>{`<DigitalClock className="text-sky-500" />
+<DigitalClock className="text-rose-500" />
+<DigitalClock className="text-amber-500" />`}</CodeBlock>
             </div>
 
             <div className="space-y-3">
               <h3 className="text-lg font-medium">{t.n12HourFormat}</h3>
               <div className="flex justify-center py-8 bg-muted/30 rounded-lg overflow-hidden">
-                <DigitalClock use24Hour={false} scale={0.5} />
+                <DigitalClock use24Hour={false} />
               </div>
               <CodeBlock>{`<DigitalClock use24Hour={false} />`}</CodeBlock>
             </div>
@@ -181,13 +177,13 @@ export default function Example() {
             <div className="space-y-3">
               <h3 className="text-lg font-medium">{t.differentSizes}</h3>
               <div className="flex flex-wrap items-end justify-center gap-4 py-8 bg-muted/30 rounded-lg overflow-hidden">
-                <DigitalClock showSeconds={false} scale={0.3} />
-                <DigitalClock showSeconds={false} scale={0.5} />
-                <DigitalClock showSeconds={false} scale={0.7} />
+                <DigitalClock showSeconds={false} className="text-2xl" />
+                <DigitalClock showSeconds={false} className="text-4xl" />
+                <DigitalClock showSeconds={false} className="text-6xl" />
               </div>
-              <CodeBlock>{`<DigitalClock scale={0.3} />
-<DigitalClock scale={0.5} />
-<DigitalClock scale={0.7} />`}</CodeBlock>
+              <CodeBlock>{`<DigitalClock className="text-2xl" />
+<DigitalClock className="text-4xl" />
+<DigitalClock className="text-6xl" />`}</CodeBlock>
             </div>
           </div>
         </div>
@@ -226,16 +222,10 @@ export default function Example() {
                   <td className="p-3">{t.n24HourFormat}</td>
                 </tr>
                 <tr className="border-t">
-                  <td className="p-3 font-mono text-xs">color</td>
+                  <td className="p-3 font-mono text-xs">timeZone</td>
                   <td className="p-3 font-mono text-xs">string</td>
-                  <td className="p-3 font-mono text-xs">#82FA58</td>
-                  <td className="p-3">{t.ledSegmentColor}</td>
-                </tr>
-                <tr className="border-t">
-                  <td className="p-3 font-mono text-xs">scale</td>
-                  <td className="p-3 font-mono text-xs">number</td>
-                  <td className="p-3 font-mono text-xs">1</td>
-                  <td className="p-3">{t.sizeScaleFactor}</td>
+                  <td className="p-3 font-mono text-xs">local</td>
+                  <td className="p-3">{t.timeZoneDesc}</td>
                 </tr>
                 <tr className="border-t">
                   <td className="p-3 font-mono text-xs">className</td>

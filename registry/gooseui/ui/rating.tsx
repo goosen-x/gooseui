@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -81,29 +83,30 @@ const R = ".gooseui-rating"
 const lit = (state: string) =>
   `${R} :where(.gr-cell:has(${state}),.gr-cell:has(~ .gr-cell ${state}))`
 
+// Colors live in Tailwind classes (text-muted-foreground/40, text-primary), so
+// the CSS below only toggles opacity and never reads a theme variable.
+// .gr-off is the empty outline, .gr-on is the filled shape drawn above it.
 const styles = `
 ${Array.from({ length: POP_NAMES }, (_, i) => `@keyframes gooseui-rating-pop-${i + 1}{${popFrames}}`).join("\n")}
 @keyframes gooseui-rating-ring{0%{scale:.4;opacity:.7;stroke-width:5px}100%{scale:1.7;opacity:0;stroke-width:0}}
 ${R}{--gr-pop:gooseui-rating-pop-1}
 ${Array.from({ length: POP_NAMES }, (_, i) => `${R}:has(input[value="${i + 1}"]:checked){--gr-pop:gooseui-rating-pop-${i + 1}}`).join("\n")}
-${R} .gr-star{color:color-mix(in oklab,var(--muted-foreground) 40%,transparent);transition:color 150ms,opacity 150ms}
-${R} .gr-shape,${R} .gr-ring{transform-box:fill-box;transform-origin:center}
-${R} .gr-shape{fill:transparent;transition:fill 150ms}
+${R} .gr-on,${R} .gr-ring{transform-box:fill-box;transform-origin:center}
+${R} .gr-on{opacity:0;transition:opacity 150ms}
+${R} .gr-off{transition:opacity 150ms}
 ${R} .gr-ring{display:none}
-${lit(":checked")} .gr-star{color:inherit}
-${lit(":checked")} .gr-shape{fill:currentColor}
-${R} .gr-star:has(:focus-visible){outline:2px solid var(--ring);outline-offset:1px}
-${R}:has(.gr-clear:focus-visible){outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+${lit(":checked")} .gr-on{opacity:1}
+${lit(":checked")} .gr-off{opacity:0}
 ${R} .gr-unset{display:none}
 ${R} .gr-cell:has(:checked) .gr-unset{display:block}
 @media (hover:hover){
-  ${R}:not([data-disabled]):hover .gr-star{color:color-mix(in oklab,var(--muted-foreground) 40%,transparent)}
-  ${R}:not([data-disabled]):hover .gr-shape{fill:transparent}
-  ${R}:not([data-disabled]):hover .gr-cell:is(:hover,:has(~ .gr-cell:hover)) .gr-star{color:inherit;opacity:.8}
-  ${R}:not([data-disabled]):hover .gr-cell:is(:hover,:has(~ .gr-cell:hover)) .gr-shape{fill:currentColor}
+  ${R}:not([data-disabled]):hover .gr-on{opacity:0}
+  ${R}:not([data-disabled]):hover .gr-off{opacity:1}
+  ${R}:not([data-disabled]):hover .gr-cell:is(:hover,:has(~ .gr-cell:hover)) .gr-on{opacity:.8}
+  ${R}:not([data-disabled]):hover .gr-cell:is(:hover,:has(~ .gr-cell:hover)) .gr-off{opacity:0}
 }
 @media (prefers-reduced-motion:no-preference){
-  ${lit(":checked:user-valid")} .gr-shape{animation:var(--gr-pop) 450ms ease-out both;animation-delay:calc(var(--gr-i) * 60ms)}
+  ${lit(":checked:user-valid")} .gr-on{animation:var(--gr-pop) 450ms ease-out both;animation-delay:calc(var(--gr-i) * 60ms)}
   ${R} .gr-cell:has(:checked:user-valid) .gr-ring{display:block;animation:gooseui-rating-ring 700ms ease-out both;animation-delay:calc(var(--gr-i) * 60ms)}
 }
 `
@@ -251,7 +254,8 @@ export function Rating({
       aria-disabled={disabled || undefined}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "gooseui-rating inline-flex items-center text-primary",
+        "gooseui-rating inline-flex items-center rounded-sm text-primary",
+        "has-[.gr-clear:focus-visible]:outline-2 has-[.gr-clear:focus-visible]:outline-offset-2 has-[.gr-clear:focus-visible]:outline-ring",
         disabled && "opacity-50",
         className,
       )}
@@ -278,7 +282,8 @@ export function Rating({
           >
             <label
               className={cn(
-                "gr-star inline-flex rounded-sm p-0.5",
+                "gr-star inline-flex rounded-sm p-0.5 text-muted-foreground/40",
+                "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-ring",
                 disabled ? "cursor-not-allowed" : "cursor-pointer",
               )}
             >
@@ -298,14 +303,23 @@ export function Rating({
                   r={10}
                   fill="none"
                   stroke="currentColor"
-                  className="gr-ring"
+                  className="gr-ring text-primary"
                 />
                 <polygon
                   points={SHAPES[shape]}
+                  fill="none"
                   stroke="currentColor"
                   strokeWidth={1.5}
                   strokeLinejoin="round"
-                  className="gr-shape"
+                  className="gr-off"
+                />
+                <polygon
+                  points={SHAPES[shape]}
+                  fill="currentColor"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  strokeLinejoin="round"
+                  className="gr-on text-primary"
                 />
               </svg>
             </label>
