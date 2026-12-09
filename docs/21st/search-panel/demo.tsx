@@ -1,121 +1,127 @@
 "use client"
 
+import * as React from "react"
 import {
   BookOpen,
-  Clock,
+  CreditCard,
   FileText,
+  KeyRound,
   Moon,
-  Palette,
   Plus,
   Settings,
-  Users,
+  UserPlus,
 } from "lucide-react"
-import * as React from "react"
-import { type SearchGroup, SearchPanel } from "@/components/ui/search-panel"
+import { type SearchGroup, SearchPanel } from "./search-panel"
 
-const pages: SearchGroup = {
-  id: "pages",
-  label: "Pages",
-  items: [
-    {
-      id: "docs",
-      title: "Documentation",
-      description: "Guides and API reference",
-      icon: <BookOpen />,
-      keywords: ["guide", "api"],
-    },
-    {
-      id: "changelog",
-      title: "Changelog",
-      description: "What shipped this week",
-      icon: <FileText />,
-    },
-    {
-      id: "team",
-      title: "Team members",
-      description: "Invite and manage people",
-      icon: <Users />,
-      keywords: ["people", "invite"],
-    },
-    {
-      id: "settings",
-      title: "Settings",
-      description: "Account and workspace preferences",
-      icon: <Settings />,
-      hint: "⌘,",
-    },
-  ],
-}
+const groups: SearchGroup[] = [
+  {
+    id: "recent",
+    label: "Recent searches",
+    items: [
+      { id: "r-invite", title: "invite team", query: "invite" },
+      { id: "r-api", title: "api keys", query: "api" },
+    ],
+  },
+  {
+    id: "pages",
+    label: "Pages",
+    items: [
+      {
+        id: "docs",
+        title: "Documentation",
+        description: "Guides, recipes and the API reference",
+        icon: <BookOpen />,
+        keywords: ["guide", "api", "reference"],
+        badge: "Docs",
+      },
+      {
+        id: "changelog",
+        title: "Changelog",
+        description: "What shipped this week",
+        icon: <FileText />,
+        badge: "Docs",
+      },
+      {
+        id: "billing",
+        title: "Billing and invoices",
+        description: "Plan, payment method and receipts",
+        icon: <CreditCard />,
+        keywords: ["payment", "plan", "invoice"],
+        badge: "Account",
+      },
+      {
+        id: "api-keys",
+        title: "API keys",
+        description: "Create and revoke tokens for your apps",
+        icon: <KeyRound />,
+        keywords: ["token", "secret"],
+        badge: "Settings",
+      },
+    ],
+  },
+  {
+    id: "actions",
+    label: "Actions",
+    items: [
+      {
+        id: "new-project",
+        title: "Create project",
+        description: "Start from a blank workspace",
+        icon: <Plus />,
+        hint: "⌘N",
+      },
+      {
+        id: "invite",
+        title: "Invite teammates",
+        description: "Send an invite link by email",
+        icon: <UserPlus />,
+        keywords: ["people", "team", "member"],
+      },
+      {
+        id: "theme",
+        title: "Toggle dark mode",
+        description: "Switch between light and dark",
+        icon: <Moon />,
+        keywords: ["theme", "appearance"],
+        hint: "⇧D",
+      },
+      {
+        id: "settings",
+        title: "Open settings",
+        description: "Workspace and profile preferences",
+        icon: <Settings />,
+        hint: "⌘,",
+      },
+    ],
+  },
+]
 
-const actions: SearchGroup = {
-  id: "actions",
-  label: "Actions",
-  items: [
-    {
-      id: "new-project",
-      title: "Create project",
-      description: "Start from a blank workspace",
-      icon: <Plus />,
-      hint: "⌘N",
-    },
-    {
-      id: "theme",
-      title: "Toggle dark mode",
-      description: "Switch between light and dark",
-      icon: <Moon />,
-      keywords: ["theme", "appearance"],
-    },
-    {
-      id: "colors",
-      title: "Customize colors",
-      description: "Pick an accent for your workspace",
-      icon: <Palette />,
-      keywords: ["theme", "accent"],
-    },
-  ],
-}
-
-const recent: SearchGroup = {
-  id: "recent",
-  label: "Recent searches",
-  items: [
-    { id: "r1", title: "invite team", icon: <Clock /> },
-    { id: "r2", title: "api keys", icon: <Clock /> },
-  ],
-}
-
-const everything: SearchGroup[] = [pages, actions]
-
-/** Pretends to call a server: waits, then filters the same data */
-async function searchRemote(query: string): Promise<SearchGroup[]> {
-  await new Promise((resolve) => setTimeout(resolve, 700))
-  const q = query.trim().toLowerCase()
-  return everything
-    .map((group) => ({
-      ...group,
-      items: group.items.filter((item) =>
-        [item.title, item.description, ...(item.keywords ?? [])]
-          .join(" ")
-          .toLowerCase()
-          .includes(q),
-      ),
-    }))
-    .filter((group) => group.items.length > 0)
-}
+const scopes = [
+  { id: "all", label: "All" },
+  { id: "pages", label: "Pages" },
+  { id: "actions", label: "Actions" },
+]
 
 export default function SearchPanelDemo() {
   const [picked, setPicked] = React.useState<string>()
 
   return (
-    <div className="flex w-full flex-col items-center gap-3 p-6">
+    <div className="flex min-h-[480px] w-full flex-col items-center justify-center gap-3 bg-background p-4 sm:p-8">
       <SearchPanel
-        groups={[recent, ...everything]}
-        onSearch={searchRemote}
+        groups={groups}
+        scopes={scopes}
         onSelect={(item) => setPicked(item.title)}
         placeholder="Search pages and actions..."
+        className="max-w-2xl"
       />
-      <p className="h-5 text-sm text-muted-foreground">
-        {picked ? `Selected: ${picked}` : "Pick a result with Enter or a click"}
+      <p className="h-5 text-sm text-muted-foreground" aria-live="polite">
+        {picked ? (
+          <>
+            Opened <span className="font-medium text-foreground">{picked}</span>
+          </>
+        ) : (
+          "Type, use the arrows and press Enter"
+        )}
       </p>
     </div>
   )
