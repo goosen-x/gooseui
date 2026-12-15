@@ -1,17 +1,6 @@
-import { Geist_Mono, Outfit } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-})
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-})
+import { geistMono } from "@/lib/fonts/geist-mono"
+import { outfit } from "@/lib/fonts/outfit"
 
 // Превью блоков открываются в iframe без языкового префикса, поэтому свой <html>
 export default function BlocksLayout({

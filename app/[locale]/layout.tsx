@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Jost, Outfit } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
@@ -14,25 +13,9 @@ import {
   YANDEX_VERIFICATION,
 } from "@/lib/config/analytics"
 import { siteConfig } from "@/lib/config/navigation"
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-})
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-})
-
-// В Outfit нет кириллицы, Jost — близкий геометрический гротеск. Подгружается только cyrillic-сабсет
-const jost = Jost({
-  subsets: ["cyrillic"],
-  variable: "--font-jost",
-  display: "swap",
-})
+import { geistMono } from "@/lib/fonts/geist-mono"
+import { jost } from "@/lib/fonts/jost"
+import { outfit } from "@/lib/fonts/outfit"
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
