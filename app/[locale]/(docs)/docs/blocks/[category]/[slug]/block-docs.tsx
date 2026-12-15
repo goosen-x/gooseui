@@ -390,11 +390,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 const morphEn = {
   intro:
-    "A sticky header that shrinks while you scroll: padding, logo height and nav spacing follow the scroll position. It is a server component with no JavaScript, the animation is tied to the nearest scroller with animation-timeline: scroll(). Built from three components: MorphingHeader, MorphingLogo and MorphingNav.",
+    "A sticky header that shrinks while you scroll: padding, logo size, nav spacing and a border with shadow follow the scroll position. In browsers with scroll-driven animations it is pure CSS tied to the nearest scroller with animation-timeline: scroll(); elsewhere a tiny passive scroll listener toggles data-compact and CSS transitions do the rest. Built from three components: MorphingHeader, MorphingLogo and MorphingNav.",
   browserSupport: "Browser Support",
   s0: "Shrinks the header while scrolling.",
   supportText:
-    "The shrinking needs scroll-driven animations. Without them, or with reduced motion turned on, the header stays full size and works as a regular sticky header.",
+    "Chromium uses scroll-driven animations. Safari and Firefox without them fall back to a scroll listener with CSS transitions. With reduced motion turned on the header stays full size.",
   hint: "Scroll inside the preview: the header shrinks over the first 80 px.",
   thresholdTitle: "Custom threshold",
   thresholdText:
@@ -408,7 +408,13 @@ const morphEn = {
   blockProps: "HeaderMorphing",
   rows: rows([
     ["brand", "string", '"Brand"', "Brand name next to the logo"],
-    ["logoSrc", "string", "inline “B” mark", "Logo image URL"],
+    [
+      "logo",
+      "ReactNode",
+      "brand’s first letter",
+      "Custom logo (svg, img, text), shrinks with the header",
+    ],
+    ["logoSrc", "string", "-", "Deprecated: logo image URL, use logo"],
     [
       "links",
       "{ label: string; href: string }[]",
@@ -422,6 +428,12 @@ const morphEn = {
       "number",
       "80",
       "Scroll distance in px over which the header becomes compact",
+    ],
+    [
+      "scrollContainer",
+      "RefObject<HTMLElement>",
+      "nearest scroller",
+      "Scroll element to follow, forces the listener mode",
     ],
     ["as", '"header" | "div"', '"header"', "Root element"],
     ["className", "string", "-", "Classes for the header"],
@@ -439,12 +451,29 @@ const morphEn = {
       "100",
       "Scroll distance in px over which the header becomes compact",
     ],
+    [
+      "scrollContainer",
+      "RefObject<HTMLElement>",
+      "nearest scroller",
+      "Scroll element to follow",
+    ],
     ["as", '"header" | "div"', '"header"', "Root element"],
     ["children", "ReactNode", "-", "Header content"],
     ["className", "string", "-", "Additional CSS classes"],
   ]),
   logoRows: rows([
-    ["src", "string", "required", "Logo image source URL"],
+    [
+      "src",
+      "string",
+      "-",
+      "Image URL. Without it children are used as the mark",
+    ],
+    [
+      "children",
+      "ReactNode",
+      "-",
+      "Custom mark (text, svg, img) when src is not set",
+    ],
     ["alt", "string", '""', "Alt text for the logo image"],
     ["fullSize", "number", "48", "Logo height (px) in full mode"],
     ["compactSize", "number", "32", "Logo height (px) in compact mode"],
@@ -470,7 +499,7 @@ const morphEn = {
   partsText:
     "The block is assembled from the morphing-header component. Use it directly to build your own layout:",
   headerDesc:
-    "Sticky header. Its padding shrinks from 1rem to 0.5rem over the first compactThreshold pixels of scroll.",
+    "Sticky header. Its padding shrinks from 1.25rem to 0.5rem and a border with shadow fades in over the first compactThreshold pixels of scroll.",
   logoDesc:
     "Logo image whose height shrinks from fullSize to compactSize together with the header.",
   navDesc:
@@ -479,11 +508,11 @@ const morphEn = {
 
 const morphRu: typeof morphEn = {
   intro:
-    "Липкий хедер, который сжимается при прокрутке: отступы, высота логотипа и промежутки в навигации следуют за позицией скролла. Это серверный компонент без JavaScript, анимация привязана к ближайшему прокручиваемому контейнеру через animation-timeline: scroll(). Собран из трёх компонентов: MorphingHeader, MorphingLogo и MorphingNav.",
+    "Липкий хедер, который сжимается при прокрутке: отступы, размер логотипа, промежутки в навигации и рамка с тенью следуют за позицией скролла. Там, где есть scroll-driven анимации, это чистый CSS на ближайшем скроллере (animation-timeline: scroll()); в остальных браузерах крошечный passive-слушатель скролла переключает data-compact, а плавность дают CSS-переходы. Собран из трёх компонентов: MorphingHeader, MorphingLogo и MorphingNav.",
   browserSupport: "Поддержка браузеров",
   s0: "Уменьшает шапку при прокрутке.",
   supportText:
-    "Для сжатия нужны scroll-driven анимации. Без них или при включённом «уменьшении движения» шапка остаётся полного размера и работает как обычная липкая шапка.",
+    "В Chromium работают scroll-driven анимации. Safari и Firefox без них используют слушатель скролла и CSS-переходы. При включённом «уменьшении движения» шапка остаётся полного размера.",
   hint: "Прокрутите превью: хедер сжимается за первые 80 px.",
   thresholdTitle: "Свой порог",
   thresholdText:
@@ -497,7 +526,18 @@ const morphRu: typeof morphEn = {
   blockProps: "HeaderMorphing",
   rows: rows([
     ["brand", "string", '"Brand"', "Название бренда рядом с логотипом"],
-    ["logoSrc", "string", "встроенный значок «B»", "URL изображения логотипа"],
+    [
+      "logo",
+      "ReactNode",
+      "первая буква бренда",
+      "Свой логотип (svg, img, текст), сжимается вместе с шапкой",
+    ],
+    [
+      "logoSrc",
+      "string",
+      "-",
+      "Устарело: URL изображения логотипа, используйте logo",
+    ],
     [
       "links",
       "{ label: string; href: string }[]",
@@ -511,6 +551,12 @@ const morphRu: typeof morphEn = {
       "number",
       "80",
       "Сколько пикселей прокрутки нужно, чтобы хедер стал компактным",
+    ],
+    [
+      "scrollContainer",
+      "RefObject<HTMLElement>",
+      "ближайший скроллер",
+      "Элемент прокрутки, за которым следить; включает режим со слушателем",
     ],
     ["as", '"header" | "div"', '"header"', "Корневой элемент"],
     ["className", "string", "-", "Классы хедера"],
@@ -533,7 +579,13 @@ const morphRu: typeof morphEn = {
     ["className", "string", "-", "Дополнительные CSS-классы"],
   ]),
   logoRows: rows([
-    ["src", "string", "обязательный", "URL изображения логотипа"],
+    ["src", "string", "-", "URL изображения. Без него меткой служат children"],
+    [
+      "children",
+      "ReactNode",
+      "-",
+      "Своя метка (текст, svg, img), если src не задан",
+    ],
     ["alt", "string", '""', "Alt-текст логотипа"],
     ["fullSize", "number", "48", "Высота логотипа (px) в полном режиме"],
     ["compactSize", "number", "32", "Высота логотипа (px) в компактном режиме"],
@@ -559,7 +611,7 @@ const morphRu: typeof morphEn = {
   partsText:
     "Блок собран из компонента morphing-header. Используйте его напрямую, если нужна своя вёрстка:",
   headerDesc:
-    "Липкая шапка. Её вертикальный отступ уменьшается с 1rem до 0.5rem за первые compactThreshold пикселей прокрутки.",
+    "Липкая шапка. Её вертикальный отступ уменьшается с 1.25rem до 0.5rem, а рамка с тенью проявляется за первые compactThreshold пикселей прокрутки.",
   logoDesc:
     "Картинка логотипа, высота которой уменьшается с fullSize до compactSize вместе со шапкой.",
   navDesc:
