@@ -12,11 +12,12 @@ import {
 import { setRequestLocale } from "next-intl/server"
 import type { ReactNode } from "react"
 import { CARD_PREVIEWS } from "@/components/docs/card-previews"
+import cardStyles from "@/components/docs/catalog-cards.module.css"
+import { DocsLink } from "@/components/docs/docs-link"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { ReviewStatusDot } from "@/components/docs/review-status-dot"
 import { type Dict, pick } from "@/i18n/dict"
-import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import {
   COMPONENT_GROUPS,
@@ -333,76 +334,77 @@ export default async function ComponentsPage({ params }: Props) {
           </nav>
         </div>
 
-        {/* Components Grid by Group */}
-        {groups.map(({ group, items: groupComponents }) => (
-          <div key={group.id} className="space-y-6">
-            <h2
-              id={groupAnchor(group.id)}
-              className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
-            >
-              {pick(group.title, locale)}
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {groupComponents.map((component) => (
-                <Link
-                  key={component.slug}
-                  href={`/docs/components/${component.slug}`}
-                  className="group min-w-0 cursor-pointer"
-                >
-                  <div
-                    className={cn(
-                      "relative flex flex-col overflow-hidden rounded-xl border bg-background h-full",
-                      "transition-all duration-200",
-                      "hover:border-foreground/20 hover:shadow-md",
-                    )}
-                  >
-                    <span className="absolute left-2 top-2 z-10">
-                      <ReviewStatusDot status={component.reviewStatus} />
-                    </span>
-                    {/* Draft Badge */}
-                    {component.isDraft && (
-                      <Badge
-                        variant="draft"
-                        className="absolute top-2 right-2 z-10"
-                      >
-                        {t.draft}
-                      </Badge>
-                    )}
-
-                    {/* Preview Area */}
-                    <div className="@container flex h-[140px] items-center justify-center overflow-hidden border-b bg-muted/30 p-4 max-w-full">
-                      {component.preview || (
-                        <span className="text-sm text-muted-foreground">
-                          {t.preview}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Info Area */}
-                    <div className="flex flex-col gap-1 p-4 min-h-[88px]">
-                      <div className="flex items-center justify-between">
-                        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                          <h3 className="font-semibold">{component.name}</h3>
-                          {/* The badge sits by the title: over the preview it covered the content */}
-                          {component.isNew && !component.isDraft && (
+        <div className="space-y-8">
+          {groups.map(({ group, items: groupComponents }) => (
+            <section key={group.id} className="space-y-5">
+              <h2
+                id={groupAnchor(group.id)}
+                className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
+              >
+                {pick(group.title, locale)}
+              </h2>
+              <div className={cardStyles.grid}>
+                {groupComponents.map((component) => (
+                  <article key={component.slug} className={cardStyles.card}>
+                    <div className={cardStyles.info}>
+                      <div className="flex min-w-0 items-start justify-between gap-1.5">
+                        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+                          <h3 className="min-w-0 wrap-anywhere text-sm leading-tight font-semibold">
+                            <DocsLink
+                              href={component.href}
+                              className={cardStyles.link}
+                            >
+                              {component.name}
+                            </DocsLink>
+                          </h3>
+                          {component.isDraft ? (
+                            <Badge variant="draft" className="shrink-0">
+                              {t.draft}
+                            </Badge>
+                          ) : component.isNew ? (
                             <Badge variant="beta" className="shrink-0">
                               {t.new}
                             </Badge>
+                          ) : null}
+                        </div>
+                        <ArrowRightIcon
+                          aria-hidden="true"
+                          className={cn(
+                            "size-3.5 shrink-0 text-muted-foreground",
+                            cardStyles.arrow,
+                          )}
+                        />
+                      </div>
+                      {component.description && (
+                        <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                          {pick(component.description, locale)}
+                        </p>
+                      )}
+                    </div>
+                    <div
+                      className={cn("@container", cardStyles.specimen)}
+                      aria-hidden="true"
+                      inert
+                    >
+                      <div className={cardStyles.illustration}>
+                        <div className={cardStyles.preview}>
+                          {component.preview || (
+                            <span className="text-xs text-muted-foreground">
+                              {t.preview}
+                            </span>
                           )}
                         </div>
-                        <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" />
                       </div>
-                      <p className="text-sm text-muted-foreground line-clamp-2">
-                        {component.description &&
-                          pick(component.description, locale)}
-                      </p>
                     </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
+                    <span className={cardStyles.review}>
+                      <ReviewStatusDot status={component.reviewStatus} />
+                    </span>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
 
         {/* Coming Soon Section */}
         {comingSoonComponents.length > 0 && (
