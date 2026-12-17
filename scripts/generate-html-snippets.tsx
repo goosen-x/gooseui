@@ -59,9 +59,40 @@ async function plainCss(html: string, own: string) {
   const input = `@import "tailwindcss/theme.css";\n@import "tailwindcss/utilities.css";\n${TOKENS}`
   const compiler = await twNode.compile(input, { base: process.cwd(), onDependency: () => {} })
   const built = twNode.optimize(compiler.build([...classes]), { minify: false }).code
-  const base = `/* Без Tailwind: эти правила нужны рамкам и размерам (часть его preflight). */\n*, ::before, ::after { box-sizing: border-box; border: 0 solid; }`
-  return [base, built.trim(), own].filter(Boolean).join("\n\n")
+  return [PREFLIGHT, built.trim(), own].filter(Boolean).join("\n\n")
 }
+
+/**
+ * Часть preflight Tailwind, на которую опирается разметка. Без сброса кнопок и полей кнопка берёт системный
+ * шрифт и серый фон: Arial 13 px в Chrome, 11 px в Safari (проверено 17.12.2026 на примере Hint).
+ * Заголовки, списки и ссылки не трогаем: CSS ставят в чужой сайт целиком.
+ */
+const PREFLIGHT = `/* Без Tailwind: часть его preflight, на которую опирается разметка. */
+*, ::before, ::after { box-sizing: border-box; border: 0 solid; }
+
+/* Кнопки и поля берут шрифт и цвет страницы, без системного фона. :where() не перебивает ваши стили. */
+:where(button, input, select, optgroup, textarea), ::file-selector-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+  opacity: 1;
+}
+:where(button, input:where([type="button"], [type="reset"], [type="submit"])), ::file-selector-button { appearance: button; }
+::placeholder { opacity: 1; }
+
+/* hidden прячет элемент, даже если у него класс с display. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }`
+
+/** Логотипы для примера Marquee: выдуманные марки из демо, SVG прямо в разметке, чтобы копия работала без файлов. */
+const BRANDS = [
+  { name: "Orbitly", shape: h("circle", { cx: 12, cy: 12, r: 9 }) },
+  { name: "Squarely", shape: h("rect", { x: 3, y: 3, width: 18, height: 18, rx: 4 }) },
+  { name: "Trigon", shape: h("path", { d: "M12 3 L21 20 H3 Z" }) },
+]
 
 /** То же, что useEffect в hint.tsx, для страницы без React. Держать в согласии с ним. */
 const HINT_JS = `// GooseUI Hint. Кнопкам и ссылкам в браузере с interestfor скрипт не нужен.
@@ -151,9 +182,10 @@ const EXAMPLES: Record<string, { el: ReactElement; js?: string }> = {
   },
   marquee: {
     el: h(Marquee, { duration: 20, pauseOnHover: true },
-      h("img", { src: "/logos/one.svg", alt: "One", className: "h-8" }),
-      h("img", { src: "/logos/two.svg", alt: "Two", className: "h-8" }),
-      h("img", { src: "/logos/three.svg", alt: "Three", className: "h-8" })),
+      ...BRANDS.map(({ name, shape }) =>
+        h("span", { key: name, className: "flex items-center gap-2 text-lg font-semibold text-muted-foreground" },
+          h("svg", { viewBox: "0 0 24 24", className: "size-6 fill-current", "aria-hidden": "true" }, shape),
+          name))),
   },
   tabs: { el: tabsExample("profile"), js: TABS_JS },
   hint: {
