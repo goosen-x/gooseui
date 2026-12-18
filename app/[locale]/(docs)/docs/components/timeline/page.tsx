@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -218,14 +218,16 @@ export default async function TimelinePage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/timeline" />
+          <CodeInstall slug="timeline" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="timeline"
+            react={`import {
   Timeline,
   TimelineConnector,
   TimelineContent,
@@ -264,7 +266,8 @@ export function OrderStatus() {
       </TimelineItem>
     </Timeline>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

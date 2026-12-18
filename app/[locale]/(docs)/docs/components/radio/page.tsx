@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -95,10 +95,16 @@ export default async function RadioPage({ params }: Props) {
     ["examples", t.examples],
     ["props", t.props],
   ].map(([id, title]) => ({ id, title, level: 2 }))
-  const groupCode = `<fieldset>
-  <legend>Choose a plan</legend>
-  <div><Radio id="basic" name="plan" value="basic" defaultChecked /><Label htmlFor="basic">Basic</Label></div>
-  <div><Radio id="pro" name="plan" value="pro" /><Label htmlFor="pro">Pro</Label></div>
+  const groupCode = `<fieldset className="grid gap-3">
+  <legend className="mb-3 text-sm font-medium">Choose a plan</legend>
+  <div className="flex items-center gap-2">
+    <Radio id="basic" name="plan" value="basic" defaultChecked />
+    <Label htmlFor="basic">Basic</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Radio id="pro" name="plan" value="pro" />
+    <Label htmlFor="pro">Pro</Label>
+  </div>
 </fieldset>`
   const examples = [
     {
@@ -202,10 +208,13 @@ export default async function RadioPage({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/radio" />
+          <CodeInstall slug="radio" />
         </DocsSection>
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import { Radio } from "@/components/ui/radio"\nimport { Label } from "@/components/ui/label"\n\n${groupCode}`}</CodeBlock>
+          <UsageCode
+            slug="radio"
+            react={`import { Radio } from "@/components/ui/radio"\nimport { Label } from "@/components/ui/label"\n\n${groupCode}`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={t.examples}>
           <div className="space-y-8">
@@ -248,7 +257,7 @@ export default async function RadioPage({ params }: Props) {
                   <Button type="submit">{t.submit}</Button>
                 </form>
               </div>
-              <CodeBlock>{`<form>\n  ${groupCode}\n  <Button type="submit">Submit</Button>\n</form>`}</CodeBlock>
+              <CodeBlock>{`<form>\n  ${groupCode.replaceAll("\n", "\n  ")}\n  <Button type="submit">Submit</Button>\n</form>`}</CodeBlock>
             </div>
           </div>
         </DocsSection>

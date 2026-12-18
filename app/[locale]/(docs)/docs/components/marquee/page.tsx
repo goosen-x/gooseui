@@ -264,9 +264,24 @@ export default async function MarqueePage({ params }: Props) {
 export default function Example() {
   return (
     <Marquee duration={20} pauseOnHover>
-      <img src="/logos/one.svg" alt="One" className="h-8" />
-      <img src="/logos/two.svg" alt="Two" className="h-8" />
-      <img src="/logos/three.svg" alt="Three" className="h-8" />
+      <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
+        <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+        </svg>
+        Orbitly
+      </span>
+      <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
+        <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+        </svg>
+        Squarely
+      </span>
+      <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
+        <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
+          <path d="M12 3 L21 20 H3 Z" />
+        </svg>
+        Trigon
+      </span>
     </Marquee>
   )
 }`}

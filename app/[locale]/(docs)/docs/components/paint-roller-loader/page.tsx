@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -188,18 +188,21 @@ export default async function PaintRollerLoaderPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/paint-roller-loader" />
+          <CodeInstall slug="paint-roller-loader" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { PaintRollerLoader } from "@/components/ui/paint-roller-loader"
+          <UsageCode
+            slug="paint-roller-loader"
+            react={`import { PaintRollerLoader } from "@/components/ui/paint-roller-loader"
 
 export default function Example() {
   return <PaintRollerLoader size={220} label="Preparing your workspace" />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

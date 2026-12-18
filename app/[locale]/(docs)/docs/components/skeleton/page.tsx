@@ -6,7 +6,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Skeleton, SkeletonGroup } from "@/registry/gooseui/ui/skeleton"
@@ -247,11 +247,13 @@ export default async function SkeletonPage({ params }: Props) {
         </DocsSection>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/skeleton" />
+          <CodeInstall slug="skeleton" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="skeleton"
+            react={`import {
   Skeleton,
   SkeletonGroup,
   SkeletonText,
@@ -267,7 +269,8 @@ export default async function SkeletonPage({ params }: Props) {
     <Skeleton shape="text" className="w-2/5" />
     <SkeletonText lines={2} />
   </div>
-</SkeletonGroup>`}</CodeBlock>
+</SkeletonGroup>`}
+          />
         </DocsSection>
 
         <DocsSection id="examples" title={t.examples}>

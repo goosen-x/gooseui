@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -252,14 +252,16 @@ export default async function TestimonialRotatorPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/testimonial-rotator" />
+          <CodeInstall slug="testimonial-rotator" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { TestimonialRotator } from "@/components/ui/testimonial-rotator"
+          <UsageCode
+            slug="testimonial-rotator"
+            react={`import { TestimonialRotator } from "@/components/ui/testimonial-rotator"
 
 const items = [
   {
@@ -278,7 +280,8 @@ const items = [
 
 export default function Example() {
   return <TestimonialRotator items={items} />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

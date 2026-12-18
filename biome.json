@@ -15,7 +15,8 @@
       "lib/**/*.ts",
       "lib/**/*.tsx",
       "registry/**/*.ts",
-      "registry/**/*.tsx"
+      "registry/**/*.tsx",
+      "!components/docs/html-snippets.generated.ts"
     ]
   },
   "css": {

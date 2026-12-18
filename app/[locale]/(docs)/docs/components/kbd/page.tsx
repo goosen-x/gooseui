@@ -4,7 +4,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import {
   Kbd,
   KbdArrowDownIcon,
@@ -43,12 +43,15 @@ export default async function Page({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={sections[1][1]}>
-          <InstallCommand packageName="@gooseui/kbd" />
+          <CodeInstall slug="kbd" />
         </DocsSection>
         <DocsSection id="usage" title={sections[2][1]}>
-          <CodeBlock>{`import { Kbd, KbdGroup } from "@/components/ui/kbd"
+          <UsageCode
+            slug="kbd"
+            react={`import { Kbd, KbdGroup } from "@/components/ui/kbd"
 
-<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>`}</CodeBlock>
+<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[3][1]}>
           <div className="space-y-6">

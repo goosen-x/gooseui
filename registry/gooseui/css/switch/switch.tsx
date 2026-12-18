@@ -8,7 +8,7 @@ export type SwitchProps = Omit<
   size?: "sm" | "default" | "lg"
 }
 
-/** Тот же Switch, что в реестре, только стили в switch.module.css вместо классов Tailwind. */
+/** The same Switch as in the registry, styled with switch.module.css instead of Tailwind classes. */
 export function Switch({ className, size = "default", ...props }: SwitchProps) {
   return (
     <span

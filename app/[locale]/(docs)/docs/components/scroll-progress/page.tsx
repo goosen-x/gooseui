@@ -4,7 +4,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { ScrollProgress } from "@/registry/gooseui/ui/scroll-progress"
@@ -246,7 +246,7 @@ export default async function ScrollProgressPage({ params }: Props) {
             >
               {t.installation}
             </h2>
-            <InstallCommand packageName="@gooseui/scroll-progress" />
+            <CodeInstall slug="scroll-progress" />
           </div>
 
           {/* 6. Usage */}
@@ -257,7 +257,9 @@ export default async function ScrollProgressPage({ params }: Props) {
             >
               {t.usage}
             </h2>
-            <CodeBlock>{`import { ScrollProgress } from "@/components/ui/scroll-progress"
+            <UsageCode
+              slug="scroll-progress"
+              react={`import { ScrollProgress } from "@/components/ui/scroll-progress"
 
 // Whole page: put it once in the layout
 <ScrollProgress />
@@ -266,7 +268,8 @@ export default async function ScrollProgressPage({ params }: Props) {
 <div className="h-80 overflow-y-auto">
   <ScrollProgress target="nearest" className="bg-background px-4 py-2" />
   {/* long content */}
-</div>`}</CodeBlock>
+</div>`}
+            />
           </div>
 
           {/* 7. Examples */}

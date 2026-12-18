@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -240,7 +240,7 @@ export default async function FloatingLabelInputPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/floating-label-input" />
+          <CodeInstall slug="floating-label-input" />
         </div>
 
         <div className="space-y-4">
@@ -250,7 +250,9 @@ export default async function FloatingLabelInputPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="floating-label-input"
+            react={`import {
   FloatingLabelInput,
   FloatingLabelTextarea,
 } from "@/components/ui/floating-label-input"
@@ -262,7 +264,8 @@ export default function Example() {
       <FloatingLabelTextarea label="Message" name="message" />
     </form>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

@@ -6,7 +6,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPreview } from "@/components/docs/docs-preview"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { ScrollContainerDemo } from "./demo"
@@ -142,17 +142,20 @@ export default async function ScrollContainerPage({ params }: Props) {
         </DocsPreview>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/scroll-container" />
+          <CodeInstall slug="scroll-container" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import { ScrollContainer } from "@/components/ui/scroll-container"
+          <UsageCode
+            slug="scroll-container"
+            react={`import { ScrollContainer } from "@/components/ui/scroll-container"
 
 <ScrollContainer height="20rem">
   <div className="p-4 space-y-4">
     {/* Your scrollable content */}
   </div>
-</ScrollContainer>`}</CodeBlock>
+</ScrollContainer>`}
+          />
         </DocsSection>
 
         <DocsSection id="examples" title={t.examples}>

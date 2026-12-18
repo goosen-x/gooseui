@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { BaselineStatus } from "@/registry/gooseui/ui/baseline-status"
@@ -343,7 +343,7 @@ export default async function CornerBadgePage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/corner-badge" />
+          <CodeInstall slug="corner-badge" />
         </div>
 
         <div className="space-y-4">
@@ -351,7 +351,9 @@ export default async function CornerBadgePage({ params }: Props) {
             {t.usage}
           </h2>
           <p className="text-sm text-muted-foreground">{t.usageText}</p>
-          <CodeBlock>{`import { Sparkles } from "lucide-react"
+          <UsageCode
+            slug="corner-badge"
+            react={`import { Sparkles } from "lucide-react"
 import { CornerBadge } from "@/components/ui/corner-badge"
 
 export default function Example() {
@@ -363,7 +365,8 @@ export default function Example() {
       <h3 className="font-semibold">Starter kit</h3>
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

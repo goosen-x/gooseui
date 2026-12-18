@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { RotatingTextDemo } from "./rotating-text-demo"
@@ -154,14 +154,16 @@ export default async function RotatingTextPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/rotating-text" />
+          <CodeInstall slug="rotating-text" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { RotatingText } from "@/components/ui/rotating-text"
+          <UsageCode
+            slug="rotating-text"
+            react={`import { RotatingText } from "@/components/ui/rotating-text"
 
 export default function Hero() {
   return (
@@ -174,7 +176,8 @@ export default function Hero() {
       that people enjoy
     </h1>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

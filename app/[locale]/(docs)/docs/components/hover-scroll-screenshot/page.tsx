@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -202,14 +202,16 @@ export default async function HoverScrollScreenshotPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/hover-scroll-screenshot" />
+          <CodeInstall slug="hover-scroll-screenshot" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { HoverScrollScreenshot } from "@/components/ui/hover-scroll-screenshot"
+          <UsageCode
+            slug="hover-scroll-screenshot"
+            react={`import { HoverScrollScreenshot } from "@/components/ui/hover-scroll-screenshot"
 
 export default function Example() {
   return (
@@ -219,7 +221,8 @@ export default function Example() {
       className="max-w-md"
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

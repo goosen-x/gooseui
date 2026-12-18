@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { BorderBeam } from "@/registry/gooseui/effects/border-beam"
@@ -173,7 +173,7 @@ export default async function BorderBeamPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/border-beam" />
+          <CodeInstall slug="border-beam" />
         </div>
 
         <div className="space-y-4">
@@ -183,7 +183,9 @@ export default async function BorderBeamPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { BorderBeam } from "@/components/effects/border-beam"
+          <UsageCode
+            slug="border-beam"
+            react={`import { BorderBeam } from "@/components/effects/border-beam"
 
 export function MyCard() {
   return (
@@ -192,7 +194,8 @@ export function MyCard() {
       <BorderBeam />
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
           <p className="text-sm text-muted-foreground">
             <strong>{t.important}</strong> {t.containerMustHave}{" "}
             <code className="text-xs bg-muted px-1 py-0.5 rounded">
