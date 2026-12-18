@@ -19,6 +19,7 @@ const content: Dict<typeof en> = {
 type AgentPromptProps = {
   /** Text before the field; defaults to a localized "Prompt". */
   label?: string
+  prompt?: string
   /** Cut the prompt to one line (the hero), or let it wrap (docs). */
   truncate?: boolean
   className?: string
@@ -27,6 +28,7 @@ type AgentPromptProps = {
 /** The one-line prompt a person pastes to their AI agent, with a copy button. */
 export function AgentPrompt({
   label,
+  prompt = AGENT_PROMPT,
   truncate = false,
   className,
 }: AgentPromptProps) {
@@ -35,7 +37,7 @@ export function AgentPrompt({
   return (
     <CopyField
       label={label ?? t.label}
-      value={AGENT_PROMPT}
+      value={prompt}
       mono
       truncate={truncate}
       className={cn("w-full", className)}

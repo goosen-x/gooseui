@@ -14,6 +14,7 @@ const paths = [
   "/ru/docs/components",
   "/sitemap.xml",
   "/r/registry.json",
+  "/gooseui.md",
   ...registry.items.map((item) => `/r/${item.name}.json`),
 ]
 

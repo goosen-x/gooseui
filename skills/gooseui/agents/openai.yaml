@@ -1,0 +1,4 @@
+interface:
+  display_name: "GooseUI"
+  short_description: "Build polished React sites with GooseUI"
+  default_prompt: "Use $gooseui to design, implement and test a responsive site from my brief."

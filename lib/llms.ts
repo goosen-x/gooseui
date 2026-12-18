@@ -121,6 +121,8 @@ const INTRO = `# GooseUI
 
 > GooseUI is a component library for React, Next.js and plain HTML built on modern CSS: native HTML state (\`<details>\`, \`<dialog>\`, \`popover\`, \`:has()\`), scroll-driven animations, View Transitions, anchor positioning and OKLCH colors. Components are React Server Components by default; when a script is unavoidable it lives in a small \`*.client.tsx\` island, with no Radix or Motion. Components install with the shadcn CLI (\`npx shadcn@latest add @gooseui/<name>\`) and use the shadcn color tokens, so they fit any shadcn/ui project. Some components also ship as React + CSS Modules and as plain HTML + CSS without Tailwind.
 
+- Build a complete site with the GooseUI skill: ${SITE}/gooseui.md
+- GooseUI MCP server (Streamable HTTP): ${SITE}/api/mcp
 - Setup instructions for agents: ${SITE}/setup.md
 - Installation: ${SITE}/docs/installation
 - CLI: ${SITE}/docs/cli

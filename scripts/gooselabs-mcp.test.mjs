@@ -48,9 +48,40 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
   assert.deepEqual(tools.map((tool) => tool.name).sort(), [
     "get_component",
     "get_install_command",
+    "get_site_kit",
     "search_components",
   ])
   assert(tools.every((tool) => tool.annotations.readOnlyHint))
+
+  const brief = "Сайт мастерской с выбором даты"
+  const prompt = await request("prompts/get", {
+    name: "build_site",
+    arguments: { brief },
+  })
+  assert.equal(prompt.messages.at(-1).content.text, brief)
+  assert.equal(
+    prompt.messages[0].content.text,
+    readFileSync("skills/gooseui/SKILL.md", "utf8").replace(
+      /^---[\s\S]*?\n---\n/,
+      "",
+    ),
+  )
+  const kits = tools.find((t) => t.name === "get_site_kit").inputSchema
+    .properties.task.enum
+  assert(kits.includes("booking"))
+  const published = new Set(
+    read("public/r/registry.json").items.map((item) => item.name),
+  )
+  for (const task of kits) {
+    const kit = await call("get_site_kit", { task, packageManager: "pnpm" })
+    assert(kit.components.length > 0)
+    assert(kit.components.every((component) => published.has(component.name)))
+    assert.equal(
+      kit.command,
+      "pnpm dlx shadcn@latest add " +
+        kit.components.map((item) => "@gooseui/" + item.name).join(" "),
+    )
+  }
 
   const search = (query) => call("search_components", { query })
   assert.equal((await search("календарь")).items[0].name, "calendar")

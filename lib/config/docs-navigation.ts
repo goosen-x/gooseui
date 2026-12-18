@@ -1,3 +1,4 @@
+import drafts from "@/registry.drafts.json"
 import decisions from "@/review/decisions.json"
 /**
  * Unified documentation navigation configuration
@@ -3008,6 +3009,9 @@ const rawNavigation: NavSection[] = [
   },
 ]
 
+// A review decision may precede promotion to the installable registry.
+const pendingPromotion = new Set(drafts.items.map((item) => item.name))
+
 /**
  * Main documentation navigation structure (sorted)
  */
@@ -3018,7 +3022,11 @@ export const docsNavigation: NavSection[] = rawNavigation.map((section) => ({
     const status =
       (decisions.items as Record<string, { status: ReviewStatus }>)[item.slug]
         ?.status || ""
-    return { ...item, reviewStatus: status, isDraft: status !== "accepted" }
+    return {
+      ...item,
+      reviewStatus: status,
+      isDraft: status !== "accepted" || pendingPromotion.has(item.slug),
+    }
   }),
 }))
 

@@ -110,6 +110,8 @@ In a few lines: that GooseUI is set up, which files you added or changed, how to
 
 ## After setup
 
+- When the user requests a complete site, follow https://gooseui.pro/gooseui.md with their brief. The public GooseUI MCP endpoint is https://gooseui.pro/api/mcp.
+
 - Every component, effect and hook in one list: https://gooseui.pro/llms.txt (all pages in one file: https://gooseui.pro/llms-full.txt)
 - Catalog of components: https://gooseui.pro/docs/components
 - Any component page as Markdown with the source code: https://gooseui.pro/docs/components/<name>.md (effects and hooks the same way, under `/docs/effects/` and `/docs/hooks/`)

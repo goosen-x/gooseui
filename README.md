@@ -32,6 +32,21 @@ State lives in native HTML (`<details>`, `<dialog>`, `popover`, radio inputs wit
 
 **94 components, 12 effects and 12 hooks.** Docs in English and Russian.
 
+## Build a site with one prompt
+
+Give a coding agent with web access a brief like this.
+
+> Follow https://gooseui.pro/gooseui.md and build a bakery storefront with a seasonal menu and a pickup basket. Use the look of a printed menu. Test the order flow on mobile and desktop.
+
+For repeated use in Codex, install the [skill](skills/gooseui/SKILL.md) and connect the read-only MCP server.
+
+```bash
+npx skills add goosen-x/gooseui --skill gooseui -a codex
+codex mcp add gooselabs --url https://gooseui.pro/api/mcp
+```
+
+Start a new session and write `$gooseui` followed by your brief. The MCP server suggests components, searches the registry, reads their source and generates installation commands. Clients that support MCP prompts can use `build_site` with a `brief` argument.
+
 ## Install
 
 GooseUI is an official shadcn registry, so components install with the shadcn CLI:

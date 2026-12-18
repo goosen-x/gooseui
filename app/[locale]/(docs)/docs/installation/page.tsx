@@ -57,6 +57,14 @@ const DEP_HREF: Record<string, string> = {
 const en = {
   title: "Installation",
   description: "How to add GooseUI components to a project",
+  buildSite: "Build a site from one prompt",
+  brief:
+    "Paste this into your coding agent and replace the bakery with your own brief. The agent needs web access to read the guide. No MCP setup is required for this prompt.",
+  example:
+    "Follow https://gooseui.pro/gooseui.md and build a site for a neighborhood bakery with a seasonal menu and a pickup basket. Use a warm print-inspired design. Test the order flow on mobile and desktop.",
+  guide: "Read the GooseUI skill",
+  connect:
+    "For repeated use, install the skill and connect the public MCP server in Codex. Start a new session and describe the site after $gooseui.",
   agent: "Set up with an AI agent",
   agentText:
     "Paste this line to Claude Code, Cursor, Codex or any other coding agent. It reads the instructions, checks your project (React, Tailwind v4, the @/ alias), runs the CLI and verifies the build. If something doesn't fit, for example Tailwind v3, it stops and asks you.",
@@ -108,6 +116,14 @@ const content: Dict<typeof en> = {
   ru: {
     title: "Установка",
     description: "Как добавить компоненты GooseUI в проект",
+    buildSite: "Сайт по одному промпту",
+    brief:
+      "Вставьте пример в чат с агентом и замените описание пекарни своей задачей. Агенту нужен доступ к инструкции по ссылке. Подключать MCP для этого примера необязательно.",
+    example:
+      "Следуй инструкции https://gooseui.pro/gooseui.md и сделай сайт районной пекарни с сезонным меню и корзиной для самовывоза. Оформи его в стиле бумажного меню. Проверь заказ на телефоне и компьютере.",
+    guide: "Прочитать скилл GooseUI",
+    connect:
+      "Для постоянной работы установите скилл и подключите публичный MCP-сервер в Codex. В новой сессии напишите $gooseui и опишите сайт.",
     agent: "Установка через ИИ-агента",
     agentText:
       "Вставьте эту строку в Claude Code, Cursor, Codex или другого кодингового агента. Он прочитает инструкцию, посмотрит проект (React, Tailwind v4, алиас @/), запустит CLI и проверит сборку. Если что-то не подходит, например Tailwind v3, агент остановится и спросит вас.",
@@ -166,6 +182,7 @@ export default async function InstallationPage({ params }: Props) {
   setRequestLocale(locale)
   const t = content[locale as Locale]
   const toc = [
+    { id: "build-site", title: t.buildSite, level: 2 },
     { id: "ai-agent", title: t.agent, level: 2 },
     { id: "requirements", title: t.requirements, level: 2 },
     { id: "add-a-component", title: t.add, level: 2 },
@@ -182,6 +199,19 @@ export default async function InstallationPage({ params }: Props) {
       <div className="space-y-8">
         <DocsPageNav title={t.title} />
         <p className="text-lg text-muted-foreground">{t.description}</p>
+
+        <DocsSection id="build-site" title={t.buildSite}>
+          <p className="leading-7">{t.brief}</p>
+          <AgentPrompt prompt={t.example} />
+          <a href="/gooseui.md" className={linkClass}>
+            {t.guide}
+          </a>
+          <p className="leading-7">{t.connect}</p>
+          <CodeBlock
+            enableHighlight={false}
+          >{`npx skills add goosen-x/gooseui --skill gooseui -a codex
+codex mcp add gooselabs --url https://gooseui.pro/api/mcp`}</CodeBlock>
+        </DocsSection>
 
         <DocsSection id="ai-agent" title={t.agent}>
           <p className="leading-7">{t.agentText}</p>
