@@ -59,10 +59,10 @@ function Moon({ className, animate, visible, pending, rotate }: IconState) {
   )
 }
 
-// Keyframes вместо transition: next-themes (disableTransitionOnChange)
-// вставляет `* { transition: none !important }`, animation он не глушит.
-// Анимируем свойства rotate/scale (Tailwind v4), чтобы конечный кадр
-// совпадал со статичными классами.
+// Keyframes instead of a transition: next-themes (disableTransitionOnChange)
+// injects `* { transition: none !important }`, which does not stop animations.
+// The rotate/scale properties (Tailwind v4) are animated so the last frame
+// matches the static classes.
 const styles = `
 @keyframes gooseui-theme-toggle-in {
   from { rotate: var(--gooseui-tt-rotate); scale: 0; opacity: 0; }
@@ -78,7 +78,7 @@ const styles = `
 .gooseui-theme-toggle-icon[data-animate="true"][data-visible="false"] {
   animation: gooseui-theme-toggle-out 300ms ease both;
 }
-/* theme не передан (до монтирования): иконка следует классу .dark на предке */
+/* No theme yet (before mount): the icon follows the .dark class on an ancestor */
 .gooseui-theme-toggle-icon[data-pending][data-icon="moon"] { display: none; }
 .dark .gooseui-theme-toggle-icon[data-pending][data-icon="moon"] { display: block; }
 .dark .gooseui-theme-toggle-icon[data-pending][data-icon="sun"] { display: none; }
@@ -91,19 +91,19 @@ type Theme = "light" | "dark"
 type ThemeToggleTransition = "none" | ThemeTransitionVariant
 interface ThemeToggleProps
   extends Omit<React.ComponentProps<typeof Button>, "onChange" | "size"> {
-  /** Можно не передавать до монтирования: иконка берётся из класса .dark. */
+  /** May be omitted before mount: the icon then follows the .dark class. */
   theme?: Theme
   onThemeChange: (theme: Theme) => void
   size?: number
   /**
-   * Как сменяется тема. "none" переключает мгновенно; остальные значения
-   * идут через View Transitions API, а без него (или при
-   * prefers-reduced-motion) тема меняется сразу.
+   * How the theme changes. "none" switches instantly; the other values
+   * use the View Transitions API, and without it (or with
+   * prefers-reduced-motion) the theme changes at once.
    */
   transition?: ThemeToggleTransition
-  /** Длительность перехода в мс (если transition не "none"). */
+  /** Transition duration in ms (when transition is not "none"). */
   duration?: number
-  /** CSS-функция плавности перехода (если transition не "none"). */
+  /** CSS easing function of the transition (when transition is not "none"). */
   easing?: string
 }
 
@@ -120,8 +120,8 @@ function ThemeToggle({
 }: ThemeToggleProps) {
   const pending = theme === undefined
   const dark = theme === "dark"
-  // Анимация только после клика пользователя: первый рендер и
-  // переход undefined -> реальная тема остаются статичными.
+  // Animate only after a user click: the first render and the
+  // undefined -> real theme change stay static.
   const [animate, setAnimate] = React.useState(false)
   return (
     <Button

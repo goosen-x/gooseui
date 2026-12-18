@@ -95,10 +95,16 @@ export default async function RadioPage({ params }: Props) {
     ["examples", t.examples],
     ["props", t.props],
   ].map(([id, title]) => ({ id, title, level: 2 }))
-  const groupCode = `<fieldset>
-  <legend>Choose a plan</legend>
-  <div><Radio id="basic" name="plan" value="basic" defaultChecked /><Label htmlFor="basic">Basic</Label></div>
-  <div><Radio id="pro" name="plan" value="pro" /><Label htmlFor="pro">Pro</Label></div>
+  const groupCode = `<fieldset className="grid gap-3">
+  <legend className="mb-3 text-sm font-medium">Choose a plan</legend>
+  <div className="flex items-center gap-2">
+    <Radio id="basic" name="plan" value="basic" defaultChecked />
+    <Label htmlFor="basic">Basic</Label>
+  </div>
+  <div className="flex items-center gap-2">
+    <Radio id="pro" name="plan" value="pro" />
+    <Label htmlFor="pro">Pro</Label>
+  </div>
 </fieldset>`
   const examples = [
     {
@@ -251,7 +257,7 @@ export default async function RadioPage({ params }: Props) {
                   <Button type="submit">{t.submit}</Button>
                 </form>
               </div>
-              <CodeBlock>{`<form>\n  ${groupCode}\n  <Button type="submit">Submit</Button>\n</form>`}</CodeBlock>
+              <CodeBlock>{`<form>\n  ${groupCode.replaceAll("\n", "\n  ")}\n  <Button type="submit">Submit</Button>\n</form>`}</CodeBlock>
             </div>
           </div>
         </DocsSection>

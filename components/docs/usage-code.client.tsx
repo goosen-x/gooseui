@@ -204,9 +204,12 @@ function htmlBundle(slug: string, s: HtmlSnippet, styles: Styles) {
   return parts.join("\n\n")
 }
 
-/** Страница пена: фон и текст из токенов GooseUI, как у примера на сайте. */
+/** Страница пена как блок примера на сайте: по центру, фон и текст из токенов GooseUI. */
 const PEN_BODY = `body {
-  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
   font-family: system-ui, sans-serif;
   background: var(--background);
   color: var(--foreground);

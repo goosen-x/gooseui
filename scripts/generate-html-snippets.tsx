@@ -64,17 +64,20 @@ async function plainCss(html: string, own: string) {
  * Часть preflight Tailwind, на которую опирается разметка: сброс отступов, заголовков, списков, кнопок и полей.
  * Без него, например, кнопка берёт системный шрифт и серый фон (Arial 13 px в Chrome, 11 px в Safari),
  * а абзацы и заголовки получают отступы браузера (проверено 17.12.2026 сравнением с Tailwind).
+ * Комментарии внутри уходят пользователям (сниппеты, CodePen), поэтому на английском.
  * CSS ставят в чужой сайт целиком, поэтому правила действуют только внутри [data-gooseui] (метку ставит
  * markRoots), с нулевой специфичностью и в слое gooseui.reset. Порядок как в Tailwind: сброс ниже своего
  * CSS компонента (gooseui.components), утилиты без слоя выше обоих. Сайт вокруг не задет, его стили сильнее.
  */
 const IN = ":where([data-gooseui], [data-gooseui] *)"
-const PREFLIGHT = `/* Без Tailwind: часть его preflight, на которую опирается разметка.
-   Действует только внутри элементов с data-gooseui и лежит в слое gooseui.reset:
-   классы и стили компонента сильнее, ваши стили тоже. */
+const PREFLIGHT = `/* No Tailwind needed: the part of its preflight this markup relies on.
+   Applies only inside elements with data-gooseui and lives in the gooseui.reset layer,
+   so component classes and styles win, and so do yours. */
 @layer gooseui.reset, gooseui.components;
 @layer gooseui.reset {
   ${IN}, ${IN}::before, ${IN}::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  /* Border and focus outline colors from the tokens, as in the shadcn base styles. */
+  ${IN}, ${IN}::before, ${IN}::after { border-color: var(--border); outline-color: color-mix(in oklab, var(--ring) 50%, transparent); }
   :where([data-gooseui]) { line-height: 1.5; }
   :where(h1, h2, h3, h4, h5, h6)${IN} { font-size: inherit; font-weight: inherit; }
   :where(ol, ul, menu)${IN} { list-style: none; }
@@ -88,7 +91,7 @@ const PREFLIGHT = `/* Без Tailwind: часть его preflight, на кот�
   :where(img, video)${IN} { max-width: 100%; height: auto; }
   :where(summary)${IN} { display: list-item; }
 
-  /* Кнопки и поля берут шрифт и цвет страницы, без системного фона. */
+  /* Buttons and fields use the page font and color, without the system background. */
   :where(button, input, select, optgroup, textarea)${IN}, ${IN}::file-selector-button {
     font: inherit;
     font-feature-settings: inherit;
@@ -103,7 +106,7 @@ const PREFLIGHT = `/* Без Tailwind: часть его preflight, на кот�
   :where(textarea)${IN} { resize: vertical; }
   ${IN}::placeholder { opacity: 1; color: color-mix(in oklab, currentcolor 50%, transparent); }
 
-  /* hidden прячет элемент, даже если у него класс с display. */
+  /* hidden hides an element even when a class sets display. */
   :where([hidden]:not([hidden="until-found"]))${IN} { display: none !important; }
 }`
 
@@ -129,17 +132,17 @@ const BRANDS = [
 ]
 
 /** То же, что useEffect в hint.tsx, для страницы без React. Держать в согласии с ним. */
-const HINT_JS = `// GooseUI Hint. Кнопкам и ссылкам в браузере с interestfor скрипт не нужен.
+const HINT_JS = `// GooseUI Hint. Buttons and links need no script in browsers with interestfor.
 for (const node of document.querySelectorAll("[data-goose-hint-root]")) {
   const bubble = node.querySelector("[data-goose-hint]")
   const target = node.querySelector(":scope > :not([data-goose-hint])")
   if (!bubble || !target) continue
   const delay = parseInt(getComputedStyle(node).getPropertyValue("--goose-hint-delay")) || 500
 
-  // 1. Браузер открывает подсказку сам.
+  // 1. The browser opens the hint by itself.
   if (CSS.supports("interest-delay", "0s") && target.matches("button, a[href], area")) continue
 
-  // 2. Popover API и якорное позиционирование: открываем popover сами.
+  // 2. Popover API and anchor positioning: the script opens the popover.
   if (typeof bubble.showPopover === "function" && CSS.supports("anchor-name", "--a")) {
     node.setAttribute("data-mode", "popover")
     let timer
@@ -159,7 +162,7 @@ for (const node of document.querySelectorAll("[data-goose-hint-root]")) {
     continue
   }
 
-  // 3. Только CSS (:hover, :focus-visible). Скрипт лишь закрывает подсказку по Escape.
+  // 3. CSS only (:hover, :focus-visible). The script just closes the hint on Escape.
   const reset = () => node.removeAttribute("data-dismissed")
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && (node.matches(":hover") || node.matches(":has(:focus-visible)")))
@@ -170,7 +173,7 @@ for (const node of document.querySelectorAll("[data-goose-hint-root]")) {
 }`
 
 /** Tabs в React держит активную вкладку в состоянии; без React это делает скрипт. */
-const TABS_JS = `// GooseUI Tabs: переключает data-state у вкладок и hidden у панелей.
+const TABS_JS = `// GooseUI Tabs: switches data-state on the tabs and hidden on the panels.
 for (const tabs of document.querySelectorAll('[data-slot="tabs"]')) {
   tabs.addEventListener("change", (e) => {
     const input = e.target
