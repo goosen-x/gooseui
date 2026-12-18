@@ -7,12 +7,14 @@
   "dependencies": [
     "class-variance-authority"
   ],
-  "registryDependencies": [
-    "@gooseui/animated-icon"
-  ],
+  "registryDependencies": [],
   "files": [
     {
       "path": "registry/gooseui/ui/empty.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/animated-icon.tsx",
       "type": "registry:ui"
     }
   ],

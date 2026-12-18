@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button",
+  "title": "Split Button",
+  "description": "A primary action joined to a keyboard-accessible menu of alternatives.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/button-group",
+    "@gooseui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/split-button.tsx",
+      "content": "import type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\nimport { ButtonGroup } from \"@/registry/gooseui/ui/button-group\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"@/registry/gooseui/ui/dropdown-menu\"\n\nexport type SplitButtonAction = {\n  id: string\n  label: React.ReactNode\n  disabled?: boolean\n  onSelect?: React.ComponentProps<typeof DropdownMenuItem>[\"onSelect\"]\n}\n\nexport type SplitButtonProps = Omit<\n  React.ComponentProps<typeof Button>,\n  \"asChild\" | \"size\"\n> & {\n  actions: SplitButtonAction[]\n  menuLabel?: string\n  size?: \"default\" | \"sm\" | \"lg\"\n}\n\n/** Primary action and alternatives share a group; the menu owns keyboard behavior. */\nexport function SplitButton({\n  actions,\n  menuLabel = \"More actions\",\n  children,\n  variant = \"default\",\n  size = \"default\",\n  disabled,\n  className,\n  type = \"button\",\n  ...props\n}: SplitButtonProps) {\n  return (\n    <DropdownMenu>\n      <ButtonGroup\n        aria-label={menuLabel}\n        className={cn(\"max-w-full\", className)}\n      >\n        <Button\n          {...props}\n          type={type}\n          variant={variant}\n          size={size}\n          disabled={disabled}\n        >\n          {children}\n        </Button>\n        <DropdownMenuTrigger asChild>\n          <Button\n            type=\"button\"\n            variant={variant}\n            size={size}\n            disabled={disabled || actions.length === 0}\n            aria-label={menuLabel}\n            className=\"border-s border-current/20 px-2!\"\n          >\n            <svg\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth=\"2\"\n              aria-hidden=\"true\"\n              className=\"size-4\"\n            >\n              <path\n                d=\"m6 9 6 6 6-6\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n              />\n            </svg>\n          </Button>\n        </DropdownMenuTrigger>\n      </ButtonGroup>\n      <DropdownMenuContent align=\"end\">\n        {actions.map((action) => (\n          <DropdownMenuItem\n            key={action.id}\n            disabled={action.disabled}\n            onSelect={action.onSelect}\n          >\n            {action.label}\n          </DropdownMenuItem>\n        ))}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

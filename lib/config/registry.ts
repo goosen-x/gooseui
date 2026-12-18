@@ -35,6 +35,26 @@ export interface RegistryItem {
  */
 export const REGISTRY_ITEMS: RegistryItem[] = [
   // Components
+  { slug: "attachment", name: "Attachment", type: "component" },
+  { slug: "bubble", name: "Bubble", type: "component" },
+  { slug: "code-block", name: "Code Block", type: "component" },
+  { slug: "date-picker", name: "Date Picker", type: "component" },
+  {
+    slug: "dynamic-grid-gallery",
+    name: "Dynamic Grid Gallery",
+    type: "component",
+  },
+  { slug: "empty", name: "Empty", type: "component" },
+  { slug: "hover-card", name: "Hover Card", type: "component" },
+  { slug: "loading-overlay", name: "Loading Overlay", type: "component" },
+  { slug: "marker", name: "Marker", type: "component" },
+  { slug: "message", name: "Message", type: "component" },
+  { slug: "message-scroller", name: "Message Scroller", type: "component" },
+  { slug: "questionnaire", name: "Questionnaire", type: "component" },
+  { slug: "slide-to-confirm", name: "Slide to Confirm", type: "component" },
+  { slug: "split-button", name: "Split Button", type: "component" },
+  { slug: "trace", name: "Trace", type: "component" },
+  { slug: "weekly-hours", name: "Weekly Hours", type: "component" },
   { slug: "avatar-group", name: "Avatar Group", type: "component" },
   { slug: "circular-text", name: "Circular Text", type: "effect" },
   { slug: "combobox", name: "Combobox", type: "component" },

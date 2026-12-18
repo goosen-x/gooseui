@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker",
+  "title": "Marker",
+  "description": "Inline conversation statuses, notes and labeled separators.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/marker.tsx",
+      "content": "import type * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type MarkerProps = React.ComponentProps<\"div\"> & {\n  variant?: \"default\" | \"border\" | \"separator\"\n}\n/** No live-region role is applied automatically. Opt in with role=\"status\". */\nfunction Marker({ className, variant = \"default\", ...props }: MarkerProps) {\n  return (\n    <div\n      data-slot=\"marker\"\n      data-variant={variant}\n      className={cn(\n        \"flex items-center justify-center gap-2 text-xs text-muted-foreground\",\n        variant === \"border\" && \"rounded-md border px-3 py-2\",\n        variant === \"separator\" &&\n          \"before:h-[0.0625rem] before:flex-1 before:bg-border after:h-[0.0625rem] after:flex-1 after:bg-border\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\nfunction MarkerIcon({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"marker-icon\"\n      aria-hidden=\"true\"\n      className={cn(\"flex shrink-0 items-center [&>svg]:size-3.5\", className)}\n      {...props}\n    />\n  )\n}\nfunction MarkerContent({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"marker-content\"\n      className={cn(\"min-w-0 text-center\", className)}\n      {...props}\n    />\n  )\n}\nexport { Marker, MarkerIcon, MarkerContent }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -44,6 +44,7 @@ async function bundle(build) {
     bundle: true,
     minify: true,
     write: false,
+    outdir: "measure", // esbuild needs an output path for CSS imports, even in memory
     format: "esm",
     platform: "browser",
     target: "es2022",
@@ -56,8 +57,10 @@ async function bundle(build) {
     plugins: [alias],
     ...build,
   })
-  const code = result.outputFiles[0].contents
-  const inputs = result.metafile.outputs[Object.keys(result.metafile.outputs)[0]].inputs
+  const js = result.outputFiles.find((file) => file.path.endsWith(".js"))
+  const code = js.contents
+  const key = path.relative(root, js.path).split(path.sep).join("/")
+  const inputs = result.metafile.outputs[key].inputs
   // Bytes contributed by each npm package (minified, before gzip)
   const packages = {}
   let client = false
