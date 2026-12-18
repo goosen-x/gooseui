@@ -341,7 +341,7 @@ export function PromptInputTextarea({
         if (!event.clipboardData.getData("text/plain")) event.preventDefault()
       }}
       className={cn(
-        "placeholder:text-muted-foreground field-sizing-content block max-h-52 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-3.5 pt-3 pb-1 text-base outline-none disabled:cursor-not-allowed md:text-sm",
+        "placeholder:text-muted-foreground field-sizing-content block max-h-52 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-3.5 pt-3 pb-1 text-base outline-none disabled:cursor-not-allowed",
         className,
       )}
       {...props}

@@ -1,8 +1,7 @@
 "use client"
 
-// Particle physics follow canvas-confetti by Kiril Vatev (catdad/canvas-confetti, MIT):
-// launch speed and angle, per-frame step, wobble, tilt and the quad "paper flip" drawing.
-// Steps are scaled by real frame time so the speed is the same on 60 and 120 Hz screens.
+// Preset units follow canvas-confetti by Kiril Vatev (MIT).
+// Motion is evaluated from elapsed time so it is independent of display refresh rate.
 
 import {
   type ComponentProps,
@@ -13,7 +12,9 @@ import {
 } from "react"
 import { cn } from "@/lib/utils"
 
-export type ConfettiShape = "square" | "circle" | "strip"
+export const confettiVariants = ["classic", "festival", "soft"] as const
+export type ConfettiVariant = (typeof confettiVariants)[number]
+export type ConfettiShape = "square" | "circle" | "strip" | "ribbon"
 
 export type ConfettiPreset = "low" | "medium" | "high" | "burst"
 
@@ -23,7 +24,11 @@ export type ConfettiOrigin =
   | RefObject<Element | null>
 
 export type ConfettiOptions = {
-  /** Intensity preset, explicit options override it. "medium" equals the canvas-confetti defaults */
+  /** Select a choreographed burst. Omit for the original preset defaults. */
+  variant?: ConfettiVariant
+  /** Cancel only this burst, including delayed particles. */
+  signal?: AbortSignal
+  /** Intensity preset. Explicit options override its values. */
   preset?: ConfettiPreset
   /** Viewport point in px, an element or a ref. Defaults to the lower middle of the screen */
   origin?: ConfettiOrigin
@@ -45,7 +50,7 @@ export type ConfettiOptions = {
   ticks?: number
   /** Particle size multiplier */
   scalar?: number
-  /** CSS colors. Defaults to a bright palette */
+  /** CSS colors. Defaults to the chart theme tokens. */
   colors?: string[]
   shapes?: ConfettiShape[]
   /** z-index of the overlay canvas */
@@ -93,46 +98,138 @@ export const confettiPresets: Record<
   },
 }
 
-type Particle = {
-  x: number
-  y: number
-  wobble: number
-  wobbleSpeed: number
-  velocity: number
-  angle2D: number
-  tiltAngle: number
-  color: string
-  shape: ConfettiShape
-  tick: number
-  totalTicks: number
-  decay: number
-  drift: number
-  gravity: number
-  scalar: number
+const random = (min: number, max: number) => min + Math.random() * (max - min)
+const defaultColors = [1, 2, 3, 4, 5].map(
+  (index) => `var(--chart-${index}, var(--primary, currentColor))`,
+)
+
+const styles = {
+  classic: { count: 124, speed: 21, spread: 112, ticks: 150, delay: 45 },
+  festival: { count: 176, speed: 38, spread: 46, ticks: 165, delay: 460 },
+  soft: { count: 92, speed: 3, spread: 104, ticks: 195, delay: 650 },
 }
 
-const DEFAULT_COLORS = [
-  "#26ccff",
-  "#a25afd",
-  "#ff5e7e",
-  "#88ff5a",
-  "#fcff42",
-  "#ffa62d",
-  "#ff36ff",
-]
+const defaultShapes: Record<ConfettiVariant | "preset", ConfettiShape[]> = {
+  classic: ["square"],
+  festival: ["ribbon", "square", "square", "square", "square"],
+  soft: ["circle"],
+  preset: ["square", "strip", "circle"],
+}
+
+function makeParticles(options: ConfettiOptions) {
+  const { variant, preset, origin, shapes, drift = 0, gravity = 1 } = options
+  const base = confettiPresets[preset ?? "medium"]
+  const style = variant && !preset ? styles[variant] : undefined
+  const width = window.innerWidth
+  const height = window.innerHeight
+  const scale = Math.min(1, width / 640)
+  const point = resolveOrigin(origin)
+  const density = style
+    ? style.count * (0.55 + scale * 0.45)
+    : base.particleCount
+  const count = Math.round(options.particleCount ?? density)
+  if (!Number.isFinite(count) || count <= 0) return []
+
+  const festival = variant === "festival"
+  const rain = variant === "soft"
+  const automatic = !origin && (festival || rain)
+  const sideAngle = (Math.atan2(width * 0.52, height) * 180) / Math.PI
+  const sideSpread = Math.min(styles.festival.spread, sideAngle * 1.8)
+  const spread =
+    options.spread ??
+    (automatic && festival && style
+      ? sideSpread
+      : (style?.spread ?? base.spread))
+  const speed = options.startVelocity ?? style?.speed ?? base.startVelocity
+  const ticks = options.ticks ?? style?.ticks ?? base.ticks
+  if (!Number.isFinite(ticks) || ticks <= 0) return []
+  const scalar = Math.max(0, options.scalar ?? base.scalar)
+  const colors = options.colors?.length ? options.colors : defaultColors
+  const palette = resolveColors(colors)
+  const choices = shapes?.length ? shapes : defaultShapes[variant ?? "preset"]
+  const maxDelay = variant ? styles[variant].delay : 0
+  const start = performance.now()
+  const fallSpeed = rain ? height / 145 : variant ? 5 : 3
+  const sideScale = Math.hypot(width * 0.52, height) / 1050
+
+  return Array.from({ length: count }, (_, index) => {
+    const side = index % 2 ? 1 : -1
+    const size = scalar * random(5, 10)
+    const shape = choices[Math.floor(Math.random() * choices.length)]
+    let length = size * random(1, 1.65)
+    if (shape === "ribbon") length = size * random(4, 7)
+    if (shape === "strip") length = size * 2.5
+    let { x, y } = point
+    let angle = options.angle ?? (rain ? -90 : 90)
+    if (automatic && festival) {
+      x = side === 1 ? 0 : width
+      y = height * random(0.77, 0.86)
+      angle = options.angle ?? 90 - side * Math.min(sideAngle, 60)
+    } else if (automatic && rain) {
+      x = random(0, width)
+      y = -size
+    }
+
+    // A faster core rises above the wider, lower skirt of the paper burst.
+    const core =
+      variant === "classic" &&
+      !preset &&
+      options.spread == null &&
+      index % 3 === 0
+    const radians =
+      ((angle + random(-0.5, 0.5) * spread * (core ? 0.38 : 1)) * Math.PI) / 180
+    const velocity = speed * random(0.65, 1.32) * (core ? 1.22 : 1)
+    let vx = Math.cos(radians) * velocity
+    let vy = -Math.sin(radians) * velocity
+    if (style && options.startVelocity == null && options.angle == null) {
+      if (festival && automatic) {
+        vx *= sideScale
+        vy *= sideScale
+      } else if (!rain) {
+        vx *= scale
+        vy *= Math.min(1, Math.max(0.5, y / 410))
+      }
+    }
+    const delay = random(0, maxDelay)
+    return {
+      x,
+      y,
+      vx,
+      vy,
+      drift,
+      shape,
+      size,
+      start: start + delay,
+      signal: options.signal,
+      lifetime: ticks * (style && options.ticks == null ? random(0.78, 1) : 1),
+      decay: Math.max(
+        0,
+        options.decay ?? (variant ? random(0.937, 0.952) : 0.9),
+      ),
+      fall: gravity * fallSpeed * random(0.8, 1.18),
+      flutter: random(8, 23) * (rain ? 1.8 : 1) * scalar,
+      color: palette[index % palette.length],
+      length,
+      phase: random(0, Math.PI * 2),
+      spin: side * random(2, 7),
+      flip: random(5, 13) * (rain ? 0.56 : 1),
+    }
+  })
+}
+
+type Particle = ReturnType<typeof makeParticles>[number]
 
 // One shared canvas for every burst on the page
 let canvas: HTMLCanvasElement | null = null
 let ctx: CanvasRenderingContext2D | null = null
 let particles: Particle[] = []
 let frame = 0
-let lastTime = 0
 let dpr = 1
 const waiters: Array<() => void> = []
 
 function resize() {
   if (!canvas || !ctx) return
-  dpr = window.devicePixelRatio || 1
+  dpr = Math.min(window.devicePixelRatio || 1, 2)
   // Backing store in device pixels, drawing stays in CSS pixels
   canvas.width = Math.round(window.innerWidth * dpr)
   canvas.height = Math.round(window.innerHeight * dpr)
@@ -171,54 +268,50 @@ function unmount() {
   for (const done of waiters.splice(0)) done()
 }
 
-// Advances one particle by dt frames and draws it. Returns false when it is done.
-function step(c: CanvasRenderingContext2D, p: Particle, dt: number, h: number) {
-  p.x += (Math.cos(p.angle2D) * p.velocity + p.drift) * dt
-  p.y += (Math.sin(p.angle2D) * p.velocity + p.gravity) * dt
-  p.velocity *= p.decay ** dt
+function draw(ctx: CanvasRenderingContext2D, p: Particle, now: number) {
+  const time = (now - p.start) / 1000
+  const age = time * 60
+  if (p.signal?.aborted || age >= p.lifetime) return false
+  if (age < 0) return true
 
-  p.wobble += p.wobbleSpeed * dt
-  p.tiltAngle += 0.1 * dt
-  const tiltSin = Math.sin(p.tiltAngle)
-  const tiltCos = Math.cos(p.tiltAngle)
-  const random = Math.random() + 2
-  const reach = 10 * p.scalar
-  // Strips are narrow: the wobble swing is squeezed on one axis
-  const sx = p.shape === "strip" ? 0.35 : 1
-  const wobbleX = p.x + reach * Math.cos(p.wobble) * sx
-  const wobbleY = p.y + reach * Math.sin(p.wobble)
+  // Sum the decaying launch velocity in 60 Hz units. Gravity builds up
+  // separately so an unimpeded launch (decay = 1) still falls.
+  const travel = p.decay === 1 ? age : (1 - p.decay ** age) / (1 - p.decay)
+  const sway = Math.sin(p.phase + time * (4 + p.flip * 0.14))
+  const flutter = sway * p.flutter * (1 - Math.exp(-time * 2.8))
+  const x = p.x + p.vx * travel + p.drift * age + flutter
+  const y =
+    p.y + p.vy * travel + p.fall * (age - (1 - Math.exp(-age / 14)) * 14)
+  if (y > window.innerHeight + p.length && p.fall >= 0 && p.vy >= 0)
+    return false
+  const flip = p.phase + p.flip * time + 0.32 * sway
+  const tilt = Math.cos(flip)
+  const face = Math.abs(tilt)
+  const fade = Math.min(1, (p.lifetime - age) / 60 / 0.42)
 
-  const progress = p.tick / p.totalTicks
-  p.tick += dt
-
-  const x1 = p.x + random * tiltCos
-  const y1 = p.y + random * tiltSin
-  const x2 = wobbleX + random * tiltCos
-  const y2 = wobbleY + random * tiltSin
-
-  c.globalAlpha = Math.max(0, 1 - progress)
-  c.fillStyle = p.color
-  c.beginPath()
-  if (p.shape === "circle") {
-    c.ellipse(
-      p.x,
-      p.y,
-      Math.abs(x2 - x1) * 0.6,
-      Math.abs(y2 - y1) * 0.6,
-      (Math.PI / 10) * p.wobble,
-      0,
-      2 * Math.PI,
-    )
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.rotate(p.phase + p.spin * time + 0.35 * Math.sin(flip))
+  ctx.scale(0.16 + 0.84 * face, 1)
+  ctx.globalAlpha = fade * (tilt > 0 ? 1 : 0.72)
+  ctx.fillStyle = p.color
+  const w = p.shape === "strip" ? p.size * 0.42 : p.size
+  const h = p.length
+  ctx.beginPath()
+  if (p.shape === "ribbon") {
+    const curl = Math.sin(flip) * w * 1.6
+    ctx.moveTo(0, -h / 2)
+    ctx.bezierCurveTo(curl, -h / 6, -curl, h / 6, 0, h / 2)
+    ctx.lineTo(w / 2, h / 2)
+    ctx.bezierCurveTo(w / 2 - curl, h / 6, w / 2 + curl, -h / 6, w / 2, -h / 2)
+  } else if (p.shape === "circle") {
+    ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2)
   } else {
-    c.moveTo(p.x, p.y)
-    c.lineTo(wobbleX, y1)
-    c.lineTo(x2, y2)
-    c.lineTo(x1, wobbleY)
+    ctx.rect(-w / 2, -h / 2, w, h)
   }
-  c.closePath()
-  c.fill()
-
-  return p.tick < p.totalTicks && p.y < h + 100
+  ctx.fill()
+  ctx.restore()
+  return true
 }
 
 function loop(time: number) {
@@ -227,15 +320,9 @@ function loop(time: number) {
     unmount()
     return
   }
-  // Normalize to 60 fps so speed does not depend on the display rate
-  const dt = lastTime ? Math.min((time - lastTime) / 16.667, 3) : 1
-  lastTime = time
-  const h = window.innerHeight
-  ctx.clearRect(0, 0, window.innerWidth, h)
-
-  const c = ctx
-  particles = particles.filter((p) => step(c, p, dt, h))
-  c.globalAlpha = 1
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+  const context = ctx
+  particles = particles.filter((particle) => draw(context, particle, time))
 
   if (particles.length === 0) {
     unmount()
@@ -276,7 +363,7 @@ function resolveColors(values: string[]) {
     }
   }
   probe.remove()
-  return out.length ? out : DEFAULT_COLORS
+  return out.length ? out : [getComputedStyle(document.body).color]
 }
 
 export function prefersReducedMotion() {
@@ -292,77 +379,34 @@ export function prefersReducedMotion() {
  */
 export function fireConfetti(options: ConfettiOptions = {}): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve()
-  const {
-    preset = "medium",
-    origin,
-    angle = 90,
-    gravity = 1,
-    decay = 0.9,
-    drift = 0,
-    colors,
-    shapes = ["square", "strip", "circle"],
-    zIndex = 100,
-    respectReducedMotion = true,
-  } = options
-  if (respectReducedMotion && prefersReducedMotion()) return Promise.resolve()
-
-  const base = confettiPresets[preset]
-  const count = Math.max(
-    0,
-    Math.round(options.particleCount ?? base.particleCount),
-  )
-  const spread = options.spread ?? base.spread
-  const velocity = options.startVelocity ?? base.startVelocity
-  const ticks = options.ticks ?? base.ticks
-  const scalar = options.scalar ?? base.scalar
-  if (count === 0) return Promise.resolve()
-
-  const palette = colors?.length ? resolveColors(colors) : DEFAULT_COLORS
-  const { x, y } = resolveOrigin(origin)
-  mount(zIndex)
-
-  const radAngle = (angle * Math.PI) / 180
-  const radSpread = (spread * Math.PI) / 180
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x,
-      y,
-      wobble: Math.random() * 10,
-      wobbleSpeed: Math.min(0.11, Math.random() * 0.1 + 0.05),
-      velocity: velocity * 0.5 + Math.random() * velocity,
-      angle2D: -radAngle + (0.5 * radSpread - Math.random() * radSpread),
-      tiltAngle: (Math.random() * 0.5 + 0.25) * Math.PI,
-      color: palette[i % palette.length],
-      shape: shapes[Math.floor(Math.random() * shapes.length)] ?? "square",
-      tick: 0,
-      totalTicks: ticks,
-      decay,
-      drift,
-      gravity: gravity * 3,
-      scalar,
-    })
+  if (
+    options.signal?.aborted ||
+    (options.respectReducedMotion !== false && prefersReducedMotion())
+  ) {
+    return Promise.resolve()
   }
-
+  const burst = makeParticles(options)
+  if (!burst.length) return Promise.resolve()
+  mount(options.zIndex ?? 100)
+  for (const particle of burst) particles.push(particle)
   const done = new Promise<void>((resolve) => waiters.push(resolve))
-  if (!frame) {
-    lastTime = 0
-    frame = requestAnimationFrame(loop)
-  }
+  if (!frame) frame = requestAnimationFrame(loop)
   return done
 }
 
 /** Returns a stable fire function with default options merged in */
 export function useConfetti(defaults?: ConfettiOptions) {
   const key = JSON.stringify(defaults ?? {}, (k, v) =>
-    k === "origin" ? undefined : v,
+    k === "origin" || k === "signal" ? undefined : v,
   )
   const base = useMemo(() => defaults, [key])
   const origin = defaults?.origin
+  const signal = defaults?.signal
 
   const fire = useCallback(
     (options?: ConfettiOptions) =>
-      fireConfetti({ ...base, origin, ...options }),
-    [base, origin],
+      fireConfetti({ ...base, origin, signal, ...options }),
+    [base, origin, signal],
   )
   return { fire }
 }
@@ -370,10 +414,12 @@ export function useConfetti(defaults?: ConfettiOptions) {
 export type ConfettiButtonProps = ComponentProps<"button"> & {
   /** Burst options, origin defaults to the button itself */
   options?: ConfettiOptions
+  variant?: ConfettiVariant
 }
 
 export function ConfettiButton({
   options,
+  variant = options?.variant,
   onClick,
   className,
   type = "button",
@@ -382,7 +428,11 @@ export function ConfettiButton({
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
     if (event.defaultPrevented) return
-    fireConfetti({ origin: event.currentTarget, ...options })
+    const origin =
+      variant === "festival" || variant === "soft"
+        ? undefined
+        : event.currentTarget
+    fireConfetti({ origin, ...options, variant })
   }
 
   return (
@@ -390,7 +440,7 @@ export function ConfettiButton({
       type={type}
       onClick={handleClick}
       className={cn(
-        "inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground transition-[color,background-color,transform] outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:active:scale-100",
+        "inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground transition-[color,background-color,transform] outline-none hover:bg-primary/90 focus-visible:ring-[0.1875rem] focus-visible:ring-ring/50 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:active:scale-100",
         className,
       )}
       {...props}

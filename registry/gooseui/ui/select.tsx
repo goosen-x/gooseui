@@ -14,7 +14,7 @@ const css = `
   [data-slot="select"], [data-slot="select"]::picker(select) { appearance: base-select; }
   [data-slot="select"] { display: flex; align-items: center; gap: .5rem; padding-inline-end: .625rem; }
   [data-slot="select-wrapper"] > [data-slot="select-chevron"] { display: none; }
-  [data-slot="select"] > button { display: flex; flex: 1; min-width: 0; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+  [data-slot="select"] > button { display: flex; flex: 1; min-width: 0; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: inherit; }
   [data-slot="select"] selectedcontent { display: flex; flex: 1; min-width: 0; align-items: center; gap: .5rem; overflow: hidden; white-space: nowrap; }
   [data-slot="select"] selectedcontent [data-slot="select-option-description"] { display: none; }
   [data-slot="select"] selectedcontent [data-slot="select-option-label"] { overflow: hidden; text-overflow: ellipsis; }
@@ -35,11 +35,11 @@ const css = `
   [data-slot="select"] option {
     display: flex; align-items: center; gap: .5rem; min-height: 2rem; padding: .375rem .5rem;
     border-radius: calc(var(--radius) - 2px); background: transparent; color: var(--popover-foreground);
-    font-size: .875rem; font-weight: 400; cursor: default; outline: none;
+    font-size: .875rem; font-weight: 400; cursor: pointer; outline: none;
   }
   [data-slot="select"] option:is(:hover, :focus-visible):not(:disabled) { background: var(--accent); color: var(--accent-foreground); }
   [data-slot="select"] option:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ring) 60%, transparent); }
-  [data-slot="select"] option:disabled { opacity: .5; }
+  [data-slot="select"] option:disabled { opacity: .5; cursor: not-allowed; }
   [data-slot="select"] option:checked { font-weight: 500; }
   [data-slot="select"] option::checkmark { order: 1; margin-inline-start: auto; color: var(--primary); }
   [data-slot="select"] optgroup { padding-block-start: .375rem; font-size: .75rem; font-weight: 500; color: var(--muted-foreground); }
@@ -51,8 +51,8 @@ const css = `
 `
 
 const sizes = {
-  sm: "h-8 pl-2.5 pr-8 text-sm",
-  md: "h-9 pl-3 pr-9 text-base md:text-sm",
+  sm: "h-8 pl-2.5 pr-8 text-base",
+  md: "h-9 pl-3 pr-9 text-base",
   lg: "h-10 pl-4 pr-10 text-base",
 } as const
 
@@ -108,7 +108,8 @@ function Select({
             : undefined
         }
         className={cn(
-          "w-full min-w-0 appearance-none truncate rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] outline-none dark:bg-input/30",
+          "w-full min-w-0 cursor-pointer appearance-none truncate rounded-md border border-input bg-transparent shadow-xs transition-[color,background-color,border-color,box-shadow] outline-none motion-reduce:transition-none dark:bg-input/30",
+          "enabled:hover:bg-accent",
           "[&_option]:bg-popover [&_option]:text-popover-foreground [&_optgroup]:bg-popover [&_optgroup]:text-muted-foreground",
           "focus-visible:border-ring focus-visible:ring-[5px] focus-visible:ring-ring/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "aria-invalid:border-destructive aria-invalid:ring-destructive/30 aria-invalid:focus-visible:border-destructive",

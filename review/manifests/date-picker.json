@@ -1,0 +1,34 @@
+{
+  "slug": "date-picker",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/calendar",
+    "@gooseui/popover"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/date-picker.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/date-picker-utils.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Client state composes Calendar and native Popover; UTC date formatting preserves ISO days, hidden fields carry form values.",
+    "ru": "Клиентское состояние объединяет Calendar и нативный Popover; UTC-форматирование сохраняет ISO-дни, скрытые поля передают значения формы."
+  }
+}

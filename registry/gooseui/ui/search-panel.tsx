@@ -634,7 +634,7 @@ function SearchPanel({
           aria-label={placeholder}
           autoFocus={isCommand}
           className={cn(
-            "flex-1 bg-transparent px-2 text-sm outline-none placeholder:text-muted-foreground",
+            "flex-1 bg-transparent px-2 text-base outline-none placeholder:text-muted-foreground",
             isCommand ? "h-full py-0" : "py-3",
           )}
         />

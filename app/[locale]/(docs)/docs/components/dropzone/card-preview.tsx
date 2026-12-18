@@ -17,9 +17,9 @@ const files = [
 
 export default function CardPreview() {
   return (
-    <div className="flex size-full items-center justify-center p-3">
-      <div className="w-[200px] space-y-1.5">
-        <div className="flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary/60 bg-primary/5 py-2.5">
+    <div className="flex size-full items-center-safe justify-center">
+      <div className="w-full max-w-50 space-y-1">
+        <div className="flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary/60 bg-primary/5 px-1.5 py-1.5">
           <span className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Upload className="size-3.5" />
           </span>
@@ -28,7 +28,7 @@ export default function CardPreview() {
         {files.map((file) => (
           <div
             key={file.name}
-            className="flex items-center gap-2 rounded-md border bg-card px-1.5 py-1"
+            className="flex items-center gap-2 rounded-md border bg-card px-1.5 py-0.5"
           >
             <span
               className={`size-6 shrink-0 rounded bg-gradient-to-br ${file.from} ${file.to}`}

@@ -2,8 +2,9 @@
 
 import { useLocale } from "next-intl"
 import * as React from "react"
+import { DocsLink } from "@/components/docs/docs-link"
 import { pick } from "@/i18n/dict"
-import { Link, usePathname } from "@/i18n/navigation"
+import { usePathname } from "@/i18n/navigation"
 import { getSlugTitle } from "@/lib/config/docs-navigation"
 import {
   Breadcrumb,
@@ -41,12 +42,12 @@ export function DocsHeaderNav() {
               {crumb.isLast ? (
                 <BreadcrumbPage>{crumb.name}</BreadcrumbPage>
               ) : (
-                <Link
+                <DocsLink
                   href={crumb.href}
                   className="cursor-pointer transition-colors hover:text-foreground"
                 >
                   {crumb.name}
-                </Link>
+                </DocsLink>
               )}
             </BreadcrumbItem>
           </React.Fragment>

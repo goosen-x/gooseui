@@ -13,6 +13,7 @@ import {
   getBlock,
   getBlockRegistryUrl,
   getBlocksByCategory,
+  isDraftBlock,
 } from "@/lib/config/blocks-registry"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { Badge } from "@/registry/gooseui/ui/badge"
@@ -23,6 +24,7 @@ const en = {
   notFound: "Block Not Found",
   metaTitle: (name: string) => `${name} - Blocks`,
   new: "New",
+  draft: "Draft",
   featured: "Featured",
   soon: "Coming Soon",
   working:
@@ -37,6 +39,7 @@ const content: Dict<typeof en> = {
     notFound: "Блок не найден",
     metaTitle: (name) => `${name} - Блоки`,
     new: "Новое",
+    draft: "Черновик",
     featured: "Рекомендуем",
     soon: "Скоро",
     working:
@@ -97,6 +100,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <h1 className="text-3xl font-bold tracking-tight">{block.name}</h1>
+            {isDraftBlock(slug) && <Badge variant="draft">{t.draft}</Badge>}
             {block.isNew && (
               <Badge className="bg-primary text-white">{t.new}</Badge>
             )}

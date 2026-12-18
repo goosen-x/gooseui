@@ -1,22 +1,34 @@
 "use client"
 
-import { PartyPopper } from "lucide-react"
+import { Gift } from "lucide-react"
 import { useLocale } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
-  ConfettiButton,
   type ConfettiPreset,
+  type ConfettiVariant,
+  confettiVariants,
+  fireConfetti,
   prefersReducedMotion,
   useConfetti,
 } from "@/registry/gooseui/effects/confetti"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Checkbox } from "@/registry/gooseui/ui/checkbox"
 import { Label } from "@/registry/gooseui/ui/label"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/gooseui/ui/toggle-group"
 
 const en = {
   celebrate: "Celebrate",
+  variation: "Confetti style",
+  variations: {
+    classic: "Classic",
+    festival: "Festival",
+    soft: "Soft rain",
+  },
   presets: { low: "Low", medium: "Medium", high: "High", burst: "Burst" },
   target: "Target",
   fromTarget: "Fire at the target",
@@ -30,6 +42,12 @@ const content: Dict<typeof en> = {
   en,
   ru: {
     celebrate: "Отпраздновать",
+    variation: "Вариант конфетти",
+    variations: {
+      classic: "Классика",
+      festival: "Фестиваль",
+      soft: "Лёгкий дождь",
+    },
     presets: { low: "Слабо", medium: "Средне", high: "Сильно", burst: "Взрыв" },
     target: "Цель",
     fromTarget: "Залп по цели",
@@ -50,12 +68,56 @@ function ReducedNote() {
 
 export function ConfettiDemo() {
   const t = content[useLocale() as Locale]
+  const [variant, setVariant] = useState<ConfettiVariant>("classic")
+  const button = useRef<HTMLButtonElement>(null)
+  const current = useRef<AbortController | null>(null)
+  useEffect(() => () => current.current?.abort(), [])
+
+  function play(next: ConfettiVariant) {
+    const trigger = button.current
+    if (!trigger) return
+    current.current?.abort()
+    current.current = new AbortController()
+    void fireConfetti({
+      variant: next,
+      origin: next === "classic" ? trigger : undefined,
+      signal: current.current.signal,
+    })
+  }
+
   return (
-    <div className="flex flex-col items-center gap-3">
-      <ConfettiButton className="h-11 px-6 text-base">
-        <PartyPopper aria-hidden className="size-5" />
-        {t.celebrate}
-      </ConfettiButton>
+    <div className="flex w-full flex-col items-center gap-3">
+      <ToggleGroup
+        aria-label={t.variation}
+        type="single"
+        size="sm"
+        spacing={1}
+        className="max-w-full flex-wrap justify-center"
+        value={variant}
+        onValueChange={(value) => {
+          const next = confettiVariants.find((id) => id === value)
+          if (!next) return
+          setVariant(next)
+          play(next)
+        }}
+      >
+        {confettiVariants.map((id) => (
+          <ToggleGroupItem key={id} value={id}>
+            {t.variations[id]}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <div className="flex min-h-52 w-full items-center justify-center rounded-xl border bg-muted/30 p-5">
+        <Button
+          ref={button}
+          type="button"
+          className="relative h-11 bg-[oklch(from_var(--primary)_min(l,0.54)_c_h)] text-base text-white hover:bg-[oklch(from_var(--primary)_min(l,0.57)_c_h)] has-[>svg]:px-6"
+          onClick={() => play(variant)}
+        >
+          <Gift aria-hidden className="size-5" />
+          {t.celebrate}
+        </Button>
+      </div>
       <ReducedNote />
     </div>
   )

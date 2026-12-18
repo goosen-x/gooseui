@@ -9,6 +9,32 @@
  * @see https://web.dev/baseline
  */
 
+import { type BaselineFeature, getBaselineStatus } from "@/lib/baseline"
+
+/** Local Baseline data for the features used by the overlay documentation. */
+const overlayFeatures = new Map<string, BaselineFeature>([
+  // https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
+  ["popover", { name: "Popover", status: "newly", year: 2025 }],
+  // https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning
+  [
+    "anchor-positioning",
+    { name: "Anchor positioning", status: "newly", year: 2026 },
+  ],
+  // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style
+  ["starting-style", { name: "@starting-style", status: "newly", year: 2024 }],
+  // https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior
+  [
+    "transition-behavior",
+    { name: "transition-behavior", status: "newly", year: 2024 },
+  ],
+])
+
+export async function getDocsBaselineStatus(
+  featureId: string,
+): Promise<BaselineFeature> {
+  return overlayFeatures.get(featureId) ?? getBaselineStatus(featureId)
+}
+
 export const COMPONENT_BASELINE_FEATURES: Record<string, string[]> = {
   // Components with CSS Scroll Snap
   carousel: ["scroll-snap"],

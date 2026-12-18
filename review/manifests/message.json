@@ -1,0 +1,21 @@
+{
+  "slug": "message",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/message.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Use Message for the outer article and compose an avatar, header, content and footer. Layout stays separate from message delivery and persistence. Buttons keep their own focus targets and accessible names. CSS entrance and action feedback respect reduced motion; animated=false disables the motion.",
+    "ru": "Message создаёт внешний article, внутри которого можно разместить аватар, заголовок, текст и подвал. Вёрстка отделена от доставки и хранения сообщений. У каждой кнопки отдельный фокус и доступное имя. Появление и отклик действий на CSS учитывают уменьшение движения; animated=false отключает анимацию."
+  }
+}

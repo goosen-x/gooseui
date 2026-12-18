@@ -7,6 +7,7 @@
 
 import type { ComponentType } from "react"
 import { HeaderMorphingDemo } from "@/components/blocks/block-demos"
+import { NavigationMenuDemo } from "@/components/blocks/navigation-menu-demo"
 import { PricingTableDemo } from "@/components/blocks/pricing-table-demo"
 // ===== BRANDS =====
 import {
@@ -43,6 +44,7 @@ export const blocksComponents: Record<string, ComponentType> = {
   "header-01": HeaderSimple,
   "header-02": HeaderWithCta,
   "header-03": HeaderAuth,
+  "header-04": NavigationMenuDemo,
   "header-05": HeaderMegaMenu,
   "header-11": HeaderMorphingDemo,
 

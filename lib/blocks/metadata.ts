@@ -56,14 +56,13 @@ export const blocksMetadata: BlockMetadata[] = [
   {
     id: "header-04",
     category: "headers",
-    name: "Header with Dropdown",
+    name: "Navigation Menu",
     description: {
-      en: "Navigation with dropdown menus for nested links",
-      ru: "Навигация с выпадающими меню для вложенных ссылок",
+      en: "Site header with dropdown lists of links and keyboard navigation",
+      ru: "Шапка сайта с выпадающими списками ссылок и клавиатурным управлением",
     },
     type: "file",
-    iframeHeight: 80,
-    isComingSoon: true,
+    iframeHeight: 260,
   },
   {
     id: "header-05",

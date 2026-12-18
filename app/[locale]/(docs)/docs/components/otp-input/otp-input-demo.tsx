@@ -18,14 +18,12 @@ import {
   InputOTPSlot,
 } from "@/registry/gooseui/ui/otp-input"
 
-const CODE = "1234"
-
 const copy = {
   en: {
     title: "Enter verification code",
     description: "Enter the code sent to your phone.",
     label: "Verification code",
-    hint: "Hint: 1234",
+    hint: "Hint:",
     again: "Once more",
     success: "Code confirmed",
     wrong: "Wrong code",
@@ -36,7 +34,7 @@ const copy = {
     title: "Введите код подтверждения",
     description: "Введите код, отправленный на ваш телефон.",
     label: "Код подтверждения",
-    hint: "Подсказка: 1234",
+    hint: "Подсказка:",
     again: "Ещё раз",
     success: "Код подтверждён",
     wrong: "Неверный код",
@@ -67,7 +65,11 @@ function Slots({
   )
 }
 
-export function OtpInputDemo() {
+export function OtpInputDemo({
+  verificationCode,
+}: {
+  verificationCode: string
+}) {
   const t = useLocale() === "ru" ? copy.ru : copy.en
   const [code, setCode] = useState("")
   const [status, setStatus] = useState<
@@ -86,7 +88,7 @@ export function OtpInputDemo() {
     setStatus("pending")
     timers.current.push(
       setTimeout(() => {
-        if (value === CODE) {
+        if (value === verificationCode) {
           setStatus("success")
           customToast.success(t.success)
           return
@@ -121,7 +123,7 @@ export function OtpInputDemo() {
         <div className="flex flex-col items-center gap-4">
           <InputOTP
             ref={inputRef}
-            maxLength={4}
+            maxLength={verificationCode.length}
             value={code}
             onChange={(value) => {
               if (status === "error" || status === "success") {
@@ -136,7 +138,7 @@ export function OtpInputDemo() {
             aria-label={t.label}
             aria-describedby="otp-demo-message"
           >
-            <Slots count={4} />
+            <Slots count={verificationCode.length} />
           </InputOTP>
           <div className="text-lg text-muted-foreground">{t.expires}</div>
           <p
@@ -144,7 +146,7 @@ export function OtpInputDemo() {
             aria-live="polite"
             className="text-center text-sm text-muted-foreground"
           >
-            {t.hint}
+            {t.hint} {verificationCode}
           </p>
           {status === "success" && (
             <Button

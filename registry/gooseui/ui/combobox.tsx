@@ -41,6 +41,8 @@ export type ComboboxOptionData = {
   value: string
   label: string
   description?: string
+  /** Leading element in the row and in the multiple-mode chip: an avatar, an icon */
+  icon?: React.ReactNode
   disabled?: boolean
 }
 
@@ -49,6 +51,8 @@ export type ComboboxOptionProps = {
   /** Text used for filtering and the input. Defaults to string children, then `value` */
   label?: string
   description?: string
+  /** Leading element in the row and in the multiple-mode chip */
+  icon?: React.ReactNode
   disabled?: boolean
   children?: React.ReactNode
 }
@@ -152,6 +156,7 @@ function readChildren(children: React.ReactNode) {
       value: p.value,
       label: p.label ?? (typeof p.children === "string" ? p.children : p.value),
       description: p.description,
+      icon: p.icon,
       disabled: p.disabled,
       node: typeof p.children === "string" ? undefined : p.children,
     })
@@ -410,11 +415,13 @@ function Combobox(props: ComboboxProps) {
         }
       }}
       className={cn(
-        "relative flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-transparent py-1 pr-8 pl-3 text-base shadow-xs transition-[color,box-shadow] md:text-sm dark:bg-input/30",
+        "relative flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-input bg-transparent py-1 pr-8 pl-3 text-base shadow-xs transition-[background-color,border-color,box-shadow] motion-reduce:transition-none dark:bg-input/30",
         "focus-within:border-ring focus-within:ring-[5px] focus-within:ring-ring/30 focus-within:ring-offset-2 focus-within:ring-offset-background",
         "has-[input[aria-invalid=true]]:border-destructive",
         multiple && selected.length > 0 && "pl-1.5",
-        disabled && "cursor-not-allowed opacity-50",
+        disabled
+          ? "cursor-not-allowed opacity-50"
+          : "cursor-pointer hover:bg-accent dark:hover:bg-accent",
         className,
       )}
       style={{ ...style, anchorName: anchor } as React.CSSProperties}
@@ -427,8 +434,9 @@ function Combobox(props: ComboboxProps) {
           <span
             key={v}
             data-slot="combobox-chip"
-            className="inline-flex h-6 max-w-full items-center gap-1 rounded-md bg-secondary pr-1.5 pl-2 text-xs font-medium text-secondary-foreground"
+            className="inline-flex h-6 max-w-full cursor-default items-center gap-1 rounded-md bg-secondary pr-1.5 pl-2 text-xs font-medium text-secondary-foreground"
           >
+            {options.find((o) => o.value === v)?.icon}
             <span className="truncate">{labelOf(v)}</span>
             {!disabled && (
               <button
@@ -480,7 +488,7 @@ function Combobox(props: ComboboxProps) {
         onKeyDown={onKeyDown}
         onBlur={onBlur}
         className={cn(
-          "h-7 min-w-16 flex-1 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
+          "h-7 min-w-16 flex-1 cursor-text bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
           inputProps?.className,
         )}
       />
@@ -506,7 +514,7 @@ function Combobox(props: ComboboxProps) {
         popover="manual"
         onMouseDown={(event) => event.preventDefault()}
         data-slot="combobox-content"
-        className="overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+        className="cursor-default overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
         style={{ "--goose-anchor": anchor } as React.CSSProperties}
       >
         <div
@@ -538,13 +546,18 @@ function Combobox(props: ComboboxProps) {
                   }}
                   onClick={() => !row.disabled && choose(row.value)}
                   className={cn(
-                    "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none",
+                    "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm select-none",
                     "data-[active]:bg-accent data-[active]:text-accent-foreground",
                     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
                   )}
                 >
                   {option ? (
                     <>
+                      {option.icon && (
+                        <span className="flex shrink-0 items-center">
+                          {option.icon}
+                        </span>
+                      )}
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="truncate">
                           {option.node ?? highlight(option.label, query)}

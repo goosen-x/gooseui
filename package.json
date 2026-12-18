@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit",
     "registry:build": "shadcn build",
     "registry:build:drafts": "shadcn build registry.drafts.json -o public/r-drafts",
+    "mcp": "node --import tsx scripts/gooselabs-mcp.ts",
+    "test:mcp": "node --test scripts/gooselabs-mcp.test.mjs",
     "validate:nav": "tsx scripts/validate-navigation.ts",
     "prepare": "husky",
     "test:components": "node scripts/check-components.mjs",
@@ -36,6 +38,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.3.10",
     "@inquirer/prompts": "^8.8.1",
+    "@modelcontextprotocol/server": "2.4.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.13",
     "@types/node": "^20.19.9",

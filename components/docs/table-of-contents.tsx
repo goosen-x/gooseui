@@ -1,6 +1,7 @@
 "use client"
 
 import { useLocale } from "next-intl"
+import { useEffect, useState } from "react"
 import type { Dict } from "@/i18n/dict"
 import { usePathname } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -19,6 +20,21 @@ export function TableOfContents() {
   const t = content[useLocale() as Locale]
   const pathname = usePathname()
   const { items: headings } = useToc()
+  const [offset, setOffset] = useState(96)
+
+  useEffect(() => {
+    const readOffset = () => {
+      const padding = getComputedStyle(
+        document.documentElement,
+      ).scrollPaddingTop
+      const top = Number.parseFloat(padding)
+      if (Number.isFinite(top)) setOffset(top)
+    }
+
+    readOffset()
+    window.addEventListener("resize", readOffset)
+    return () => window.removeEventListener("resize", readOffset)
+  }, [])
 
   // Generate GitHub edit URL
   const getGitHubEditUrl = () => {
@@ -46,7 +62,7 @@ export function TableOfContents() {
   return (
     <TocScrollspy
       items={headings}
-      offset={96}
+      offset={offset}
       sticky={false}
       title={t.onThisPage}
       labels={{ nav: t.onThisPage }}

@@ -221,7 +221,7 @@ export function HeroBento() {
                 </div>
                 <Input
                   placeholder={t.inputPlaceholder}
-                  className="h-8 text-sm"
+                  className="h-8 text-base"
                 />
               </div>
 

@@ -34,7 +34,11 @@ export interface BaselineAPIResponse {
   name: string
 }
 
-const cache = new Map<string, Promise<BaselineFeature>>()
+const CACHE_TTL = 60 * 60 * 1000
+const cache = new Map<
+  string,
+  { request: Promise<BaselineFeature>; expiresAt: number }
+>()
 
 /** Year from an ISO date ("2026-10-27"), without timezone shifts */
 function yearOf(date?: string): number | undefined {
@@ -49,7 +53,9 @@ async function fetchBaselineStatus(
     const response = await fetch(
       `${BASELINE_API}/${encodeURIComponent(featureId)}`,
       {
-        next: { revalidate: 86400 }, // Cache for 24 hours (server only)
+        // The expiring memory cache below is shared by server and browser.
+        // Avoid a second persistent cache serving an older snapshot.
+        cache: "no-store",
         signal: AbortSignal.timeout(8000),
       },
     )
@@ -83,7 +89,9 @@ async function fetchBaselineStatus(
       name,
     }
   } catch (error) {
-    console.error(`Baseline API error for "${featureId}":`, error)
+    if (!(error instanceof Error && error.name === "TimeoutError")) {
+      console.warn(`Baseline API unavailable for "${featureId}":`, error)
+    }
     return { status: "no_data" }
   }
 }
@@ -91,17 +99,21 @@ async function fetchBaselineStatus(
 /**
  * Fetches Baseline status for a web feature.
  * Never throws: network errors, 404 and missing data resolve to "no_data".
- * Successful results are deduplicated per featureId; failures are retried.
+ * Requests are deduplicated per featureId for one hour; failures are retried.
  */
 export function getBaselineStatus(featureId: string): Promise<BaselineFeature> {
   const cached = cache.get(featureId)
-  if (cached) return cached
+  if (cached && cached.expiresAt > Date.now()) return cached.request
 
   const request = fetchBaselineStatus(featureId).then((feature) => {
-    if (feature.status === "no_data") cache.delete(featureId)
+    if (
+      feature.status === "no_data" &&
+      cache.get(featureId)?.request === request
+    )
+      cache.delete(featureId)
     return feature
   })
-  cache.set(featureId, request)
+  cache.set(featureId, { request, expiresAt: Date.now() + CACHE_TTL })
   return request
 }
 

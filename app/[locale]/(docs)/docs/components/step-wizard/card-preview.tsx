@@ -1,6 +1,6 @@
 export default function CardPreview() {
   return (
-    <div className="flex w-[200px] flex-col gap-2 rounded-lg border bg-card p-3 text-card-foreground shadow-sm">
+    <div className="flex w-full max-w-48 flex-col gap-1.5 rounded-lg border bg-card p-2 text-card-foreground shadow-sm">
       <div className="flex items-center gap-2">
         <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
           <div className="h-full w-1/2 rounded-full bg-primary" />

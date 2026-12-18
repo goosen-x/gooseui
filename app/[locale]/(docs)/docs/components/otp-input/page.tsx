@@ -6,6 +6,8 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
 import { OtpExample, OtpInputDemo } from "./otp-input-demo"
 
+const DEMO_CODE = "1234"
+
 const translations = {
   en: {
     intro:
@@ -15,7 +17,7 @@ const translations = {
     preview: "Preview",
     statusNote:
       'Set status="pending" while the code is checked, then "success" or "error" to confirm (green) or shake (red) the group. Override the green with the --gooseui-otp-success CSS variable.',
-    hint: "Enter 123456 to see success or any other code to see the error state.",
+    hint: `Enter ${DEMO_CODE} to confirm the code. Enter any other code to see the error state.`,
     installation: "Installation",
     usage: "Usage",
     examples: "Examples",
@@ -49,7 +51,7 @@ const translations = {
     preview: "Превью",
     statusNote:
       'Ставьте status="pending" на время проверки кода, затем "success" или "error": группа позеленеет или встряхнётся красным. Зелёный переопределяется CSS-переменной --gooseui-otp-success.',
-    hint: "Введите 123456 для успеха или другой код, чтобы увидеть ошибку.",
+    hint: `Введите ${DEMO_CODE}, чтобы подтвердить код. Другой код покажет ошибку.`,
     installation: "Установка",
     usage: "Использование",
     examples: "Примеры",
@@ -150,7 +152,7 @@ export default async function OtpInputPage({
           </h2>
           <p className="text-sm text-muted-foreground">{t.hint}</p>
           <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-12">
-            <OtpInputDemo />
+            <OtpInputDemo verificationCode={DEMO_CODE} />
           </div>
         </section>
         <section className="space-y-4">

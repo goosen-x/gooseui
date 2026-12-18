@@ -18,6 +18,7 @@ import {
   PromptInputTextarea,
   PromptInputToolbar,
 } from "@/registry/gooseui/ui/prompt-input"
+import { Select, SelectOption } from "@/registry/gooseui/ui/select"
 
 type ChatMessage = {
   id: number
@@ -226,21 +227,25 @@ export function PromptInputChatDemo() {
               type="button"
               aria-pressed={webSearch}
               onClick={() => setWebSearch((v) => !v)}
-              className="text-muted-foreground hover:bg-accent hover:text-accent-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-sm font-medium outline-none focus-visible:ring-[3px]"
+              className="text-muted-foreground hover:bg-accent hover:text-accent-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-base font-medium outline-none focus-visible:ring-[3px]"
             >
               <Globe className="size-4" aria-hidden="true" />
               {t.search}
             </button>
-            <select
+            <Select
               aria-label={t.model}
               value={model}
-              onChange={(event) => setModel(event.target.value)}
-              className="text-muted-foreground hover:bg-accent focus-visible:ring-ring/50 h-8 min-w-0 cursor-pointer rounded-full bg-transparent px-2 text-sm outline-none focus-visible:ring-[3px]"
+              onValueChange={setModel}
+              size="sm"
+              wrapperClassName="min-w-0 w-auto max-w-full"
+              className="cursor-pointer rounded-full border-transparent text-muted-foreground shadow-none hover:bg-accent dark:bg-transparent dark:hover:bg-accent"
             >
-              {t.models.map((m) => (
-                <option key={m}>{m}</option>
+              {t.models.map((name) => (
+                <SelectOption key={name} value={name}>
+                  {name}
+                </SelectOption>
               ))}
-            </select>
+            </Select>
             <PromptInputCounter className="ml-auto" />
             <PromptInputSubmit />
           </PromptInputToolbar>

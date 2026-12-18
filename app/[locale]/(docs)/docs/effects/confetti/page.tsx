@@ -20,7 +20,7 @@ const en = {
   intro:
     "Confetti on canvas without dependencies. useConfetti returns fire(), which launches a burst from a point or an element. The canvas is created on demand on top of the page with pointer-events: none and removed once the last particle fades. With reduced motion turned on, fire does nothing.",
   preview: "Preview",
-  previewHint: "Press the button. The burst starts from the button itself.",
+  previewHint: "Choose a style to play it. Press Celebrate to replay.",
   installation: "Installation",
   usage: "Usage",
   examples: "Examples",
@@ -43,7 +43,11 @@ const en = {
     description: "Description",
   },
   opt: {
-    preset: "Intensity preset",
+    variant:
+      "Paper from the trigger, ribbons from both sides, or soft rain from above. An explicit origin overrides the launch point.",
+    signal: "AbortSignal to stop this burst independently.",
+    preset:
+      "Intensity preset. Overrides the count, speed, spread and lifetime of the variant.",
     origin: "Launch point: { x, y } in viewport px, an element or a ref",
     particleCount: "Number of particles",
     angle: "Launch direction in degrees, 90 is up",
@@ -54,7 +58,7 @@ const en = {
     drift: "Horizontal wind",
     ticks: "Lifetime in frames, 60 per second",
     scalar: "Particle size multiplier",
-    colors: "CSS colors, by default a bright palette",
+    colors: "CSS colors, defaults to the chart tokens",
     shapes: "Particle shapes",
     zIndex: "z-index of the canvas",
     respectReducedMotion: "Skip the effect for prefers-reduced-motion",
@@ -62,7 +66,7 @@ const en = {
   presetCol: "from preset",
   buttonTitle: "ConfettiButton",
   buttonText:
-    "A button that fires from itself on click. Accepts every button prop plus options.",
+    "Choose the flight pattern with variant and tune the particles with options. Without variant, the button uses the medium preset.",
   hook: "useConfetti",
   hookText:
     "useConfetti(defaults?) returns { fire }. fire(options?) merges options over the defaults and returns a Promise that resolves when the canvas is removed. Outside React use fireConfetti(options) from the same file.",
@@ -93,7 +97,8 @@ const content: Dict<typeof en> = {
     intro:
       "Конфетти на canvas без зависимостей. useConfetti возвращает fire(), который запускает залп из точки или от элемента. Canvas создаётся по требованию поверх страницы с pointer-events: none и удаляется, когда гаснет последняя частица. Если включено уменьшение движения, fire ничего не делает.",
     preview: "Превью",
-    previewHint: "Нажмите на кнопку. Залп вылетает из неё самой.",
+    previewHint:
+      "Выберите вариант для запуска. Нажмите «Отпраздновать», чтобы повторить.",
     installation: "Установка",
     usage: "Использование",
     examples: "Примеры",
@@ -116,7 +121,11 @@ const content: Dict<typeof en> = {
       description: "Описание",
     },
     opt: {
-      preset: "Пресет интенсивности",
+      variant:
+        "Бумага от кнопки, серпантин с двух сторон или лёгкий дождь сверху. Через origin можно задать свою точку запуска.",
+      signal: "AbortSignal для остановки отдельного залпа.",
+      preset:
+        "Пресет интенсивности. Задаёт количество, скорость, разброс и время жизни частиц поверх настроек варианта.",
       origin: "Точка вылета: { x, y } в px окна, элемент или ref",
       particleCount: "Число частиц",
       angle: "Направление в градусах, 90 значит вверх",
@@ -127,7 +136,7 @@ const content: Dict<typeof en> = {
       drift: "Боковой ветер",
       ticks: "Время жизни в кадрах, 60 в секунду",
       scalar: "Множитель размера частиц",
-      colors: "CSS-цвета, по умолчанию яркая палитра",
+      colors: "CSS-цвета, по умолчанию из палитры графиков",
       shapes: "Формы частиц",
       zIndex: "z-index для canvas",
       respectReducedMotion: "Пропускать эффект при prefers-reduced-motion",
@@ -135,7 +144,7 @@ const content: Dict<typeof en> = {
     presetCol: "из пресета",
     buttonTitle: "ConfettiButton",
     buttonText:
-      "Кнопка, которая стреляет из себя при клике. Принимает все пропсы button и options.",
+      "Проп variant выбирает сценарий полёта, а options задаёт параметры частиц. По умолчанию кнопка использует пресет medium.",
     hook: "useConfetti",
     hookText:
       "useConfetti(defaults?) возвращает { fire }. fire(options?) накладывает опции поверх defaults и возвращает Promise, который выполняется, когда canvas удалён. Вне React используйте fireConfetti(options) из того же файла.",
@@ -186,6 +195,8 @@ export default async function ConfettiPage({ params }: Props) {
   const o = t.opt
   const fromPreset = t.presetCol
   const rows: [string, string, string, string][] = [
+    ["variant", '"classic" | "festival" | "soft"', "-", o.variant],
+    ["signal", "AbortSignal", "-", o.signal],
     ["preset", '"low" | "medium" | "high" | "burst"', '"medium"', o.preset],
     ["origin", "{ x, y } | Element | RefObject", "-", o.origin],
     ["particleCount", "number", fromPreset, o.particleCount],
@@ -198,7 +209,7 @@ export default async function ConfettiPage({ params }: Props) {
     ["ticks", "number", fromPreset, o.ticks],
     ["scalar", "number", fromPreset, o.scalar],
     ["colors", "string[]", "-", o.colors],
-    ["shapes", '("square" | "circle" | "strip")[]', "all", o.shapes],
+    ["shapes", '("square" | "circle" | "strip" | "ribbon")[]', "-", o.shapes],
     ["zIndex", "number", "100", o.zIndex],
     ["respectReducedMotion", "boolean", "true", o.respectReducedMotion],
   ]
@@ -215,9 +226,7 @@ export default async function ConfettiPage({ params }: Props) {
             {t.preview}
           </h2>
           <p className="text-sm text-muted-foreground">{t.previewHint}</p>
-          <div className="flex justify-center py-12 bg-muted/30 rounded-lg">
-            <ConfettiDemo />
-          </div>
+          <ConfettiDemo />
         </div>
 
         <div className="space-y-4">
@@ -231,17 +240,11 @@ export default async function ConfettiPage({ params }: Props) {
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Button } from "@/components/ui/button"
-
-import { useConfetti } from "@/components/ui/confetti"
+          <CodeBlock>{`import { ConfettiButton } from "@/components/ui/confetti"
 
 export default function Example() {
-  const { fire } = useConfetti()
-
   return (
-    <Button onClick={(e) => fire({ origin: e.currentTarget })}>
-      Celebrate
-    </Button>
+    <ConfettiButton variant="classic">Celebrate</ConfettiButton>
   )
 }`}</CodeBlock>
         </div>
@@ -319,7 +322,7 @@ const { fire } = useConfetti({ preset: "low", shapes: ["circle", "strip"] })
             {t.props}
           </h2>
           <div className="border rounded-lg overflow-x-auto">
-            <table className="w-full text-sm min-w-[500px]">
+            <table className="w-full text-sm min-w-[31.25rem]">
               <thead className="bg-muted">
                 <tr>
                   <th className={th}>{t.propsHeaders.prop}</th>
@@ -351,7 +354,8 @@ burst:  { particleCount: 100, spread: 360, startVelocity: 30, ticks: 180 }`}</Co
           <p className="text-sm text-muted-foreground">{t.buttonText}</p>
           <CodeBlock>{`import { ConfettiButton } from "@/components/ui/confetti"
 
-<ConfettiButton options={{ preset: "high" }}>Celebrate</ConfettiButton>`}</CodeBlock>
+<ConfettiButton variant="festival">Festival</ConfettiButton>
+<ConfettiButton variant="soft" options={{ particleCount: 80 }}>Soft rain</ConfettiButton>`}</CodeBlock>
         </div>
 
         <div className="space-y-4">
@@ -359,7 +363,7 @@ burst:  { particleCount: 100, spread: 360, startVelocity: 30, ticks: 180 }`}</Co
             {t.hook}
           </h2>
           <p className="text-sm text-muted-foreground">{t.hookText}</p>
-          <CodeBlock>{`const { fire } = useConfetti({ colors: ["#facc15", "#38bdf8"] })
+          <CodeBlock>{`const { fire } = useConfetti({ variant: "classic", colors: ["var(--primary)", "var(--chart-2)"] })
 
 await fire({ origin: { x: 200, y: 300 } })
 // the canvas is gone here

@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Jost, Outfit } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
@@ -14,25 +13,6 @@ import {
   YANDEX_VERIFICATION,
 } from "@/lib/config/analytics"
 import { siteConfig } from "@/lib/config/navigation"
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-})
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-})
-
-// В Outfit нет кириллицы, Jost — близкий геометрический гротеск. Подгружается только cyrillic-сабсет
-const jost = Jost({
-  subsets: ["cyrillic"],
-  variable: "--font-jost",
-  display: "swap",
-})
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -97,8 +77,29 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   return (
-    <html lang={locale} suppressHydrationWarning className="overflow-x-clip">
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className="overflow-x-clip"
+      data-scroll-behavior="smooth"
+    >
       <head>
+        <link
+          rel="preload"
+          href="/fonts/outfit-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {locale === "ru" && (
+          <link
+            rel="preload"
+            href="/fonts/jost-cyrillic.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        )}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -115,7 +116,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body
-        className={`${outfit.variable} ${jost.variable} ${geistMono.variable} min-h-screen overflow-x-clip bg-background font-sans antialiased`}
+        className="min-h-screen overflow-x-clip bg-background font-sans antialiased"
         suppressHydrationWarning
       >
         <NextIntlClientProvider>

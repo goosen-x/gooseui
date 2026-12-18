@@ -1,0 +1,27 @@
+{
+  "slug": "trace",
+  "verdict": "css-first",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": ["@gooseui/spinner"],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/trace.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "details",
+    "details-content",
+    "interpolate-size",
+    "transition-behavior",
+    "interactivity"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Trace presents a sequence of actions using native details and summary. Status controls styling; always describe the actual state in TraceDescription. Content is ordinary React markup with no HTML injection or code execution.",
+    "ru": "Trace показывает последовательность действий через нативные details и summary. Status управляет оформлением; описывайте состояние явно в TraceDescription. Содержимое — обычная React-разметка без вставки HTML и исполнения кода."
+  }
+}

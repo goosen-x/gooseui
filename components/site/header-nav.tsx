@@ -1,9 +1,10 @@
 "use client"
 
 import { useLocale } from "next-intl"
+import { DocsLink } from "@/components/docs/docs-link"
 import type { Localized } from "@/i18n/dict"
 import { pick } from "@/i18n/dict"
-import { Link, usePathname } from "@/i18n/navigation"
+import { usePathname } from "@/i18n/navigation"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { cn } from "@/lib/utils"
 
@@ -32,7 +33,7 @@ export function HeaderNav({ className }: { className?: string }) {
       )}
     >
       {mainNav.map((item) => (
-        <Link
+        <DocsLink
           key={item.href}
           href={item.href}
           className={cn(
@@ -43,7 +44,7 @@ export function HeaderNav({ className }: { className?: string }) {
           )}
         >
           {pick(item.title, locale)}
-        </Link>
+        </DocsLink>
       ))}
     </nav>
   )

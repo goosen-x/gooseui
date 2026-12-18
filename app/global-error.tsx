@@ -1,17 +1,6 @@
 "use client"
 
-import { Geist, Geist_Mono } from "next/font/google"
-
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-  display: "swap",
-})
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-})
+import "./globals.css"
 
 export default function GlobalError({
   error,
@@ -22,9 +11,7 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans antialiased`}
-      >
+      <body className="min-h-screen bg-background font-sans antialiased">
         <div className="flex min-h-screen flex-col items-center justify-center gap-8 px-4">
           <div className="flex flex-col items-center gap-4 text-center">
             <div className="relative">

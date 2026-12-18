@@ -6,8 +6,19 @@
  */
 
 import type { Localized } from "@/i18n/dict"
+import draftRegistry from "@/registry.drafts.json"
 
 export const BLOCKS_REGISTRY_BASE_URL = "https://gooseui.pro/r/blocks"
+
+const draftBlockNames = new Set(
+  draftRegistry.items
+    .filter((item) => item.type === "registry:block")
+    .map((item) => item.name),
+)
+
+export function isDraftBlock(slug: string): boolean {
+  return draftBlockNames.has(slug)
+}
 
 export interface BlockItem {
   /** URL slug (e.g., "wallet-connect", "nft-card") */
@@ -287,14 +298,14 @@ export const BLOCK_ITEMS: BlockItem[] = [
     category: "headers",
   },
   {
-    slug: "header-dropdown",
-    name: "Header with Dropdown",
+    slug: "navigation-menu",
+    name: "Navigation Menu",
     description: {
-      en: "Navigation with dropdown menus for nested links",
-      ru: "Навигация с выпадающими меню для вложенных ссылок",
+      en: "Site header with dropdown lists of links and keyboard navigation",
+      ru: "Шапка сайта с выпадающими списками ссылок и клавиатурным управлением",
     },
     category: "headers",
-    isComingSoon: true,
+    blockId: "header-04",
   },
   {
     slug: "header-mega-menu",

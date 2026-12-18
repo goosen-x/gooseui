@@ -339,7 +339,7 @@ function TagInput({
             }
           }}
           className={cn(
-            "dark:bg-input/30 border-input flex min-h-9 w-full cursor-text flex-wrap items-center gap-1.5 rounded-md border bg-transparent px-2 py-1.5 text-base shadow-xs transition-[color,box-shadow] md:text-sm",
+            "dark:bg-input/30 border-input flex min-h-9 w-full cursor-text flex-wrap items-center gap-1.5 rounded-md border bg-transparent px-2 py-1.5 text-base shadow-xs transition-[color,box-shadow]",
             // :has() adds the ring; without it the border still changes through :focus-within
             "focus-within:border-ring has-[input:focus-visible]:ring-ring/30 has-[input:focus-visible]:ring-[5px] has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background",
             "data-[invalid]:border-destructive data-[invalid]:has-[input:focus-visible]:ring-destructive/30",

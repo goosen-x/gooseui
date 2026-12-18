@@ -1,0 +1,25 @@
+{
+  "slug": "bubble",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/bubble.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/bubble.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Bubble controls the surface and logical alignment of a message. Add BubbleContent and BubbleReactions as needed. Only BubbleReaction needs client state; the other parts render static markup. No conversation transport is included.",
+    "ru": "Bubble задаёт поверхность и логическое выравнивание сообщения. Добавляйте BubbleContent и BubbleReactions по необходимости. Только BubbleReaction требует клиентское состояние; остальные части — статичная разметка. Транспорт сообщений не встроен."
+  }
+}

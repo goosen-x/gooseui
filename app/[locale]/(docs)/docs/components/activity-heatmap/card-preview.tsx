@@ -13,17 +13,16 @@ const data: ActivityDay[] = Array.from({ length: 84 }, (_, i) => {
 
 export default function CardPreview() {
   return (
-    <div className="flex h-full w-full items-center justify-center">
-      <ActivityHeatmap
-        data={data}
-        from="2026-08-31"
-        to="2026-11-22"
-        cellSize={11}
-        gap={3}
-        showWeekdays={false}
-        showLegend={false}
-        className="w-auto"
-      />
-    </div>
+    <ActivityHeatmap
+      data={data}
+      from="2026-08-31"
+      to="2026-11-22"
+      weekStartsOn={1}
+      cellSize={9}
+      gap={2}
+      showWeekdays={false}
+      showLegend={false}
+      className="w-auto [&_[data-tip]]:hidden"
+    />
   )
 }

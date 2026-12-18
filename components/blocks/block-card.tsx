@@ -1,6 +1,6 @@
 "use client"
 
-import { Clock, Sparkles } from "lucide-react"
+import { Clock } from "lucide-react"
 import Image from "next/image"
 import { useLocale } from "next-intl"
 import { type Dict, pick } from "@/i18n/dict"
@@ -66,7 +66,6 @@ export function BlockCard({ block, className }: BlockCardProps) {
         <div className="absolute left-2 top-2 flex gap-1.5">
           {block.isNew && (
             <Badge variant="secondary" className="bg-blue-500/90 text-white">
-              <Sparkles className="mr-1 h-3 w-3" />
               {t.new}
             </Badge>
           )}

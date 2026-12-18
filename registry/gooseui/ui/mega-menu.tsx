@@ -62,7 +62,7 @@ transition:opacity 150ms ease var(--mm-delay),translate 150ms ease var(--mm-dela
 .gm-cols{position:relative;display:grid;grid-template-columns:12rem 1fr;min-height:15rem}
 .gm-sub{position:absolute;inset:0 0 0 12rem;overflow-y:auto;visibility:hidden;opacity:0;
 transition:opacity 120ms ease var(--mm-aim),visibility 0s linear var(--mm-aim)}
-.gm-cat:has(:checked)>.gm-sub{visibility:visible;opacity:1}
+.gm-cat:has(:checked)>.gm-sub{visibility:inherit;opacity:1}
 .gm-cat:has(:checked)>.gm-row{background:var(--accent);color:var(--accent-foreground)}
 .gm-row:has(:focus-visible){box-shadow:0 0 0 2px var(--ring)}
 .gm-acc details[open]>summary .gm-chev{rotate:180deg}
@@ -71,7 +71,7 @@ transition:opacity 120ms ease var(--mm-aim),visibility 0s linear var(--mm-aim)}
 @media (hover:hover) and (pointer:fine){
 .gm-cats:has(>.gm-cat:hover)>.gm-cat:not(:hover)>.gm-sub{visibility:hidden;opacity:0}
 .gm-cats:has(>.gm-cat:hover)>.gm-cat:not(:hover)>.gm-row{background:none;color:inherit}
-.gm-cat:hover>.gm-sub{visibility:visible;opacity:1;z-index:1}
+.gm-cat:hover>.gm-sub{visibility:inherit;opacity:1;z-index:1}
 .gm-cat:hover>.gm-row{background:var(--accent);color:var(--accent-foreground)}
 }
 @supports (anchor-name:--a){

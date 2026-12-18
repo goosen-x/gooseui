@@ -59,7 +59,7 @@ function Logo({ id }: { id: (typeof ITEMS)[number]["id"] }) {
       viewBox="0 0 24 24"
       fill={LOGOS[id].fill}
       aria-hidden="true"
-      className="size-3.5 shrink-0 text-foreground"
+      className="size-3 shrink-0 text-foreground"
     >
       <path d={LOGOS[id].d} />
     </svg>
@@ -68,28 +68,28 @@ function Logo({ id }: { id: (typeof ITEMS)[number]["id"] }) {
 
 export default function CardPreview() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-1.5">
-      <div className="inline-flex h-7 items-center gap-1.5 rounded-md bg-primary px-2.5 text-[11px] font-medium text-primary-foreground shadow-xs">
-        <CalendarPlus className="size-3.5" />
+    <div className="flex w-full max-w-44 flex-col items-center gap-1">
+      <div className="inline-flex h-5.5 items-center gap-1 rounded-md bg-primary px-2 text-[.625rem] font-medium text-primary-foreground shadow-xs">
+        <CalendarPlus className="size-3" />
         Add to calendar
-        <ChevronDown className="size-3 rotate-180 opacity-70" />
+        <ChevronDown className="size-2.5 rotate-180 opacity-70" />
       </div>
-      <div className="w-44 rounded-md border bg-popover p-1 text-[11px] text-popover-foreground shadow-md">
+      <div className="w-full rounded-md border bg-popover p-0.5 text-[.625rem] leading-3 text-popover-foreground shadow-md">
         {ITEMS.map((item, index) => (
           <div
             key={item.id}
             className={
               index === 0
-                ? "flex items-center gap-2 rounded-sm bg-accent px-1.5 py-1 text-accent-foreground"
-                : "flex items-center gap-2 px-1.5 py-1"
+                ? "flex items-center gap-1.5 rounded-sm bg-accent px-1.5 py-0.5 text-accent-foreground"
+                : "flex items-center gap-1.5 px-1.5 py-0.5"
             }
           >
             <Logo id={item.id} />
             {item.label}
           </div>
         ))}
-        <div className="flex items-center gap-2 px-1.5 py-1">
-          <Download className="size-3.5 text-muted-foreground" />
+        <div className="flex items-center gap-1.5 px-1.5 py-0.5">
+          <Download className="size-3 shrink-0 text-muted-foreground" />
           Other calendar (.ics)
         </div>
       </div>

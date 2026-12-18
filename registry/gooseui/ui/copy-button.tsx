@@ -45,42 +45,42 @@ const ON = `[data-slot="copy-button"][data-copied]`
 const ICON_STYLES = `
 .gooseui-copy-back {
   transition:
-    transform 320ms cubic-bezier(0.65, 0, 0.35, 1) 520ms,
-    opacity 0s linear 520ms;
+    transform 130ms cubic-bezier(0.65, 0, 0.35, 1) 165ms,
+    opacity 0s linear 165ms;
 }
 ${ON} .gooseui-copy-back {
   transform: translate(6px, 6px);
   opacity: 0;
   transition:
-    transform 320ms cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 0s linear 320ms;
+    transform 115ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0s linear 115ms;
 }
 .gooseui-copy-front {
   stroke-width: 2;
   stroke-dasharray: 52.57 999;
   stroke-dashoffset: 0;
   transition:
-    stroke-dasharray 500ms ease-out 120ms,
-    stroke-dashoffset 500ms ease-out 120ms,
-    stroke-width 220ms ease-out;
+    stroke-dasharray 210ms ease-out,
+    stroke-dashoffset 210ms ease-out,
+    stroke-width 170ms ease-out;
 }
 ${ON} .gooseui-copy-front {
   stroke-width: 1.3333;
   stroke-dasharray: 15.42 999;
   stroke-dashoffset: -56.94;
   transition:
-    stroke-dasharray 500ms ease-out 280ms,
-    stroke-dashoffset 500ms ease-out 280ms,
-    stroke-width 420ms ease-out 620ms;
+    stroke-dasharray 225ms ease-out 80ms,
+    stroke-dashoffset 225ms ease-out 80ms,
+    stroke-width 200ms ease-out 150ms;
 }
 .gooseui-copy-pop {
   transform-box: view-box;
   transform-origin: 16.55px 15px;
-  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 170ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 ${ON} .gooseui-copy-pop {
   transform: translate(-4.55px, -3.5px) scale(1.5);
-  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 620ms;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1) 150ms;
 }
 @media (prefers-reduced-motion: reduce) {
   .gooseui-copy-back,

@@ -12,6 +12,7 @@ import Link from "next/link"
 import { useLocale } from "next-intl"
 import * as React from "react"
 import { CodeBlock } from "@/components/docs/code-block"
+import { DocsLink } from "@/components/docs/docs-link"
 import { useCopyToast } from "@/hooks/use-copy-toast"
 import { type Dict, pick } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
@@ -34,6 +35,7 @@ import {
 
 const en = {
   new: "New",
+  draft: "Draft",
   copyLink: "Copy link",
   linkCopied: "Link copied",
   codeCopied: "Code copied",
@@ -53,6 +55,7 @@ const content: Dict<typeof en> = {
   en,
   ru: {
     new: "Новое",
+    draft: "Черновик",
     copyLink: "Копировать ссылку",
     linkCopied: "Ссылка скопирована",
     codeCopied: "Код скопирован",
@@ -77,6 +80,8 @@ interface BlockProps {
   hasComponent?: boolean
   /** Показывать заголовок, бейджи и описание (на странице одного блока скрыты: их даёт H1 страницы) */
   showHeading?: boolean
+  docsHref?: string
+  isDraft?: boolean
   className?: string
 }
 
@@ -85,6 +90,8 @@ export function Block({
   code,
   hasComponent,
   showHeading = true,
+  docsHref,
+  isDraft,
   className,
 }: BlockProps) {
   const locale = useLocale()
@@ -109,8 +116,15 @@ export function Block({
         {showHeading ? (
           <div className="flex items-center gap-3">
             <h2 className="text-xl font-semibold tracking-tight">
-              {block.name}
+              {docsHref ? (
+                <DocsLink href={docsHref} className="hover:underline">
+                  {block.name}
+                </DocsLink>
+              ) : (
+                block.name
+              )}
             </h2>
+            {isDraft && <Badge variant="draft">{t.draft}</Badge>}
             {block.isNew && (
               <Badge
                 variant="secondary"

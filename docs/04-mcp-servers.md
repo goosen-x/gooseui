@@ -1,5 +1,28 @@
 # MCP-серверы для UI-библиотек
 
+## GooseUI в Codex
+
+Локальный MCP-сервер `gooselabs` работает через stdio. Он читает основной реестр из `public/r` и использует русские и английские описания из навигации. Сервер не запускает команды установки. Для работы не нужны токен и запущенный сайт.
+
+В корне локальной копии GooseUI установите зависимости через `pnpm install --frozen-lockfile`. Выполните `pnpm test:mcp` для проверки. Добавьте в `~/.codex/config.toml` блок со своим абсолютным путём к проекту. Если приложение не видит Node.js в PATH, укажите в `command` полный путь к Node.js из `which node`.
+
+```toml
+[mcp_servers.gooselabs]
+command = "node"
+args = ["--import", "tsx", "scripts/gooselabs-mcp.ts"]
+cwd = "/absolute/path/to/goose-ui"
+```
+
+Проверьте настройки через `codex mcp get gooselabs`. В новой сессии Codex попробуйте запрос «Найди в GooseUI календарь, покажи исходный код и команду установки через pnpm».
+
+| Инструмент | Пример аргументов | Что возвращает |
+| --- | --- | --- |
+| `search_components` | `{"query":"календарь"}` | Названия, описания и ссылки на документацию. Пустой запрос перечисляет каталог, для страниц есть `limit` и `offset`. |
+| `get_component` | `{"name":"select","fileIndex":1}` | Зависимости, список файлов и код выбранного файла. Нумерация с нуля. Для продолжения передайте `nextOffset` в параметр `offset`. |
+| `get_install_command` | `{"names":["button","calendar"],"packageManager":"pnpm"}` | Команду shadcn для npm, pnpm, yarn или bun. |
+
+После изменений основного реестра выполните `pnpm registry:build` и перезапустите MCP-сервер. Черновики из `public/r-drafts` в поиск не попадают. Версия исходников соответствует локальной сборке. Команда установки обращается к опубликованному реестру `@gooseui`.
+
 ## Что такое Model Context Protocol (MCP)
 
 **Model Context Protocol (MCP)** — открытый протокол от Anthropic (ноябрь 2024). Стандартизирует интеграцию AI-систем (Claude, Cursor, GitHub Copilot) с внешними инструментами и сервисами.

@@ -1,0 +1,21 @@
+{
+  "slug": "marker",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/marker.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Mark a date, an unread boundary or a connection state with explicit text. Marker adds no ARIA role or live region by default. Choose announcement semantics only when your application needs them.",
+    "ru": "Обозначайте дату, границу непрочитанного или состояние соединения явным текстом. Marker по умолчанию не добавляет ARIA-роль и live region. Выбирайте семантику объявления, когда она нужна приложению."
+  }
+}

@@ -10,6 +10,7 @@ import {
 } from "@/registry/gooseui/ui/animated-icon"
 import { Button, buttonVariants } from "@/registry/gooseui/ui/button"
 import { Toggle } from "@/registry/gooseui/ui/toggle"
+import { IconStudies } from "./icon-studies"
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -166,13 +167,20 @@ export default async function IconsLabPage({ params }: Props) {
     <div className="container mx-auto max-w-5xl space-y-12 px-4 py-12">
       <div className="space-y-3">
         <h1 className="text-4xl font-bold tracking-tight">{t.title}</h1>
-        <p className="max-w-3xl text-muted-foreground">{t.intro}</p>
+        <p className="max-w-3xl text-muted-foreground">
+          {locale === "ru"
+            ? "Выберите строку, чтобы увидеть иконки рядом с текстом. Размер меняется сразу для всех стилей."
+            : "Select a row to see the icons beside text. Change the size to compare all styles at once."}
+        </p>
       </div>
+
+      <IconStudies locale={locale as Locale} />
 
       <section className="space-y-4">
         <h2 id="hover" className={h2}>
           {t.hoverTitle}
         </h2>
+        <p className="text-sm text-muted-foreground">{t.intro}</p>
         <p className="text-sm text-muted-foreground">{t.hoverText}</p>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {animatedIconNames.map((name) => (

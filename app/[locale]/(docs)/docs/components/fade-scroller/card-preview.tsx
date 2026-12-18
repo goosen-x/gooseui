@@ -12,8 +12,8 @@ const chips = [
 
 export default function CardPreview() {
   return (
-    <div className="flex w-[200px] flex-col gap-2">
-      <FadeScroller label="Tags" hideScrollbar fadeSize={28}>
+    <div className="flex w-full max-w-48 min-w-0 flex-col gap-2 [&_[data-fade-scroller-arrow]]:size-6">
+      <FadeScroller label="Tags" hideScrollbar fadeSize={24}>
         <div className="flex gap-1.5 py-0.5">
           {chips.map((chip, i) => (
             <span
@@ -29,7 +29,7 @@ export default function CardPreview() {
           ))}
         </div>
       </FadeScroller>
-      <FadeScroller label="Bars" hideScrollbar fadeSize={28}>
+      <FadeScroller label="Bars" hideScrollbar fadeSize={24}>
         <div className="flex gap-1.5">
           {[40, 64, 52, 80, 36, 70, 58, 46, 66, 50].map((w, i) => (
             <span

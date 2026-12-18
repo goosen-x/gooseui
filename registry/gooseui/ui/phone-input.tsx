@@ -742,7 +742,7 @@ function PhoneInput({
                     setActive(0)
                   }}
                   onKeyDown={handleSearchKeyDown}
-                  className="h-9 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm"
+                  className="h-9 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground"
                 />
               </div>
               {filtered.length === 0 ? (

@@ -1,8 +1,10 @@
 import { getLocale } from "next-intl/server"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
-import { getBaselineStatus } from "@/lib/baseline"
-import { getComponentBaselineFeatures } from "@/lib/config/baseline-features"
+import {
+  getComponentBaselineFeatures,
+  getDocsBaselineStatus,
+} from "@/lib/config/baseline-features"
 import { BaselineStatusStatic } from "@/registry/gooseui/ui/baseline-status"
 
 const content: Dict<{ title: string; before: string; after: string }> = {
@@ -33,7 +35,7 @@ export async function ComponentBaseline({ slug }: ComponentBaselineProps) {
   // Not in config → don't show section
   if (!features?.length) return null
 
-  const statuses = await Promise.all(features.map((f) => getBaselineStatus(f)))
+  const statuses = await Promise.all(features.map(getDocsBaselineStatus))
 
   return (
     <div className="space-y-4">

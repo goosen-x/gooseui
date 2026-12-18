@@ -5,28 +5,24 @@ import {
   AlertTitle,
 } from "@/registry/gooseui/ui/alert"
 
+const alertClassName =
+  "px-2 py-1.5 text-[.6875rem] leading-4 has-[>svg]:gap-x-1.5"
+
 export default function CardPreview() {
   return (
-    <div
-      className="flex size-full flex-col justify-center gap-2 p-3"
-      aria-hidden="true"
-    >
-      <Alert role="none" className="px-3 py-2 text-[11px]">
+    <div className="grid w-full max-w-48 gap-1.5">
+      <Alert role="none" className={alertClassName}>
         <CircleCheck />
         <AlertTitle>Changes saved</AlertTitle>
-        <AlertDescription className="text-[10px]">
-          Your profile is up to date.
+        <AlertDescription className="text-[.625rem] leading-3">
+          Profile up to date.
         </AlertDescription>
       </Alert>
-      <Alert
-        role="none"
-        variant="destructive"
-        className="px-3 py-2 text-[11px]"
-      >
+      <Alert role="none" variant="destructive" className={alertClassName}>
         <TriangleAlert />
         <AlertTitle>Payment failed</AlertTitle>
-        <AlertDescription className="text-[10px]">
-          Check your card details.
+        <AlertDescription className="text-[.625rem] leading-3">
+          Check card details.
         </AlertDescription>
       </Alert>
     </div>

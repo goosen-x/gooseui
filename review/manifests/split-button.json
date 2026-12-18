@@ -1,0 +1,29 @@
+{
+  "slug": "split-button",
+  "verdict": "css-first",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/button-group",
+    "@gooseui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/split-button.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "A primary action joined to a keyboard-accessible menu of alternatives.",
+    "ru": "Основное действие и меню альтернатив в одной группе кнопок."
+  }
+}

@@ -13,6 +13,7 @@ import {
   isDevelopment,
 } from "@/lib/blocks"
 import { getBlockCode } from "@/lib/blocks/utils.server"
+import { getBlocksByCategory, isDraftBlock } from "@/lib/config/blocks-registry"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { Button } from "@/registry/gooseui/ui/button"
 
@@ -75,13 +76,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const blocks = getDisplayBlocksByCategory(categoryId)
+  const catalogBlocks = getBlocksByCategory(categoryId)
   const Icon = category.icon
 
   // Get code for each block
   const blocksWithCode = await Promise.all(
     blocks.map(async (block) => {
       const code = await getBlockCode(block.id)
-      return { ...block, code }
+      const catalogBlock = catalogBlocks.find(
+        (entry) => entry.blockId === block.id,
+      )
+      return { ...block, code, catalogSlug: catalogBlock?.slug }
     }),
   )
 
@@ -138,6 +143,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               block={block}
               code={block.code || ""}
               hasComponent={hasBlockComponent(block.id)}
+              docsHref={
+                block.catalogSlug
+                  ? `/docs/blocks/${categoryId}/${block.catalogSlug}`
+                  : undefined
+              }
+              isDraft={
+                block.catalogSlug ? isDraftBlock(block.catalogSlug) : false
+              }
             />
           ))}
         </div>

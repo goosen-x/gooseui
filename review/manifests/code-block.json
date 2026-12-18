@@ -1,0 +1,31 @@
+{
+  "slug": "code-block",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": ["sugar-high@^0.9.5"],
+  "registryDependencies": [
+    "@gooseui/copy-button",
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/code-block.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/code-block.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "async-clipboard",
+    "resize-observer"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Sugar-high tokenizes supported languages in the CodeBlock frame. React renders the tokens as text, line and diff markers are CSS decorations, and CopyButton copies the original source.",
+    "ru": "CodeBlock разбирает синтаксис поддерживаемых языков через sugar-high. React выводит токены как текст, CSS оформляет строки и отметки изменений, а CopyButton копирует исходник."
+  }
+}

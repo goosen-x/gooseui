@@ -12,7 +12,7 @@ import * as React from "react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { useCopyToast } from "@/hooks/use-copy-toast"
 import type { Dict } from "@/i18n/dict"
-import { Link, usePathname } from "@/i18n/navigation"
+import { usePathname } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import {
   getAllNavItems,
@@ -32,6 +32,7 @@ import {
 } from "@/registry/gooseui/ui/dropdown-menu"
 import { useScrollToTop } from "@/registry/gooseui/ui/scroll-to-top"
 import { Separator } from "@/registry/gooseui/ui/separator"
+import { DocsLink } from "./docs-link"
 
 const en = {
   viewMarkdown: "View as Markdown",
@@ -46,6 +47,7 @@ const en = {
   previous: "Previous",
   next: "Next",
   scrollTop: "Scroll to top",
+  pageActions: "More page actions",
 }
 
 const content: Dict<typeof en> = {
@@ -63,6 +65,7 @@ const content: Dict<typeof en> = {
     previous: "Назад",
     next: "Вперёд",
     scrollTop: "Наверх",
+    pageActions: "Действия со страницей",
   },
 }
 
@@ -364,18 +367,19 @@ ${registryUrl ? `Registry: ${registryUrl}` : ""}
           "docs-nav",
           "bg-background/80 border-border/50",
           "fixed inset-x-0 bottom-0 isolate z-50",
-          "flex items-center gap-2 border-t px-6 py-4 backdrop-blur-sm",
-          "sm:static sm:z-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:pt-1.5 sm:backdrop-blur-none",
+          "flex items-center gap-1 border-t px-3 py-3 backdrop-blur-sm",
+          "sm:static sm:z-0 sm:gap-2 sm:border-t-0 sm:bg-transparent sm:px-0 sm:py-4 sm:pt-1.5 sm:backdrop-blur-none",
         )}
       >
         {/* Copy Page Button Group */}
         <div className="bg-secondary group/buttons relative flex items-stretch rounded-lg *:data-[slot=button]:focus-visible:relative *:data-[slot=button]:focus-visible:z-10">
           <CopyButton
             variant="label"
+            aria-label={t.copyPage}
             value={getPageContent}
             {...copyToast(t.pageCopied)}
             labels={{ copy: t.copyPage, copied: t.copied }}
-            className="h-8 border-0 bg-secondary px-3 text-secondary-foreground shadow-none hover:bg-secondary/80 sm:h-7 sm:text-[0.8rem]"
+            className="h-8 border-0 bg-secondary px-3 text-secondary-foreground shadow-none hover:bg-secondary/80 max-[23rem]:size-8 max-[23rem]:px-0 max-[23rem]:[&>span]:hidden sm:h-7 sm:text-[0.8rem]"
           />
 
           {/* Desktop Dropdown */}
@@ -385,6 +389,7 @@ ${registryUrl ? `Registry: ${registryUrl}` : ""}
                 variant="secondary"
                 size="sm"
                 className="peer -ml-0.5 hidden size-7 rounded-md shadow-none sm:flex"
+                aria-label={t.pageActions}
               >
                 <ChevronDownIcon className="size-4" />
               </Button>
@@ -416,6 +421,7 @@ ${registryUrl ? `Registry: ${registryUrl}` : ""}
                 variant="secondary"
                 size="sm"
                 className="peer -ml-0.5 flex size-8 rounded-md shadow-none sm:hidden"
+                aria-label={t.pageActions}
               >
                 <ChevronDownIcon className="size-4 rotate-180" />
               </Button>
@@ -498,10 +504,10 @@ ${registryUrl ? `Registry: ${registryUrl}` : ""}
               asChild={!!prevHref}
             >
               {prevHref ? (
-                <Link href={prevHref}>
+                <DocsLink href={prevHref}>
                   <ArrowLeftIcon className="size-4" />
                   <span className="sr-only">{t.previous}</span>
-                </Link>
+                </DocsLink>
               ) : (
                 <>
                   <ArrowLeftIcon className="size-4" />
@@ -521,10 +527,10 @@ ${registryUrl ? `Registry: ${registryUrl}` : ""}
               asChild={!!nextHref}
             >
               {nextHref ? (
-                <Link href={nextHref}>
+                <DocsLink href={nextHref}>
                   <ArrowRightIcon className="size-4" />
                   <span className="sr-only">{t.next}</span>
-                </Link>
+                </DocsLink>
               ) : (
                 <>
                   <ArrowRightIcon className="size-4" />

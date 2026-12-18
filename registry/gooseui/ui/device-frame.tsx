@@ -11,6 +11,8 @@ export type DeviceFrameFinish =
 
 export type DeviceFrameOrientation = "portrait" | "landscape"
 
+export type DeviceFrameModel = "phone" | "foldable"
+
 export type DeviceFrameProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Anything that goes on the screen: image, video, iframe, a component */
   children?: React.ReactNode
@@ -20,9 +22,13 @@ export type DeviceFrameProps = Omit<React.ComponentProps<"div">, "children"> & {
   alt?: string
   /** Body palette. Decorative; override a single color with `--device-frame` */
   finish?: DeviceFrameFinish
-  /** The body is rotated, the content stays upright and gets the new proportions */
+  /** "phone" is a classic slab, "foldable" a book-style phone that folds in half */
+  model?: DeviceFrameModel
+  /** Foldable only: closed (cover screen) or open (wide inner screen). Animated */
+  folded?: boolean
+  /** The body is rotated, the content stays upright and gets the new proportions. Phone only */
   orientation?: DeviceFrameOrientation
-  /** Dynamic Island cut-out */
+  /** Dynamic Island cut-out; a punch-hole camera on a foldable */
   island?: boolean
   /** Black bezel thickness in percent of the short side of the device */
   bezel?: number
@@ -60,6 +66,12 @@ const BUTTONS = [
   { side: "right", pos: 0.3, len: 0.12 },
 ] as const
 
+// A foldable has the hinge on the left, so its keys sit on the right edge only
+const FOLD_BUTTONS = [
+  { side: "right", pos: 0.26, len: 0.1 },
+  { side: "right", pos: 0.42, len: 0.16 },
+] as const
+
 // Everything is sized from one unit, the short side of the phone, taken from
 // the width of the root (a size container) with `cqw`. Colors are custom
 // properties, so a phone can override any of them with `style`.
@@ -69,6 +81,7 @@ const STYLES = `
 @property --df-dx { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --df-dy { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --df-iy { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-open { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 [data-slot="device-frame"] {
   --device-bezel-color: oklch(0.1 0 0);
@@ -91,10 +104,22 @@ const STYLES = `
     --df-px 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
     --df-py 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
     --df-dx 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    --df-dy 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    --df-dy 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-open 750ms cubic-bezier(0.65, 0, 0.3, 1);
 }
 [data-slot="device-frame"][data-orientation="landscape"] {
   --df-short: calc(100cqw * 70 / 146);
+}
+/* Foldable: the root keeps the open size (146 x 104), the closed body is the
+   middle half of it. --df-open runs 0 (closed) to 1 (open); the body width,
+   the thickness, the hinge and the crease all follow it */
+[data-slot="device-frame"][data-model="foldable"] {
+  --df-short: 50cqw;
+  --df-radius: calc(var(--df-short) * 0.155);
+  --df-depth: calc(var(--df-short) * 0.118 * (1.7 - 0.7 * var(--df-open)));
+}
+[data-slot="device-frame"][data-model="foldable"][data-folded="false"] {
+  --df-open: 1;
 }
 [data-slot="device-frame"][data-finish="black"] {
   --device-frame: oklch(0.27 0.006 260);
@@ -122,10 +147,10 @@ const STYLES = `
   --df-lo: 45%;
 }
 [data-slot="device-frame"][data-interacting] {
-  transition-duration: 140ms;
+  transition-duration: 140ms, 140ms, 140ms, 140ms, 750ms;
 }
 [data-slot="device-frame"][data-dragging] {
-  transition-duration: 50ms;
+  transition-duration: 50ms, 50ms, 50ms, 50ms, 750ms;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -143,6 +168,9 @@ const STYLES = `
 [data-orientation="landscape"] > [data-slot="device-frame-stage"] {
   aspect-ratio: 146 / 70;
 }
+[data-model="foldable"] > [data-slot="device-frame-stage"] {
+  aspect-ratio: 146 / 104;
+}
 [data-slot="device-frame-float"],
 [data-slot="device-frame-lift"],
 [data-slot="device-frame-body"] {
@@ -156,6 +184,9 @@ const STYLES = `
     rotateY(calc(var(--df-ay) * 1deg))
     rotateZ(calc(var(--df-rz, 0) * 1deg));
 }
+[data-model="foldable"] [data-slot="device-frame-body"] {
+  inset-inline: calc((1 - var(--df-open)) * 25%);
+}
 
 [data-slot="device-frame-shadow"] {
   position: absolute;
@@ -163,6 +194,9 @@ const STYLES = `
   bottom: calc(var(--df-short) * -0.07);
   height: calc(var(--df-short) * 0.1);
   pointer-events: none;
+}
+[data-model="foldable"] > [data-slot="device-frame-shadow"] {
+  inset-inline: calc(12% + (1 - var(--df-open)) * 22%);
 }
 [data-slot="device-frame-shadow"]::before {
   content: "";
@@ -252,6 +286,7 @@ const STYLES = `
 }
 [data-drag="true"] [data-slot="device-frame-shell"],
 [data-drag="true"] [data-slot="device-frame-bezel"],
+[data-drag="true"] [data-slot="device-frame-hinge"],
 [data-drag="true"][data-drag-area="screen"] [data-slot="device-frame-screen"] {
   cursor: grab;
 }
@@ -335,6 +370,93 @@ const STYLES = `
   );
 }
 
+/* Foldable parts. The spine of the hinge shows on the left of the closed
+   body and slides under it while the phone opens */
+[data-slot="device-frame-hinge"] {
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: calc(var(--df-short) * -0.03);
+  width: calc(var(--df-short) * 0.06);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--df-dark),
+    var(--df-light) 30%,
+    var(--device-frame) 55%,
+    var(--df-dark)
+  );
+  box-shadow: inset 0 0 0 calc(var(--df-short) * 0.003) oklch(0 0 0 / 0.25);
+  transform: translateZ(calc(var(--df-depth) * -0.5));
+  opacity: calc(1 - var(--df-open));
+  translate: calc(var(--df-open) * var(--df-short) * 0.04) 0;
+  touch-action: none;
+}
+[data-slot="device-frame-speaker"] {
+  position: absolute;
+  top: calc(var(--df-rim) + var(--df-bezel) * 0.4);
+  left: 50%;
+  width: calc(var(--df-short) * 0.22);
+  height: max(1px, calc(var(--df-short) * 0.007));
+  translate: -50% -50%;
+  background: linear-gradient(
+    90deg,
+    oklch(0.32 0 0) 0 44%,
+    transparent 44% 56%,
+    oklch(0.32 0 0) 56%
+  );
+  border-radius: 999px;
+  opacity: calc(1 - var(--df-open));
+  pointer-events: none;
+}
+[data-slot="device-frame-camera"] {
+  position: absolute;
+  top: calc(var(--df-inset) + var(--df-short) * 0.04);
+  right: calc(var(--df-inset) + var(--df-short) * 0.05);
+  width: calc(var(--df-short) * 0.05);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, oklch(0.4 0.08 260), oklch(0.12 0.03 260) 45%, oklch(0 0 0) 70%);
+  box-shadow: 0 0 0 calc(var(--df-short) * 0.006) oklch(0 0 0);
+  pointer-events: none;
+}
+[data-slot="device-frame-crease"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--df-short) * 0.05);
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0 0 0 / 0.16) 38%,
+    oklch(0 0 0 / 0.5) 49%,
+    oklch(1 0 0 / 0.14) 52%,
+    oklch(0 0 0 / 0.08) 64%,
+    transparent
+  );
+  opacity: var(--df-open);
+  pointer-events: none;
+}
+/* While it opens, the body swings a little and the left leaf is in shade,
+   both peak halfway. Guarded: without trig functions it simply resizes */
+@supports (width: calc(1px * sin(30deg))) {
+  [data-model="foldable"] [data-slot="device-frame-body"] {
+    rotate: y calc(sin(var(--df-open) * 180deg) * -16deg);
+  }
+  [data-slot="device-frame-leaf"] {
+    position: absolute;
+    inset: var(--df-inset);
+    right: 50%;
+    border-radius: max(0px, calc(var(--df-radius) - var(--df-inset))) 0 0
+      max(0px, calc(var(--df-radius) - var(--df-inset)));
+    background: linear-gradient(90deg, oklch(0 0 0 / 0.55), oklch(0 0 0 / 0.15));
+    opacity: calc(sin(var(--df-open) * 180deg));
+    pointer-events: none;
+  }
+}
+
 [data-slot="device-frame"][data-float="true"] [data-slot="device-frame-float"] {
   animation: gooseui-device-float 7s ease-in-out infinite;
 }
@@ -414,12 +536,16 @@ const STYLES = `
  * angle and a soft contact shadow. Any content goes on the screen. The markup
  * is server-rendered; bobbing, hover lift and the intro are plain CSS, and a
  * small client island only writes the pointer-driven rotation as CSS variables.
+ * `model="foldable"` draws a book-style foldable instead: `folded` switches
+ * between the cover screen and the wide inner screen with a CSS transition.
  */
 export function DeviceFrame({
   children,
   src,
   alt = "",
   finish = "black",
+  model = "phone",
+  folded = false,
   orientation = "portrait",
   island = true,
   bezel = 3.4,
@@ -439,6 +565,8 @@ export function DeviceFrame({
   ...props
 }: DeviceFrameProps) {
   const picture = children == null && src != null
+  const foldable = model === "foldable"
+  const buttons = foldable ? FOLD_BUTTONS : BUTTONS
   const vars = {
     "--df-rx": rotateX,
     "--df-ry": rotateY,
@@ -452,13 +580,16 @@ export function DeviceFrame({
     <div
       data-slot="device-frame"
       data-finish={finish}
-      data-orientation={orientation}
+      data-model={model}
+      data-folded={foldable ? folded : undefined}
+      // A foldable has its own proportions in each state; orientation is ignored
+      data-orientation={foldable ? undefined : orientation}
       data-lift={lift}
       data-float={float}
       data-drag={drag}
       data-drag-area={picture ? "screen" : "frame"}
       data-intro={intro ? "pending" : "off"}
-      className={cn("w-60", className)}
+      className={cn(foldable ? "w-80" : "w-60", className)}
       style={vars}
       {...props}
     >
@@ -470,7 +601,10 @@ export function DeviceFrame({
         <div data-slot="device-frame-float">
           <div data-slot="device-frame-lift">
             <div data-slot="device-frame-body">
-              {BUTTONS.map((button) => (
+              {foldable ? (
+                <span data-slot="device-frame-hinge" aria-hidden="true" />
+              ) : null}
+              {buttons.map((button) => (
                 <span
                   key={`${button.side}-${button.pos}`}
                   data-slot="device-frame-button"
@@ -527,7 +661,19 @@ export function DeviceFrame({
                     )}
                   </div>
                 </div>
-                {island ? (
+                {foldable ? (
+                  <>
+                    <span data-slot="device-frame-leaf" aria-hidden="true" />
+                    <span data-slot="device-frame-crease" aria-hidden="true" />
+                    <span data-slot="device-frame-speaker" aria-hidden="true" />
+                    {island ? (
+                      <span
+                        data-slot="device-frame-camera"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                  </>
+                ) : island ? (
                   <span data-slot="device-frame-island" aria-hidden="true" />
                 ) : null}
                 <span data-slot="device-frame-glare" aria-hidden="true" />

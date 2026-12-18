@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { NavigationMenuDocs } from "./navigation-menu-docs"
 
 type Row = [name: string, type: string, def: string, description: string]
 type Pair = [name: string, text: string]
@@ -1390,6 +1391,7 @@ export default function Pricing() {
 /* -------------------------------------------------------------------------- */
 
 const DOCS: Record<string, (props: { locale: Locale }) => ReactNode> = {
+  "navigation-menu": NavigationMenuDocs,
   "header-mega-menu": MegaMenuDocs,
   "header-morphing": MorphingDocs,
   "tap-coin": TapCoinDocs,

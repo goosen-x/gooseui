@@ -7,41 +7,34 @@ const rows = [
 
 export default function CardPreview() {
   return (
-    <div
-      className="flex size-full items-center justify-center p-3"
-      aria-hidden="true"
-    >
-      <table className="w-[210px] text-[10px]">
-        <thead>
-          <tr className="border-b">
-            <th className="h-6 px-1.5 text-left font-medium">Invoice</th>
-            <th className="h-6 px-1.5 text-left font-medium">Status</th>
-            <th className="h-6 px-1.5 text-right font-medium">Amount</th>
+    <table className="w-full max-w-48 border-collapse text-[.625rem] leading-3 whitespace-nowrap [&_tr>*]:px-1 [&_tr>*]:py-0.5">
+      <thead>
+        <tr className="border-b">
+          <th className="text-left font-medium">Invoice</th>
+          <th className="text-left font-medium">Status</th>
+          <th className="text-right font-medium">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([invoice, status, amount], index) => (
+          <tr
+            key={invoice}
+            className={index === 1 ? "border-b bg-muted/50" : "border-b"}
+          >
+            <td className="font-medium">{invoice}</td>
+            <td className="text-muted-foreground">{status}</td>
+            <td className="text-right tabular-nums">{amount}</td>
           </tr>
-        </thead>
-        <tbody>
-          {rows.map(([invoice, status, amount], index) => (
-            <tr
-              key={invoice}
-              className={
-                index === 1 ? "border-b bg-muted/50" : "border-b last:border-0"
-              }
-            >
-              <td className="px-1.5 py-1 font-medium">{invoice}</td>
-              <td className="px-1.5 py-1 text-muted-foreground">{status}</td>
-              <td className="px-1.5 py-1 text-right">{amount}</td>
-            </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="border-t bg-muted/50 font-medium">
-            <td className="px-1.5 py-1" colSpan={2}>
-              Total
-            </td>
-            <td className="px-1.5 py-1 text-right">$1,200.00</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr className="bg-muted/50 font-medium">
+          <th scope="row" className="text-left font-medium" colSpan={2}>
+            Total
+          </th>
+          <td className="text-right tabular-nums">$1,200.00</td>
+        </tr>
+      </tfoot>
+    </table>
   )
 }

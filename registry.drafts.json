@@ -53,6 +53,285 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to Confirm",
+      "description": "Slide-to-confirm button: the handle stretches across the track, its arrow morphs into a check mark, a returned promise shows a spinner, and onComplete receives a record of the drag or key press for a server-side bot check.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/slide-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loading-overlay",
+      "type": "registry:ui",
+      "title": "Loading Overlay",
+      "description": "Overlay with a spinner, dots or bars over a block or the whole viewport; no JavaScript: inert content, a delayed CSS fade and a scroll lock on :has().",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/loading-overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Date and range picker with ISO values, localization and form fields.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/calendar",
+        "@gooseui/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/date-picker-utils.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Rich profile and link previews on hover and keyboard focus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:block",
+      "title": "Navigation Menu",
+      "description": "A site header with links, dropdown panels and keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-navigation-menu.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-navigation-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "File and image cards with metadata, upload states, progress and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Message surfaces with alignment, groups and reactions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/bubble.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/bubble.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Conversation messages with author, avatar, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Inline conversation statuses, notes and labeled separators.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Expandable action logs with status, descriptions and output.",
+      "dependencies": [],
+      "registryDependencies": ["@gooseui/spinner"],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Conversation scrolling that follows new messages and preserves reading position.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Multi-step questionnaires with choices, freeform answers, validation and async submission.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/progress",
+        "@gooseui/radio",
+        "@gooseui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Safe code and output display with line numbers, diffs, highlighting and copy.",
+      "dependencies": [
+        "sugar-high@^0.9.5"
+      ],
+      "registryDependencies": [
+        "@gooseui/copy-button",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/code-block.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/code-block.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "A primary action joined to a keyboard-accessible menu of alternatives.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/button-group",
+        "@gooseui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "weekly-hours",
+      "type": "registry:ui",
+      "title": "Weekly Hours",
+      "description": "A weekly hours editor with themed time pickers, validation and day switches.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/input",
+        "@gooseui/switch",
+        "@gooseui/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/weekly-hours.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/weekly-hours.client.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/weekly-hours-time.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-grid-gallery",
+      "type": "registry:ui",
+      "title": "Dynamic Grid Gallery",
+      "description": "A CSS photo gallery with one or two rows and expanding tiles.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/dynamic-grid-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@ export function UseFileDropNotesDemo() {
           placeholder={t.notesPlaceholder}
           rows={4}
           aria-label={t.notesTitle}
-          className="w-full resize-none rounded-md border bg-background p-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="w-full resize-none rounded-md border bg-background p-2 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         />
         {isDragging && (
           <div className="absolute inset-0 flex items-center justify-center rounded-xl border-2 border-primary bg-background/90 text-sm font-medium">

@@ -1,4 +1,4 @@
-import { ArrowRightIcon, Sparkles } from "lucide-react"
+import { ArrowRightIcon, Clock } from "lucide-react"
 import { setRequestLocale } from "next-intl/server"
 import type { ReactNode } from "react"
 import { CARD_PREVIEWS } from "@/components/docs/card-previews"
@@ -236,7 +236,10 @@ export default async function EffectsPage({ params }: Props) {
                   )}
                 >
                   <div className="flex h-[140px] items-center justify-center border-b bg-muted/30 p-4">
-                    <Sparkles className="size-8 text-muted-foreground/50" />
+                    <Clock
+                      aria-hidden="true"
+                      className="size-8 text-muted-foreground/50"
+                    />
                   </div>
                   <div className="flex flex-col gap-1 p-4">
                     <h3 className="font-semibold">{name}</h3>

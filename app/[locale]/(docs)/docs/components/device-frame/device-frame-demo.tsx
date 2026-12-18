@@ -1,6 +1,7 @@
 "use client"
 
 import { useLocale } from "next-intl"
+import { useState } from "react"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Avatar } from "@/registry/gooseui/ui/avatar-group"
@@ -12,6 +13,10 @@ import {
 } from "@/registry/gooseui/ui/device-frame"
 import { StoryPlayer } from "@/registry/gooseui/ui/story-player"
 import { Switch } from "@/registry/gooseui/ui/switch"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/gooseui/ui/toggle-group"
 
 const en = {
   videoLabel: "Sun over the hills, a short video",
@@ -44,6 +49,12 @@ const en = {
     ["The long way down", "A glacier valley, five hours in"],
     ["Above the snow line", "The air gets thin and quiet"],
   ],
+  foldState: "Fold state",
+  closed: "Closed",
+  open: "Open",
+  foldTitle: "Boat on a still lake",
+  foldText:
+    "Morning on the water. Open the phone and the same screen gets room for the story next to the photo.",
 }
 
 const content: Dict<typeof en> = {
@@ -79,6 +90,12 @@ const content: Dict<typeof en> = {
       ["Долгий спуск", "Ледниковая долина, пять часов пути"],
       ["Выше снеговой линии", "Воздух становится тонким и тихим"],
     ],
+    foldState: "Положение",
+    closed: "Сложен",
+    open: "Раскрыт",
+    foldTitle: "Лодка на тихом озере",
+    foldText:
+      "Утро на воде. Раскройте телефон, и тот же экран получит место для истории рядом с фото.",
   },
 }
 
@@ -260,5 +277,48 @@ export function DeviceFrameStaticDemo() {
       rotateZ={2}
       className="w-48 max-w-full"
     />
+  )
+}
+
+export function DeviceFrameFoldableDemo() {
+  const t = useT()
+  const [state, setState] = useState("closed")
+  return (
+    <div className="flex w-full flex-col items-center gap-8 px-4">
+      <ToggleGroup
+        type="single"
+        value={state}
+        onValueChange={setState}
+        aria-label={t.foldState}
+      >
+        <ToggleGroupItem value="closed">{t.closed}</ToggleGroupItem>
+        <ToggleGroupItem value="open">{t.open}</ToggleGroupItem>
+      </ToggleGroup>
+      <DeviceFrame
+        model="foldable"
+        folded={state === "closed"}
+        finish="silver"
+        className="w-80 max-w-full"
+      >
+        {/* The screen is a size container: one column on the cover screen,
+            two panes on the inner one */}
+        <div className="flex size-full flex-col bg-background text-foreground @[240px]:flex-row">
+          <img
+            src={photos[4]}
+            alt={t.photoAlt}
+            draggable={false}
+            className="min-h-0 w-full flex-1 object-cover @[240px]:w-1/2 @[240px]:flex-none"
+          />
+          <div className="space-y-1 p-3 @[240px]:flex @[240px]:w-1/2 @[240px]:flex-col @[240px]:justify-center @[240px]:p-5">
+            <p className="text-xs font-semibold @[240px]:text-sm">
+              {t.foldTitle}
+            </p>
+            <p className="line-clamp-2 text-[10px] text-muted-foreground @[240px]:line-clamp-none @[240px]:text-xs">
+              {t.foldText}
+            </p>
+          </div>
+        </div>
+      </DeviceFrame>
+    </div>
   )
 }

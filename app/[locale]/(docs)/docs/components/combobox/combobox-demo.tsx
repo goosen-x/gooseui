@@ -4,6 +4,11 @@ import { useLocale } from "next-intl"
 import * as React from "react"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/registry/gooseui/ui/avatar"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
   Combobox,
@@ -54,6 +59,8 @@ const en = {
   add: "Add",
   quotes: ["“", "”"],
   remove: "Remove",
+  notify: "Notify",
+  notifyPlaceholder: "Type a name…",
 }
 
 const content: Dict<typeof en> = {
@@ -101,6 +108,8 @@ const content: Dict<typeof en> = {
     add: "Добавить",
     quotes: ["«", "»"],
     remove: "Удалить",
+    notify: "Уведомить",
+    notifyPlaceholder: "Введите имя…",
   },
 }
 
@@ -358,6 +367,52 @@ export function ComboboxAsyncDemo() {
       <p className="text-sm text-muted-foreground">
         {t.cityHint} {t.value} <code>{value || t.none}</code>
       </p>
+    </div>
+  )
+}
+
+const people: [string, string, string, string][] = [
+  ["maya", "Maya Chen", "MC", "/demo/avatars/maya-chen.webp"],
+  ["tomas", "Tomás Alvarez", "TA", "/demo/avatars/tomas-alvarez.webp"],
+  ["priya", "Priya Raman", "PR", "/demo/avatars/priya-raman.webp"],
+  ["jonas", "Jonas Lindqvist", "JL", "/demo/avatars/jonas-lindqvist.webp"],
+  ["amara", "Amara Okafor", "AO", "/demo/avatar-group/amara-okafor.webp"],
+  ["kenji", "Kenji Watanabe", "KW", "/demo/avatars/kenji-watanabe.webp"],
+  ["lucia", "Lucía Fernández", "LF", "/demo/avatars/lucia-fernandez.webp"],
+  [
+    "oluwaseun",
+    "Oluwaseun Adeyemi-Bakare",
+    "OA",
+    "/demo/avatars/oluwaseun-adeyemi-bakare.webp",
+  ],
+]
+
+/** Options with a leading avatar. */
+export function ComboboxAvatarsDemo() {
+  const { t, messages } = useMessages()
+  const options: ComboboxOptionData[] = people.map(
+    ([value, label, initials, src]) => ({
+      value,
+      label,
+      icon: (
+        <Avatar className="size-5">
+          <AvatarImage src={src} alt="" />
+          <AvatarFallback className="text-[0.5625rem]">
+            {initials}
+          </AvatarFallback>
+        </Avatar>
+      ),
+    }),
+  )
+  return (
+    <div className="grid w-full max-w-sm gap-2">
+      <Label htmlFor="combobox-notify">{t.notify}</Label>
+      <Combobox
+        {...messages}
+        inputProps={{ id: "combobox-notify" }}
+        options={options}
+        placeholder={t.notifyPlaceholder}
+      />
     </div>
   )
 }

@@ -1,0 +1,23 @@
+{
+  "slug": "dynamic-grid-gallery",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/dynamic-grid-gallery.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "has"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "A CSS photo gallery with one or two rows and expanding tiles.",
+    "ru": "Фотогалерея на CSS с одной или двумя строками и увеличивающимися плитками."
+  }
+}

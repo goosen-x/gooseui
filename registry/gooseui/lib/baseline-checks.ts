@@ -68,6 +68,10 @@ const verticalFormControls = (): boolean => {
 }
 
 export const BASELINE_CHECKS = {
+  "resize-observer": {
+    label: "ResizeObserver",
+    test: () => typeof ResizeObserver === "function",
+  },
   "anchor-positioning": {
     label: "CSS Anchor Positioning",
     css: ["anchor-name", "--a"],
@@ -79,6 +83,13 @@ export const BASELINE_CHECKS = {
     test: () => typeof navigator.clipboard?.writeText === "function",
   },
   backdrop: { label: "::backdrop", selector: "::backdrop" },
+  "backdrop-filter": {
+    label: "backdrop-filter",
+    // Safari before 18 supports only the -webkit- prefixed property
+    test: () =>
+      cssSupports("backdrop-filter", "blur(4px)") ||
+      cssSupports("-webkit-backdrop-filter", "blur(4px)"),
+  },
   "clip-path": { label: "clip-path", css: ["clip-path", "circle(50%)"] },
   "color-gamut": {
     label: "color-gamut media query",
@@ -175,6 +186,10 @@ export const BASELINE_CHECKS = {
   "interpolate-size": {
     label: "interpolate-size",
     css: ["interpolate-size", "allow-keywords"],
+  },
+  interactivity: {
+    label: "interactivity: inert",
+    css: ["interactivity", "inert"],
   },
   "invoker-commands": {
     label: "Invoker Commands",
@@ -288,6 +303,10 @@ export const BASELINE_CHECKS = {
   "transition-behavior": {
     label: "transition-behavior",
     css: ["transition-behavior", "allow-discrete"],
+  },
+  "trig-functions": {
+    label: "CSS trigonometric functions",
+    css: ["width", "calc(1px * sin(30deg))"],
   },
   "user-pseudos": {
     label: ":user-valid and :user-invalid",

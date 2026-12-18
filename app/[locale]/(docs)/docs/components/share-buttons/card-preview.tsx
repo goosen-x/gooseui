@@ -6,14 +6,14 @@ const stroke = {
   strokeLinecap: "round",
   strokeLinejoin: "round",
   "aria-hidden": true,
-  className: "size-5",
+  className: "size-4",
 } as const
 
 const mark = {
   viewBox: "0 0 24 24",
   fill: "currentColor",
   "aria-hidden": true,
-  className: "size-5",
+  className: "size-4",
 } as const
 
 // Brand colours are intentional here, as in the component: the networks must be recognisable
@@ -66,14 +66,14 @@ const buttons = [
   },
 ]
 
-// Static look-alike: the real component renders <a>, which cannot sit inside the catalog card link
+// Keep the catalog card as the only link.
 export default function CardPreview() {
   return (
-    <div className="flex h-full w-full items-center justify-center gap-2 px-3">
+    <div className="grid w-full max-w-40 grid-cols-5 gap-1.5">
       {buttons.map((button) => (
         <span
           key={button.key}
-          className={`inline-flex size-10 items-center justify-center rounded-md border border-foreground/10 ${button.className}`}
+          className={`grid aspect-square min-w-0 place-items-center rounded-md border border-foreground/10 ${button.className}`}
         >
           {button.icon}
         </span>

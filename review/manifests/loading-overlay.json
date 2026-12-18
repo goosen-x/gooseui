@@ -1,0 +1,21 @@
+{
+  "slug": "loading-overlay",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": ["@gooseui/spinner"],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/loading-overlay.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["inert", "has", "backdrop-filter"],
+  "breaking": [],
+  "how": {
+    "en": "Server component: the loading prop sets inert and aria-busy on the content; the layer fades on opacity + visibility with a transition-delay, the page scroll lock is :root:has()",
+    "ru": "Серверный компонент: проп loading ставит inert и aria-busy на содержимое; слой появляется через opacity + visibility с transition-delay, прокрутка страницы блокируется через :root:has()"
+  }
+}

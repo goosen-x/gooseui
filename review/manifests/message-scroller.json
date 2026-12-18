@@ -1,0 +1,21 @@
+{
+  "slug": "message-scroller",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/message-scroller.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["starting-style"],
+  "breaking": [],
+  "how": {
+    "en": "Follows new messages while pinned, preserves the reading anchor during history loads and animates explicit jumps with reduced-motion support.",
+    "ru": "Следует за новыми сообщениями внизу, сохраняет позицию при подгрузке истории и анимирует переходы с учётом уменьшения движения."
+  }
+}

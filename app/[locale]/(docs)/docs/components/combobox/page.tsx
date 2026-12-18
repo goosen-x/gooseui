@@ -8,6 +8,7 @@ import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
   ComboboxAsyncDemo,
+  ComboboxAvatarsDemo,
   ComboboxFrameworkDemo,
   ComboboxTagsDemo,
 } from "./combobox-demo"
@@ -40,6 +41,10 @@ const en = {
   asyncTitle: "Search on the server",
   asyncText:
     "filter={false} shows options exactly as you pass them. Control the typed text with inputValue and onInputValueChange, fetch results and show loading while the request runs.",
+  avatarsTitle: "With avatars",
+  avatarsText:
+    "icon puts any element in front of the label, in the list and in the chip. Here it is an Avatar with a photo and initials as the fallback. Filtering still goes by label.",
+  pIcon: "Leading element of an option: an avatar or an icon",
   textsTitle: "Your own texts",
   textsText:
     "All visible and announced texts are props. The functions have to come from a client component, as in this page’s demos.",
@@ -126,6 +131,10 @@ const content: Dict<typeof en> = {
     asyncTitle: "Поиск на сервере",
     asyncText:
       "filter={false} показывает варианты ровно в том виде, в каком вы их передали. Управляйте введённым текстом через inputValue и onInputValueChange, запрашивайте результаты и включайте loading на время запроса.",
+    avatarsTitle: "С аватарами",
+    avatarsText:
+      "icon ставит любой элемент перед подписью, в списке и в чипе. Здесь это Avatar с фото и инициалами на случай, если фото не загрузится. Фильтр по-прежнему идёт по подписи.",
+    pIcon: "Элемент слева в варианте: аватар или иконка",
     textsTitle: "Свои тексты",
     textsText:
       "Все видимые и озвучиваемые тексты задаются пропсами. Функции нужно передавать из клиентского компонента, как в демо на этой странице.",
@@ -218,6 +227,7 @@ export default async function ComboboxPage({ params }: Props) {
   const rows: [string, string, string, string][] = [
     ["options", "ComboboxOptionData[]", "-", t.pOptions],
     ["children", "ComboboxOption[]", "-", t.pChildren],
+    ["icon", "ReactNode", "-", t.pIcon],
     ["multiple", "boolean", "false", t.pMultiple],
     ["value", "string | string[]", "-", t.pValue],
     ["defaultValue", "string | string[]", "-", t.pDefaultValue],
@@ -370,6 +380,35 @@ const { results, loading } = useCitySearch(text) // your fetch with debounce
   onInputValueChange={setText}
   value={value}
   onValueChange={setValue}
+/>`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 id="avatars" className="mb-3 scroll-m-20 text-lg font-medium">
+                {t.avatarsTitle}
+              </h3>
+              <p className="mb-4 text-sm text-muted-foreground">
+                {t.avatarsText}
+              </p>
+              <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-8">
+                <ComboboxAvatarsDemo />
+              </div>
+              <CodeBlock className="mt-4">{`const options = people.map((p) => ({
+  value: p.id,
+  label: p.name,
+  icon: (
+    <Avatar className="size-5">
+      <AvatarImage src={p.photo} alt="" />
+      <AvatarFallback className="text-[9px]">{p.initials}</AvatarFallback>
+    </Avatar>
+  ),
+}))
+
+<Label htmlFor="notify">Notify</Label>
+<Combobox
+  options={options}
+  placeholder="Type a name…"
+  inputProps={{ id: "notify" }}
 />`}</CodeBlock>
             </div>
 

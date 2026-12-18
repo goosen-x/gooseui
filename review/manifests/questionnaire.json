@@ -1,0 +1,27 @@
+{
+  "slug": "questionnaire",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/checkbox",
+    "@gooseui/progress",
+    "@gooseui/radio",
+    "@gooseui/textarea"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/questionnaire.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": ["has", "field-sizing", "appearance"],
+  "breaking": [],
+  "how": {
+    "en": "Define stable question names, renderable prompts, optional descriptions and choices. Single-choice uses native radio buttons, multiple-choice uses checkboxes, and freeform adds a textarea. A required question needs a selected choice or nonblank text. Back preserves answers; Skip clears the current optional answer.",
+    "ru": "Опишите стабильные имена вопросов, заголовки, необязательные пояснения и варианты. Одиночный выбор использует нативные радиокнопки, множественный — чекбоксы, freeform добавляет textarea. Обязательному вопросу нужен выбранный вариант или непустой текст. Назад сохраняет ответы, Пропустить очищает текущий необязательный ответ."
+  }
+}

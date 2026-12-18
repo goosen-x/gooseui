@@ -256,6 +256,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...movedToBlocks("mega-menu", "header-mega-menu"),
+      ...movedToBlocks("navigation-menu", "navigation-menu"),
       ...movedToBlocks("morphing-header", "header-morphing"),
       ...movedToBlocks("tap-coin", "tap-coin", "web3", "effects"),
       ...movedToBlocks("pricing-table", "pricing-table", "marketing"),

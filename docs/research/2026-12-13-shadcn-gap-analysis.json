@@ -1,0 +1,708 @@
+{
+  "checkedAt": "2026-12-13T11:03:37.771Z",
+  "scope": "Local GooseUI registry and drafts compared with the current 66 documentation component topics. Not 21st publication coverage, not API or accessibility parity certification.",
+  "reference": "https://ui.shadcn.com/docs/components",
+  "mcpRegistryItems": 61,
+  "referenceTopics": 66,
+  "exactNameMatches": 47,
+  "counts": {
+    "covered": 53,
+    "partial": 3,
+    "missing": 8,
+    "internal": 1,
+    "draft": 1
+  },
+  "rows": [
+    {
+      "slug": "accordion",
+      "title": "Accordion",
+      "reference": "https://ui.shadcn.com/docs/components/accordion",
+      "status": "covered",
+      "local": [
+        "details-accordion"
+      ],
+      "note": "Одиночное и множественное раскрытие на native details."
+    },
+    {
+      "slug": "alert",
+      "title": "Alert",
+      "reference": "https://ui.shadcn.com/docs/components/alert",
+      "status": "covered",
+      "local": [
+        "alert"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "alert-dialog",
+      "title": "Alert Dialog",
+      "reference": "https://ui.shadcn.com/docs/components/alert-dialog",
+      "status": "covered",
+      "local": [
+        "alert-dialog"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "reference": "https://ui.shadcn.com/docs/components/aspect-ratio",
+      "status": "covered",
+      "local": [
+        "aspect-ratio"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "attachment",
+      "title": "Attachment",
+      "reference": "https://ui.shadcn.com/docs/components/attachment",
+      "status": "partial",
+      "local": [
+        "prompt-input",
+        "dropzone"
+      ],
+      "priority": "P1",
+      "note": "Есть выбор файлов и вложения внутри Prompt Input. Нет отдельной карточки вложения с публичным API, метаданными, прогрессом и состояниями загрузки."
+    },
+    {
+      "slug": "avatar",
+      "title": "Avatar",
+      "reference": "https://ui.shadcn.com/docs/components/avatar",
+      "status": "covered",
+      "local": [
+        "avatar"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "badge",
+      "title": "Badge",
+      "reference": "https://ui.shadcn.com/docs/components/badge",
+      "status": "covered",
+      "local": [
+        "badge"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "breadcrumb",
+      "title": "Breadcrumb",
+      "reference": "https://ui.shadcn.com/docs/components/breadcrumb",
+      "status": "covered",
+      "local": [
+        "breadcrumb"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "bubble",
+      "title": "Bubble",
+      "reference": "https://ui.shadcn.com/docs/components/bubble",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "card"
+      ],
+      "priority": "P1",
+      "note": "Нет самостоятельной поверхности сообщения с выравниванием, группировкой и реакциями."
+    },
+    {
+      "slug": "button",
+      "title": "Button",
+      "reference": "https://ui.shadcn.com/docs/components/button",
+      "status": "covered",
+      "local": [
+        "button"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "button-group",
+      "title": "Button Group",
+      "reference": "https://ui.shadcn.com/docs/components/button-group",
+      "status": "covered",
+      "local": [
+        "button-group"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "calendar",
+      "title": "Calendar",
+      "reference": "https://ui.shadcn.com/docs/components/calendar",
+      "status": "covered",
+      "local": [
+        "calendar"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "card",
+      "title": "Card",
+      "reference": "https://ui.shadcn.com/docs/components/card",
+      "status": "covered",
+      "local": [
+        "card"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "carousel",
+      "title": "Carousel",
+      "reference": "https://ui.shadcn.com/docs/components/carousel",
+      "status": "covered",
+      "local": [
+        "carousel"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "chart",
+      "title": "Chart",
+      "reference": "https://ui.shadcn.com/docs/components/chart",
+      "status": "covered",
+      "local": [
+        "chart"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "checkbox",
+      "title": "Checkbox",
+      "reference": "https://ui.shadcn.com/docs/components/checkbox",
+      "status": "covered",
+      "local": [
+        "checkbox"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "code-block",
+      "title": "Code Block",
+      "reference": "https://ui.shadcn.com/docs/components/code-block",
+      "status": "internal",
+      "local": [
+        "components/docs/code-block.tsx"
+      ],
+      "priority": "P0",
+      "note": "Внутренний компонент документации с подсветкой и копированием. Не устанавливается из registry; нет публичных частей для заголовка, строк и diff. Стоит выделить существующую основу."
+    },
+    {
+      "slug": "collapsible",
+      "title": "Collapsible",
+      "reference": "https://ui.shadcn.com/docs/components/collapsible",
+      "status": "covered",
+      "local": [
+        "collapsible"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "combobox",
+      "title": "Combobox",
+      "reference": "https://ui.shadcn.com/docs/components/combobox",
+      "status": "covered",
+      "local": [
+        "combobox"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "command",
+      "title": "Command",
+      "reference": "https://ui.shadcn.com/docs/components/command",
+      "status": "covered",
+      "local": [
+        "search-panel"
+      ],
+      "note": "SearchPanelCommands: команды, группы, фильтрация, Cmd/Ctrl+K и клавиатурная навигация."
+    },
+    {
+      "slug": "context-menu",
+      "title": "Context Menu",
+      "reference": "https://ui.shadcn.com/docs/components/context-menu",
+      "status": "covered",
+      "local": [
+        "context-menu"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "data-table",
+      "title": "Data Table",
+      "reference": "https://ui.shadcn.com/docs/components/data-table",
+      "status": "covered",
+      "local": [
+        "data-table"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "date-picker",
+      "title": "Date Picker",
+      "reference": "https://ui.shadcn.com/docs/components/date-picker",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "calendar",
+        "popover",
+        "input"
+      ],
+      "priority": "P0",
+      "note": "Есть Calendar с single/range, локалью и ограничениями и есть Popover. Не оформлено единое поле выбора даты/диапазона с триггером, форматированием и жизненным циклом открытия/закрытия."
+    },
+    {
+      "slug": "dialog",
+      "title": "Dialog",
+      "reference": "https://ui.shadcn.com/docs/components/dialog",
+      "status": "covered",
+      "local": [
+        "dialog"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "direction",
+      "title": "Direction",
+      "reference": "https://ui.shadcn.com/docs/components/direction",
+      "status": "missing",
+      "local": [],
+      "priority": "P2",
+      "note": "Нет отдельного решения Direction/единого контракта RTL. Некоторые компоненты уже учитывают dir(rtl), поэтому это не отсутствие всей RTL-поддержки. Для GooseUI предпочтительны native dir и logical CSS; provider сам по себе не цель."
+    },
+    {
+      "slug": "drawer",
+      "title": "Drawer",
+      "reference": "https://ui.shadcn.com/docs/components/drawer",
+      "status": "covered",
+      "local": [
+        "drawer"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "reference": "https://ui.shadcn.com/docs/components/dropdown-menu",
+      "status": "covered",
+      "local": [
+        "dropdown-menu"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "empty",
+      "title": "Empty",
+      "reference": "https://ui.shadcn.com/docs/components/empty",
+      "status": "draft",
+      "local": [
+        "empty"
+      ],
+      "priority": "P0",
+      "note": "Реализация и demo есть, зарегистрирован только в registry.drafts.json. Нужна проверка и решение о переводе в основной каталог."
+    },
+    {
+      "slug": "field",
+      "title": "Field",
+      "reference": "https://ui.shadcn.com/docs/components/field",
+      "status": "covered",
+      "local": [
+        "field"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "hover-card",
+      "title": "Hover Card",
+      "reference": "https://ui.shadcn.com/docs/components/hover-card",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "popover",
+        "avatar",
+        "card"
+      ],
+      "priority": "P0",
+      "note": "Нет карточки предпросмотра ссылки/профиля по hover и focus с задержками и переносом указателя на карточку. Hint рассчитан на обычный текст, не заменяет такой сценарий."
+    },
+    {
+      "slug": "input",
+      "title": "Input",
+      "reference": "https://ui.shadcn.com/docs/components/input",
+      "status": "covered",
+      "local": [
+        "input"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "input-group",
+      "title": "Input Group",
+      "reference": "https://ui.shadcn.com/docs/components/input-group",
+      "status": "covered",
+      "local": [
+        "input-group"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "input-otp",
+      "title": "Input OTP",
+      "reference": "https://ui.shadcn.com/docs/components/input-otp",
+      "status": "covered",
+      "local": [
+        "otp-input"
+      ],
+      "note": "Экспортирует InputOTP и части для ячеек кода."
+    },
+    {
+      "slug": "item",
+      "title": "Item",
+      "reference": "https://ui.shadcn.com/docs/components/item",
+      "status": "covered",
+      "local": [
+        "item"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "kbd",
+      "title": "Kbd",
+      "reference": "https://ui.shadcn.com/docs/components/kbd",
+      "status": "covered",
+      "local": [
+        "kbd"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "label",
+      "title": "Label",
+      "reference": "https://ui.shadcn.com/docs/components/label",
+      "status": "covered",
+      "local": [
+        "label"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "marker",
+      "title": "Marker",
+      "reference": "https://ui.shadcn.com/docs/components/marker",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "separator",
+        "spinner"
+      ],
+      "priority": "P1",
+      "note": "Нет отдельной строки системного события/статуса или подписанного разделителя внутри переписки."
+    },
+    {
+      "slug": "menubar",
+      "title": "Menubar",
+      "reference": "https://ui.shadcn.com/docs/components/menubar",
+      "status": "covered",
+      "local": [
+        "menubar"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "message",
+      "title": "Message",
+      "reference": "https://ui.shadcn.com/docs/components/message",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "avatar",
+        "relative-time"
+      ],
+      "priority": "P1",
+      "note": "Нет сообщения чата с автором/аватаром, заголовком, временем, содержимым и действиями."
+    },
+    {
+      "slug": "message-scroller",
+      "title": "Message Scroller",
+      "reference": "https://ui.shadcn.com/docs/components/message-scroller",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "scroll-container",
+        "fade-scroller"
+      ],
+      "priority": "P1",
+      "note": "Обычный scroll контейнер есть. Нет следования за потоком ответа, сохранения позиции при чтении истории и перехода к сообщениям без скачков."
+    },
+    {
+      "slug": "native-select",
+      "title": "Native Select",
+      "reference": "https://ui.shadcn.com/docs/components/native-select",
+      "status": "covered",
+      "local": [
+        "select"
+      ],
+      "note": "Реальный HTML select, стилизация и progressive enhancement."
+    },
+    {
+      "slug": "navigation-menu",
+      "title": "Navigation Menu",
+      "reference": "https://ui.shadcn.com/docs/components/navigation-menu",
+      "status": "partial",
+      "local": [
+        "mega-menu"
+      ],
+      "priority": "P1",
+      "note": "Mega Menu закрывает крупное меню с категориями. Нет лёгкого универсального NavigationMenu из списка независимых триггеров, ссылок и панелей."
+    },
+    {
+      "slug": "pagination",
+      "title": "Pagination",
+      "reference": "https://ui.shadcn.com/docs/components/pagination",
+      "status": "covered",
+      "local": [
+        "pagination"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "popover",
+      "title": "Popover",
+      "reference": "https://ui.shadcn.com/docs/components/popover",
+      "status": "covered",
+      "local": [
+        "popover"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "progress",
+      "title": "Progress",
+      "reference": "https://ui.shadcn.com/docs/components/progress",
+      "status": "covered",
+      "local": [
+        "progress"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "questionnaire",
+      "title": "Questionnaire",
+      "reference": "https://ui.shadcn.com/docs/components/questionnaire",
+      "status": "partial",
+      "local": [
+        "step-wizard",
+        "option-picker",
+        "form"
+      ],
+      "priority": "P2",
+      "note": "Есть шаги, поля и выбор вариантов. Нет готовой модели вопросов/ответов с single/multiple choice, свободным ответом, пропуском и итоговой отправкой."
+    },
+    {
+      "slug": "radio-group",
+      "title": "Radio Group",
+      "reference": "https://ui.shadcn.com/docs/components/radio-group",
+      "status": "covered",
+      "local": [
+        "radio"
+      ],
+      "note": "Native radio группируются через общий name; отдельного совместимого RadioGroup API нет."
+    },
+    {
+      "slug": "resizable",
+      "title": "Resizable",
+      "reference": "https://ui.shadcn.com/docs/components/resizable",
+      "status": "covered",
+      "local": [
+        "resizable"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "scroll-area",
+      "title": "Scroll Area",
+      "reference": "https://ui.shadcn.com/docs/components/scroll-area",
+      "status": "covered",
+      "local": [
+        "scroll-container"
+      ],
+      "note": "Прокрутка и тематизированный scrollbar на native CSS."
+    },
+    {
+      "slug": "select",
+      "title": "Select",
+      "reference": "https://ui.shadcn.com/docs/components/select",
+      "status": "covered",
+      "local": [
+        "select"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "separator",
+      "title": "Separator",
+      "reference": "https://ui.shadcn.com/docs/components/separator",
+      "status": "covered",
+      "local": [
+        "separator"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "sheet",
+      "title": "Sheet",
+      "reference": "https://ui.shadcn.com/docs/components/sheet",
+      "status": "covered",
+      "local": [
+        "sheet"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "sidebar",
+      "title": "Sidebar",
+      "reference": "https://ui.shadcn.com/docs/components/sidebar",
+      "status": "covered",
+      "local": [
+        "sidebar"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "skeleton",
+      "title": "Skeleton",
+      "reference": "https://ui.shadcn.com/docs/components/skeleton",
+      "status": "covered",
+      "local": [
+        "skeleton"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "slider",
+      "title": "Slider",
+      "reference": "https://ui.shadcn.com/docs/components/slider",
+      "status": "covered",
+      "local": [
+        "slider"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "spinner",
+      "title": "Spinner",
+      "reference": "https://ui.shadcn.com/docs/components/spinner",
+      "status": "covered",
+      "local": [
+        "spinner"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "switch",
+      "title": "Switch",
+      "reference": "https://ui.shadcn.com/docs/components/switch",
+      "status": "covered",
+      "local": [
+        "switch"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "table",
+      "title": "Table",
+      "reference": "https://ui.shadcn.com/docs/components/table",
+      "status": "covered",
+      "local": [
+        "table"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "tabs",
+      "title": "Tabs",
+      "reference": "https://ui.shadcn.com/docs/components/tabs",
+      "status": "covered",
+      "local": [
+        "tabs"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "textarea",
+      "title": "Textarea",
+      "reference": "https://ui.shadcn.com/docs/components/textarea",
+      "status": "covered",
+      "local": [
+        "textarea"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "toast",
+      "title": "Toast",
+      "reference": "https://ui.shadcn.com/docs/components/toast",
+      "status": "covered",
+      "local": [
+        "toast"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "toggle",
+      "title": "Toggle",
+      "reference": "https://ui.shadcn.com/docs/components/toggle",
+      "status": "covered",
+      "local": [
+        "toggle"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "toggle-group",
+      "title": "Toggle Group",
+      "reference": "https://ui.shadcn.com/docs/components/toggle-group",
+      "status": "covered",
+      "local": [
+        "toggle-group"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "tooltip",
+      "title": "Tooltip",
+      "reference": "https://ui.shadcn.com/docs/components/tooltip",
+      "status": "covered",
+      "local": [
+        "tooltip"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    },
+    {
+      "slug": "trace",
+      "title": "Trace",
+      "reference": "https://ui.shadcn.com/docs/components/trace",
+      "status": "missing",
+      "local": [],
+      "foundation": [
+        "timeline",
+        "collapsible"
+      ],
+      "priority": "P2",
+      "note": "Нет составного журнала действий агента со статусами, раскрытием деталей, вызовами инструментов и выводом. Timeline — основа, но не готовая замена Trace."
+    },
+    {
+      "slug": "typography",
+      "title": "Typography",
+      "reference": "https://ui.shadcn.com/docs/components/typography",
+      "status": "covered",
+      "local": [
+        "typography"
+      ],
+      "note": "Есть в основном registry с совпадающим названием; детальная совместимость API не проверялась."
+    }
+  ],
+  "acceptedRegistryItems": 160,
+  "draftRegistryItems": 5
+}

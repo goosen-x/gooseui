@@ -3,6 +3,7 @@
 import { ChevronRight } from "lucide-react"
 import { useLocale } from "next-intl"
 import type * as React from "react"
+import { DocsLink } from "@/components/docs/docs-link"
 import { ReviewStatusDot } from "@/components/docs/review-status-dot"
 import {
   Sidebar,
@@ -18,7 +19,7 @@ import {
 } from "@/components/ui/sidebar"
 import type { Dict } from "@/i18n/dict"
 import { pick } from "@/i18n/dict"
-import { Link, usePathname } from "@/i18n/navigation"
+import { usePathname } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { BLOCK_CATEGORIES } from "@/lib/config/blocks-categories"
 import { countBlocksInCategory } from "@/lib/config/blocks-registry"
@@ -77,7 +78,7 @@ export function DocsSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link href="/">
+              <DocsLink href="/">
                 <img
                   src="/favicon/favicon.svg"
                   alt="GooseUI"
@@ -87,7 +88,7 @@ export function DocsSidebar({
                   <span className="font-semibold">GooseUI</span>
                   <span className="text-xs text-muted-foreground">v1.0.0</span>
                 </div>
-              </Link>
+              </DocsLink>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -103,7 +104,7 @@ export function DocsSidebar({
                 }`}
               />
               {/* Components option */}
-              <Link
+              <DocsLink
                 href="/docs/components"
                 className={`relative z-10 flex flex-1 items-center justify-center text-xs font-medium transition-colors duration-300 ${
                   activeView === "components"
@@ -112,9 +113,9 @@ export function DocsSidebar({
                 }`}
               >
                 {t.components}
-              </Link>
+              </DocsLink>
               {/* Blocks option */}
-              <Link
+              <DocsLink
                 href="/docs/blocks"
                 className={`relative z-10 flex flex-1 items-center justify-center text-xs font-medium transition-colors duration-300 ${
                   activeView === "blocks"
@@ -123,7 +124,7 @@ export function DocsSidebar({
                 }`}
               >
                 {t.blocks}
-              </Link>
+              </DocsLink>
             </div>
           </div>
         )}
@@ -159,7 +160,7 @@ function ComponentsNav({ pathname }: { pathname: string }) {
     return (
       <SidebarMenuSubItem key={item.href}>
         <SidebarMenuSubButton asChild isActive={pathname === item.href}>
-          <Link href={item.href} className="flex items-center gap-2">
+          <DocsLink href={item.href} className="flex items-center gap-2">
             {showIcon && Icon && (
               <Icon className="h-4 w-4 text-muted-foreground" />
             )}
@@ -172,7 +173,7 @@ function ComponentsNav({ pathname }: { pathname: string }) {
               </span>
             )}
             {isDev && <ReviewStatusDot status={item.reviewStatus} />}
-          </Link>
+          </DocsLink>
         </SidebarMenuSubButton>
       </SidebarMenuSubItem>
     )
@@ -195,12 +196,12 @@ function ComponentsNav({ pathname }: { pathname: string }) {
               <SidebarMenuItem>
                 {section.href ? (
                   <div className="flex h-8 items-center rounded-md hover:bg-sidebar-accent">
-                    <Link
+                    <DocsLink
                       href={section.href}
                       className="flex h-full min-w-0 flex-1 cursor-pointer items-center px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring"
                     >
                       {pick(section.title, locale)}
-                    </Link>
+                    </DocsLink>
                     <CollapsibleTrigger
                       className="flex size-8 shrink-0 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-ring"
                       aria-label={`${pick(section.title, locale)} — ${locale === "ru" ? "раскрыть или свернуть" : "expand or collapse"}`}
@@ -262,7 +263,7 @@ function BlocksNav({ pathname }: { pathname: string }) {
             asChild
             isActive={pathname === "/docs/blocks"}
           >
-            <Link href="/docs/blocks">{t.allBlocks}</Link>
+            <DocsLink href="/docs/blocks">{t.allBlocks}</DocsLink>
           </SidebarMenuButton>
         </SidebarMenuItem>
 
@@ -289,7 +290,7 @@ function BlocksNav({ pathname }: { pathname: string }) {
                   return (
                     <SidebarMenuSubItem key={category.slug}>
                       <SidebarMenuSubButton asChild isActive={isActive}>
-                        <Link
+                        <DocsLink
                           href={`/docs/blocks/${category.slug}`}
                           className="flex items-center gap-2"
                         >
@@ -309,7 +310,7 @@ function BlocksNav({ pathname }: { pathname: string }) {
                               {blockCount}
                             </span>
                           )}
-                        </Link>
+                        </DocsLink>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
                   )

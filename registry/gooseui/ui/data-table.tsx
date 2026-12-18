@@ -564,7 +564,7 @@ function DataTable<T>({
                   placeholder={labels.searchPlaceholder}
                   autoComplete="off"
                   disabled={loading}
-                  className="pl-2 text-sm md:text-sm"
+                  className="pl-2 text-base"
                 />
               </InputGroup>
             </div>

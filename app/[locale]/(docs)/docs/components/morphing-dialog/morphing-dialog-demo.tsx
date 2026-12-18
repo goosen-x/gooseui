@@ -97,7 +97,7 @@ export function MorphingDialogCardDemo() {
     <MorphingDialog>
       <MorphingDialogTrigger className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md max-w-sm">
         <MorphingDialogImage
-          src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop"
+          src="/demo/avatars/john-doe.webp"
           alt={t.profile}
           className="h-16 w-16 rounded-full"
         />
@@ -112,7 +112,7 @@ export function MorphingDialogCardDemo() {
           <MorphingDialogClose />
           <div className="flex items-start gap-4">
             <MorphingDialogImage
-              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop"
+              src="/demo/avatars/john-doe.webp"
               alt={t.profile}
               className="h-24 w-24 rounded-full"
             />

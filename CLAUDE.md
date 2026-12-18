@@ -13,12 +13,12 @@ Custom component library based on shadcn/ui with additional UI components and ef
 ### Mandatory Checklist (DO NOT SKIP!)
 
 1. Create the file in `registry/gooseui/{ui|effects|hooks|lib}/`
-2. Add the item to `registry.json`
-3. Add it to `lib/config/registry.ts` (`REGISTRY_ITEMS`)
+2. Add the new item to `registry.drafts.json`; leave `registry.json` unchanged
+3. Keep drafts out of `lib/config/registry.ts` (`REGISTRY_ITEMS`); add them only after the owner accepts the named item and asks for promotion
 4. Create the docs page in `app/[locale]/(docs)/docs/{components|effects|hooks}/{slug}/page.tsx`, in two languages (en + ru), with TOC IDs on all h2 elements
 5. **Add it to navigation: `lib/config/docs-navigation.ts`** ← OFTEN FORGOTTEN! Set `category` to a group id
 6. Add `card-preview.tsx` next to the page (default export, no props) and run `node scripts/generate-card-previews.mjs`
-7. Run `pnpm registry:build`
+7. Run `pnpm registry:build:drafts`, verify the draft locally, and follow the skill's remaining checks. The owner accepts components in the dev review panel; never set `accepted` yourself
 
 ### Navigation and groups
 
@@ -86,7 +86,7 @@ See `morphing-dialog/page.tsx` as the reference implementation.
 
 - All h2 elements in docs MUST have `id` attributes for Table of Contents
 - Use `<InstallCommand packageName="@gooseui/{name}" />`
-- Use `<DocsPageNav title="..." prevHref="..." nextHref="..." />`
+- Use `<DocsPageNav title="..." />`; prev/next links are generated from navigation
 - Interactive demos should use `customToast` from `@/lib/toast`
 
 ## Registry

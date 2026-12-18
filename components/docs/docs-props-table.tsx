@@ -1,6 +1,7 @@
 import { useLocale } from "next-intl"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { PropsTableScroll } from "./props-table-scroll"
 
 const en = {
   title: "Props",
@@ -8,6 +9,8 @@ const en = {
   type: "Type",
   default: "Default",
   description: "Description",
+  previous: "Scroll table back",
+  next: "Scroll table forward",
 }
 
 const content: Dict<typeof en> = {
@@ -18,6 +21,8 @@ const content: Dict<typeof en> = {
     type: "Тип",
     default: "По умолчанию",
     description: "Описание",
+    previous: "Прокрутить таблицу назад",
+    next: "Прокрутить таблицу вперёд",
   },
 }
 
@@ -57,8 +62,8 @@ export function DocsPropsTable({ props }: DocsPropsTableProps) {
       >
         {t.title}
       </h2>
-      <div className="border rounded-lg overflow-x-auto">
-        <table className="w-full text-sm min-w-[500px]">
+      <PropsTableScroll label={t.title} previous={t.previous} next={t.next}>
+        <table className="w-full text-sm min-w-[31.25rem]">
           <thead className="bg-muted">
             <tr>
               <th className="text-left p-3 font-medium">{t.prop}</th>
@@ -78,7 +83,7 @@ export function DocsPropsTable({ props }: DocsPropsTableProps) {
             ))}
           </tbody>
         </table>
-      </div>
+      </PropsTableScroll>
     </div>
   )
 }

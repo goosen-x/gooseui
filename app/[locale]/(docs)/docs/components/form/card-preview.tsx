@@ -6,10 +6,10 @@ import { Input } from "@/registry/gooseui/ui/input"
 export default function CardPreview() {
   return (
     <div
-      className="flex size-full items-center justify-center p-4"
+      className="flex size-full min-w-0 items-center justify-center"
       aria-hidden="true"
     >
-      <Form className="max-w-[200px] gap-2" noValidate>
+      <Form className="w-full min-w-0 max-w-50 gap-2" noValidate>
         <Field className="gap-1">
           <FieldLabel htmlFor="form-card-email" className="text-xs">
             Email

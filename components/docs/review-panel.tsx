@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
+import { BLOCK_ITEMS, isDraftBlock } from "@/lib/config/blocks-registry"
 import {
   docsNavigation,
   groupNavItems,
@@ -37,7 +38,7 @@ type Data = {
     }
   >
 }
-const items = docsNavigation
+const componentItems = docsNavigation
   .filter((section) =>
     ["components", "effects", "hooks"].includes(section.slug),
   )
@@ -47,6 +48,14 @@ const items = docsNavigation
       ? groupNavItems(visible, section.groups).flatMap((group) => group.items)
       : visible
   })
+const items = [
+  ...componentItems,
+  ...BLOCK_ITEMS.filter((block) => isDraftBlock(block.slug)).map((block) => ({
+    slug: block.slug,
+    title: block.name,
+    href: `/docs/blocks/${block.category}/${block.slug}`,
+  })),
+]
 const size = (value?: number | null) =>
   `${(value! / 1024).toFixed(1).replace(".", ",")} кБ`
 
@@ -56,7 +65,7 @@ export default function ReviewPanel() {
   const [data, setData] = useState<Data | null>(null)
   const [editing, setEditing] = useState(false)
   const [comment, setComment] = useState("")
-  const [message, setMessage] = useState("")
+  const [message, setMessage] = useState<{ text: string; error?: boolean }>()
   const [saving, setSaving] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
   const panel = useRef<HTMLElement>(null)
@@ -68,7 +77,7 @@ export default function ReviewPanel() {
     fetch("/review/api")
       .then((response) => response.json())
       .then(setData)
-      .catch(() => setMessage("Ошибка загрузки"))
+      .catch(() => setMessage({ text: "Ошибка загрузки", error: true }))
   }, [])
   const isDraft =
     Boolean(item) && data?.decisions.items[item.slug]?.status !== "accepted"
@@ -113,33 +122,24 @@ export default function ReviewPanel() {
     async (status: string, text = "") => {
       if (!item || !data || saving) return
       setSaving(true)
-      setMessage("")
+      setMessage(undefined)
       try {
-        const fresh = (await fetch("/review/api").then((response) =>
-          response.json(),
-        )) as Data
-        const decisions = {
-          ...fresh.decisions,
-          items: {
-            ...fresh.decisions.items,
-            [item.slug]: { status, comment: text },
-          },
-        }
         const response = await fetch("/review/api", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(decisions),
+          body: JSON.stringify({ slug: item.slug, status, comment: text }),
         })
         if (!response.ok) throw new Error()
-        setData({ ...fresh, decisions })
+        const { decisions }: Pick<Data, "decisions"> = await response.json()
+        setData((current) => (current ? { ...current, decisions } : current))
         setEditing(false)
-        setMessage("Сохранено")
+        setMessage({ text: "Сохранено" })
         setTimeout(() => {
           navigate(1, decisions)
-          setMessage("")
+          setMessage(undefined)
         }, 500)
       } catch {
-        setMessage("Ошибка сохранения")
+        setMessage({ text: "Ошибка сохранения", error: true })
       } finally {
         setSaving(false)
       }
@@ -254,8 +254,11 @@ export default function ReviewPanel() {
               ? "JS: 0"
               : `JS: ${size(jsAfter)}`}
         </span>
-        <span role="status" className="text-emerald-600">
-          {message}
+        <span
+          role="status"
+          className={message?.error ? "text-destructive" : "text-emerald-600"}
+        >
+          {message?.text}
         </span>
       </div>
       {open && (

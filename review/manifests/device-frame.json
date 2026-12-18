@@ -20,11 +20,12 @@
     "container-queries",
     "transforms3d",
     "registered-custom-properties",
-    "intersection-observer"
+    "intersection-observer",
+    "trig-functions"
   ],
   "breaking": [],
   "how": {
-    "en": "Server markup; the phone is CSS layers sized in cqw, bobbing, lift and intro are CSS; a small client island only writes tilt and drag into CSS variables from one rAF and flips data attributes",
-    "ru": "Серверная разметка; телефон это CSS-слои в cqw, покачивание, подъём и вступление на CSS; маленький клиентский остров только пишет наклон и перетаскивание в CSS-переменные из одного rAF и ставит data-атрибуты"
+    "en": "Server markup; the phone is CSS layers sized in cqw, bobbing, lift and intro are CSS; the foldable model opens and closes with a transition of a registered CSS variable; a small client island only writes tilt and drag into CSS variables from one rAF and flips data attributes",
+    "ru": "Серверная разметка; телефон это CSS-слои в cqw, покачивание, подъём и вступление на CSS; складная модель раскрывается переходом зарегистрированной CSS-переменной; маленький клиентский остров только пишет наклон и перетаскивание в CSS-переменные из одного rAF и ставит data-атрибуты"
   }
 }

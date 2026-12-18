@@ -1,0 +1,23 @@
+{
+  "slug": "attachment",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/attachment.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Compose file or image cards with media, metadata and separate buttons. The application owns uploads, retries, downloads and object URL cleanup. Attachment never starts a request. CSS entrance and action feedback respect reduced motion; animated=false disables the motion.",
+    "ru": "Собирайте карточки файлов и изображений из медиа, метаданных и отдельных кнопок. Приложение управляет загрузкой, повтором, скачиванием и очисткой object URL. Attachment не отправляет запросы. Появление и отклик действий на CSS учитывают уменьшение движения; animated=false отключает анимацию."
+  }
+}

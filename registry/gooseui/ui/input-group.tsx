@@ -114,7 +114,7 @@ function InputGroupInput({
     type,
     "data-slot": "input-group-control",
     className: cn(
-      "h-full min-w-0 flex-1 bg-transparent px-3 py-1 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-sm",
+      "h-full min-w-0 flex-1 bg-transparent px-3 py-1 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
       "[[data-slot=input-group-addon]+&]:pl-0 [&:has(+[data-slot=input-group-addon])]:pr-0",
       className,
     ),

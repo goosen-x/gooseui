@@ -1,0 +1,39 @@
+{
+  "slug": "weekly-hours",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/input",
+    "@gooseui/switch",
+    "@gooseui/popover"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/weekly-hours.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/weekly-hours.client.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/weekly-hours-time.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Text time fields and a themed Popover with hour/minute columns; range and pattern validation, day switches and JSON form data.",
+    "ru": "Текстовые поля времени и Popover в теме с колонками часов и минут; проверка формата и диапазона, переключатели дней и JSON-поле формы."
+  }
+}

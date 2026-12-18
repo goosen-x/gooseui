@@ -220,7 +220,7 @@ export function CornerBadgePhotoDemo({ t }: { t: CornerBadgePhotoText }) {
           corner="tr"
           size={104}
           gap={8}
-          src="/demo/corner-badge/teacher-1.webp"
+          src="/demo/avatars/alex-morgan.webp"
           alt={author.name}
         />
         <div className="mr-[88px] min-h-[88px]">

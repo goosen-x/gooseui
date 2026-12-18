@@ -57,7 +57,7 @@ export function UseCopyToClipboardDemo() {
           id={inputId}
           value={text}
           onChange={(event) => setText(event.target.value)}
-          className="h-9 min-w-0 flex-1 rounded-md border bg-background px-3 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="h-9 min-w-0 flex-1 rounded-md border bg-background px-3 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         />
         <Button
           variant="ghost"

@@ -405,7 +405,7 @@ export function Hero() {
                       <Input
                         placeholder={t.inputPlaceholder}
                         className={cn(
-                          "h-8 text-sm",
+                          "h-8 text-base",
                           inputError && "border-red-500 ring-2 ring-red-500/30",
                         )}
                         value={inputValue}

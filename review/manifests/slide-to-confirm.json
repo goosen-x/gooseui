@@ -1,0 +1,21 @@
+{
+  "slug": "slide-to-confirm",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/slide-to-confirm.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Pointer drag with a spring in requestAnimationFrame, positions written to the DOM, React state only for the status; the drag path or key hold is recorded and passed to onComplete",
+    "ru": "Перетаскивание на pointer events и пружина в requestAnimationFrame, положение пишется в DOM, в состоянии React только статус; путь свайпа или удержание клавиши записываются и передаются в onComplete"
+  }
+}

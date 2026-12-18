@@ -1,6 +1,6 @@
 "use client"
 
-import { Clock, Code, Eye, Sparkles } from "lucide-react"
+import { Clock, Code, Eye } from "lucide-react"
 import { useLocale } from "next-intl"
 import type * as React from "react"
 import { useCopyToast } from "@/hooks/use-copy-toast"
@@ -77,7 +77,6 @@ export function BlockCardPreview({
           </h3>
           {block.isNew && (
             <Badge variant="secondary" className="bg-blue-500/90 text-white">
-              <Sparkles className="mr-1 h-3 w-3" />
               {t.new}
             </Badge>
           )}

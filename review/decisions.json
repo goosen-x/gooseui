@@ -573,10 +573,78 @@
       "comment": ""
     },
     "empty": {
-      "status": "",
+      "status": "accepted",
       "comment": ""
     },
     "masonry-grid": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "slide-to-confirm": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "loading-overlay": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "date-picker": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "bubble": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "code-block": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "questionnaire": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "message": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "attachment": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "marker": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "navigation-menu": {
+      "status": "revise",
+      "comment": "плохо работает"
+    },
+    "direction": {
+      "status": "delete",
+      "comment": ""
+    },
+    "weekly-hours": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "trace": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "dynamic-grid-gallery": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "split-button": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hover-card": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "message-scroller": {
       "status": "accepted",
       "comment": ""
     }

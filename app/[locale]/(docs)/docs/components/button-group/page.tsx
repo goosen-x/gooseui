@@ -1,6 +1,7 @@
 import { Bold, Italic, Underline } from "lucide-react"
 import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
+import { DocsLink } from "@/components/docs/docs-link"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
@@ -13,6 +14,7 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
 } from "@/registry/gooseui/ui/button-group"
+import { ButtonGroupSplitDemo } from "./button-group-split-demo"
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -36,6 +38,10 @@ const en = {
   textTitle: "Text and separator",
   textText:
     "ButtonGroupText is a static label; ButtonGroupSeparator separates buttons that have no border.",
+  splitTitle: "Primary action with a menu",
+  splitText:
+    "The main button saves immediately. The arrow opens a Dropdown Menu with options to save a draft or a copy.",
+  splitDraft: "Split Button draft",
   bold: "Bold",
   italic: "Italic",
   underline: "Underline",
@@ -73,6 +79,10 @@ const content: Dict<typeof en> = {
     textTitle: "Текст и разделитель",
     textText:
       "ButtonGroupText — статичная подпись; ButtonGroupSeparator разделяет кнопки без рамки.",
+    splitTitle: "Основное действие с меню",
+    splitText:
+      "Основная кнопка сразу сохраняет изменения. Стрелка открывает Dropdown Menu, где можно сохранить черновик или копию.",
+    splitDraft: "Черновик Split Button",
     bold: "Жирный",
     italic: "Курсив",
     underline: "Подчёркнутый",
@@ -247,6 +257,74 @@ export default function Example() {
   <ButtonGroupSeparator />
   <Button variant="secondary" size="icon" aria-label="Zoom in">+</Button>
 </ButtonGroup>`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3
+                id="split-button"
+                className="mb-3 scroll-mt-24 text-lg font-medium"
+              >
+                {t.splitTitle}
+              </h3>
+              <p className="mb-4 text-sm text-muted-foreground">
+                {t.splitText}
+                {process.env.NODE_ENV === "development" && (
+                  <>
+                    {" "}
+                    <DocsLink
+                      href="/docs/components/split-button"
+                      className="font-medium text-foreground underline underline-offset-4"
+                    >
+                      {t.splitDraft}
+                    </DocsLink>
+                  </>
+                )}
+              </p>
+              <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-8">
+                <ButtonGroupSplitDemo />
+              </div>
+              <CodeBlock className="mt-4">{`"use client"
+
+import { ChevronDown } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { ButtonGroup } from "@/components/ui/button-group"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+export function SaveActions({
+  onSave,
+  onSaveDraft,
+  onSaveCopy,
+}: {
+  onSave: () => void
+  onSaveDraft: () => void
+  onSaveCopy: () => void
+}) {
+  return (
+    <DropdownMenu>
+      <ButtonGroup aria-label="Save actions">
+        <Button type="button" onClick={onSave}>Save changes</Button>
+        <DropdownMenuTrigger asChild>
+          <Button
+            type="button"
+            aria-label="More save options"
+            className="border-s border-current/20 px-2!"
+          >
+            <ChevronDown aria-hidden="true" />
+          </Button>
+        </DropdownMenuTrigger>
+      </ButtonGroup>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onSelect={onSaveDraft}>Save as draft</DropdownMenuItem>
+        <DropdownMenuItem onSelect={onSaveCopy}>Save a copy</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}`}</CodeBlock>
             </div>
           </div>
         </div>

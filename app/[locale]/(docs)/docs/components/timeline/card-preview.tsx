@@ -16,24 +16,20 @@ const steps: { title: string; status: TimelineStatus }[] = [
 
 export default function CardPreview() {
   return (
-    <div className="flex h-full items-center justify-center">
-      <Timeline className="w-36 [--timeline-marker:1.25rem]">
-        {steps.map((step) => (
-          <TimelineItem
-            key={step.title}
-            status={step.status}
-            className="[&>[data-slot=timeline-content]]:pb-2"
-          >
-            <TimelineMarker className="[&_svg]:size-3" />
-            <TimelineConnector />
-            <TimelineContent>
-              <TimelineTitle className="text-xs leading-5">
-                {step.title}
-              </TimelineTitle>
-            </TimelineContent>
-          </TimelineItem>
-        ))}
-      </Timeline>
-    </div>
+    <Timeline className="w-full max-w-36 [--timeline-gap:.625rem] [--timeline-marker:1.25rem]">
+      {steps.map((step, index) => (
+        <TimelineItem key={step.title} status={step.status}>
+          <TimelineMarker className="[&_svg]:size-3" />
+          {index < steps.length - 1 && (
+            <TimelineConnector className="my-0.5! min-h-2.5!" />
+          )}
+          <TimelineContent className="p-0!">
+            <TimelineTitle className="text-xs leading-5">
+              {step.title}
+            </TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+      ))}
+    </Timeline>
   )
 }

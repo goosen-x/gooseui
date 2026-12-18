@@ -1884,7 +1884,7 @@
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
-      "description": "A 3D phone mockup drawn with CSS layers: metal finishes, bezel, Dynamic Island, side buttons, glass glare and contact shadow, with tilt, lift, float, drag and intro, and any content on the screen.",
+      "description": "A 3D phone mockup drawn with CSS layers, classic or foldable with an animated fold: metal finishes, bezel, Dynamic Island, side buttons, glass glare and contact shadow, with tilt, lift, float, drag and intro, and any content on the screen.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [

@@ -1,37 +1,22 @@
-"use client"
-
-import { useCopyToast } from "@/hooks/use-copy-toast"
 import { CopyField } from "@/registry/gooseui/ui/copy-field"
 
+const fields = [
+  { label: "Email", value: "sam@ui.dev" },
+  { label: "Order", value: "ORD-2048", mono: true },
+  { label: "Key", value: "key_7f3k", mono: true },
+]
+
 export default function CardPreview() {
-  const copyToast = useCopyToast()
   return (
-    <div className="flex h-full items-center justify-center">
-      <div className="w-56 space-y-1 rounded-lg border bg-background px-3 py-2 text-xs">
+    <div className="w-full max-w-48 space-y-1 rounded-lg border bg-background px-1.5 py-1.5">
+      {fields.map((field) => (
         <CopyField
-          label="Email"
-          value="sam@example.com"
-          labelClassName="w-12"
-          className="text-xs"
-          {...copyToast()}
+          key={field.label}
+          {...field}
+          labelClassName="w-7"
+          className="gap-1.5 text-[.625rem] [&>div]:py-0.5 [&>div]:pr-0.5 [&>div]:pl-1.5 [&_[data-slot=copy-button]]:size-5"
         />
-        <CopyField
-          label="Order"
-          value="ORD-2048-7731"
-          mono
-          labelClassName="w-12"
-          className="text-xs"
-          {...copyToast()}
-        />
-        <CopyField
-          label="Key"
-          value="demo_key_7f3k29qd4mvb0r8n"
-          mono
-          labelClassName="w-12"
-          className="text-xs"
-          {...copyToast()}
-        />
-      </div>
+      ))}
     </div>
   )
 }
