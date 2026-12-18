@@ -5,229 +5,142 @@ import { cn } from "@/lib/utils"
 
 interface DigitalClockProps {
   className?: string
+  /** Show the seconds digits (default: true) */
   showSeconds?: boolean
+  /** 24-hour format when true, 12-hour when false (default: true) */
   use24Hour?: boolean
-  color?: string
-  /** Scale factor for the clock size (default: 1) */
-  scale?: number
+  /** IANA time zone, e.g. "Europe/Berlin". Defaults to the local zone. */
+  timeZone?: string
+}
+
+// Segments: [top, middle, bottom, topLeft, topRight, bottomLeft, bottomRight]
+const PATTERNS: boolean[][] = [
+  [true, false, true, true, true, true, true],
+  [false, false, false, false, true, false, true],
+  [true, true, true, false, true, true, false],
+  [true, true, true, false, true, false, true],
+  [false, true, false, true, true, false, true],
+  [true, true, true, true, false, false, true],
+  [true, true, true, true, false, true, true],
+  [true, false, false, false, true, false, true],
+  [true, true, true, true, true, true, true],
+  [true, true, true, true, true, false, true],
+]
+
+// [x, y, width, height] in a 60 x 110 viewBox
+const RECTS: [number, number, number, number][] = [
+  [10, 0, 40, 10],
+  [10, 50, 40, 10],
+  [10, 100, 40, 10],
+  [0, 10, 10, 40],
+  [50, 10, 10, 40],
+  [0, 60, 10, 40],
+  [50, 60, 10, 40],
+]
+
+const BLINK_CSS = `
+@keyframes gooseui-clock-blink {
+  0%, 49.99% { opacity: 1; }
+  50%, 100% { opacity: 0.14; }
+}
+.gooseui-clock-colon { animation: gooseui-clock-blink 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gooseui-clock-colon { animation: none; }
+}
+`
+
+function getParts(date: Date, use24Hour: boolean, timeZone?: string) {
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: use24Hour ? "h23" : "h12",
+    timeZone,
+  })
+  const get = (type: string) =>
+    formatter.formatToParts(date).find((p) => p.type === type)?.value ?? "00"
+  return { hours: get("hour"), minutes: get("minute"), seconds: get("second") }
 }
 
 export function DigitalClock({
   className,
   showSeconds = true,
   use24Hour = true,
-  color = "#82FA58",
-  scale = 1,
+  timeZone,
 }: DigitalClockProps) {
   const [time, setTime] = React.useState<Date | null>(null)
-  const [mounted, setMounted] = React.useState(false)
-  const [colonVisible, setColonVisible] = React.useState(true)
-
-  // Theme-aware via CSS variable set on the root element (see className below)
-  const offColor = "var(--gooseui-clock-off)"
 
   React.useEffect(() => {
-    setMounted(true)
     setTime(new Date())
-
-    const timeInterval = setInterval(() => {
-      setTime(new Date())
-    }, 1000)
-
-    const blinkInterval = setInterval(() => {
-      setColonVisible((prev) => !prev)
-    }, 500)
-
-    return () => {
-      clearInterval(timeInterval)
-      clearInterval(blinkInterval)
-    }
+    const id = setInterval(() => setTime(new Date()), 1000)
+    return () => clearInterval(id)
   }, [])
 
-  if (!mounted || !time) {
-    return (
-      <div
-        className={cn(
-          "flex items-center justify-center gap-1 [--gooseui-clock-off:#ddd] dark:[--gooseui-clock-off:#333]",
-          className,
-        )}
-      >
-        <Digit digit={0} color={color} offColor={offColor} scale={scale} />
-        <Digit digit={0} color={color} offColor={offColor} scale={scale} />
-        <Colon color={color} offColor={offColor} scale={scale} />
-        <Digit digit={0} color={color} offColor={offColor} scale={scale} />
-        <Digit digit={0} color={color} offColor={offColor} scale={scale} />
-        {showSeconds && (
-          <>
-            <Colon color={color} offColor={offColor} scale={scale} />
-            <Digit digit={0} color={color} offColor={offColor} scale={scale} />
-            <Digit digit={0} color={color} offColor={offColor} scale={scale} />
-          </>
-        )}
-      </div>
-    )
-  }
+  // Before mount render zeros so server and client markup match.
+  const { hours, minutes, seconds } = time
+    ? getParts(time, use24Hour, timeZone)
+    : { hours: "00", minutes: "00", seconds: "00" }
 
-  let hours = time.getHours()
-  if (!use24Hour) {
-    hours = hours % 12 === 0 ? 12 : hours % 12
-  }
-  const minutes = time.getMinutes()
-  const seconds = time.getSeconds()
+  const label = time
+    ? [hours, minutes, ...(showSeconds ? [seconds] : [])].join(":")
+    : undefined
 
-  const hourTens = Math.floor(hours / 10)
-  const hourOnes = hours % 10
-  const minTens = Math.floor(minutes / 10)
-  const minOnes = minutes % 10
-  const secTens = Math.floor(seconds / 10)
-  const secOnes = seconds % 10
+  const groups = [hours, minutes, ...(showSeconds ? [seconds] : [])]
 
   return (
     <div
+      role="timer"
+      aria-label={label ? `Current time ${label}` : "Clock"}
       className={cn(
-        "flex items-center justify-center gap-1 [--gooseui-clock-off:#ddd] dark:[--gooseui-clock-off:#333]",
+        "inline-flex items-center justify-center gap-[0.1em] text-5xl text-primary",
         className,
       )}
     >
-      <Digit digit={hourTens} color={color} offColor={offColor} scale={scale} />
-      <Digit digit={hourOnes} color={color} offColor={offColor} scale={scale} />
-      <Colon
-        color={color}
-        offColor={offColor}
-        visible={colonVisible}
-        scale={scale}
-      />
-      <Digit digit={minTens} color={color} offColor={offColor} scale={scale} />
-      <Digit digit={minOnes} color={color} offColor={offColor} scale={scale} />
-      {showSeconds && (
-        <>
-          <Colon
-            color={color}
-            offColor={offColor}
-            visible={colonVisible}
-            scale={scale}
-          />
-          <Digit
-            digit={secTens}
-            color={color}
-            offColor={offColor}
-            scale={scale}
-          />
-          <Digit
-            digit={secOnes}
-            color={color}
-            offColor={offColor}
-            scale={scale}
-          />
-        </>
-      )}
+      <style>{BLINK_CSS}</style>
+      {groups.map((pair, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && <Colon />}
+          <Digit digit={Number(pair[0])} />
+          <Digit digit={Number(pair[1])} />
+        </React.Fragment>
+      ))}
     </div>
   )
 }
 
-function Colon({
-  color,
-  offColor,
-  visible = true,
-  scale = 1,
-}: {
-  color: string
-  offColor: string
-  visible?: boolean
-  scale?: number
-}) {
-  const displayColor = visible ? color : offColor
-  const s = scale
-
+function Colon() {
   return (
-    <div
-      className="relative flex flex-col items-center justify-center"
-      style={{
-        width: `${10 * s}px`,
-        height: `${110 * s}px`,
-        marginLeft: `${8 * s}px`,
-        marginRight: `${8 * s}px`,
-        gap: `${15 * s}px`,
-      }}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 10 110"
+      fill="currentColor"
+      className="gooseui-clock-colon mx-[0.1em] block h-[1.1em] w-[0.1em] shrink-0"
     >
-      <div
-        style={{
-          width: `${10 * s}px`,
-          height: `${10 * s}px`,
-          backgroundColor: displayColor,
-        }}
-      />
-      <div
-        style={{
-          width: `${10 * s}px`,
-          height: `${10 * s}px`,
-          backgroundColor: displayColor,
-        }}
-      />
-    </div>
+      <rect x="0" y="40" width="10" height="10" />
+      <rect x="0" y="70" width="10" height="10" />
+    </svg>
   )
 }
 
-function Digit({
-  digit,
-  color,
-  offColor,
-  scale = 1,
-}: {
-  digit: number
-  color: string
-  offColor: string
-  scale?: number
-}) {
-  const off = offColor
-  const s = scale
-
-  // Segment patterns for each digit
-  // [top, middle, bottom, topLeft, topRight, bottomLeft, bottomRight]
-  const patterns: Record<number, boolean[]> = {
-    0: [true, false, true, true, true, true, true],
-    1: [false, false, false, false, true, false, true],
-    2: [true, true, true, false, true, true, false],
-    3: [true, true, true, false, true, false, true],
-    4: [false, true, false, true, true, false, true],
-    5: [true, true, true, true, false, false, true],
-    6: [true, true, true, true, false, true, true],
-    7: [true, false, false, false, true, false, true],
-    8: [true, true, true, true, true, true, true],
-    9: [true, true, true, true, true, false, true],
-  }
-
-  const p = patterns[digit] || patterns[0]
-
-  // All dimensions scaled
-  const w = 60 * s
-  const h = 110 * s
-  const seg = 10 * s
-  const inner = 50 * s
-  const vSeg = 40 * s
-
-  // Build gradient for 7-segment display
-  const background = `
-    linear-gradient(90deg, transparent ${seg}px, ${p[0] ? color : off} ${seg}px, ${p[0] ? color : off} ${inner}px, transparent ${inner}px),
-    linear-gradient(90deg, transparent ${seg}px, ${p[1] ? color : off} ${seg}px, ${p[1] ? color : off} ${inner}px, transparent ${inner}px),
-    linear-gradient(90deg, transparent ${seg}px, ${p[2] ? color : off} ${seg}px, ${p[2] ? color : off} ${inner}px, transparent ${inner}px),
-    linear-gradient(90deg, ${p[3] ? color : off} ${seg}px, transparent ${seg}px, transparent ${inner}px, ${p[4] ? color : off} ${inner}px),
-    linear-gradient(90deg, ${p[5] ? color : off} ${seg}px, transparent ${seg}px, transparent ${inner}px, ${p[6] ? color : off} ${inner}px)
-  `
-
+function Digit({ digit }: { digit: number }) {
+  const pattern = PATTERNS[digit] ?? PATTERNS[0]
   return (
-    <div
-      className="relative"
-      style={{
-        width: `${w}px`,
-        height: `${h}px`,
-        marginLeft: `${5 * s}px`,
-        marginRight: `${5 * s}px`,
-        backgroundImage: background,
-        backgroundPosition: `0 0, 0 ${inner}px, 0 ${h - seg}px, 0 ${seg}px, 0 ${h / 2 + seg / 2}px`,
-        backgroundRepeat: "no-repeat",
-        backgroundSize: `${w}px ${seg}px, ${w}px ${seg}px, ${w}px ${seg}px, ${w}px ${vSeg}px, ${w}px ${vSeg}px`,
-      }}
-    />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 60 110"
+      fill="currentColor"
+      className="block h-[1.1em] w-[0.6em] shrink-0"
+    >
+      {RECTS.map(([x, y, w, h], i) => (
+        <rect
+          key={i}
+          x={x}
+          y={y}
+          width={w}
+          height={h}
+          className={pattern[i] ? "opacity-100" : "opacity-[0.14]"}
+        />
+      ))}
+    </svg>
   )
 }

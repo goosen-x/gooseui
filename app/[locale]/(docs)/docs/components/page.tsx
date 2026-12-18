@@ -98,7 +98,7 @@ function getComponentPreviews(
       </div>
     ),
     checkbox: <Checkbox label={t.acceptTerms} defaultChecked />,
-    "digital-clock": <DigitalClock showSeconds={false} scale={0.38} />,
+    "digital-clock": <DigitalClock showSeconds={false} className="text-4xl" />,
     input: <Input placeholder={t.enterText} className="max-w-[200px]" />,
     "morphing-dialog": (
       <div className="relative w-full max-w-[180px] overflow-hidden rounded-xl border bg-card shadow-sm">
