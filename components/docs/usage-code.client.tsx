@@ -1,7 +1,8 @@
 "use client"
 
+import { CodepenIcon } from "lucide-react"
 import { useLocale } from "next-intl"
-import { useSyncExternalStore } from "react"
+import { useRef, useSyncExternalStore } from "react"
 import { useCopyToast } from "@/hooks/use-copy-toast"
 import { CopyButton } from "@/registry/gooseui/ui/copy-button"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/gooseui/ui/tabs"
@@ -70,6 +71,8 @@ const TEXT = {
       "One click and the HTML, CSS and JS are on your clipboard. Hand them straight to an AI.",
     copyAll: "Copy everything",
     copiedAll: "Copied",
+    codepen: "Open in CodePen",
+    codepenHint: "HTML and plain CSS, no Tailwind needed",
     plain: "Works as is. Tokens and the dark theme are in the CSS.",
   },
   ru: {
@@ -81,6 +84,8 @@ const TEXT = {
     noCli: "Один клик, и HTML, CSS и JS у вас в буфере. Можно сразу отдать ИИ.",
     copyAll: "Скопировать всё",
     copiedAll: "Скопировано",
+    codepen: "Открыть в CodePen",
+    codepenHint: "HTML и обычный CSS, Tailwind не нужен",
     plain: "Работает как есть. Токены и тёмная тема уже в CSS.",
   },
 }
@@ -199,6 +204,65 @@ function htmlBundle(slug: string, s: HtmlSnippet, styles: Styles) {
   return parts.join("\n\n")
 }
 
+/** Страница пена: фон и текст из токенов GooseUI, как у примера на сайте. */
+const PEN_BODY = `body {
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}`
+
+/**
+ * «Открыть в CodePen»: штатная предзагрузка CodePen (POST на /pen/define), пен открывается
+ * в новой вкладке несохранённым, аккаунт не нужен. Всегда вариант с обычным CSS: он работает
+ * без Tailwind и токенов. Тема пена та же, что у сайта в момент клика.
+ */
+function CodePenButton({
+  slug,
+  snippet,
+  label,
+  hint,
+}: {
+  slug: string
+  snippet: HtmlSnippet
+  label: string
+  hint: string
+}) {
+  const data = useRef<HTMLInputElement>(null)
+  return (
+    <form
+      action="https://codepen.io/pen/define"
+      method="POST"
+      target="_blank"
+      rel="noopener"
+      onSubmit={() => {
+        if (!data.current) return
+        const dark = document.documentElement.classList.contains("dark")
+        data.current.value = JSON.stringify({
+          title: `GooseUI ${slug}`,
+          description: `https://gooseui.pro${snippet.docs}`,
+          html: snippet.html,
+          css: `${snippet.plainCss}\n\n${PEN_BODY}`,
+          js: snippet.js ?? "",
+          html_classes: dark ? "dark" : "",
+          editors: snippet.js ? "111" : "110",
+        })
+      }}
+    >
+      <input ref={data} type="hidden" name="data" />
+      <button
+        type="submit"
+        title={hint}
+        data-slot="codepen-button"
+        className="inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border bg-background px-3 text-sm font-medium shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <CodepenIcon aria-hidden="true" className="size-4" />
+        {label}
+      </button>
+    </form>
+  )
+}
+
 /**
  * «Установка»: переключатели и команда под выбранный вариант. Без HTML-версии — обычная команда.
  * Сниппет приходит от серверной обёртки (usage-code.tsx), в браузер уходит только сниппет этой страницы.
@@ -219,12 +283,20 @@ export function CodeInstallView({
   if (framework === "html")
     pane = (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-muted/30 p-4">
-        <CopyButton
-          variant="label"
-          value={htmlBundle(slug, snippet, styles)}
-          {...copyToast()}
-          labels={{ copy: t.copyAll, copied: t.copiedAll }}
-        />
+        <div className="flex flex-wrap gap-2">
+          <CopyButton
+            variant="label"
+            value={htmlBundle(slug, snippet, styles)}
+            {...copyToast()}
+            labels={{ copy: t.copyAll, copied: t.copiedAll }}
+          />
+          <CodePenButton
+            slug={slug}
+            snippet={snippet}
+            label={t.codepen}
+            hint={t.codepenHint}
+          />
+        </div>
         <p className={`${caption} min-w-0 flex-1 basis-64`}>{t.noCli}</p>
       </div>
     )
