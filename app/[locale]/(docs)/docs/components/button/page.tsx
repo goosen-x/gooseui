@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { BaselineStatus } from "@/registry/gooseui/ui/baseline-status"
@@ -123,7 +123,7 @@ export default async function ButtonPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/button" />
+          <CodeInstall slug="button" />
         </div>
 
         <div className="space-y-4">
@@ -133,11 +133,14 @@ export default async function ButtonPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Button } from "@/components/ui/button"
+          <UsageCode
+            slug="button"
+            react={`import { Button } from "@/components/ui/button"
 
 export function MyComponent() {
   return <Button>Click me</Button>
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { MeshGradient } from "@/registry/gooseui/effects/mesh-gradient"
@@ -157,7 +157,7 @@ export default async function MeshGradientPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/mesh-gradient" />
+          <CodeInstall slug="mesh-gradient" />
         </div>
 
         <div className="space-y-4">
@@ -165,7 +165,9 @@ export default async function MeshGradientPage({ params }: Props) {
             {t.usage}
           </h2>
           <p className="text-sm text-muted-foreground">{t.usageText}</p>
-          <CodeBlock>{`import { MeshGradient } from "@/components/ui/mesh-gradient"
+          <UsageCode
+            slug="mesh-gradient"
+            react={`import { MeshGradient } from "@/components/ui/mesh-gradient"
 
 export default function Hero() {
   return (
@@ -174,7 +176,8 @@ export default function Hero() {
       <h1 className="relative">Your headline</h1>
     </section>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -182,7 +182,7 @@ export default async function SlidingNumberPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/sliding-number" />
+          <CodeInstall slug="sliding-number" />
         </div>
 
         <div className="space-y-4">
@@ -192,7 +192,9 @@ export default async function SlidingNumberPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { SlidingNumber } from "@/components/ui/sliding-number"
+          <UsageCode
+            slug="sliding-number"
+            react={`import { SlidingNumber } from "@/components/ui/sliding-number"
 
 export default function Example() {
   const [count, setCount] = useState(0)
@@ -202,7 +204,8 @@ export default function Example() {
       <SlidingNumber value={count} />
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

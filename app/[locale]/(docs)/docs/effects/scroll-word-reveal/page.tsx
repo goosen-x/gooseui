@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { ScrollWordRevealDemo } from "./scroll-word-reveal-demo"
@@ -159,14 +159,16 @@ export default async function ScrollWordRevealPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/scroll-word-reveal" />
+          <CodeInstall slug="scroll-word-reveal" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal"
+          <UsageCode
+            slug="scroll-word-reveal"
+            react={`import { ScrollWordReveal } from "@/components/ui/scroll-word-reveal"
 
 export default function Statement() {
   return (
@@ -177,7 +179,8 @@ export default function Statement() {
       />
     </section>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

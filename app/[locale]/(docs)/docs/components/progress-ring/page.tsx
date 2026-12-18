@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -217,18 +217,21 @@ export default async function ProgressRingPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/progress-ring" />
+          <CodeInstall slug="progress-ring" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { ProgressRing } from "@/components/ui/progress-ring"
+          <UsageCode
+            slug="progress-ring"
+            react={`import { ProgressRing } from "@/components/ui/progress-ring"
 
 export default function Example() {
   return <ProgressRing value={64} size={120} thickness={10} label="Upload progress" />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

@@ -33,6 +33,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      # HTML-версии компонентов на сайте: падает, если забыли pnpm html:build после правки компонента
+      - run: pnpm html:check
       - run: pnpm lint
       - run: pnpm check:browser
 

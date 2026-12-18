@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -293,14 +293,16 @@ export default async function StepWizardPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/step-wizard" />
+          <CodeInstall slug="step-wizard" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Textarea } from "@/components/ui/textarea"
+          <UsageCode
+            slug="step-wizard"
+            react={`import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
 
 import { StepWizard, StepWizardStep } from "@/components/ui/step-wizard"
@@ -319,7 +321,8 @@ export default function Survey() {
       </StepWizard>
     </form>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

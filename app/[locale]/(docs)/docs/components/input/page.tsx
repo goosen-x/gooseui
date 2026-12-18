@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Input } from "@/registry/gooseui/ui/input"
@@ -102,7 +102,7 @@ export default async function InputPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/input" />
+          <CodeInstall slug="input" />
         </div>
 
         <div className="space-y-4">
@@ -112,11 +112,14 @@ export default async function InputPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Input } from "@/components/ui/input"
+          <UsageCode
+            slug="input"
+            react={`import { Input } from "@/components/ui/input"
 
 export function MyInput() {
   return <Input type="email" placeholder="Email" />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

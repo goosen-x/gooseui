@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -169,18 +169,21 @@ export default async function RippleLoaderPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/ripple-loader" />
+          <CodeInstall slug="ripple-loader" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { RippleLoader } from "@/components/ui/ripple-loader"
+          <UsageCode
+            slug="ripple-loader"
+            react={`import { RippleLoader } from "@/components/ui/ripple-loader"
 
 export default function Example() {
   return <RippleLoader size={96} gap={4} />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

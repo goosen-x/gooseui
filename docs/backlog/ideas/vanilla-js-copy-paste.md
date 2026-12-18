@@ -8,7 +8,7 @@
 
 Основа для этого уже есть: компоненты сделаны на нативном HTML и CSS (`<details>`, `<dialog>`, `popover`, радиокнопки с `:has()`), а около 40% реестра не отправляют в браузер ни строчки JavaScript. В них React нужен только как шаблон разметки.
 
-Статус: обсуждаем, пользователь ещё не утвердил (2026-11-25).
+Статус: в работе. Пилот 26.11 (5 компонентов), 17.12 раскатано на все 61 компонент без JavaScript: всего HTML-версий 64 (61 плюс Marquee, Tabs и Hint из пилота).
 
 ## Что хочется
 
@@ -40,7 +40,13 @@
 
 - [x] Пилот (26.11): вкладки React / HTML в Usage у Switch, Details Accordion, Marquee, Tabs, Hint (`components/docs/usage-code.tsx`).
 - [x] Со скриптом: Tabs (переключение `data-state` и `hidden`) и Hint (запасной путь без `interestfor`). Dialog и Copy Button — следующими.
-- [ ] Решить между вариантами 1 и 2 по итогам пилота.
+- [x] Решить между вариантами 1 и 2 по итогам пилота. Решение пользователя 17.12: HTML и CSS генерируются из React-компонентов (renderToStaticMarkup и компилятор Tailwind), руками разметку не держим. Примеры лежат готовым кодом в `scripts/html-examples/<slug>.tsx`, по одному на компонент. Разбирать пример со страницы документации автоматически не стали: хрупко.
+- [x] 17.12: все 61 компонент без JavaScript (группа 1). `pnpm html:check` в CI падает, если сгенерированный файл устарел. Сниппеты отдаёт серверная обёртка `components/docs/usage-code.tsx`, в браузер уходит только сниппет страницы (весь файл ~1 МБ).
+  - `plainCss` несёт часть preflight Tailwind (отступы, заголовки, списки, кнопки, поля). Сброс действует только внутри `[data-gooseui]` (метка на корне сниппета) и лежит в слое `gooseui.reset`, ниже своего CSS компонента (`gooseui.components`). Утилиты без слоя сильнее обоих, как в Tailwind.
+  - В `class` символ `>` пишется как есть (`has-[>svg]:px-3`): с `&gt;` такой класс не находит ни Tailwind в проекте, ни генератор plainCss.
+  - Проверено: 64 компонента × (HTML + CSS, Tailwind из CDN) × (Chrome, WebKit) × (светлая, тёмная тема). Без ошибок консоли и битых запросов, CSS-вариант совпадает с Tailwind попиксельно. CodePen автоматом не проверить (защита Cloudflare от ботов), только руками.
+- [ ] Группа 2, нужен маленький скрипт, как у Tabs и Hint: dialog, alert-dialog, sheet, drawer, popover, tooltip, collapsible, toggle, toggle-group, select, copy-button, copy-field, video-dialog, theme-toggle, carousel, resizable, range-slider, slider, compare-slider, cookie-consent, relative-time, digital-clock, animated-timer, activity-heatmap, gantt-chart, fade-scroller, reveal-on-scroll, scroll-to-top, toc-scrollspy, rating. Проверять каждый отдельно.
+- Не переводим (много состояния, без React по сути переписывать): calendar, combobox, context-menu, data-table, dropzone, image-viewer, phone-input, search-panel, searchbar, tag-input, toast, theme-customizer, signature-pad, otp-input и похожие.
 - [x] Генерация HTML из React (renderToStaticMarkup): `pnpm html:build` → `components/docs/html-snippets.generated.ts`. Проверено на чистой странице с Tailwind из CDN: все пять работают без React.
 - [ ] Страница «Использование без React» в документации.
 - [ ] Раздел «Фреймворки» по образцу https://preline.co/docs/frameworks.html (см. ниже).

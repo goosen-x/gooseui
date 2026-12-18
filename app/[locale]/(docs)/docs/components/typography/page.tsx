@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -146,7 +146,7 @@ export default async function TypographyPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/typography" />
+          <CodeInstall slug="typography" />
         </div>
 
         {/* Usage Section */}
@@ -157,7 +157,9 @@ export default async function TypographyPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Typography } from "@/components/ui/typography"
+          <UsageCode
+            slug="typography"
+            react={`import { Typography } from "@/components/ui/typography"
 
 export function MyComponent() {
   return (
@@ -167,7 +169,8 @@ export function MyComponent() {
       <Typography variant="muted">Secondary text</Typography>
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         {/* Examples Section */}

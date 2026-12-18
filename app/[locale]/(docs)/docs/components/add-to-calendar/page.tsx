@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -363,14 +364,16 @@ export default async function AddToCalendarPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/add-to-calendar" />
+          <CodeInstall slug="add-to-calendar" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { AddToCalendar } from "@/components/ui/add-to-calendar"
+          <UsageCode
+            slug="add-to-calendar"
+            react={`import { AddToCalendar } from "@/components/ui/add-to-calendar"
 
 export function EventCard() {
   return (
@@ -385,7 +388,8 @@ export function EventCard() {
       }}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

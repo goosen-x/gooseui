@@ -1,8 +1,12 @@
 /**
- * HTML-версии компонентов для вкладки «HTML» в Usage (пилот, docs/backlog/ideas/vanilla-js-copy-paste.md).
- * Берёт тот же пример, что в Usage на React, рендерит его в статическую разметку и пишет
- * components/docs/html-snippets.generated.ts. Разметку руками не поддерживаем: поменялся компонент —
- * перезапусти `pnpm html:build`.
+ * HTML-версии компонентов для вкладки «HTML» в Usage (docs/backlog/ideas/vanilla-js-copy-paste.md).
+ * Берёт пример, рендерит его в статическую разметку и пишет components/docs/html-snippets.generated.ts.
+ * Разметку руками не поддерживаем: поменялся компонент — перезапусти `pnpm html:build`.
+ * `pnpm html:check` (в CI) падает, если сгенерированный файл устарел.
+ *
+ * Примеры: scripts/html-examples/<slug>.tsx — тот же пример, что в Usage на странице документации,
+ * как обычный React-компонент (export default). Скрипт, если без него компонент не работает, — export const js.
+ * Пять пилотных компонентов (Switch, Details Accordion, Marquee, Tabs, Hint) описаны ниже в EXAMPLES.
  *
  * Стили из <style href precedence> переносятся в отдельный блок CSS, классы Tailwind остаются
  * в разметке: у пользователя должны быть Tailwind v4 и токены GooseUI (shadcn).
@@ -10,9 +14,10 @@
  * Вариант «без Tailwind» (`plainCss`): та же разметка, а нужные ей утилиты Tailwind заранее
  * собраны компилятором Tailwind в обычный CSS (без вложенности и @layer) вместе с токенами.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { resolve } from "node:path"
+import type { HtmlSnippet } from "@/components/docs/html-snippet"
 import { createElement as h, type ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
@@ -21,15 +26,6 @@ import { Hint } from "@/registry/gooseui/ui/hint"
 import { Marquee } from "@/registry/gooseui/ui/marquee"
 import { Switch } from "@/registry/gooseui/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/gooseui/ui/tabs"
-
-type Snippet = {
-  html: string
-  css: string
-  js?: string
-  plainCss: string
-  /** React + CSS-модуль из registry/gooseui/css/<slug>/, если он уже есть. */
-  module?: { tsx: string; css: string }
-}
 
 // @tailwindcss/node стоит зависимостью @tailwindcss/postcss, своей зависимостью его не заводим.
 const twNode = createRequire(createRequire(__filename).resolve("@tailwindcss/postcss"))(
@@ -59,33 +55,71 @@ async function plainCss(html: string, own: string) {
   const input = `@import "tailwindcss/theme.css";\n@import "tailwindcss/utilities.css";\n${TOKENS}`
   const compiler = await twNode.compile(input, { base: process.cwd(), onDependency: () => {} })
   const built = twNode.optimize(compiler.build([...classes]), { minify: false }).code
-  return [PREFLIGHT, built.trim(), own].filter(Boolean).join("\n\n")
+  // Свой CSS компонента лежит в @layer components: в чистом CSS это слой gooseui.components, он выше сбросов.
+  const ownCss = own.replaceAll("@layer components", "@layer gooseui.components")
+  return [PREFLIGHT, built.trim(), ownCss].filter(Boolean).join("\n\n")
 }
 
 /**
- * Часть preflight Tailwind, на которую опирается разметка. Без сброса кнопок и полей кнопка берёт системный
- * шрифт и серый фон: Arial 13 px в Chrome, 11 px в Safari (проверено 17.12.2026 на примере Hint).
- * Заголовки, списки и ссылки не трогаем: CSS ставят в чужой сайт целиком.
+ * Часть preflight Tailwind, на которую опирается разметка: сброс отступов, заголовков, списков, кнопок и полей.
+ * Без него, например, кнопка берёт системный шрифт и серый фон (Arial 13 px в Chrome, 11 px в Safari),
+ * а абзацы и заголовки получают отступы браузера (проверено 17.12.2026 сравнением с Tailwind).
+ * CSS ставят в чужой сайт целиком, поэтому правила действуют только внутри [data-gooseui] (метку ставит
+ * markRoots), с нулевой специфичностью и в слое gooseui.reset. Порядок как в Tailwind: сброс ниже своего
+ * CSS компонента (gooseui.components), утилиты без слоя выше обоих. Сайт вокруг не задет, его стили сильнее.
  */
-const PREFLIGHT = `/* Без Tailwind: часть его preflight, на которую опирается разметка. */
-*, ::before, ::after { box-sizing: border-box; border: 0 solid; }
+const IN = ":where([data-gooseui], [data-gooseui] *)"
+const PREFLIGHT = `/* Без Tailwind: часть его preflight, на которую опирается разметка.
+   Действует только внутри элементов с data-gooseui и лежит в слое gooseui.reset:
+   классы и стили компонента сильнее, ваши стили тоже. */
+@layer gooseui.reset, gooseui.components;
+@layer gooseui.reset {
+  ${IN}, ${IN}::before, ${IN}::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  :where([data-gooseui]) { line-height: 1.5; }
+  :where(h1, h2, h3, h4, h5, h6)${IN} { font-size: inherit; font-weight: inherit; }
+  :where(ol, ul, menu)${IN} { list-style: none; }
+  :where(a)${IN} { color: inherit; text-decoration: inherit; }
+  :where(b, strong)${IN} { font-weight: bolder; }
+  :where(code, kbd, samp, pre)${IN} { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1em; }
+  :where(small)${IN} { font-size: 80%; }
+  :where(table)${IN} { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+  :where(hr)${IN} { height: 0; color: inherit; border-top-width: 1px; }
+  :where(img, svg, video, canvas, audio, iframe, embed, object)${IN} { display: block; vertical-align: middle; }
+  :where(img, video)${IN} { max-width: 100%; height: auto; }
+  :where(summary)${IN} { display: list-item; }
 
-/* Кнопки и поля берут шрифт и цвет страницы, без системного фона. :where() не перебивает ваши стили. */
-:where(button, input, select, optgroup, textarea), ::file-selector-button {
-  font: inherit;
-  font-feature-settings: inherit;
-  font-variation-settings: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-  border-radius: 0;
-  background-color: transparent;
-  opacity: 1;
+  /* Кнопки и поля берут шрифт и цвет страницы, без системного фона. */
+  :where(button, input, select, optgroup, textarea)${IN}, ${IN}::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(button, input:where([type="button"], [type="reset"], [type="submit"]))${IN}, ${IN}::file-selector-button { appearance: button; }
+  :where(textarea)${IN} { resize: vertical; }
+  ${IN}::placeholder { opacity: 1; color: color-mix(in oklab, currentcolor 50%, transparent); }
+
+  /* hidden прячет элемент, даже если у него класс с display. */
+  :where([hidden]:not([hidden="until-found"]))${IN} { display: none !important; }
+}`
+
+/** Ставит data-gooseui корневым элементам сниппета: внутри них действуют сбросы из PREFLIGHT. */
+function markRoots(html: string) {
+  let depth = 0
+  return html.replace(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)([^>]*?)(\/?)>/g, (tag, close: string, name: string, rest: string, self: string) => {
+    if (close) {
+      depth--
+      return tag
+    }
+    const root = depth === 0
+    if (!self && !VOID.has(name.toLowerCase())) depth++
+    return root ? `<${name} data-gooseui${rest}${self}>` : tag
+  })
 }
-:where(button, input:where([type="button"], [type="reset"], [type="submit"])), ::file-selector-button { appearance: button; }
-::placeholder { opacity: 1; }
-
-/* hidden прячет элемент, даже если у него класс с display. */
-[hidden]:where(:not([hidden="until-found"])) { display: none !important; }`
 
 /** Логотипы для примера Marquee: выдуманные марки из демо, SVG прямо в разметке, чтобы копия работала без файлов. */
 const BRANDS = [
@@ -197,13 +231,34 @@ const EXAMPLES: Record<string, { el: ReactElement; js?: string }> = {
   },
 }
 
+/** id вида _R_0_ из useId → 1, 2, 3 по порядку: у разных элементов разные id, вывод стабилен. */
+function readableId(slug: string) {
+  const seen = new Map<string, string>()
+  return (raw: string) => {
+    if (!seen.has(raw)) {
+      const n = seen.size + 1
+      seen.set(raw, slug === "hint" ? "copy" : slug === "tabs" ? `tabs-${n}` : String(n))
+    }
+    return seen.get(raw)!
+  }
+}
+
 /** Чистит то, что React добавляет для себя: preload картинок, пустые заглушки, id вида _R_0_. */
 function tidy(html: string, slug: string) {
   return html
     .replace(/<link rel="preload"[^>]*>/g, "")
     .replace(/<span hidden=""><\/span>/g, "")
-    .replace(/_R_[a-zA-Z0-9]*_/g, slug === "hint" ? "copy" : slug === "tabs" ? "tabs-1" : "1")
+    .replace(/_R_[a-zA-Z0-9]*_/g, readableId(slug))
     .replace(/="([^"]*)"/g, (_, v: string) => `="${v.replaceAll("&amp;", "&").replaceAll("&#x27;", "'")}"`)
+}
+
+/**
+ * React пишет > в атрибутах как &gt;, и класс has-[&gt;svg]:px-3 не находит ни Tailwind в проекте
+ * (он читает исходный текст файла), ни наш plainCss. В кавычках атрибута > допустим, возвращаем его
+ * в class последним шагом: markRoots и pretty режут теги по >.
+ */
+function unescapeClasses(html: string) {
+  return html.replace(/ class="([^"]*)"/g, (_, v: string) => ` class="${v.replaceAll("&gt;", ">")}"`)
 }
 
 /** Вынимает все <style>…</style> в отдельный CSS, без повторов. */
@@ -278,20 +333,89 @@ function moduleSources(slug: string) {
   return { module: { tsx: read(`${slug}.tsx`), css: read(`${slug}.module.css`) } }
 }
 
+/** Примеры из scripts/html-examples: default — компонент-пример, js — скрипт, если нужен. */
+function fileExamples() {
+  const dir = resolve(process.cwd(), "scripts/html-examples")
+  const load = createRequire(__filename)
+  const out: Record<string, { el: ReactElement; js?: string }> = {}
+  for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx")).sort()) {
+    const mod = load(`${dir}/${f}`) as { default: () => ReactElement; js?: string }
+    out[f.slice(0, -4)] = { el: h(mod.default), ...(mod.js ? { js: mod.js } : {}) }
+  }
+  return out
+}
+
+/** Путь страницы документации: эффекты живут в /docs/effects, остальное в /docs/components. */
+function docsPath(slug: string) {
+  const effects = resolve(process.cwd(), `app/[locale]/(docs)/docs/effects/${slug}/page.tsx`)
+  return existsSync(effects) ? `/docs/effects/${slug}` : `/docs/components/${slug}`
+}
+
+/** Скопированный пример должен работать в чужом проекте: ссылки от корня сайта там не откроются. */
+function assertPortable(slug: string, html: string) {
+  const local = html.match(/\s(?:src|poster|srcset)="\/(?!\/)[^"]*"/)
+  if (local) throw new Error(`${slug}: в примере файл от корня сайта ${local[0].trim()}, у того, кто скопирует, её нет`)
+  if (html.includes("_R_")) throw new Error(`${slug}: в разметке остался id React (_R_…_)`)
+}
+
+/**
+ * «Сейчас» для рендера — фиксированная дата. Add to Calendar пишет текущее время в DTSTAMP файла .ics:
+ * без этого вывод менялся бы при каждом запуске, и html:check в CI падал бы всегда.
+ */
+const FIXED_NOW = Date.UTC(2026, 0, 1)
+function freezeTime() {
+  class FixedDate extends Date {
+    constructor(...args: unknown[]) {
+      if (args.length === 0) super(FIXED_NOW)
+      else super(...(args as [number]))
+    }
+    static now() {
+      return FIXED_NOW
+    }
+  }
+  globalThis.Date = FixedDate as DateConstructor
+}
+
 async function main() {
-const snippets: Record<string, Snippet> = {}
-for (const [slug, { el, js }] of Object.entries(EXAMPLES)) {
-  const { html, css } = splitStyles(tidy(slug === "tabs" ? tabsMarkup() : renderToStaticMarkup(el), slug))
-  snippets[slug] = { html: pretty(html), css, ...(js ? { js } : {}), plainCss: await plainCss(html, css), ...moduleSources(slug) }
+  freezeTime()
+  const examples = { ...fileExamples(), ...EXAMPLES }
+  const snippets: Record<string, HtmlSnippet> = {}
+  for (const slug of Object.keys(examples).sort()) {
+    const { el, js } = examples[slug]
+    const split = splitStyles(tidy(slug === "tabs" ? tabsMarkup() : renderToStaticMarkup(el), slug))
+    const html = unescapeClasses(pretty(markRoots(split.html)))
+    const { css } = split
+    assertPortable(slug, html)
+    snippets[slug] = {
+      html,
+      css,
+      ...(js ? { js } : {}),
+      plainCss: await plainCss(html, css),
+      docs: docsPath(slug),
+      ...moduleSources(slug),
+    }
+  }
+
+  const out = resolve(process.cwd(), "components/docs/html-snippets.generated.ts")
+  const text =
+    `// Сгенерировано scripts/generate-html-snippets.tsx (pnpm html:build). Руками не править.\n` +
+    `import type { HtmlSnippet } from "./html-snippet"\n\n` +
+    `export const HTML_SNIPPETS: Record<string, HtmlSnippet> = ${JSON.stringify(snippets, null, 2)}\n`
+
+  if (process.argv.includes("--check")) {
+    const current = existsSync(out) ? readFileSync(out, "utf8") : ""
+    if (current !== text) {
+      console.error("html-snippets.generated.ts устарел: компонент или пример поменялся. Запусти pnpm html:build и закоммить результат.")
+      process.exit(1)
+    }
+    console.log(`html-snippets: актуальны (${Object.keys(snippets).length})`)
+    return
+  }
+  writeFileSync(out, text)
+  console.log(`html-snippets: ${Object.keys(snippets).length} → ${out}`)
 }
 
-const out = resolve(process.cwd(), "components/docs/html-snippets.generated.ts")
-writeFileSync(
-  out,
-  `// Сгенерировано scripts/generate-html-snippets.tsx (pnpm html:build). Руками не править.\n` +
-    `export const HTML_SNIPPETS: Record<string, { html: string; css: string; js?: string; plainCss: string; module?: { tsx: string; css: string } }> = ${JSON.stringify(snippets, null, 2)}\n`,
-)
-console.log(`html-snippets: ${Object.keys(snippets).join(", ")} → ${out}`)
-}
-
-main()
+main().catch((e) => {
+  console.error(e)
+  process.exit(1)
+})

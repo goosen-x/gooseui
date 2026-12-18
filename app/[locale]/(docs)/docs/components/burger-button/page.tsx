@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -177,14 +177,16 @@ export default async function BurgerButtonPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/burger-button" />
+          <CodeInstall slug="burger-button" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { BurgerButton } from "@/components/ui/burger-button"
+          <UsageCode
+            slug="burger-button"
+            react={`import { BurgerButton } from "@/components/ui/burger-button"
 
 // A Server Component: the burger opens a popover menu on its own
 export default function Header() {
@@ -194,7 +196,8 @@ export default function Header() {
       <nav id="main-menu" popover="auto">…</nav>
     </header>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

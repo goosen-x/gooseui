@@ -1,8 +1,7 @@
 import { setRequestLocale } from "next-intl/server"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Input } from "@/registry/gooseui/ui/input"
@@ -63,16 +62,19 @@ export default async function LabelPage({ params }: Props) {
           <h2 id="installation" className="text-2xl font-semibold">
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/label" />
+          <CodeInstall slug="label" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className="text-2xl font-semibold">
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Label } from "@/components/ui/label"
+          <UsageCode
+            slug="label"
+            react={`import { Label } from "@/components/ui/label"
 
 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="name@example.com" />`}</CodeBlock>
+                <Input id="email" type="email" placeholder="name@example.com" />`}
+          />
         </section>
       </div>
     </DocsPage>

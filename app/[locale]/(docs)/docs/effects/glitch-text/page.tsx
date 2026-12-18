@@ -6,7 +6,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPreview } from "@/components/docs/docs-preview"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -163,11 +163,13 @@ export default async function GlitchTextPage({ params }: Props) {
         </DocsPreview>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/glitch-text" />
+          <CodeInstall slug="glitch-text" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import { GlitchText } from "@/components/effects/glitch-text"
+          <UsageCode
+            slug="glitch-text"
+            react={`import { GlitchText } from "@/components/effects/glitch-text"
 
 export default function Page() {
   return (
@@ -178,7 +180,8 @@ export default function Page() {
       />
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
         </DocsSection>
 
         <DocsSection id="examples" title={t.examples}>

@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -138,7 +138,7 @@ export default async function CheckboxPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/checkbox" />
+          <CodeInstall slug="checkbox" />
         </div>
 
         <div className="space-y-4">
@@ -148,11 +148,14 @@ export default async function CheckboxPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Checkbox } from "@/components/ui/checkbox"
+          <UsageCode
+            slug="checkbox"
+            react={`import { Checkbox } from "@/components/ui/checkbox"
 
 export function MyComponent() {
   return <Checkbox label="Accept terms" />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

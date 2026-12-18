@@ -3,7 +3,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Progress } from "@/registry/gooseui/ui/progress"
@@ -145,18 +145,21 @@ export default async function ProgressPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/progress" />
+          <CodeInstall slug="progress" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Progress } from "@/components/ui/progress"
+          <UsageCode
+            slug="progress"
+            react={`import { Progress } from "@/components/ui/progress"
 
 export default function Example() {
   return <Progress value={33} aria-label="Uploading photos" />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

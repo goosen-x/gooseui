@@ -1,8 +1,7 @@
 import { setRequestLocale } from "next-intl/server"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Textarea } from "@/registry/gooseui/ui/textarea"
@@ -68,15 +67,18 @@ export default async function TextareaPage({ params }: Props) {
           <h2 id="installation" className="text-2xl font-semibold">
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/textarea" />
+          <CodeInstall slug="textarea" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className="text-2xl font-semibold">
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Textarea } from "@/components/ui/textarea"
+          <UsageCode
+            slug="textarea"
+            react={`import { Textarea } from "@/components/ui/textarea"
 
-<Textarea aria-label="Message" placeholder="Message" className="max-w-sm" />`}</CodeBlock>
+<Textarea aria-label="Message" placeholder="Message" className="max-w-sm" />`}
+          />
         </section>
       </div>
     </DocsPage>
