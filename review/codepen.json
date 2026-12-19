@@ -1,0 +1,582 @@
+{
+  "activity-heatmap": {
+    "url": "https://codepen.io/gooselabs/pen/GgmbQwq",
+    "sha256": "965300b08e72fd7c531cde361960d9fb4a766af59233af228cd746cf59de64b2"
+  },
+  "adaptive-grid": {
+    "url": "https://codepen.io/gooselabs/pen/PwmrQxb",
+    "sha256": "ea1f4cc936b50c2bed6a38b8315f6bf795d7c1cd4541f7bb6273f1d3f15b73ab"
+  },
+  "add-to-calendar": {
+    "url": "https://codepen.io/gooselabs/pen/dPWBpmj",
+    "sha256": "d246bd7b92125239329a31031b37e2cf3931f99f685125f61daeea2d0800af29"
+  },
+  "alert": {
+    "url": "https://codepen.io/gooselabs/pen/vEmqXRQ",
+    "sha256": "62924543a748a89c82394307a4d6ee7368833de3abe900685876cd9c67749e65"
+  },
+  "alert-dialog": {
+    "url": "https://codepen.io/gooselabs/pen/OPmeQaW",
+    "sha256": "f1378962176b2ea9a49627fff878aa22938113aa2b39167d357eba22207bb986"
+  },
+  "animated-timer": {
+    "url": "https://codepen.io/gooselabs/pen/WbjqMYZ",
+    "sha256": "448801ea4a813dc3a0fb76695d22cf781cb6c23219b685a37777da3f22f0fac8"
+  },
+  "aspect-ratio": {
+    "url": "https://codepen.io/gooselabs/pen/OPmeRve",
+    "sha256": "94c943f5d048c152bd5f6a6a58af5b9584588bb13b74bb93a98e2514e8b3459c"
+  },
+  "attachment": {
+    "url": "https://codepen.io/gooselabs/pen/jEmjZQY",
+    "sha256": "e312a299dc1752033d344a8675cb319e91e4cfc0ff38ef7e9e3547032caebe4e"
+  },
+  "avatar": {
+    "url": "https://codepen.io/gooselabs/pen/QwvXKrj",
+    "sha256": "2571e761379053ce879374df79353fc87a5279ac9abf5031ce7ab5c8b9f221ed"
+  },
+  "avatar-group": {
+    "url": "https://codepen.io/gooselabs/pen/ZYKdpoL",
+    "sha256": "18714074e83c8f05c7c0b4928431a93250d874e386f62ad2e7e679252876c3dd"
+  },
+  "badge": {
+    "url": "https://codepen.io/gooselabs/pen/ramEMvm",
+    "sha256": "a4b424fbcb29e158a61e06c34f51a77affbfded08bb6c32847c7b9c97d1cc98a"
+  },
+  "baseline-status": {
+    "url": "https://codepen.io/gooselabs/pen/pvPXaQL",
+    "sha256": "69e360badfc9feff8ebf441ab80a111049a95858140816194c3b9f29c6f9bc34"
+  },
+  "booking-calendar": {
+    "url": "https://codepen.io/gooselabs/pen/MYmMQzX",
+    "sha256": "87d577e586d9b0a79cb0fc5e059dcc1ce30f635024edc82330a75f9cbc8c19b0"
+  },
+  "border-beam": {
+    "url": "https://codepen.io/gooselabs/pen/XJRLjqg",
+    "sha256": "628f1cb3eb213cfcede96d158d130834910687f2d2f6e095fcbb22e22027afb2"
+  },
+  "breadcrumb": {
+    "url": "https://codepen.io/gooselabs/pen/emWwVQL",
+    "sha256": "a2fad9ed42849421b2651bc8948b03965c694851f3ddab8369578bca06617139"
+  },
+  "bubble": {
+    "url": "https://codepen.io/gooselabs/pen/ramEJQq",
+    "sha256": "7ed6512904025ad30937fc8018fe4f2100c0ce10014f2f35e866dfb1a7e3ba9e"
+  },
+  "burger-button": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQOr",
+    "sha256": "8d0a7a130b1daec6c0c020dc6786fda9c4284f0d47d18b95e9b2d61f9ec1f2ff"
+  },
+  "button": {
+    "url": "https://codepen.io/gooselabs/pen/YPVoeRX",
+    "sha256": "d11b246b93eaa7040b79df2a2446cf3cb1910c577d4d4dd8d2167e030c76f501"
+  },
+  "button-group": {
+    "url": "https://codepen.io/gooselabs/pen/azWgqQM",
+    "sha256": "b13ea981807b6de13ff98a6442a8daf2f06a063cbb533e0fa897aff73b106793"
+  },
+  "calendar": {
+    "url": "https://codepen.io/gooselabs/pen/xbdoYQe",
+    "sha256": "ef3b31b0cfc565408f7998c98c1b8bbf2b43b691e72c1728d19ae72272d5c2d7"
+  },
+  "card": {
+    "url": "https://codepen.io/gooselabs/pen/JoNQpeq",
+    "sha256": "c830ea0c13319d88635c1ec555d666862eef743846222aee5984afa95698780a"
+  },
+  "carousel": {
+    "url": "https://codepen.io/gooselabs/pen/ogWrEJv",
+    "sha256": "ca7f42c15b6943a7aa27cdb0b75c4a31c110d6b53c1b3a1be3e41a95aaf412b0"
+  },
+  "chart": {
+    "url": "https://codepen.io/gooselabs/pen/vEmqdvN",
+    "sha256": "868782ccbc60da967f77f5597884ed6d0a7a31b7e70fad1b2a3cc824bfc3f197"
+  },
+  "checkbox": {
+    "url": "https://codepen.io/gooselabs/pen/mymZXaP",
+    "sha256": "30aff8f4a3bef97a64e3d63ebf11c5e5afd34c539495a19e7ebe3fc261f2e607"
+  },
+  "circular-text": {
+    "url": "https://codepen.io/gooselabs/pen/gbWNvZw",
+    "sha256": "7b5069878f387b6ac9ea6d7f7efb1ef1a1a70c774a951021321974cc26057500"
+  },
+  "code-block": {
+    "url": "https://codepen.io/gooselabs/pen/PwmrQXb",
+    "sha256": "60cb6b39c1c574d93b842b165734a215db7a2b5a1c115e86bf19b3ac3d73ad43"
+  },
+  "collapsible": {
+    "url": "https://codepen.io/gooselabs/pen/OPmeQrW",
+    "sha256": "48ed1ac09129489a7203d418d530c2cfd730f0a80536cd0cf7a51ef1d693e824"
+  },
+  "combobox": {
+    "url": "https://codepen.io/gooselabs/pen/bNWPLOR",
+    "sha256": "900cf80106d0734c4e589a06aa3ac90702a257473e7e3060c54b3475814ef2f7"
+  },
+  "compare-slider": {
+    "url": "https://codepen.io/gooselabs/pen/WbjqMLZ",
+    "sha256": "40f6ebf43f01ac0b258d167e8d721d549ac8a6d2022e224123d6970d9d9c3db5"
+  },
+  "context-menu": {
+    "url": "https://codepen.io/gooselabs/pen/QwvXQzO",
+    "sha256": "617a971d60170f923af67167f2e5fd4e8d00594276a356cc3507fd2ee6a57c05"
+  },
+  "cookie-consent": {
+    "url": "https://codepen.io/gooselabs/pen/KwmjQbQ",
+    "sha256": "940d7148c63d3f552457f81c06b521c468077826c06caf55411afe16e3257910"
+  },
+  "copy-button": {
+    "url": "https://codepen.io/gooselabs/pen/pvPXaqL",
+    "sha256": "6233cd0c3f6c6e7d974798654c6bdfb04556bac5124e6391475e73dc37a0a419"
+  },
+  "copy-field": {
+    "url": "https://codepen.io/gooselabs/pen/emWwVbL",
+    "sha256": "b63bac9842316acad5d0667a7ae688dbd50b907dd65639c5adab519ee4348c01"
+  },
+  "corner-badge": {
+    "url": "https://codepen.io/gooselabs/pen/zxwVRyy",
+    "sha256": "e992f379fcb963a75263fba86410182f655d5425ae4da0ddcb02bff23fe79a8d"
+  },
+  "dashed-line": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQGr",
+    "sha256": "8119ac8ecee10fb9a9e591b657d155b393ca44917e9625b29a0d7e49e1ee919d"
+  },
+  "data-table": {
+    "url": "https://codepen.io/gooselabs/pen/xbdoYme",
+    "sha256": "4fbda06925005594d8381e0ff536f2381967b1f9eebc8e504f4a1db19670622a"
+  },
+  "date-picker": {
+    "url": "https://codepen.io/gooselabs/pen/JoNQpwq",
+    "sha256": "8a890bf9a5e36a292a640123190a2c8b97aae23ff6ff6174a0813e65ec4bf4b5"
+  },
+  "details-accordion": {
+    "url": "https://codepen.io/gooselabs/pen/dPWBday",
+    "sha256": "ebee572ccc6d22f47041aef9234043717112f677334f3262d1eb4e77ad36aefd"
+  },
+  "device-frame": {
+    "url": "https://codepen.io/gooselabs/pen/VYbJQgY",
+    "sha256": "739b11c7b0ea0ed95728e88c9d10988d17c1f296d4b0f7543beb2731dcc6cf39"
+  },
+  "dialog": {
+    "url": "https://codepen.io/gooselabs/pen/vEmqdbN",
+    "sha256": "c7e2b45a5d8b18d8c0afb1f0019bda53dfe92ee4564a80c98c05aec18177aaaa"
+  },
+  "digital-clock": {
+    "url": "https://codepen.io/gooselabs/pen/RNVzQvr",
+    "sha256": "8b921ab35170962febdc8a81ab153d16e8c74d0a4458a3be8f44f1cd5c55f073"
+  },
+  "drawer": {
+    "url": "https://codepen.io/gooselabs/pen/mymZXvP",
+    "sha256": "975ef37b227f19625f7e1a58df75ff3ac65b134bfa9d29884d1dad47bed0338d"
+  },
+  "dropdown-menu": {
+    "url": "https://codepen.io/gooselabs/pen/GgmbQzq",
+    "sha256": "b05e1e1b3813f9a5a20db2be305e2955ceee19fecd3559cf3b9625dde793944a"
+  },
+  "dropzone": {
+    "url": "https://codepen.io/gooselabs/pen/gbWNvqw",
+    "sha256": "6d475fbcaabc37e2783cc41b64552fa8be3e0fc114e1805352ec0decd144e599"
+  },
+  "dynamic-grid-gallery": {
+    "url": "https://codepen.io/gooselabs/pen/ByRgYMW",
+    "sha256": "99b410e8003318b76ad70cee54e92b438cb188fa2ad472769800eb95602308b6"
+  },
+  "empty": {
+    "url": "https://codepen.io/gooselabs/pen/wBdLyNd",
+    "sha256": "32164e9a23bb01409d4d81034177203bde51a4a18ab9327c1ebf6bb7a61e6418"
+  },
+  "fade-scroller": {
+    "url": "https://codepen.io/gooselabs/pen/NPjZyov",
+    "sha256": "99f833bc8a1f7b0ab9a6eb05b1f5ee6bd789ddee63abdcba3fe529ce36227a0e"
+  },
+  "field": {
+    "url": "https://codepen.io/gooselabs/pen/WbjqMPZ",
+    "sha256": "af2f4d6364ab73241dade2dd9d4b9fd08335abeb62aa56b7f6d573504d594aaa"
+  },
+  "floating-label-input": {
+    "url": "https://codepen.io/gooselabs/pen/KwmjQJQ",
+    "sha256": "dda6b9bce0666780ad704fc687d29970afd7b85e52c104a9bfc70a5d91099d42"
+  },
+  "form": {
+    "url": "https://codepen.io/gooselabs/pen/yybdvZj",
+    "sha256": "b277b65130b3774644897dd531a9174a1a1e76c5e6fc6938f7198909b5d80809"
+  },
+  "gantt-chart": {
+    "url": "https://codepen.io/gooselabs/pen/emWwVxP",
+    "sha256": "678ed93ad0283f933da1a7b4c40935d7024708553109674708821bbcc9bf4bfe"
+  },
+  "gauge": {
+    "url": "https://codepen.io/gooselabs/pen/ramEJPQ",
+    "sha256": "d1bface4a73126f1847408644facc6a08973879b0c6f4e626d0b8508f6abe1cc"
+  },
+  "github-star-dialog": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQrM",
+    "sha256": "30ec2c48ba1331fcb61f496c4c67c18feb887a3ce15fee4707a92e7bc13006e9"
+  },
+  "glitch-text": {
+    "url": "https://codepen.io/gooselabs/pen/azWgqXx",
+    "sha256": "78d50e7b0d84d76e214bc1d85f271238c1bcb2ef4b53badb4fb9bb63760acb6d"
+  },
+  "highlight-text": {
+    "url": "https://codepen.io/gooselabs/pen/LEyKQaP",
+    "sha256": "f2ce69a13649ce33f14edfb1e3bd4129f0ce8f8e14c0b9f9e978bf9aba3ed5a8"
+  },
+  "hint": {
+    "url": "https://codepen.io/gooselabs/pen/dPWBdrP",
+    "sha256": "c342adacceac8b17e3d17f405fab6ccdc04b5fb07c0e609aec112197c0e2c0fd"
+  },
+  "hover-card": {
+    "url": "https://codepen.io/gooselabs/pen/VYbJQRL",
+    "sha256": "05230a76699346d689705edb6116e0c81a31609d6d3e8c3deb15f7abfe5cd5bf"
+  },
+  "hover-scroll-screenshot": {
+    "url": "https://codepen.io/gooselabs/pen/vEmqdPL",
+    "sha256": "8646bcdab12e4c494024c3d7c3e684c034ee6a130f966f17f6e7e421c950bbe6"
+  },
+  "image-viewer": {
+    "url": "https://codepen.io/gooselabs/pen/RNVzQda",
+    "sha256": "dcb31874b1f218338456ae4cba6d634be3dc3c1623fbfa5ab70190ab5ba7b8c9"
+  },
+  "input": {
+    "url": "https://codepen.io/gooselabs/pen/mymZXoE",
+    "sha256": "cc91505e66e92cc388d6564ebc6455da784f5c2da558d12354e7beda4dbda635"
+  },
+  "input-group": {
+    "url": "https://codepen.io/gooselabs/pen/gbWNvEL",
+    "sha256": "34f71bebfb329337c8c378cf5d4dead13559d84fd0d993b30690ba05dd9b5423"
+  },
+  "install-command": {
+    "url": "https://codepen.io/gooselabs/pen/wBdLyOe",
+    "sha256": "988fcd9171d05f51cb05a45d0a518d2bef04714515752323d2fa410dd63a9397"
+  },
+  "item": {
+    "url": "https://codepen.io/gooselabs/pen/WbjqMmX",
+    "sha256": "1e3247725ad9fdeae7c8f903c5b85f5188a5cda19a05923bed5c0b9b3acd2abe"
+  },
+  "kbd": {
+    "url": "https://codepen.io/gooselabs/pen/jEmjZJZ",
+    "sha256": "9dd1ed93abcd0e652f9a2f685206240b8479aec726c524e3fed82b8fa13dfacd"
+  },
+  "label": {
+    "url": "https://codepen.io/gooselabs/pen/KwmjQEo",
+    "sha256": "6303ba5fea02105dbf9c397d21c0db2a0caf384639c9cdeca702fa8ca98c584f"
+  },
+  "language-switcher": {
+    "url": "https://codepen.io/gooselabs/pen/pvPXaYV",
+    "sha256": "7cf312d7172969c5dc013a7a46e50df0948f00d3bf6841f943dd6797271c6943"
+  },
+  "loading-overlay": {
+    "url": "https://codepen.io/gooselabs/pen/MYmMQxB",
+    "sha256": "24e543f729989703c334c37482b0447f587aacf5f613e3511b8ef8989121f84e"
+  },
+  "marker": {
+    "url": "https://codepen.io/gooselabs/pen/ramEJRQ",
+    "sha256": "8af5ef9b3c5d4a25edca0478237eb35178a9569a50a61942a5416ffaea8318ce"
+  },
+  "marquee": {
+    "url": "https://codepen.io/gooselabs/pen/XJRLZGo",
+    "sha256": "65c628b4ea4edfccd85ddeb84c0c47dba3282130f9c9065387042081c67ef616"
+  },
+  "masonry-grid": {
+    "url": "https://codepen.io/gooselabs/pen/zxwVRbe",
+    "sha256": "6cc524af774705bf38cc981fc924145e22fb5c74ae8932eee2d3263f13dfeeaf"
+  },
+  "menubar": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQMM",
+    "sha256": "bd4aed77d22664314d6e402d66729665b7e37a61290623afa0061bdeb09ee486"
+  },
+  "mesh-gradient": {
+    "url": "https://codepen.io/gooselabs/pen/azWgqMx",
+    "sha256": "27b7e6d2e58d697045fd042fc802942ed3fb37f6bdbdebb24884d3d0ea4d0581"
+  },
+  "message": {
+    "url": "https://codepen.io/gooselabs/pen/ogWrEON",
+    "sha256": "53fd8f6f1ca5dfbeff89ff98d57a1683c88b39d9859a0b0022cb94b0d52445e5"
+  },
+  "message-scroller": {
+    "url": "https://codepen.io/gooselabs/pen/VYbJQNL",
+    "sha256": "c69d320bd4cfc1ba9202a59b14ad8ff41153d6af51aed86fd198e57be50da1df"
+  },
+  "morphing-dialog": {
+    "url": "https://codepen.io/gooselabs/pen/YPVoeMy",
+    "sha256": "ffcd94889fc8a0a2dfa17216db2a1345cc2cf3131ddf4485d978a83b2665fef2"
+  },
+  "notification-prompt": {
+    "url": "https://codepen.io/gooselabs/pen/vEmqdML",
+    "sha256": "29adbe9a27c3e982fb01bfe5725e7f4686a6d646fdac58605ab20abf882afc8f"
+  },
+  "option-picker": {
+    "url": "https://codepen.io/gooselabs/pen/mymZXgE",
+    "sha256": "f37a10cf0a42aa5ff50e0ad630c188f17001ad12abb339ca86eefc32bf5b0a23"
+  },
+  "otp-input": {
+    "url": "https://codepen.io/gooselabs/pen/PwmrQgW",
+    "sha256": "1fc3092bda65e21c2583cde4c42ab12ebe29482a78dfd2d99bf453ffc5057609"
+  },
+  "pagination": {
+    "url": "https://codepen.io/gooselabs/pen/OPmeQGp",
+    "sha256": "938f1bd0afcd2176a9cd8563b17253361709a8e487017463a55a15384f32ce9d"
+  },
+  "paint-roller-loader": {
+    "url": "https://codepen.io/gooselabs/pen/wBdLyZe",
+    "sha256": "4d4fd4a05093318b8f96782fc5b0bd8867b9f46472d3a235ef709bc4e5423ce6"
+  },
+  "phone-input": {
+    "url": "https://codepen.io/gooselabs/pen/WbjqMWX",
+    "sha256": "00bfcce50e416a219aa486e7566c15488840426d213ef956d6896b462a000520"
+  },
+  "popover": {
+    "url": "https://codepen.io/gooselabs/pen/QwvXQPa",
+    "sha256": "4044f4a4bdd6e5cf32c63ebf0dc47800f784c7b98efdc48e620c60aade37b6ab"
+  },
+  "progress": {
+    "url": "https://codepen.io/gooselabs/pen/KwmjQYo",
+    "sha256": "13f353b6ffaed85365f61c3b7a8d624c23a8bce4baa3d974e0ec31f8c746e04a"
+  },
+  "progress-ring": {
+    "url": "https://codepen.io/gooselabs/pen/yybdvrE",
+    "sha256": "9fd25c18f7967c29d8377e4ba3734f405d89f8cfee3966d69d3037e0bcbecbb8"
+  },
+  "promo-banner": {
+    "url": "https://codepen.io/gooselabs/pen/MYmMQRB",
+    "sha256": "c7e7cca9c69f9498ef9532233bfce5229210c0d11361c196f830f0131e78b1c8"
+  },
+  "prompt-input": {
+    "url": "https://codepen.io/gooselabs/pen/ZYKdrZM",
+    "sha256": "ad2100c7329691530e74b39ae761a0b7b2b082a370ae16764549deaa3fb09396"
+  },
+  "quantity-slider": {
+    "url": "https://codepen.io/gooselabs/pen/ramEJbQ",
+    "sha256": "acdffc1e4c3cadb8ecf0b9d6cfc31ea336249d6fe4c8946e94357b301f39ad09"
+  },
+  "questionnaire": {
+    "url": "https://codepen.io/gooselabs/pen/zxwVRXe",
+    "sha256": "23632a03a250e37615396b6c26d4a4d81d7364b401ed59d43a116a0a7d814f61"
+  },
+  "radar-chart": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQJM",
+    "sha256": "4173833f09a85dd82598746a78d6ad82ccf1d450df3277ad03e294959e278ba7"
+  },
+  "radio": {
+    "url": "https://codepen.io/gooselabs/pen/JoNQpVQ",
+    "sha256": "71f9c31650b45df77927e6eac637c1d7746d2044b2a0e41c5f3b66f59f65a6de"
+  },
+  "range-slider": {
+    "url": "https://codepen.io/gooselabs/pen/qEmzxwe",
+    "sha256": "6e1adcccb14ceace98744111411b7145ffdd60178428aaba268b91c48a9f5eb3"
+  },
+  "rating": {
+    "url": "https://codepen.io/gooselabs/pen/ogWrERN",
+    "sha256": "1e935b85053552747238145a64acdefd8d16aaa79354b8db3740ed471fd5df37"
+  },
+  "rating-breakdown": {
+    "url": "https://codepen.io/gooselabs/pen/VYbJQOL",
+    "sha256": "de867dd8158785bd0af512761eb4718dfb0561975a47cfbbc05e4620eb5e32eb"
+  },
+  "relative-time": {
+    "url": "https://codepen.io/gooselabs/pen/YPVoeby",
+    "sha256": "2a75f4ad5518e6643658a2635b3cfbf841886dd343ae96ab63228ff1d9b1b822"
+  },
+  "resizable": {
+    "url": "https://codepen.io/gooselabs/pen/gbWNvJL",
+    "sha256": "ad57b0197a4d5945031172916bd0a1cf8ea95a386faec5352ac7faa6d65580b3"
+  },
+  "responsive-hint": {
+    "url": "https://codepen.io/gooselabs/pen/OPmeQYp",
+    "sha256": "3638333ed3360ffc87cd8e9e77123a2e39a00b792431e522ebbc289ad21bd60a"
+  },
+  "ripple-loader": {
+    "url": "https://codepen.io/gooselabs/pen/ByRgYeR",
+    "sha256": "4b4c73bcac5f60763cd8acb05fa79d17c34b057b03750d83f35a9468f512d20d"
+  },
+  "rotary-dial": {
+    "url": "https://codepen.io/gooselabs/pen/wBdLybe",
+    "sha256": "9205271dcab089c408fe2ccd8e2158399bb23efe4ac43cde0073a51f9855a932"
+  },
+  "rotating-text": {
+    "url": "https://codepen.io/gooselabs/pen/jEmjZoZ",
+    "sha256": "a96c3dd6a0a89a803a5f70543dec83758439c0f22df039c9d7e1ca6097da93f8"
+  },
+  "scratch-card": {
+    "url": "https://codepen.io/gooselabs/pen/MYmMQdB",
+    "sha256": "3716aac36fc3f1a9ccf1893b8012000769b926bee33f8a30f9da3ca530eb7097"
+  },
+  "scroll-container": {
+    "url": "https://codepen.io/gooselabs/pen/emWwVaQ",
+    "sha256": "ae33684be415fb10b002376a9c18e2808376c22646da4da649332e2416332d3b"
+  },
+  "scroll-progress": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQzJ",
+    "sha256": "8e0a2ff155cd7bd1a2c3e80584b7da61d92a43255a916215eda7d168a8a50cc3"
+  },
+  "scroll-spy": {
+    "url": "https://codepen.io/gooselabs/pen/azWgqrr",
+    "sha256": "55c53ee12f46ffe133fae63bdf3da6f52045d1052b79171c5ca5dce69d206fde"
+  },
+  "scroll-to-top": {
+    "url": "https://codepen.io/gooselabs/pen/qEmzxzW",
+    "sha256": "d93862d898ec767efbe0b11d9f222d6b4cee0a91aad19342440f390976254f84"
+  },
+  "scroll-word-reveal": {
+    "url": "https://codepen.io/gooselabs/pen/ogWrErg",
+    "sha256": "3fa0f99f6b1adf774543a4368843b005b3de9e2e4242f21213009557cf926279"
+  },
+  "search-panel": {
+    "url": "https://codepen.io/gooselabs/pen/VYbJQJv",
+    "sha256": "a9e53de882a47a09268b7c59d6d1f74699d8376229bf15dbd6b744ab02148e64"
+  },
+  "searchbar": {
+    "url": "https://codepen.io/gooselabs/pen/YPVoeow",
+    "sha256": "7c447935f83075f9e6273b7ae8cda2ad5668c64d44c154ab494475e47d96e641"
+  },
+  "select": {
+    "url": "https://codepen.io/gooselabs/pen/mymZXZr",
+    "sha256": "f59190353123e986e6a9b64eab8547b11bb1c71092c2a33a819c66a879d15728"
+  },
+  "separator": {
+    "url": "https://codepen.io/gooselabs/pen/gbWNvNg",
+    "sha256": "8f98ebbb54e83f63771683a5615dc3385e77acae088a689887a5de13e62238b0"
+  },
+  "share-buttons": {
+    "url": "https://codepen.io/gooselabs/pen/OPmeQem",
+    "sha256": "c5d32bdff4c5522c2b5f47d73ce914173f3f5db0e59611cf10349e301cc0227f"
+  },
+  "sheet": {
+    "url": "https://codepen.io/gooselabs/pen/ByRgYgZ",
+    "sha256": "ebfbe33a45f259caf9032bed4a7adb08c1978a20319caa72c0ebeeeed9f860e9"
+  },
+  "sidebar": {
+    "url": "https://codepen.io/gooselabs/pen/WbjqMqd",
+    "sha256": "cbddc906de2103b0e5bb4d18f22b77870d474736c8eed8f4d97189afbffd0e77"
+  },
+  "signature-pad": {
+    "url": "https://codepen.io/gooselabs/pen/pvPXaXK",
+    "sha256": "7ff4b9b3bdebc72720e00b21b896f8114a1c1bf42fb0a777450697ce12bc613c"
+  },
+  "silhouette-reveal": {
+    "url": "https://codepen.io/gooselabs/pen/yybdvdq",
+    "sha256": "e7ccf222659e0074cb038105c1e673a7d2b7ef67d9afc9b8bb5b3ba58421dcb2"
+  },
+  "skeleton": {
+    "url": "https://codepen.io/gooselabs/pen/MYmMQMq",
+    "sha256": "c9249754f4b2b21efdb7c7d49b63f1a43ad170b6740ba5da3f167403552cb0de"
+  },
+  "slide-to-confirm": {
+    "url": "https://codepen.io/gooselabs/pen/emWwVwQ",
+    "sha256": "fe9cf1ee93ca15ff7eecdedee3ae9b36b3df3593dcf7e2f958016000b090f5e5"
+  },
+  "slider": {
+    "url": "https://codepen.io/gooselabs/pen/ramEJEo",
+    "sha256": "0d1f26744e3884ae4fd20d1c1f6a517f91649f064993f659160d8890c0d11cb2"
+  },
+  "sliding-number": {
+    "url": "https://codepen.io/gooselabs/pen/EamBQBJ",
+    "sha256": "2bb181528a2cfd870c72bb0cb0a30ddde63e88f79ce920ac7646e1c171f6d3e3"
+  },
+  "spinner": {
+    "url": "https://codepen.io/gooselabs/pen/xbdoYoo",
+    "sha256": "0f01f1a7757151a11e84a153d010e12c9a294d11122afd16914eaa5fbb6e5896"
+  },
+  "split-button": {
+    "url": "https://codepen.io/gooselabs/pen/JoNQpQg",
+    "sha256": "f2d219cb16c545a354f270f44ec993ada07c5c6e48283325c279f3cb56b1aa33"
+  },
+  "stacking-cards": {
+    "url": "https://codepen.io/gooselabs/pen/LEyKQwY",
+    "sha256": "2f685d56fb28a083f0affd151efc77689f6e38e353bf80cdba586f813507feda"
+  },
+  "stat-counter": {
+    "url": "https://codepen.io/gooselabs/pen/ogWrEKg",
+    "sha256": "19ab294a93860e12915482dd7008c5e4c1139022eff473d0a4f6a7bd7786f4f8"
+  },
+  "step-progress": {
+    "url": "https://codepen.io/gooselabs/pen/YPVoemw",
+    "sha256": "fb07a91eb00d6857680d7c2a8f124dffb8b3ee2edd48bc5d125c68be8f5dce92"
+  },
+  "step-wizard": {
+    "url": "https://codepen.io/gooselabs/pen/RNVzQXR",
+    "sha256": "5abdcd7fffb063260513a86910c83e11ab3f9cd8f3482dfcbeb58d6f1cf3a13b"
+  },
+  "story-player": {
+    "url": "https://codepen.io/gooselabs/pen/PwmrQMp",
+    "sha256": "110d629759c5ef464b39ddd77e3d32097f8b7090c502e9f8b67363a010d784fe"
+  },
+  "switch": {
+    "url": "https://codepen.io/gooselabs/pen/wBdLyVq",
+    "sha256": "b2ffe7da6dafb97877ada56681cb09d24f5b58fa77e5b0c9a49e22c620f38d6c"
+  },
+  "table": {
+    "url": "https://codepen.io/gooselabs/pen/bNWPLXo",
+    "sha256": "2e95f04affea659040af2132dad6f43393d75cce29a63cad6c35fdad9ee9ee78"
+  },
+  "tabs": {
+    "url": "https://codepen.io/gooselabs/pen/NPjZyQw",
+    "sha256": "27d311af4275f6f803c0f684eb5f04864eec7593700797920602ce6cf1799ce9"
+  },
+  "tag-input": {
+    "url": "https://codepen.io/gooselabs/pen/KwmjQOR",
+    "sha256": "7120aabcfc6c6e9c0d3a20a5af97b9fb686abf8e5501895386d772a1794432a1"
+  },
+  "testimonial-rotator": {
+    "url": "https://codepen.io/gooselabs/pen/pvPXaMK",
+    "sha256": "de01fe47da2b96d9342d384d471e309abc2a4936884a4832a61e9f21f4305911"
+  },
+  "textarea": {
+    "url": "https://codepen.io/gooselabs/pen/MYmMQNq",
+    "sha256": "402ad7011a070cb85726732eb0c43bdb9c0ad33e151371f7602b500cf591ec18"
+  },
+  "theme-customizer": {
+    "url": "https://codepen.io/gooselabs/pen/XJRLZvO",
+    "sha256": "5b01def3d8034323ac577467f7157f672867172093c9d935c4c3bdffabdf7b69"
+  },
+  "theme-toggle": {
+    "url": "https://codepen.io/gooselabs/pen/azWgqer",
+    "sha256": "85bf268cc3a55f7ce56bc0ee7ad90ba56ea4c3c8d188f19fe5e32c7d0382d374"
+  },
+  "timeline": {
+    "url": "https://codepen.io/gooselabs/pen/JoNQpgg",
+    "sha256": "e7accdc7a75e782a241f3ad2898474888f0eb567aea46dcd169da359ce81dac4"
+  },
+  "toast": {
+    "url": "https://codepen.io/gooselabs/pen/LEyKdPY",
+    "sha256": "dc6dd67368b9ab197396846be0cc97755d7f371119090ae698285d385dfcfb1c"
+  },
+  "toc-scrollspy": {
+    "url": "https://codepen.io/gooselabs/pen/ogWrqvg",
+    "sha256": "ecd781f4719cb07045d7967abb79069aa03f38fa879d1b6acfe9ee60126594e8"
+  },
+  "toggle": {
+    "url": "https://codepen.io/gooselabs/pen/dPWBmbo",
+    "sha256": "d4c062fa425db43fd170b02121413a29ceb98fbdd7bd322e28754f075da3eb57"
+  },
+  "toggle-group": {
+    "url": "https://codepen.io/gooselabs/pen/YPVoaKw",
+    "sha256": "672dbcf67a4870da4119a657a100dd7fa9dbac1f04061aa5aa24283bece1df31"
+  },
+  "tooltip": {
+    "url": "https://codepen.io/gooselabs/pen/mymZxbr",
+    "sha256": "75f57d05e074a25142805bdadb9a390c692f0853f453981108e1ff272efa9530"
+  },
+  "trace": {
+    "url": "https://codepen.io/gooselabs/pen/PwmrRYp",
+    "sha256": "c296c0d21a2813bc9059461db2d8f6e110e0a01d66d214be2e21b50e08c462ea"
+  },
+  "typography": {
+    "url": "https://codepen.io/gooselabs/pen/OPmevLm",
+    "sha256": "4c75bb3903620b4b12eb9a854bdf860ec165bcbe5f7198eabbb9fa43d2103cfc"
+  },
+  "video-dialog": {
+    "url": "https://codepen.io/gooselabs/pen/wBdLmwq",
+    "sha256": "883f27d92d78510e508aae5d7a500056256c082c607d603e7789b640408cabf3"
+  },
+  "video-hover-preview": {
+    "url": "https://codepen.io/gooselabs/pen/bNWPvbo",
+    "sha256": "7f72334772542dc3f4eb03f81bd9b0d1364928274bec1e7100f09949c0ecc5ce"
+  },
+  "video-synced-steps": {
+    "url": "https://codepen.io/gooselabs/pen/Wbjqzed",
+    "sha256": "4dea773768aefbbeb7502e05120d29657816d21edf53acb97b00213a9e41de7a"
+  },
+  "weekly-hours": {
+    "url": "https://codepen.io/gooselabs/pen/jEmjzNz",
+    "sha256": "179ba922e448354136a71da98e4c7c144128307e5a6f2c5a5c1bbd5c361fe247"
+  }
+}

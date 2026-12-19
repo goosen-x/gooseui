@@ -33,13 +33,23 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
-      # HTML-версии компонентов на сайте: падает, если забыли pnpm html:build после правки компонента
-      - run: pnpm html:check
       - run: pnpm lint
       - run: pnpm check:browser
 
       # public/r is what the shadcn CLI downloads, rebuild it from the sources
       - run: pnpm registry:build
+      - run: pnpm check:components
+      - run: pnpm test:component-release
+      - name: Test standalone HTML and CSS Modules in Chrome
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          test -x "$CHROME_PATH"
+          pnpm test:html-exports &
+          html_pid=$!
+          pnpm test:css-modules --static &
+          css_pid=$!
+          wait "$html_pid"
+          wait "$css_pid"
       - run: pnpm test:mcp
 
       - uses: docker/setup-buildx-action@v4

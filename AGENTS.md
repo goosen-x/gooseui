@@ -23,3 +23,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Preserve existing user-authored review decisions. Do not silently accept, reject, or reset other components.
 - Before calling registration complete, verify that each newly implemented component is visible locally as a draft, exists in the draft install registry, and is absent from the main install registry. Draft install/copy links must use `r-drafts`.
 - The agent owns implementation and verification; the user owns acceptance. Leave a concrete, locally reviewable draft before asking for acceptance.
+
+### Required component formats and release checks
+
+- For each new component, prepare React with Tailwind, React with hand-written CSS Modules (`<slug>-css`) and a standalone HTML + CSS example with only necessary vanilla JS. Use semantic class names, theme tokens, rem, keyboard focus and reduced motion. Keep all three examples on the same English and Russian docs page using `CodeInstall` and `UsageCode`.
+- Follow the component checklist in `.claude/skills/add-component/SKILL.md`. Build both registries and run `pnpm check:components --draft <slug>`. Inspect the catalog card and interactive previews on mobile and desktop in both themes. Report the two draft names together for review. Keep drafts off public CodePen.
+- Only after explicit acceptance and publication approval for the pair, publish both registry entries and verify the saved standalone example in the GooseLabs CodePen profile. Update the existing Pen in place. Reopen it and run `pnpm codepen:verify <slug> <saved-pen.json>` with the actual saved editor contents. Commit the matching entry in `review/codepen.json`. Never manufacture proof from local sources.
+- Before release run `pnpm registry:build`, `pnpm check:components`, `pnpm test:component-release`, `pnpm test:html-exports`, `pnpm test:css-modules --static` and `pnpm test:mcp`. Verify the live docs, both install URLs, MCP and public Pen after deployment. Report any missing verification. Keep historical exceptions closed to new components.

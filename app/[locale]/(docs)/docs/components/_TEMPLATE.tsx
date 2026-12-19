@@ -16,8 +16,8 @@
  * 2. Description - short description
  * 3. Browser Support - BrowserSupport (if component uses modern APIs)
  * 4. Preview - interactive demo
- * 5. Installation - InstallCommand
- * 6. Usage - basic code example
+ * 5. Installation - CodeInstall for React and standalone HTML
+ * 6. Usage - UsageCode for all formats
  * 7. Examples - different use cases
  * 8. Props - properties table (4 columns: Prop, Type, Default, Description)
  * 9. [Components] - for compound components (optional)
@@ -31,7 +31,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 
@@ -174,7 +174,7 @@ export default async function ComponentNamePage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/component-name" />
+          <CodeInstall slug="component-name" />
         </div>
 
         {/* 6. Usage (code is not translated) */}
@@ -185,11 +185,14 @@ export default async function ComponentNamePage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { ComponentName } from "@/components/ui/component-name"
+          <UsageCode
+            slug="component-name"
+            react={`import { ComponentName } from "@/components/ui/component-name"
 
 export default function Example() {
   return <ComponentName />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         {/* 7. Examples */}

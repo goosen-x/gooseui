@@ -216,6 +216,24 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
     (await search("")).total,
     read("public/r/registry.json").items.length,
   )
+  // Check both installable versions through the public MCP tools.
+  for (const variant of published) {
+    if (!variant.endsWith("-css")) continue
+    const base = variant.slice(0, -4)
+    for (const name of [base, variant]) {
+      const match = (await search("@gooseui/" + name)).items.find((item) => item.name === name)
+      assert(match, "Missing from MCP search: " + name)
+      if (name === base) assert(match.docs?.endsWith("/docs/components/" + base), name)
+      const entry = read("public/r/" + name + ".json")
+      const index = name === base ? 0 : entry.files.findIndex((f) => f.path.endsWith(".module.css"))
+      assert(index >= 0, name)
+      const { source } = await call("get_component", { name, fileIndex: index })
+      assert(source && entry.files[index].content.startsWith(source), "MCP source mismatch: " + name)
+      const { command } = await call("get_install_command", { names: [name] })
+      assert.equal(command, "npx shadcn@latest add @gooseui/" + name)
+    }
+  }
+
   const select = await call("get_component", { name: "select", fileIndex: 1 })
   assert.equal(select.source, read("public/r/select.json").files[1].content)
 

@@ -30,10 +30,12 @@ Every component documentation page MUST follow this structure:
 | 2 | **Description** | - | Short component description |
 | 3 | **Browser Support** | `browser-support` | BrowserSupport (if uses modern APIs) |
 | 4 | **Preview** | `preview` | Interactive component demo |
-| 5 | **Installation** | `installation` | InstallCommand with registry URL |
-| 6 | **Usage** | `usage` | Basic code example |
+| 5 | **Installation** | `installation` | `CodeInstall` with the base slug |
+| 6 | **Usage** | `usage` | `UsageCode` with the same slug and React example |
 | 7 | **Examples** | `examples` | Different use cases with code |
 | 8 | **Props** | `props` | Properties table |
+
+Components expose React with Tailwind, React with CSS Modules and standalone HTML + CSS through the same two controls. The generated snippet supplies HTML, CSS and optional JavaScript. Keep the saved public Pen and the verification record in sync using the add-component skill. Hooks retain their own installation example.
 
 ### Optional Sections (after Props)
 

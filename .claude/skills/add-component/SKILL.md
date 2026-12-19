@@ -1,6 +1,6 @@
 ---
 name: add-component
-description: Use when adding anything to the GooseUI registry. Triggers - "добавь компонент", "новый компонент", "новый эффект", "новый хук", "черновой компонент", "add a component / effect / hook", "draft component". Covers the registry item, docs page (en + ru), navigation, card preview, browser-support checks, draft review and final verification.
+description: Use when adding anything to the GooseUI registry. Triggers - "добавь компонент", "новый компонент", "новый эффект", "новый хук", "черновой компонент", "add a component / effect / hook", "draft component". Covers the registry item, docs page (en + ru), navigation, card preview, browser-support checks, three component formats, draft review, CodePen publication and release checks.
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
@@ -23,7 +23,7 @@ Item kinds:
 - No `next/*` or `next-intl` imports. Default texts are English and overridable via props.
 - Colors only through shadcn tokens (`bg-background`, `text-muted-foreground`, ...). No hard-coded colors.
 - Minimum client JS. Write a server component while that is possible (CSS, `:has()`, popover, anchor positioning, `<details>`, native elements). If JS is unavoidable, put it in a small `{slug}.client.tsx` ("use client") island that the server file imports; see `select.tsx` + `select.client.tsx`. Never mark the whole component client without a reason.
-- Keyframes and component CSS go inside the component: `<style href="gooseui-{slug}" precedence="default">{STYLES}</style>`. No dependency on `use-global-styles`.
+- In the Tailwind version, keyframes and component CSS go inside the component: `<style href="gooseui-{slug}" precedence="default">{STYLES}</style>`. No dependency on `use-global-styles`.
 - Every animation has an `@media (prefers-reduced-motion: reduce)` branch.
 - Keyboard and ARIA: real roles/labels, visible focus, full keyboard operation, no focus traps without Escape.
 - `cursor: pointer` on every clickable element (buttons, links, cards, interactive blocks).
@@ -34,7 +34,7 @@ Item kinds:
 
 ## Rules for demos and docs
 
-- Demos, card previews and docs use only components from `registry/gooseui/ui` (Button, Input, Checkbox, ...). No hand-made buttons, checkboxes, inputs.
+- React demos, card previews and docs use only components from `registry/gooseui/ui` (Button, Input, Checkbox, ...). No hand-made buttons, checkboxes, inputs.
 - No synthesized media (no `say` audio, generated pictures or code-drawn fonts). Use live stock photos/videos.
 - All visible texts exist in en and ru. The English page must contain no Cyrillic.
 - Clickable elements in demos also get `cursor: pointer`.
@@ -76,6 +76,16 @@ Item kinds:
 7. **Browser support**: see the section below.
 8. **Verify**: run the final checks at the bottom.
 
+### Component checklist for all three formats
+
+Apply these steps to every new component. Effects with standalone exports also need a verified Pen on release. Hooks and helpers keep their own formats.
+
+1. Register the base React + Tailwind item and its React + CSS Modules variant `{slug}-css` together in `registry.drafts.json`. Give each its own review manifest. Use `registry/gooseui/css/{slug}/{slug}.tsx` and `{slug}.module.css`, explicit install targets and all required dependencies. Keep the public props and behavior consistent. Write semantic CSS by hand using rem, logical properties, tokens and states. Avoid utility-class translations and Tailwind imports.
+2. Add the CSS Module example to `scripts/css-module-examples.mjs`, and the interaction scenario to `scripts/check-css-modules.mjs`. Inspect the isolated preview. Switch is the only legacy inline module.
+3. Author `scripts/html-plain/{slug}.html` and `{slug}.css` with meaningful `goose-` classes and native controls. Add `{slug}.js` only when needed. No React, Tailwind, build step or external runtime. Add the HTML interaction scenario to `scripts/check-html-exports.mjs` where applicable. Run `pnpm html:build`.
+4. On the bilingual page use `<CodeInstall slug="slug" />` and `<UsageCode slug="slug" react={example} />`. Use the same literal base slug for both. Regenerate the catalog card map.
+5. Run `pnpm registry:build`, `pnpm registry:build:drafts` and `pnpm check:components --draft <slug>`. In dev run `pnpm test:css-modules:drafts http://localhost:3000 <slug>` against the actual dev port and `ONLY=<slug> pnpm test:html-exports`. Inspect all three previews in both themes at phone and desktop widths. Check real interactions, focus, reduced motion, clipping, export and copy. Present both names, links and results for review. No external publication during draft review.
+
 ### Draft, acceptance, publication
 
 - A new slug has no entry in `review/decisions.json`, so in production `proxy.ts` rewrites its docs page to `__unpublished__` (404), and it is hidden from sidebar, catalogs, search and sitemap. In `pnpm dev` it is visible with a "Draft" badge, and the review panel at the bottom of each docs page (dev only) accepts or rejects it.
@@ -83,10 +93,17 @@ Item kinds:
 - Do not add a draft to `lib/config/registry.ts` (`REGISTRY_ITEMS`): its `/r/{slug}.json` does not exist yet.
 - Do not mark an item accepted yourself and do not push to production. Only the owner accepts, in the review panel on the docs page (it writes `status: "accepted"` to `review/decisions.json`). Hand the draft over for review and stop.
 - After acceptance (only when asked):
-  1. Move the item from `registry.drafts.json` to `registry.json`.
-  2. Add `{ slug, name, type }` to `REGISTRY_ITEMS` in `lib/config/registry.ts`.
+  1. Confirm the approved scope covers both names for a component. Move the accepted items from `registry.drafts.json` to `registry.json` together and replace draft dependency URLs with published package names.
+  2. Add the base item to `REGISTRY_ITEMS` and the component variant to `CSS_MODULE_VARIANTS` in `lib/config/registry.ts`. Keep one navigation entry.
   3. `pnpm registry:build` (updates tracked `public/r/*.json`), commit those files.
-  4. Confirm `decisions.json` has `"status": "accepted"` for the slug.
+  4. Confirm `review/decisions.json` records acceptance of each approved name. Verify the built index used by MCP. Follow the CodePen step before pushing.
+
+### Verify CodePen after approval
+
+- With permission to publish, use the public GooseLabs profile. Check `review/codepen.json` and the profile for an existing Pen first. Update it in place. For new Pens submit the standalone HTML export from the light theme, save publicly, then reopen the canonical URL. Test the preview and check public visibility. The export form by itself does not save a Pen.
+- Read the three editor panels back from the saved Pen. Put only `{"url":"https://codepen.io/gooselabs/pen/<id>","html":"…","css":"…","js":""}` in a temporary JSON file outside the repo. Include the actual JavaScript when present. Never use local output as the saved copy.
+- Run `pnpm codepen:verify <slug> <saved-pen.json>`. It compares the editor text with the generated export and records the canonical URL and digest in `review/codepen.json`. Repeat whenever the exported code changes, including theme tokens. Commit that record. CI checks the last verified snapshot offline. It cannot detect later remote edits or deletion. If publication or verification is blocked, report the missing step and keep the release pending.
+- Before pushing run `pnpm check:components`, `pnpm test:component-release`, `pnpm test:html-exports`, `pnpm test:css-modules --static` and `pnpm test:mcp`. After deployment verify both locales, the published preview and install URLs, MCP search/source and the public Pen. Include the links in the report.
 
 ## Docs page template
 
@@ -97,7 +114,7 @@ Taken from `_TEMPLATE.tsx`; copy the file and replace names. Strict section orde
 - Build `toc` inside the page from the dictionary; every h2 has an `id` matching the toc (`browser-support`, `preview`, `installation`, `usage`, `examples`, `props`). Same ids in both languages.
 - Container `space-y-8`; h2 class `scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight`; preview box `flex justify-center py-12 bg-muted/30 rounded-lg` (examples use `py-8`).
 - `<DocsPageNav title={t.title} />` with title only.
-- `<InstallCommand packageName="@gooseui/{slug}" />`. Code in `CodeBlock` is not translated.
+- Use `CodeInstall` and `UsageCode` for components. Hooks keep `InstallCommand`. Code examples stay in English.
 - Props table: 4 columns (Prop, Type, Default, Description), header `bg-muted`, cells `p-3`, header `font-medium`; or `DocsPropsTable` from `@/components/docs`, which translates its own headings.
 - Internal links use `Link` from `@/i18n/navigation`, never `next/link`.
 - Do not use `DocsBrowserSupport`: it does not exist. `DocsSection` and `DocsPreview` exist in `components/docs/` but the template writes the markup directly; follow the template.
@@ -108,7 +125,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 
