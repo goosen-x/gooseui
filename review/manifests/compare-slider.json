@@ -22,7 +22,7 @@
     "has"
   ],
   "breaking": [
-    "the spring is replaced by a 160 ms CSS transition on @property; instant turns it off",
+    "direct input moves the divider immediately. Only external position changes animate for 160 ms when idle, unless instant or reduced motion is enabled",
     "the handle is a native <input type=range> over the frame instead of a div with role=slider",
     "without JavaScript the frame is static at defaultPosition",
     "new prop name sends the position with a form"

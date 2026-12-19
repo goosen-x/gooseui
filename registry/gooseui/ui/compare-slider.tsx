@@ -29,7 +29,7 @@ export type CompareSliderProps = Omit<
   step?: number
   /** Accessible name of the range input */
   sliderLabel?: string
-  /** Turn off the smoothing transition and follow the pointer instantly */
+  /** Also disable animation for external position changes */
   instant?: boolean
   /** Form field name: the position is submitted with the form */
   name?: string
@@ -38,7 +38,7 @@ export type CompareSliderProps = Omit<
 const CHECKERBOARD: React.CSSProperties = {
   backgroundImage:
     "conic-gradient(var(--muted) 25%, var(--background) 0 50%, var(--muted) 0 75%, var(--background) 0)",
-  backgroundSize: "16px 16px",
+  backgroundSize: "1rem 1rem",
 }
 
 // The position lives in a registered custom property, so it can transition
@@ -48,30 +48,32 @@ const STYLES = `
   inherits: true;
   initial-value: 50%;
 }
-.gooseui-compare-slider { transition: --compare-slider-pos 160ms ease-out; }
-.gooseui-compare-slider[data-instant] { transition: none; }
+/* Only animate external position changes. Direct manipulation tracks the range. */
+.gooseui-compare-slider { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .gooseui-compare-slider[data-controlled]:not([data-instant]):not(:active):not(:focus-within) {
+    transition: --compare-slider-pos 160ms ease-out;
+  }
+}
 .gooseui-compare-slider-input {
   appearance: none;
   background: transparent;
   margin: 0;
   opacity: 0;
 }
-/* A 1px thumb maps the value to the pointer exactly, edge to edge */
-.gooseui-compare-slider-input::-webkit-slider-thumb { appearance: none; width: 1px; height: 36px; }
-.gooseui-compare-slider-input::-moz-range-thumb { width: 1px; height: 36px; border: 0; }
+/* A 0.0625rem thumb maps the value to the pointer exactly, edge to edge */
+.gooseui-compare-slider-input::-webkit-slider-thumb { appearance: none; width: 0.0625rem; height: 2.25rem; }
+.gooseui-compare-slider-input::-moz-range-thumb { width: 0.0625rem; height: 2.25rem; border: 0; }
 .gooseui-compare-slider[data-orientation="vertical"] .gooseui-compare-slider-input {
   writing-mode: vertical-lr;
 }
-.gooseui-compare-slider[data-orientation="vertical"] .gooseui-compare-slider-input::-webkit-slider-thumb { width: 36px; height: 1px; }
-.gooseui-compare-slider[data-orientation="vertical"] .gooseui-compare-slider-input::-moz-range-thumb { width: 36px; height: 1px; }
+.gooseui-compare-slider[data-orientation="vertical"] .gooseui-compare-slider-input::-webkit-slider-thumb { width: 2.25rem; height: 0.0625rem; }
+.gooseui-compare-slider[data-orientation="vertical"] .gooseui-compare-slider-input::-moz-range-thumb { width: 2.25rem; height: 0.0625rem; }
 .gooseui-compare-slider:has(.gooseui-compare-slider-input:focus-visible) .gooseui-compare-slider-handle {
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 60%, transparent);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklch, var(--ring) 60%, transparent);
 }
 .gooseui-compare-slider:not([data-ready]) .gooseui-compare-slider-input { visibility: hidden; }
 .gooseui-compare-slider:not([data-ready]) { cursor: default; }
-@media (prefers-reduced-motion: reduce) {
-  .gooseui-compare-slider { transition: none; }
-}
 `
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value))
@@ -124,12 +126,12 @@ export function CompareSlider({
       {...props}
       data-slot="compare-slider"
       data-orientation={orientation}
+      data-controlled={position !== undefined || undefined}
       data-instant={instant || undefined}
       className={cn(
         "gooseui-compare-slider relative isolate aspect-video w-full select-none overflow-hidden rounded-lg border bg-muted",
-        isHorizontal
-          ? "cursor-ew-resize touch-pan-y"
-          : "cursor-ns-resize touch-pan-x",
+        "cursor-pointer",
+        isHorizontal ? "touch-pan-y" : "touch-pan-x",
         className,
       )}
       style={
@@ -139,7 +141,7 @@ export function CompareSlider({
         } as React.CSSProperties
       }
     >
-      <style href="gooseui-compare-slider" precedence="default">
+      <style href="gooseui-compare-slider-v2" precedence="default">
         {STYLES}
       </style>
       <div
@@ -180,7 +182,7 @@ export function CompareSlider({
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute z-20 bg-background shadow-[0_0_0_1px_rgb(0_0_0/0.15)]",
+          "pointer-events-none absolute z-20 bg-background shadow-[0_0_0_0.0625rem_rgb(0_0_0/0.15)]",
           isHorizontal
             ? "inset-y-0 left-(--compare-slider-pos) w-0.5 -translate-x-1/2"
             : "inset-x-0 top-(--compare-slider-pos) h-0.5 -translate-y-1/2",
