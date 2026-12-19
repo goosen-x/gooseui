@@ -1,3 +1,6 @@
+import { BLOCKS_ENABLED } from "./features"
+import { pagesTitle } from "./local-pages"
+
 export const siteConfig = {
   name: "GooseUI",
   description: {
@@ -13,15 +16,13 @@ export const siteConfig = {
   },
 }
 
-export const mainNav = [
-  {
-    title: { en: "Docs", ru: "Документация" },
-    href: "/docs",
-  },
-  {
-    title: { en: "Components", ru: "Компоненты" },
-    href: "/docs/components/button",
-  },
-]
-
-// Note: docsNav moved to lib/config/docs-navigation.ts as single source of truth
+export function mainNav(pagesEnabled: boolean) {
+  return [
+    { href: "/docs", title: { en: "Docs", ru: "Документация" } },
+    { href: "/docs/components", title: { en: "Components", ru: "Компоненты" } },
+    ...(BLOCKS_ENABLED
+      ? [{ href: "/docs/blocks", title: { en: "Blocks", ru: "Блоки" } }]
+      : []),
+    ...(pagesEnabled ? [{ href: "/docs/pages", title: pagesTitle }] : []),
+  ]
+}

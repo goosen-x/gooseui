@@ -1,0 +1,24 @@
+{
+  "name": "gooseui-preview-pages",
+  "private": true,
+  "scripts": {
+    "build": "next build"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "20.19.9",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.487.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

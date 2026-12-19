@@ -4,7 +4,7 @@ import { Menu } from "lucide-react"
 import { useLocale } from "next-intl"
 import * as React from "react"
 import { LanguageSwitcher } from "@/components/site/language-switcher"
-import type { Dict, Localized } from "@/i18n/dict"
+import type { Dict } from "@/i18n/dict"
 import { pick } from "@/i18n/dict"
 import { Link, usePathname } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -15,8 +15,7 @@ import {
   type NavItem,
   navTitle,
 } from "@/lib/config/docs-navigation"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
-import { siteConfig } from "@/lib/config/navigation"
+import { mainNav, siteConfig } from "@/lib/config/navigation"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import {
@@ -39,20 +38,7 @@ const content: Dict<typeof en> = {
   },
 }
 
-const mainNav: { href: string; title: Localized }[] = [
-  { href: "/docs", title: { en: "Docs", ru: "Документация" } },
-  {
-    href: "/docs/components",
-    title: { en: "Components", ru: "Компоненты" },
-  },
-]
-
-// Add Blocks only in development
-if (BLOCKS_ENABLED) {
-  mainNav.push({ href: "/docs/blocks", title: { en: "Blocks", ru: "Блоки" } })
-}
-
-export function MobileNav() {
+export function MobileNav({ pagesEnabled }: { pagesEnabled: boolean }) {
   const pathname = usePathname()
   const locale = useLocale()
   const t = content[locale as Locale]
@@ -101,14 +87,18 @@ export function MobileNav() {
         <div className="flex flex-col gap-6 px-4 pb-4">
           {/* Main Navigation */}
           <nav className="flex flex-col gap-2">
-            {mainNav.map((item) => (
+            {mainNav(pagesEnabled).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-foreground",
-                  pathname?.startsWith(item.href)
+                  "cursor-pointer text-sm font-medium transition-colors hover:text-foreground",
+                  (
+                    item.href === "/docs"
+                      ? pathname === item.href
+                      : pathname?.startsWith(item.href)
+                  )
                     ? "text-foreground"
                     : "text-muted-foreground",
                 )}

@@ -1,0 +1,35 @@
+import assert from "node:assert/strict"
+
+const [base, target] = process.argv.slice(2)
+assert(["preview", "production"].includes(target))
+const preview = target === "preview"
+
+async function check(path, expected) {
+  const res = await fetch(new URL(path, base), {
+    redirect: "manual",
+    signal: AbortSignal.timeout(15000),
+  })
+  assert.equal(res.status, expected, path)
+  if (preview && expected === 200) {
+    assert.match(res.headers.get("x-robots-tag") ?? "", /noindex/, path)
+  }
+  return res
+}
+
+await check("/api/local-pages/shop", 404)
+await check("/review/api", 404)
+const gallery = await (await check("/ru/docs/pages", preview ? 200 : 404)).text()
+for (const slug of ["shop", "dental", "bistro", "photo", "saas"]) {
+  const route = "/examples/" + slug
+  const site = await check(route, preview ? 200 : 404)
+  if (preview) {
+    assert(gallery.includes("/docs/pages/" + slug), slug)
+    const detail = await check("/ru/docs/pages/" + slug, 200)
+    assert((await detail.text()).includes(`src="${route}"`), route)
+    assert((await site.text()).includes("/examples/_next/"), route)
+    const image = await check(route + "/preview.png", 200)
+    assert.equal(image.headers.get("content-type"), "image/png")
+    await image.body.cancel()
+  }
+}
+console.log(`${target} checks passed for ${base}`)

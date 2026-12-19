@@ -1,5 +1,3 @@
-/**
- * Раздел «Блоки»: в production выключен, локально (dev) работает.
- * Чтобы включить на проде, замените значение на `true`.
- */
-export const BLOCKS_ENABLED = process.env.NODE_ENV !== "production"
+// Preview is a production-mode build. Draft registry entries stay private.
+export const PREVIEW = process.env.NEXT_PUBLIC_DEPLOY_ENV === "preview"
+export const BLOCKS_ENABLED = process.env.NODE_ENV !== "production" || PREVIEW

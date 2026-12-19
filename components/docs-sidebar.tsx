@@ -31,7 +31,9 @@ import {
   navTitle,
 } from "@/lib/config/docs-navigation"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { localPages, pagesTitle } from "@/lib/config/local-pages"
 import { Badge } from "@/registry/gooseui/ui/badge"
+import { Button } from "@/registry/gooseui/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
@@ -40,12 +42,13 @@ import {
 
 const isDev = process.env.NODE_ENV === "development"
 
-type ViewMode = "components" | "blocks"
+type ViewMode = "components" | "blocks" | "pages"
 
 const en = {
   components: "Components",
   blocks: "Blocks",
   allBlocks: "All Blocks",
+  allPages: "All pages",
   categories: "Categories",
   draft: "Draft",
   soon: "Soon",
@@ -56,6 +59,7 @@ const content: Dict<typeof en> = {
     components: "Компоненты",
     blocks: "Блоки",
     allBlocks: "Все блоки",
+    allPages: "Все страницы",
     categories: "Категории",
     draft: "Черновик",
     soon: "Скоро",
@@ -63,14 +67,23 @@ const content: Dict<typeof en> = {
 }
 
 export function DocsSidebar({
+  pagesEnabled,
   ...props
-}: React.ComponentProps<typeof Sidebar>) {
+}: React.ComponentProps<typeof Sidebar> & { pagesEnabled: boolean }) {
   const pathname = usePathname()
-  const t = content[useLocale() as Locale]
+  const locale = useLocale() as Locale
+  const t = content[locale]
 
   // Determine active view based on current path
   const isBlocksPath = BLOCKS_ENABLED && pathname.startsWith("/docs/blocks")
-  const activeView: ViewMode = isBlocksPath ? "blocks" : "components"
+  const activeView: ViewMode =
+    pagesEnabled && pathname.startsWith("/docs/pages")
+      ? "pages"
+      : isBlocksPath
+        ? "blocks"
+        : "components"
+  const views: ViewMode[] = ["components", "blocks"]
+  if (pagesEnabled) views.push("pages")
 
   return (
     <Sidebar variant="floating" {...props}>
@@ -93,48 +106,56 @@ export function DocsSidebar({
           </SidebarMenuItem>
         </SidebarMenu>
 
-        {/* View Switcher - Only show in development */}
-        {isDev && BLOCKS_ENABLED && (
-          <div className="px-2 pt-2">
-            <div className="relative flex h-10 w-full items-center rounded-full bg-muted p-1 dark:bg-zinc-800">
-              {/* Sliding indicator */}
-              <div
-                className={`absolute h-8 w-[calc(50%-4px)] rounded-full bg-primary transition-transform duration-300 ${
-                  activeView === "blocks" && "translate-x-full"
-                }`}
-              />
-              {/* Components option */}
-              <DocsLink
-                href="/docs/components"
-                className={`relative z-10 flex flex-1 items-center justify-center text-xs font-medium transition-colors duration-300 ${
-                  activeView === "components"
-                    ? "text-primary-foreground"
-                    : "text-muted-foreground dark:text-white"
-                }`}
+        {/* Public production has only the component catalog. */}
+        {(isDev || pagesEnabled) && BLOCKS_ENABLED && (
+          <nav className="mt-2 flex items-center rounded-full bg-muted p-1">
+            {views.map((view) => (
+              <Button
+                key={view}
+                asChild
+                size="sm"
+                variant={activeView === view ? "default" : "ghost"}
+                className="flex-1 rounded-full px-1.5 text-xs"
               >
-                {t.components}
-              </DocsLink>
-              {/* Blocks option */}
-              <DocsLink
-                href="/docs/blocks"
-                className={`relative z-10 flex flex-1 items-center justify-center text-xs font-medium transition-colors duration-300 ${
-                  activeView === "blocks"
-                    ? "text-primary-foreground"
-                    : "text-muted-foreground dark:text-white"
-                }`}
-              >
-                {t.blocks}
-              </DocsLink>
-            </div>
-          </div>
+                <DocsLink
+                  href={`/docs/${view}`}
+                  aria-current={activeView === view ? "page" : undefined}
+                >
+                  {view === "pages" ? pagesTitle[locale] : t[view]}
+                </DocsLink>
+              </Button>
+            ))}
+          </nav>
         )}
       </SidebarHeader>
 
       <SidebarContent>
         {activeView === "components" ? (
           <ComponentsNav pathname={pathname} />
-        ) : (
+        ) : activeView === "blocks" ? (
           <BlocksNav pathname={pathname} />
+        ) : (
+          <SidebarGroup>
+            <SidebarMenu className="gap-1">
+              {[{ slug: "", name: t.allPages }, ...localPages].map((page) => {
+                const href = page.slug
+                  ? `/docs/pages/${page.slug}`
+                  : "/docs/pages"
+                return (
+                  <SidebarMenuItem key={href}>
+                    <SidebarMenuButton asChild isActive={pathname === href}>
+                      <DocsLink
+                        href={href}
+                        aria-current={pathname === href ? "page" : undefined}
+                      >
+                        {page.name}
+                      </DocsLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
+          </SidebarGroup>
         )}
       </SidebarContent>
     </Sidebar>

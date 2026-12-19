@@ -3,6 +3,7 @@ import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { pagesTitle } from "@/lib/config/local-pages"
 import { siteConfig } from "@/lib/config/navigation"
 import { CurrentYear } from "./current-year"
 
@@ -54,13 +55,17 @@ function ShadcnLogo() {
   )
 }
 
-export function SiteFooter() {
-  const t = content[useLocale() as Locale]
+export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
+  const locale = useLocale() as Locale
+  const t = content[locale]
   const footerLinks = {
     product: [
       { title: t.components, href: "/docs/components/button" },
       { title: t.effects, href: "/docs/effects/border-beam" },
       ...(BLOCKS_ENABLED ? [{ title: t.blocks, href: "/docs/blocks" }] : []),
+      ...(pagesEnabled
+        ? [{ title: pagesTitle[locale], href: "/docs/pages" }]
+        : []),
     ],
     resources: [
       { title: t.documentation, href: "/docs" },
@@ -135,7 +140,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {link.title}
                     </Link>

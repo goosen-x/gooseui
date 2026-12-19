@@ -10,10 +10,10 @@ interface DocsContentWrapperProps {
 
 export function DocsContentWrapper({ children }: DocsContentWrapperProps) {
   const pathname = usePathname()
-  const isBlocksPage = pathname?.startsWith("/docs/blocks")
+  const fullWidth =
+    pathname?.startsWith("/docs/blocks") || pathname?.startsWith("/docs/pages")
 
-  // Blocks pages - full width, no ToC
-  if (isBlocksPage) {
+  if (fullWidth) {
     return <div className="mx-auto w-full max-w-6xl">{children}</div>
   }
 

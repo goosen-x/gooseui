@@ -3,10 +3,18 @@ import { NextResponse, type NextRequest } from "next/server"
 import drafts from "./registry.drafts.json"
 import decisions from "./review/decisions.json"
 import { routing } from "./i18n/routing"
+import { PREVIEW } from "./lib/config/features"
+import { localPagesHost } from "./lib/config/local-pages"
 
 const intl = createMiddleware(routing)
 
 export default function proxy(request: NextRequest) {
+  if (
+    /^\/(?:ru\/|en\/)?docs\/pages(?:\/|$)/.test(request.nextUrl.pathname) &&
+    !PREVIEW && !localPagesHost(request.headers)
+  ) {
+    return new NextResponse(null, { status: 404 })
+  }
   if (process.env.NODE_ENV === "production") {
     const match = request.nextUrl.pathname.match(/^\/(?:ru\/|en\/)?docs\/(?:components|effects|hooks)\/([^/]+)\/?$/)
     if (match && (
@@ -23,5 +31,5 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Не трогаем API, служебные файлы Next, JSON реестра shadcn (/r/*), превью блоков в iframe и файлы с расширением
-  matcher: ["/((?!api|_next|_vercel|r/|review(?:/|$)|blocks/preview|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|examples(?:/|$)|r/|review(?:/|$)|blocks/preview|.*\\..*).*)"],
 }

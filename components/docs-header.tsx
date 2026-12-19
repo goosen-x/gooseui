@@ -9,7 +9,10 @@ import { SiteSearch } from "@/components/site/site-search"
 import { Link } from "@/i18n/navigation"
 import { siteConfig } from "@/lib/config/navigation"
 
-export function DocsHeader() {
+const starsClassName =
+  "hidden shrink-0 sm:flex lg:max-xl:min-w-0 lg:max-xl:[&>span:first-of-type]:hidden"
+
+export function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
   return (
     <header className="sticky top-0 z-50 w-full overflow-hidden border-b bg-background [-webkit-backdrop-filter:blur(12px)_saturate(1.5)] [backdrop-filter:blur(12px)_saturate(1.5)] supports-[backdrop-filter]:bg-background/90 supports-[-webkit-backdrop-filter]:bg-background/90">
       {/* Main header row */}
@@ -30,24 +33,25 @@ export function DocsHeader() {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-4">
-          {/* 1024–1279px: the sidebar takes 256px, so search and GitHub shrink to icons */}
-          <HeaderNav className="lg:max-xl:space-x-4" />
-          <div className="hidden lg:flex lg:max-xl:[&>button]:w-auto lg:max-xl:[&>button>span:not(:last-child)]:hidden">
+          {/* Keep the repository link compact alongside the sidebar. */}
+          <HeaderNav
+            pagesEnabled={pagesEnabled}
+            className="lg:max-xl:space-x-4"
+          />
+          <div className="hidden lg:flex">
             <SiteSearch />
           </div>
           <Suspense
-            fallback={
-              <GitHubStarsSkeleton className="hidden shrink-0 sm:flex" />
-            }
+            fallback={<GitHubStarsSkeleton className={starsClassName} />}
           >
             <GitHubStars
               owner="goosen-x"
               repo="gooseui"
-              className="hidden shrink-0 sm:flex"
+              className={starsClassName}
             />
           </Suspense>
           <LanguageSwitcher className="hidden lg:inline-flex" />
-          <MobileNav />
+          <MobileNav pagesEnabled={pagesEnabled} />
         </div>
       </div>
 

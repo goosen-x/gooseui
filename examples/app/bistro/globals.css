@@ -1,0 +1,590 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../../components/ui";
+
+:root {
+  --background: #fff;
+  --foreground: #19182a;
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --muted: #f6f6fb;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --primary: #7047ee;
+  --primary-foreground: #fff;
+  --secondary: #eee9ff;
+  --secondary-foreground: #482abc;
+  --accent: #f0edff;
+  --accent-foreground: #5032be;
+  --muted-foreground: #676478;
+  --destructive: #af193c;
+  --border: #e4e3ed;
+  --ring: #764aff;
+  --input: #ceccda;
+  --radius: 0.625rem;
+}
+@theme inline {
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+body {
+  color: var(--foreground);
+  font-weight: 475;
+  letter-spacing: -0.01em;
+}
+* {
+  border-color: var(--border);
+}
+
+:root {
+  --foreground: #161616;
+  --primary: #181818;
+  --accent: #f4f3ef;
+  --accent-foreground: #181818;
+  --ring: var(--primary);
+  --secondary: #f4f3ef;
+  --secondary-foreground: #222;
+  --border: #e3e3df;
+  --muted: #f6f6f4;
+  --muted-foreground: #696965;
+  --input: #d6d6d0;
+}
+body {
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+button,
+a,
+summary,
+label[for],
+select,
+input,
+[role="button"],
+[role="option"],
+[role="radio"],
+[role="menuitem"],
+[data-slot="select-option"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 0.16rem solid currentColor;
+  outline-offset: 0.15rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+dialog {
+  width: min(44rem, 94%);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 100%;
+  max-height: 92dvh;
+  border: none;
+  border-radius: 1.75rem;
+  margin: auto;
+  overscroll-behavior: contain;
+  color: var(--foreground);
+}
+dialog::backdrop {
+  background: #18142b70;
+  backdrop-filter: blur(0.3rem);
+}
+dialog[data-goose-dialog] {
+  padding: 2rem;
+}
+.close {
+  position: absolute;
+  right: 1.6rem;
+  top: 1.65rem;
+}
+dialog h2 {
+  font-size: 2rem;
+  padding-right: 2.5rem;
+  outline: none;
+}
+.notice {
+  line-height: 1.5;
+  margin: 1rem 0 1.35rem;
+}
+.field {
+  gap: 0.5rem;
+  font-weight: 650;
+  font-size: 0.925rem;
+  margin-bottom: 1rem;
+}
+.field [data-slot="field-label"] {
+  font: inherit;
+}
+.field [data-slot="select"],
+.field input {
+  height: 3.3rem;
+  border-radius: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.field [data-slot="select"]:focus-visible,
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--ring) 16%, transparent);
+}
+@supports (appearance: base-select) {
+  .field [data-slot="select"] {
+    padding-inline-end: 1rem;
+  }
+  .field [data-slot="select"]::picker(select) {
+    inline-size: anchor-size(width);
+  }
+  .field [data-slot="select-option"] {
+    padding: 0.65rem 0.8rem;
+    white-space: normal;
+  }
+  .field [data-slot="select-option"]:checked {
+    color: var(--primary);
+    background: var(--accent);
+  }
+  .field selectedcontent {
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+[role="alert"] {
+  color: var(--destructive);
+  margin-bottom: 1rem;
+}
+.booking .gbc {
+  padding: 1rem 0 0;
+  border: none;
+}
+.gbc .gbc-title,
+.gbc .gbc-side > div:first-child {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.gbc .gbc-time {
+  border-radius: 2rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+}
+.gbc .gbc-book,
+.full {
+  width: 100%;
+  min-height: 3.35rem;
+}
+.gbc .gbc-title {
+  text-transform: none;
+}
+.gbc .gbc-title::first-letter {
+  text-transform: uppercase;
+}
+.short {
+  width: min(29rem, 94%);
+}
+.summary {
+  background: #f2efff;
+  padding: 1.2rem;
+  border-radius: 1rem;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.summary svg {
+  flex: none;
+  color: var(--primary);
+}
+.summary p:first-letter {
+  text-transform: uppercase;
+}
+.back {
+  margin: 1rem auto 0;
+}
+.success {
+  margin-bottom: 1.25rem;
+}
+.appointment-actions {
+  margin-top: 1.2rem;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+}
+:root {
+  --primary: #792e20;
+  --foreground: #361f16;
+  --accent: #f6ece2;
+  --accent-foreground: #792e20;
+  --serif: "Cormorant Garamond Variable", Georgia, serif;
+}
+body {
+  background: #faf6ed;
+}
+.frame {
+  width: min(87%, 88rem);
+  margin-inline: auto;
+}
+.cover {
+  background:
+    linear-gradient(90deg, #130a05ca, transparent 70%),
+    linear-gradient(
+      180deg,
+      #10070085,
+      transparent 32%,
+      transparent 68%,
+      #1809009e
+    ),
+    url("/examples/bistro/sera.webp") center/cover;
+  color: #fff8e6;
+  min-height: clamp(44rem, 92svh, 70rem);
+  display: flex;
+  flex-direction: column;
+}
+header,
+nav,
+footer,
+.below,
+.below a,
+.logo,
+.courses,
+.summary,
+.appointment-actions {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.below {
+  justify-content: space-between;
+}
+header {
+  height: 6.4rem;
+  border-bottom: 0.0625rem solid #fff5;
+}
+.logo,
+h1,
+.block h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+.logo {
+  font-style: italic;
+  font-size: 3.6rem;
+  gap: 0.45rem;
+}
+.logo svg {
+  width: 2.55rem;
+  height: 2.55rem;
+  stroke-width: 1.2;
+}
+nav {
+  gap: 3rem;
+}
+nav,
+nav button {
+  font-size: 0.98rem;
+  font-weight: 550;
+  color: inherit;
+  padding: 0;
+}
+nav a:hover,
+.below a:hover {
+  text-decoration: underline;
+}
+.headbook,
+.reserve {
+  height: 3rem;
+  padding: 0 1.65rem;
+  border-radius: 4rem;
+  font-weight: 650;
+}
+.headbook {
+  background: transparent;
+  color: inherit;
+  border-color: #fff8;
+}
+.headbook:hover,
+.cover .reserve {
+  background: #fff5e0;
+  color: #3b2013;
+}
+.reserve {
+  margin-top: 2rem;
+  height: 3.65rem;
+  font-size: 1rem;
+  gap: 1.8rem;
+}
+.intro {
+  margin-block: auto;
+  padding-block: 4rem;
+}
+.caps {
+  font-size: 0.79rem;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.caps:before {
+  content: "";
+  width: 2.5rem;
+  height: 0.0625rem;
+  background: currentColor;
+}
+h1 {
+  font-size: clamp(7.5rem, 10vw, 11rem);
+  line-height: 0.8;
+  margin: 2.3rem 0 2rem;
+}
+h1 em {
+  font-weight: 400;
+}
+h1 + p,
+.block h2 + p {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.below {
+  padding: 1.75rem 0;
+  border-top: 0.0625rem solid #fff5;
+  font-size: 0.92rem;
+}
+.below a {
+  gap: 0.65rem;
+}
+.block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+  align-items: center;
+  padding-block: 7rem;
+  border-bottom: 0.0625rem solid #4f32242b;
+}
+.block h2 {
+  font-size: clamp(3.5rem, 5vw, 6rem);
+  margin: 1.4rem 0 2rem;
+}
+.block .caps {
+  color: var(--primary);
+}
+.plate {
+  aspect-ratio: 1;
+  background: url("/examples/bistro/plates.webp") 0 0/201% 201%;
+  border-radius: 0.55rem;
+}
+.room {
+  background-position: right bottom;
+}
+.courses {
+  gap: 1.7rem;
+  margin-bottom: 1.2rem;
+}
+.courses button {
+  padding: 0;
+  font-size: 1.05rem;
+  border-radius: 0;
+  color: #7b695e;
+}
+.courses [aria-pressed="true"] {
+  color: var(--primary);
+  border-bottom: 0.125rem solid;
+}
+article {
+  border-top: 0.0625rem solid #dcd0bc;
+  padding: 1.25rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+article p {
+  color: #73614e;
+  font-size: 0.94rem;
+}
+h3 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+article span {
+  font-size: 1.15rem;
+}
+footer {
+  padding: 2rem 0 3rem;
+}
+.summary {
+  background: #fbf4eb;
+}
+.success {
+  color: var(--primary);
+}
+dialog h2 {
+  font-weight: 700;
+  line-height: 1.15;
+}
+.gbc .gbc-book,
+.full {
+  background: var(--primary);
+  color: white;
+  border-radius: 3rem;
+}
+@media (max-width: 54rem) {
+  nav {
+    display: none;
+  }
+  .cover {
+    background-position: 63% center;
+  }
+  .block {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+    padding-block: 4rem;
+  }
+  .block > div:not(.plate) {
+    grid-row: 1;
+  }
+  .plate {
+    width: min(100%, 32rem);
+    margin: auto;
+  }
+  .frame {
+    width: 89%;
+  }
+  h1 {
+    font-size: 7rem;
+  }
+  footer {
+    font-size: 0.78rem;
+  }
+  .logo {
+    font-size: 2.8rem;
+  }
+  .logo svg {
+    width: 2rem;
+  }
+}
+@media (max-width: 38rem) {
+  .cover {
+    background-image:
+      linear-gradient(
+        180deg,
+        #16090091,
+        transparent 25%,
+        #120600b3 68%,
+        #120500ca
+      ),
+      url("/examples/bistro/sera.webp");
+    background-position: 65% top;
+    min-height: 45rem;
+    height: 95svh;
+  }
+  header {
+    height: 5.25rem;
+  }
+  .headbook {
+    padding: 0 1rem;
+    height: 2.75rem;
+    font-size: 0.85rem;
+  }
+  .intro {
+    margin-bottom: 0;
+    padding: 2rem 0;
+  }
+  .caps {
+    font-size: 0.66rem;
+  }
+  h1 {
+    font-size: 6.2rem;
+    margin: 1.5rem 0;
+  }
+  h1 + p {
+    font-size: 0.95rem;
+  }
+  .below {
+    font-size: 0.68rem;
+    gap: 0.5rem;
+    padding: 1.2rem 0;
+  }
+  .below a {
+    gap: 0.35rem;
+  }
+  .below svg {
+    width: 1rem;
+  }
+  .block h2 {
+    font-size: 3.1rem;
+  }
+  .reserve {
+    margin-top: 1.3rem;
+  }
+  h3 {
+    font-size: 1.55rem;
+  }
+  .courses {
+    gap: 1rem;
+  }
+  dialog[data-goose-dialog] {
+    padding: 1.2rem;
+  }
+  dialog h2 {
+    font-size: 1.5rem;
+  }
+  .gbc .gbc-time {
+    padding: 0.5rem;
+  }
+  .appointment-actions {
+    gap: 0.25rem;
+  }
+  .appointment-actions button {
+    padding-inline: 0.4rem;
+  }
+  footer .logo svg {
+    display: none;
+  }
+}
+.gbc h3 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.gbc .gbc-title {
+  font-family: "Manrope Variable", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
