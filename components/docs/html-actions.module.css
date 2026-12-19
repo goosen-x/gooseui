@@ -1,0 +1,94 @@
+.pair {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  --subtle: color-mix(in srgb, var(--muted-foreground) 78%, var(--foreground));
+  --highlight: color-mix(in srgb, var(--foreground) 9%, var(--background));
+
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  color: var(--foreground);
+  text-align: start;
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--subtle) 65%, transparent);
+  background: var(--highlight);
+}
+
+.card:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.1875rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--highlight);
+}
+
+.icon svg {
+  inline-size: 1.3125rem;
+  block-size: 1.3125rem;
+  stroke-width: 1.75;
+}
+
+.card[data-slot="copy-button"] .icon {
+  color: color-mix(in srgb, var(--color-violet-500) 70%, var(--foreground));
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.hint {
+  display: block;
+  margin-block-start: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--subtle);
+  text-wrap: balance;
+}
+
+.arrow {
+  align-self: flex-start;
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-start: auto;
+  color: var(--subtle);
+}
+
+@container (width < 20rem) {
+  .card {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .icon {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+}

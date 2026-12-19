@@ -67,6 +67,27 @@ function Fixture(){const [long,setLong]=React.useState(true);return <><CodeBlock
     },{width:1200})
 })
 
+test("code arrows animate until reduced motion is enabled", async () => {
+  await withFixture(`import {CodeBlock} from "@/registry/gooseui/ui/code-block";
+function Fixture(){return <CodeBlock code={"const example = 'long line'; ".repeat(20)} />}`,
+    async page => {
+      const pre = page.locator("pre")
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+      await pre.evaluate(el => {
+        window.positions = []
+        el.addEventListener("scroll", () => window.positions.push(el.scrollLeft))
+        el.addEventListener("scrollend", () => { window.finished = true }, { once: true })
+      })
+      await page.getByRole("button", { name: "Scroll code right" }).click()
+      await page.waitForFunction(() => window.finished)
+      assert(await pre.evaluate(el => window.positions.some(pos => pos > 0 && pos < el.scrollLeft)),
+        "Expected an intermediate scroll position")
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      await page.getByRole("button", { name: "Scroll code left" }).click()
+      assert(await pre.evaluate(el => el.scrollLeft <= 1), "Reduced motion should return immediately")
+    }, { width: 1200 })
+})
+
 test("string children remain escaped and clipboard errors reach caller without toasts", async () => {
   await withFixture(`import {CodeBlock} from "@/registry/gooseui/ui/code-block";
 function Fixture(){const [error,setError]=React.useState("");return <><CodeBlock copyButtonProps={{onCopyError:error=>setError(error.message)}}>{"<svg onload='bad()'>"}</CodeBlock><output>{error}</output></>}`,

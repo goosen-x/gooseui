@@ -171,7 +171,9 @@ export function CodeBlockContent({
     if (el)
       el.scrollBy({
         left: (forward ? 1 : -1) * Math.max(1, el.clientWidth * 0.75),
-        behavior: "instant",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       })
   }
   return (

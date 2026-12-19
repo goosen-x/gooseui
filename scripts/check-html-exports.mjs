@@ -469,6 +469,7 @@ createRoot(document.querySelector("main")).render(
     logLevel: "error",
   })
   const app = bundle.outputFiles.find((f) => f.path.endsWith(".js")).text
+  const styles = bundle.outputFiles.find((f) => f.path.endsWith(".css")).text
   const scripted = Object.keys(HTML_SNIPPETS).find((slug) => HTML_SNIPPETS[slug].js && !HTML_SNIPPETS[slug].module)
   const react = (slug) => `import { Thing } from "@/components/ui/${slug}"\n\nexport function Example() {\n  return <Thing />\n}`
   const draft = {
@@ -500,7 +501,7 @@ createRoot(document.querySelector("main")).render(
       const c = cases[url.searchParams.get("case")]
       if (!c) return route.fulfill({ status: 404, body: "" })
       const data = JSON.stringify(c).replaceAll("<", "\\u003c")
-      return route.fulfill({ contentType: "text/html", body: `<!doctype html><meta charset="utf-8"><script>window.__CASE__ = ${data}</script><main></main><script type="module" src="/app.js"></script>` })
+      return route.fulfill({ contentType: "text/html", body: `<!doctype html><meta charset="utf-8"><style>${styles}</style><script>window.__CASE__ = ${data}</script><main></main><script type="module" src="/app.js"></script>` })
     })
     await context.route("https://codepen.io/**", (route) => {
       pen = JSON.parse(new URLSearchParams(route.request().postData()).get("data"))
@@ -552,12 +553,28 @@ createRoot(document.querySelector("main")).render(
     assert((await page.locator("[data-test=usage] [data-slot=code-block]").first().innerText()).includes("goose-switch"), "readable HTML in the block")
     await noDeadUi("switch html")
 
+    const copyCard = page.getByRole("button", { name: "Copy everything" })
+    const penCard = page.getByRole("button", { name: "Open in CodePen" })
+    assert((await copyCard.innerText()).includes("HTML and CSS to clipboard"))
+    assert((await penCard.innerText()).includes("Edit and run the example"))
+    for (const width of [375, 1100]) {
+      await page.setViewportSize({ width, height: 800 })
+      const copyBox = await copyCard.boundingBox()
+      const penBox = await penCard.boundingBox()
+      if (width === 375) assert(copyBox.y + copyBox.height < penBox.y, "cards stack on phones")
+      else assert(copyBox.x + copyBox.width < penBox.x, "cards share a row on desktop")
+      assert.equal(copyBox.width, penBox.width, "equal card widths")
+    }
+
     // Copy everything = htmlBundle; CodePen = the standalone payload, no React or Tailwind.
-    await page.getByRole("button", { name: "Copy everything" }).click()
-    await page.waitForTimeout(100)
+    await copyCard.focus()
+    await page.keyboard.press("Space")
+    await page.locator("[data-test=install] [data-copied]").waitFor()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), htmlBundle("switch", HTML_SNIPPETS.switch), "copied bundle")
+    await page.keyboard.press("Tab")
+    assert(await penCard.evaluate((el) => el.matches(":focus-visible")), "keyboard focus moves to CodePen")
     const popup = context.waitForEvent("page")
-    await page.getByRole("button", { name: "Open in CodePen" }).click()
+    await page.keyboard.press("Enter")
     await (await popup).close()
     assert.deepEqual(pen, codePenPayload("switch", HTML_SNIPPETS.switch, false), "CodePen payload")
     assert.doesNotMatch(`${pen.html}\n${pen.js}\n${pen.css}`, /react|tailwind|esm\.sh|<script\b|@import/i, "CodePen without frameworks")
@@ -566,6 +583,7 @@ createRoot(document.querySelector("main")).render(
     await visit("scripted")
     assert.equal(await tabs(), "react html*", `${scripted}: HTML remembered`)
     assert.deepEqual(await titles(), ["HTML", "CSS", "JavaScript"], `${scripted}: script block`)
+    assert((await copyCard.innerText()).includes("HTML, CSS and JS to clipboard"))
     await pick("react")
     assert.equal(await tabs(), "react* html", `${scripted}: no CSS Modules option without a module`)
     assert.equal(await page.locator("[data-test=usage] [data-slot=code-block]").count(), 1, "React usage only")
@@ -608,6 +626,8 @@ createRoot(document.querySelector("main")).render(
     await visit("switch-ru")
     assert.equal(await tabs(), "react html*")
     assert((await text("install")).includes("Скопировать всё"), "ru copy button")
+    assert((await text("install")).includes("HTML и CSS в буфер обмена"), "ru copy hint")
+    assert((await text("install")).includes("Изменить и запустить пример"), "ru CodePen hint")
     assert((await text("usage")).includes("Скрипт не нужен."), "ru no script note")
     await page.evaluate(() => localStorage.setItem("gooseui-code-choice", '{"framework":"vue","styles":"sass"}'))
     await visit("switch")

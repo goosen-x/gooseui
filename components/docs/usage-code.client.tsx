@@ -1,13 +1,14 @@
 "use client"
 
-import { CodepenIcon } from "lucide-react"
+import { ArrowUpRight, Check, CodepenIcon, Copy } from "lucide-react"
 import { useLocale } from "next-intl"
 import { useTheme } from "next-themes"
 import { useRef, useSyncExternalStore } from "react"
 import { useCopyToast } from "@/hooks/use-copy-toast"
-import { CopyButton } from "@/registry/gooseui/ui/copy-button"
+import { useCopyToClipboard } from "@/registry/gooseui/hooks/use-copy-to-clipboard"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/gooseui/ui/tabs"
 import { CodeBlock } from "./code-block"
+import actions from "./html-actions.module.css"
 import {
   codePenPayload,
   type HtmlSnippet,
@@ -70,22 +71,23 @@ const TEXT = {
   en: {
     noJs: "No script needed.",
     js: "JavaScript: once per page, after the markup.",
-    noCli:
-      "One click and the HTML, CSS and JS are on your clipboard. Hand them straight to an AI.",
+    clipboard: "HTML and CSS to clipboard",
+    clipboardWithJs: "HTML, CSS and JS to clipboard",
     copyAll: "Copy everything",
     copiedAll: "Copied",
     codepen: "Open in CodePen",
-    codepenHint: "Standalone HTML and CSS, no Tailwind or framework",
+    codepenHint: "Edit and run the example",
     html: 'Standalone HTML and CSS: no Tailwind, no framework, no build step. Tokens and the dark theme (class="dark" on <html>) are in the CSS.',
   },
   ru: {
     noJs: "Скрипт не нужен.",
     js: "JavaScript: один раз на страницу, после разметки.",
-    noCli: "Один клик, и HTML, CSS и JS у вас в буфере. Можно сразу отдать ИИ.",
+    clipboard: "HTML и CSS в буфер обмена",
+    clipboardWithJs: "HTML, CSS и JS в буфер обмена",
     copyAll: "Скопировать всё",
     copiedAll: "Скопировано",
     codepen: "Открыть в CodePen",
-    codepenHint: "Самостоятельные HTML и CSS, без Tailwind и фреймворков",
+    codepenHint: "Изменить и запустить пример",
     html: 'Самостоятельные HTML и CSS: без Tailwind, фреймворка и сборки. Токены и тёмная тема (class="dark" на <html>) уже в CSS.',
   },
 }
@@ -230,6 +232,7 @@ function CodePenButton({
   hint: string
 }) {
   const data = useRef<HTMLInputElement>(null)
+  const isHtml = "css" in snippet
   return (
     <form
       action="https://codepen.io/pen/define"
@@ -245,14 +248,74 @@ function CodePenButton({
       <input ref={data} type="hidden" name="data" />
       <button
         type="submit"
-        title={hint}
+        title={isHtml ? undefined : hint}
         data-slot="codepen-button"
-        className="inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border bg-background px-3 text-sm font-medium shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className={
+          isHtml
+            ? actions.card
+            : "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border bg-background px-3 text-sm font-medium shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        }
       >
-        <CodepenIcon aria-hidden="true" className="size-4" />
-        {label}
+        {isHtml ? (
+          <>
+            <span className={actions.icon}>
+              <CodepenIcon aria-hidden="true" />
+            </span>
+            <span>
+              {label}
+              <small className={actions.hint}>{hint}</small>
+            </span>
+            <ArrowUpRight aria-hidden="true" className={actions.arrow} />
+          </>
+        ) : (
+          <>
+            <CodepenIcon aria-hidden="true" className="size-4" />
+            {label}
+          </>
+        )}
       </button>
     </form>
+  )
+}
+
+function HtmlActions({
+  slug,
+  snippet,
+}: {
+  slug: string
+  snippet: HtmlSnippet
+}) {
+  const t = TEXT[useLocale() === "ru" ? "ru" : "en"]
+  const copyToast = useCopyToast()
+  const { onCopy, onCopyError } = copyToast()
+  const { copy, copied } = useCopyToClipboard({ onCopy, onError: onCopyError })
+  const Icon = copied ? Check : Copy
+  return (
+    <div className={actions.pair}>
+      <button
+        type="button"
+        data-slot="copy-button"
+        data-copied={copied ? "" : undefined}
+        className={actions.card}
+        onClick={() => copy(htmlBundle(slug, snippet))}
+      >
+        <span className={actions.icon}>
+          <Icon aria-hidden="true" />
+        </span>
+        <span>
+          <span aria-live="polite">{copied ? t.copiedAll : t.copyAll}</span>
+          <small className={actions.hint}>
+            {snippet.js ? t.clipboardWithJs : t.clipboard}
+          </small>
+        </span>
+      </button>
+      <CodePenButton
+        slug={slug}
+        snippet={snippet}
+        label={t.codepen}
+        hint={t.codepenHint}
+      />
+    </div>
   )
 }
 
@@ -270,36 +333,14 @@ export function CodeInstallView({
   slug: string
   snippet?: HtmlSnippet
 }) {
-  const t = TEXT[useLocale() === "ru" ? "ru" : "en"]
   const hasHtml = Boolean(snippet)
   const hasModule = Boolean(draft || snippet?.module)
   const { framework, styles } = useFormat(hasHtml, hasModule)
-  const copyToast = useCopyToast()
   if (!hasHtml && !hasModule)
     return <InstallCommand packageName={`@gooseui/${slug}`} />
   let pane: React.ReactNode
   if (framework === "html" && snippet)
-    pane = (
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-muted/30 p-4">
-        <div className="flex flex-wrap gap-2">
-          <CopyButton
-            variant="label"
-            value={htmlBundle(slug, snippet)}
-            {...copyToast()}
-            labels={{ copy: t.copyAll, copied: t.copiedAll }}
-          />
-          <CodePenButton
-            slug={slug}
-            snippet={snippet}
-            label={t.codepen}
-            hint={t.codepenHint}
-          />
-        </div>
-        <p className="min-w-0 flex-1 basis-64 text-sm text-muted-foreground">
-          {t.noCli}
-        </p>
-      </div>
-    )
+    pane = <HtmlActions slug={slug} snippet={snippet} />
   else if (styles === "css" && draft)
     pane = <ModuleInstall slug={slug} draft={draft} />
   else if (styles === "css")
