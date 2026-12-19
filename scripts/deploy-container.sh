@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-case "$TARGET:$TAG" in
+case "$GOOSE_DEPLOY_ENV:$TAG" in
   preview:preview-*) name=gooseui-preview; port=3016 ;;
   production:[0-9a-f]*) name=gooseui; port=3006 ;;
   *) echo "Unexpected deployment target or image tag" >&2; exit 1 ;;
@@ -24,7 +24,7 @@ ready() {
 
 healthy() {
   ready / 200 || return 1
-  if [ "$TARGET" = preview ]; then
+  if [ "$GOOSE_DEPLOY_ENV" = preview ]; then
     ready /ru/docs/pages 200 || return 1
     for slug in shop dental bistro photo saas; do
       ready "/examples/$slug" 200 || return 1

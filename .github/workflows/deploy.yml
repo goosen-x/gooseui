@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 env:
-  TARGET: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'production' }}
+  GOOSE_DEPLOY_ENV: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'production' }}
   SITE_URL: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://preview.gooseui.pro' || 'https://gooseui.pro' }}
   TAG: ${{ github.ref == 'refs/heads/dev' && format('preview-{0}', github.sha) || github.sha }}
   IMAGE: ghcr.io/goosen-x/gooseui
@@ -51,7 +51,7 @@ jobs:
       - run: pnpm test:mcp
 
       - name: Build isolated landing pages
-        if: env.TARGET == 'preview' || github.event_name == 'pull_request'
+        if: env.GOOSE_DEPLOY_ENV == 'preview' || github.event_name == 'pull_request'
         run: pnpm build:pages
 
       - uses: docker/setup-buildx-action@v4
@@ -69,13 +69,13 @@ jobs:
           platforms: linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
           build-args: |
-            DEPLOY_ENV=${{ env.TARGET }}
+            DEPLOY_ENV=${{ env.GOOSE_DEPLOY_ENV }}
             SITE_URL=${{ env.SITE_URL }}
           tags: |
             ${{ env.IMAGE }}:${{ env.TAG }}
-            ${{ env.IMAGE }}:${{ env.TARGET == 'preview' && 'preview' || 'latest' }}
-          cache-from: type=gha,scope=gooseui-${{ env.TARGET }}
-          cache-to: type=gha,mode=max,scope=gooseui-${{ env.TARGET }}
+            ${{ env.IMAGE }}:${{ env.GOOSE_DEPLOY_ENV == 'preview' && 'preview' || 'latest' }}
+          cache-from: type=gha,scope=gooseui-${{ env.GOOSE_DEPLOY_ENV }}
+          cache-to: type=gha,mode=max,scope=gooseui-${{ env.GOOSE_DEPLOY_ENV }}
 
   deploy:
     needs: build
@@ -100,11 +100,11 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          envs: TARGET,IMAGE,TAG,GHCR_USER,GHCR_TOKEN
+          envs: GOOSE_DEPLOY_ENV,IMAGE,TAG,GHCR_USER,GHCR_TOKEN
           script_path: scripts/deploy-container.sh
       - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: node scripts/check-deploy.mjs "$SITE_URL"
       - run: node scripts/check-mcp-http.mjs "$SITE_URL"
-      - run: node scripts/check-environment.mjs "$SITE_URL" "$TARGET"
+      - run: node scripts/check-environment.mjs "$SITE_URL" "$GOOSE_DEPLOY_ENV"
