@@ -78,7 +78,7 @@ export function CompareSliderInput({
         event.preventDefault()
         apply(event.currentTarget, current + delta)
       }}
-      className={`${props.className ?? ""} ${vertical ? "cursor-ns-resize" : "cursor-ew-resize"}`}
+      className={`${props.className ?? ""} cursor-pointer`}
     />
   )
 }

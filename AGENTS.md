@@ -12,6 +12,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Не использовать иконку `Sparkles` и её визуальные аналоги в интерфейсе, превью и примерах GooseUI.
 
+## Control reuse and geometry
+
+When building a site with GooseUI, review the purpose of every interactive element against the registry, including late additions, footer actions and mobile controls. Follow skills/gooseui/SKILL.md and check the reviewed inventory before delivery.
+
+Preserve the documented behavior of each installed control unless the user requests a change. Check placement, visibility, states and keyboard behavior against the reference before approving a local override. Verify real page interactions without forcing visibility. A valid import or a refreshed inventory alone is insufficient.
+
+For nested surfaces that follow the same corner, calculate each inner radius from the actual outer radius minus the border, padding and any other inset on that axis, clamped to zero. Use shared CSS variables. Check a second theme, the selected and focus states and animated indicators. Keep modal content mounted throughout exit and verify with motion enabled.
+
+For grouped filters, share --control-height and --radius on the row. Compare measured bounds, typography and corners of OptionPicker, Tabs and Select on desktop and phone. Check both Fast Refresh and a full reload when changing hoisted styles.
+
 ## Component review workflow
 
 - Before creating or changing any registry component, effect, hook, or helper, read `CLAUDE.md` and `.claude/skills/add-component/SKILL.md`, then the referenced `app/[locale]/(docs)/docs/STRUCTURE.md` and component `_TEMPLATE.tsx`. Apply the project-specific skill before generic planning or design workflows.

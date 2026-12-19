@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:pages": "NODE_ENV=development tsx scripts/dev-pages.ts",
+    "build:pages": "pnpm --dir examples install --frozen-lockfile && node scripts/prepare-pages.mjs",
     "build": "node scripts/build-css-pens.mjs --published && next build",
     "start": "next start",
     "lint": "biome check .",

@@ -46,6 +46,19 @@ next-env.d.ts
 # Draft registry, built locally only (pnpm registry:build:drafts), never deployed
 /public/r-drafts/
 
+# Local-only page previews and path to example apps
+/.local-pages/
+
+/examples/node_modules/
+/examples/.next/
+/examples/out/
+/public/examples/
+/examples/components/ui/
+/examples/lib/slot.tsx
+/examples/lib/utils.ts
+/examples/lib/phone-countries.ts
+/examples/lib/ics.ts
+
 # Generated from the registry during build
 /public/r/*.pen.json
 /public/r/*.preview.js

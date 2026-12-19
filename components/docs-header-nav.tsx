@@ -6,6 +6,7 @@ import { DocsLink } from "@/components/docs/docs-link"
 import { pick } from "@/i18n/dict"
 import { usePathname } from "@/i18n/navigation"
 import { getSlugTitle } from "@/lib/config/docs-navigation"
+import { localPages, pagesTitle } from "@/lib/config/local-pages"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -27,7 +28,13 @@ export function DocsHeaderNav() {
   const breadcrumbs = filteredSegments.map((segment, index) => {
     const href = "/" + filteredSegments.slice(0, index + 1).join("/")
     const isLast = index === filteredSegments.length - 1
-    const name = pick(getSlugTitle(segment), locale)
+    const example =
+      filteredSegments[1] === "pages" && index === 2
+        ? localPages.find((page) => page.slug === segment)
+        : undefined
+    const name =
+      example?.name ??
+      pick(segment === "pages" ? pagesTitle : getSlugTitle(segment), locale)
 
     return { href, name, isLast }
   })

@@ -22,7 +22,7 @@ const en = {
   auditFeature3Description: "Colors the handle focus ring",
   description: "Before/after comparison with a draggable divider",
   intro:
-    'Two layers stacked on top of each other: the top one is clipped with clip-path by the --compare-slider-pos variable. An invisible native <input type="range"> covers the whole frame, so dragging from any point, touch and the keyboard work out of the box. The markup is rendered on the server; the only client part is a small island that writes the range value into the variable. A registered custom property lets the divider glide after the pointer with a CSS transition. Without JavaScript the frame shows the comparison at defaultPosition. Both slots accept any ReactNode: images, SVG, video or regular markup.',
+    'Two layers stacked on top of each other: the top one is clipped with clip-path by the --compare-slider-pos variable. An invisible native <input type="range"> covers the whole frame, so dragging from any point, touch and the keyboard work out of the box. The markup is rendered on the server; the only client part is a small island that writes the range value into the variable. The divider follows the pointer, touch and keyboard immediately. External changes to position can animate when the slider is idle. Without JavaScript the frame shows the comparison at defaultPosition. Both slots accept any ReactNode: images, SVG, video or regular markup.',
   browserSupport: "Browser Support",
   supportDescription0: "Animates the divider position.",
   supportDescription1: "Turns the slider vertically.",
@@ -63,7 +63,7 @@ const en = {
     afterLabel: "Badge over the after layer",
     step: "Arrow key step in percent",
     sliderLabel: "Accessible name of the range input",
-    instant: "Follow the pointer without the smoothing transition",
+    instant: "Disable animation for external position changes",
     name: "Form field name: the position is submitted with the form",
     className: "Additional CSS classes; set the aspect ratio here",
   },
@@ -75,7 +75,7 @@ const en = {
     ],
     [
       "Smooth handle",
-      "a 160 ms CSS transition on @property; reduced motion and instant turn it off",
+      "external position changes animate for 160 ms unless instant or reduced motion is enabled",
     ],
     [
       "Keyboard",
@@ -95,7 +95,7 @@ const content: Dict<typeof en> = {
     auditFeature3Description: "Окрашивает кольцо фокуса ползунка",
     description: "Сравнение «до/после» с перетаскиваемым разделителем",
     intro:
-      'Два слоя лежат друг на друге: верхний обрезается через clip-path по переменной --compare-slider-pos. Поверх всего кадра лежит невидимый нативный <input type="range">, поэтому тянуть можно из любой точки, а касания и клавиатура работают сами. Разметка рендерится на сервере, а клиентская часть это маленький островок, который пишет значение ползунка в переменную. Зарегистрированное свойство даёт разделителю плавно догонять курсор через CSS-переход. Без JavaScript кадр показывает сравнение в позиции defaultPosition. Оба слота принимают любой ReactNode: картинку, SVG, видео или обычную вёрстку.',
+      'Два слоя лежат друг на друге: верхний обрезается через clip-path по переменной --compare-slider-pos. Поверх всего кадра лежит невидимый нативный <input type="range">, поэтому тянуть можно из любой точки, а касания и клавиатура работают сами. Разметка рендерится на сервере, а клиентская часть это маленький островок, который пишет значение ползунка в переменную. Разделитель сразу реагирует на мышь, касания и клавиши. Когда ползунок не в фокусе, внешние изменения position можно анимировать. Без JavaScript кадр показывает сравнение в позиции defaultPosition. Оба слота принимают любой ReactNode: картинку, SVG, видео или обычную вёрстку.',
     browserSupport: "Поддержка браузеров",
     supportDescription0: "Анимирует положение разделителя.",
     supportDescription1: "Размещает ползунок вертикально.",
@@ -137,7 +137,7 @@ const content: Dict<typeof en> = {
       afterLabel: "Подпись поверх слоя after",
       step: "Шаг стрелок в процентах",
       sliderLabel: "Доступное имя ползунка для скринридеров",
-      instant: "Двигать разделитель без сглаживающего перехода",
+      instant: "Отключить анимацию при внешнем изменении position",
       name: "Имя поля: позиция уходит вместе с формой",
       className: "Дополнительные CSS-классы; здесь же задаются пропорции",
     },
@@ -149,7 +149,7 @@ const content: Dict<typeof en> = {
       ],
       [
         "Плавная ручка",
-        "CSS-переход 160 мс по @property; reduced motion и instant его выключают",
+        "внешние изменения position анимируются за 160 мс, если выключены instant и режим уменьшения движения",
       ],
       ["Формы", "с name позиция попадает в FormData"],
       [

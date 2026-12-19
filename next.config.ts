@@ -1,6 +1,6 @@
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
-import { BLOCKS_ENABLED } from "./lib/config/features"
+import { BLOCKS_ENABLED, PREVIEW } from "./lib/config/features"
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts")
 
@@ -55,6 +55,9 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        ...(PREVIEW
+          ? [{ source: "/examples/:slug([a-z]+)", destination: "/examples/:slug.html" }]
+          : []),
         {
           source: "/docs/:kind(components|effects|hooks)/:slug([a-z0-9-]+)\\.md",
           destination: "/md/:kind/:slug",

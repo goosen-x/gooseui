@@ -37,6 +37,7 @@ import { Checkbox } from "@/registry/gooseui/ui/checkbox"
 import { DigitalClock } from "@/registry/gooseui/ui/digital-clock"
 import { Input } from "@/registry/gooseui/ui/input"
 import { Typography } from "@/registry/gooseui/ui/typography"
+import draftRegistry from "@/registry.drafts.json"
 
 // Preview components mapping (slug -> preview element)
 function getComponentPreviews(
@@ -217,6 +218,13 @@ function getComponentPreviews(
 }
 
 // Get components from single source of truth
+const moduleDrafts = new Set(
+  process.env.NODE_ENV === "development"
+    ? draftRegistry.items
+        .filter((item) => item.name.endsWith("-css"))
+        .map((item) => item.name.slice(0, -4))
+    : [],
+)
 const availableComponents = getAvailableComponents()
 const comingSoonComponents = getComingSoonComponents()
 
@@ -360,6 +368,11 @@ export default async function ComponentsPage({ params }: Props) {
                               {component.name}
                             </DocsLink>
                           </h3>
+                          {moduleDrafts.has(component.slug) && (
+                            <Badge variant="draft">
+                              CSS Modules · {t.draft}
+                            </Badge>
+                          )}
                           {component.isDraft ? (
                             <Badge variant="draft" className="shrink-0">
                               {t.draft}

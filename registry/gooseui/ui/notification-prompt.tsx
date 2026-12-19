@@ -286,7 +286,7 @@ export function NotificationPrompt({
           variant="ghost"
           onClick={dismiss}
           aria-label={text.close}
-          className="-mt-1 -mr-1 size-7 text-muted-foreground"
+          className="-mt-1 -mr-1 size-7 rounded-full text-muted-foreground"
         >
           <XIcon className="size-4" />
         </Button>

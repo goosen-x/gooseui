@@ -2,19 +2,27 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
+    branches: [main, dev]
   workflow_dispatch:
 
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 env:
+  GOOSE_DEPLOY_ENV: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'production' }}
+  SITE_URL: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://preview.gooseui.pro' || 'https://gooseui.pro' }}
+  TAG: ${{ github.ref == 'refs/heads/dev' && format('preview-{0}', github.sha) || github.sha }}
   IMAGE: ghcr.io/goosen-x/gooseui
 
 jobs:
   build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -52,6 +60,10 @@ jobs:
           wait "$css_pid"
       - run: pnpm test:mcp
 
+      - name: Build isolated landing pages
+        if: env.GOOSE_DEPLOY_ENV == 'preview' || github.event_name == 'pull_request'
+        run: pnpm build:pages
+
       - uses: docker/setup-buildx-action@v4
 
       - uses: docker/login-action@v4
@@ -66,71 +78,43 @@ jobs:
           context: .
           platforms: linux/amd64
           push: ${{ github.event_name != 'pull_request' }}
+          build-args: |
+            DEPLOY_ENV=${{ env.GOOSE_DEPLOY_ENV }}
+            SITE_URL=${{ env.SITE_URL }}
           tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
-            ${{ env.IMAGE }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+            ${{ env.IMAGE }}:${{ env.TAG }}
+            ${{ env.IMAGE }}:${{ env.GOOSE_DEPLOY_ENV == 'preview' && 'preview' || 'latest' }}
+          cache-from: type=gha,scope=gooseui-${{ env.GOOSE_DEPLOY_ENV }}
+          cache-to: type=gha,mode=max,scope=gooseui-${{ env.GOOSE_DEPLOY_ENV }}
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.ref == 'refs/heads/dev' && 'Preview' || 'Production' }}
+      url: ${{ github.ref == 'refs/heads/dev' && 'https://preview.gooseui.pro/ru/docs/pages' || 'https://gooseui.pro' }}
+    permissions:
+      contents: read
+      packages: read
     steps:
-      - name: Pull and restart on the server
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Deploy the commit and roll back on failed health checks
         uses: appleboy/ssh-action@v1.2.0
         env:
-          IMAGE: ${{ env.IMAGE }}
-          TAG: ${{ github.sha }}
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          envs: IMAGE,TAG,GHCR_USER,GHCR_TOKEN
-          script: |
-            set -e
-            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-            docker pull "$IMAGE:$TAG"
-            docker logout ghcr.io
-
-            # Keep the running image for a rollback
-            if docker inspect gooseui >/dev/null 2>&1; then
-              docker tag "$(docker inspect -f '{{.Image}}' gooseui)" gooseui:previous
-              docker stop gooseui && docker rm gooseui
-            fi
-
-            run() {
-              docker run -d --name gooseui --restart unless-stopped \
-                -p 127.0.0.1:3006:3006 "$1"
-            }
-            run "$IMAGE:$TAG"
-
-            for i in $(seq 1 30); do
-              code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3006/ || true)
-              [ "$code" = 200 ] && break
-              sleep 2
-            done
-
-            if [ "$code" != 200 ]; then
-              echo "New image answers $code, rolling back"
-              docker logs --tail 50 gooseui || true
-              docker rm -f gooseui
-              run gooseui:previous
-              exit 1
-            fi
-
-            docker image prune -f >/dev/null
-            echo "Deployed $IMAGE:$TAG"
-
-  verify:
-    needs: deploy
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+          envs: GOOSE_DEPLOY_ENV,IMAGE,TAG,GHCR_USER,GHCR_TOKEN
+          script_path: scripts/deploy-container.sh
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node scripts/check-deploy.mjs https://gooseui.pro
-      - run: node scripts/check-mcp-http.mjs https://gooseui.pro
+      - run: node scripts/check-deploy.mjs "$SITE_URL"
+      - run: node scripts/check-mcp-http.mjs "$SITE_URL"
+      - run: node scripts/check-environment.mjs "$SITE_URL" "$GOOSE_DEPLOY_ENV"

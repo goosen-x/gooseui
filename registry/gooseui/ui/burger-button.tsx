@@ -61,6 +61,7 @@ const CLOSED_WIDTHS = ["66%", "100%", "40%"]
 function openRules(o: string) {
   const line = (n: number) => `${o} .gb-line:nth-child(${n})`
   return `
+${o}:not([data-variant=arrow]){border-radius:50%}
 ${line(1)}{translate:0 var(--gb-g)}
 ${line(3)}{translate:0 calc(var(--gb-g) * -1)}
 ${o} .gb-bar{width:100%}

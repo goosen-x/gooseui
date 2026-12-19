@@ -12,8 +12,12 @@ RUN corepack enable && corepack prepare pnpm@9 --activate
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NEXT_PUBLIC_BASE_URL=https://gooseui.pro
-ENV NEXT_PUBLIC_APP_URL=https://gooseui.pro
+ARG DEPLOY_ENV=production
+ARG SITE_URL=https://gooseui.pro
+ENV NEXT_PUBLIC_DEPLOY_ENV=$DEPLOY_ENV
+ENV NEXT_PUBLIC_BASE_URL=$SITE_URL
+ENV NEXT_PUBLIC_APP_URL=$SITE_URL
+RUN if [ "$DEPLOY_ENV" = preview ]; then test -f public/examples/shop.html; else rm -rf public/examples; fi
 RUN pnpm build
 # Files copied from a working folder can arrive as 600, the server then answers 500
 RUN chmod -R a+rX public .next/static

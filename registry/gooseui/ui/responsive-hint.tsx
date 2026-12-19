@@ -305,7 +305,7 @@ export function ResponsiveHint({
               popoverTarget={sheetId}
               popoverTargetAction="hide"
               aria-label={labels?.close ?? "Close"}
-              className="-mt-1 -mr-1 ml-auto inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="-mt-1 -mr-1 ml-auto inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <CloseIcon />
             </button>

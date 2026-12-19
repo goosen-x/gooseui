@@ -216,7 +216,7 @@ const CSS = `
 &>div>button,&>div>div>p>button{flex:none;align-self:center;height:32px;padding:0 12px;border:0;border-radius:calc(var(--radius) - 2px);background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;transition:opacity .15s;
 &:hover{opacity:.85}
 &[data-cancel]{background:var(--muted);color:var(--muted-foreground)}
-&[data-close]{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:24px;height:24px;padding:0;border-radius:calc(var(--radius,.625rem) - 2px);background:none;color:inherit;opacity:.7;transition:all .15s cubic-bezier(.4,0,.2,1);
+&[data-close]{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:1.5rem;height:1.5rem;padding:0;border-radius:50%;background:none;color:inherit;opacity:.7;transition:all .15s cubic-bezier(.4,0,.2,1);
 &:hover{opacity:1;background:var(--accent);color:var(--accent-foreground);scale:1.02}
 &:active{scale:.98}
 &:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}

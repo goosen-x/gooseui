@@ -37,6 +37,7 @@
   ],
   "exclude": [
     "node_modules",
-    "docs/21st"
+    "docs/21st",
+    "examples"
   ]
 }

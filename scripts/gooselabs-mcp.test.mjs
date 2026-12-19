@@ -194,6 +194,42 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
       ["phone-input", "details-accordion"].includes(item.name),
     ),
   )
+  const followup = await call("get_site_kit", {
+    task: "store",
+    interactions: [
+      "Наверх",
+      "back to top",
+      "Мобильное меню",
+      "Скопировать адрес",
+      "Другое действие",
+    ],
+    includeAudit: true,
+  })
+  assert.equal(
+    followup.audit.source,
+    readFileSync("skills/gooseui/scripts/check-controls.mjs", "utf8"),
+  )
+  assert(followup.theme.scrollToTop.includes("fixed"))
+  assert(followup.theme.closeButton.includes("circular"))
+  assert(followup.theme.controlRow.includes("--control-height"))
+  assert(followup.theme.tailwind.includes("--radius-lg: var(--radius)"))
+  assert.deepEqual(
+    followup.review.map((r) => r.candidates[0]?.name),
+    [
+      "scroll-to-top",
+      "scroll-to-top",
+      "burger-button",
+      "copy-button",
+      undefined,
+    ],
+  )
+  assert.equal(followup.review.at(-1).next, "search_components")
+  assert(!followup.command.includes("scroll-to-top"))
+  const footer = await call("get_site_kit", {
+    brief: "Магазин с кнопкой наверх",
+  })
+  assert(footer.command.includes("@gooseui/scroll-to-top"))
+  assert(!footer.audit.source)
   const noFAQ = await call("get_site_kit", {
     task: "product",
     brief: "Лендинг без FAQ, с галереей",
@@ -235,6 +271,8 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
   }
 
   const select = await call("get_component", { name: "select", fileIndex: 1 })
+  assert.match(select.behaviorPolicy, /unmodified component/)
+  assert(hello.instructions.includes(select.behaviorPolicy))
   assert.equal(select.source, read("public/r/select.json").files[1].content)
 
   let source = ""

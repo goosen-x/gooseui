@@ -1,0 +1,413 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../../components/ui";
+
+:root {
+  --background: #fff;
+  --foreground: #19182a;
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --muted: #f6f6fb;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --primary: #7047ee;
+  --primary-foreground: #fff;
+  --secondary: #eee9ff;
+  --secondary-foreground: #482abc;
+  --accent: #f0edff;
+  --accent-foreground: #5032be;
+  --muted-foreground: #676478;
+  --destructive: #af193c;
+  --border: #e4e3ed;
+  --ring: #764aff;
+  --input: #ceccda;
+  --radius: 0.625rem;
+}
+@theme inline {
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+body {
+  color: var(--foreground);
+  font-weight: 475;
+  letter-spacing: -0.01em;
+}
+* {
+  border-color: var(--border);
+}
+
+:root {
+  --foreground: #161616;
+  --primary: #181818;
+  --accent: #f4f3ef;
+  --accent-foreground: #181818;
+  --ring: var(--primary);
+  --secondary: #f4f3ef;
+  --secondary-foreground: #222;
+  --border: #e3e3df;
+  --muted: #f6f6f4;
+  --muted-foreground: #696965;
+  --input: #d6d6d0;
+}
+body {
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+button,
+a,
+summary,
+label[for],
+select,
+input,
+[role="button"],
+[role="option"],
+[role="radio"],
+[role="menuitem"],
+[data-slot="select-option"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 0.16rem solid currentColor;
+  outline-offset: 0.15rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+:root {
+  --edge: 5.25vw;
+  --paper: #f6f5f0;
+}
+body {
+  background: var(--paper);
+}
+.hero {
+  position: relative;
+  background: #273137;
+  color: white;
+}
+header,
+header a,
+nav,
+.bar,
+.scroll,
+figcaption,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  position: absolute;
+  inset: 0 var(--edge) auto;
+  height: 6.25rem;
+  border-bottom: 0.0625rem solid #fff6;
+  z-index: 3;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+header a,
+.scroll {
+  gap: 0.65rem;
+}
+.logo {
+  font-size: 1.35rem;
+  letter-spacing: -0.05em;
+}
+.logo svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  stroke-width: 1.5;
+}
+nav {
+  gap: 3rem;
+}
+header a:hover,
+.scroll:hover,
+footer a:hover {
+  text-decoration: underline;
+}
+.scene {
+  height: clamp(38rem, 93svh, 70rem);
+  position: relative;
+}
+.scene img,
+.scene:after {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.scene:after {
+  content: "";
+  background: linear-gradient(
+    180deg,
+    #0d101755,
+    transparent 35%,
+    transparent 45%,
+    #080d1599 95%
+  );
+}
+.scene div {
+  position: absolute;
+  bottom: 8.75rem;
+  left: var(--edge);
+  z-index: 1;
+}
+.scene p {
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 650;
+  margin-bottom: 1.25rem;
+}
+h2 {
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  font-size: clamp(2.2rem, 4.2vw, 5.25rem);
+}
+.scene h2 {
+  font-size: clamp(4rem, 7.8vw, 10rem);
+  line-height: 1.04;
+  font-weight: 450;
+}
+.hero .gooseui-carousel button.previous,
+.hero .gooseui-carousel button.next {
+  position: absolute;
+  top: auto;
+  bottom: 2.6rem;
+  left: auto;
+  right: var(--edge);
+  width: 3.65rem;
+  height: 3.65rem;
+  border-radius: 50%;
+  border: 0.0625rem solid #fffa;
+  color: white;
+  background: #ffffff0b;
+  translate: none;
+  transform: none;
+  opacity: 1;
+  backdrop-filter: blur(0.5rem);
+}
+.hero .gooseui-carousel button.previous {
+  right: calc(var(--edge) + 4.4rem);
+}
+.hero button:is(.previous, .next):hover {
+  background: #fff3;
+}
+.hero button svg {
+  height: 1.4rem;
+  width: 1.4rem;
+}
+.count,
+.scroll {
+  position: absolute;
+  bottom: 3.65rem;
+  color: white;
+  font-size: 1rem;
+}
+.scroll {
+  left: var(--edge);
+}
+.count {
+  right: calc(var(--edge) + 10rem);
+}
+.count span {
+  color: white;
+}
+section,
+footer {
+  margin: 0 var(--edge);
+  padding: 5.5rem 0;
+}
+.bar {
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.bar div {
+  display: flex;
+  gap: 1.75rem;
+}
+.bar button {
+  font-size: 1rem;
+  padding: 0;
+  border-radius: 0;
+  color: #6b6b66;
+}
+.bar button[aria-pressed="true"] {
+  color: #111;
+  border-bottom: 0.1rem solid;
+}
+.print {
+  width: 100%;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+  display: block;
+}
+.print:hover {
+  scale: 1;
+}
+.print img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: scale 0.45s;
+}
+.print:hover img {
+  scale: 1.04;
+}
+.print svg {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  color: #fff;
+  filter: drop-shadow(0 0 0.25rem #000);
+}
+figure:nth-child(3n + 2) img {
+  aspect-ratio: 4/5;
+}
+figure:nth-child(3n) img {
+  aspect-ratio: 1.1;
+}
+figcaption {
+  padding: 1rem 0 1.4rem;
+  font-weight: 650;
+}
+figcaption span,
+small {
+  font-size: 0.88rem;
+  color: #676762;
+  font-weight: 500;
+}
+#prints,
+footer {
+  border-top: 0.0625rem solid #cbc9bf;
+}
+#prints {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9vw;
+}
+#prints h2 {
+  margin-bottom: 2.5rem;
+}
+#prints > div > a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-decoration: underline;
+}
+form select,
+form input,
+form button {
+  height: 3rem;
+  border-radius: 0.2rem;
+}
+output {
+  white-space: pre-line;
+}
+footer {
+  padding-block: 2rem;
+}
+@media (max-width: 48rem) {
+  header {
+    height: 5rem;
+    font-size: 0.78rem;
+  }
+  nav {
+    display: none;
+  }
+  .logo {
+    font-size: 1rem;
+    gap: 0.35rem;
+  }
+  .logo svg {
+    width: 1.6rem;
+  }
+  header a {
+    gap: 0.25rem;
+  }
+  header a svg {
+    width: 1rem;
+  }
+  .scene {
+    height: 90svh;
+    min-height: 34rem;
+  }
+  .scene h2 {
+    font-size: clamp(3.55rem, 15.5vw, 6rem);
+    max-width: 90vw;
+  }
+  .scene div {
+    bottom: 8rem;
+  }
+  .scene p {
+    font-size: 0.72rem;
+  }
+  .hero .count {
+    display: none;
+  }
+  .scroll {
+    font-size: 0.9rem;
+  }
+  .hero button.previous,
+  .hero button.next {
+    width: 3rem;
+    height: 3rem;
+  }
+  section {
+    padding: 3rem 0;
+  }
+  .bar {
+    margin-bottom: 1.5rem;
+  }
+  #prints {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .bar div {
+    gap: 1.4rem;
+  }
+  .bar button {
+    font-size: 0.95rem;
+  }
+}

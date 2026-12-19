@@ -52,6 +52,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/badge/card-preview"),
     { ssr: false },
   ),
+  "baseline-status": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/baseline-status/card-preview"
+      ),
+    { ssr: false },
+  ),
   "booking-calendar": dynamic(
     () =>
       import(

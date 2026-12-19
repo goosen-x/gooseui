@@ -6,3 +6,7 @@ npm-debug.log*
 Dockerfile
 .dockerignore
 docs
+
+.local-pages
+
+/examples/

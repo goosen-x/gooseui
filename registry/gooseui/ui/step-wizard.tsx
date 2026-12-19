@@ -95,7 +95,7 @@ const STYLES = `
 .gooseui-wizard-summary::-webkit-details-marker { display: none; }
 .gooseui-wizard-summary > span { display: none; }
 .gooseui-wizard > details:not([open]) > .gooseui-wizard-summary { display: none; }
-.gooseui-wizard > details[open] > .gooseui-wizard-summary { cursor: default; outline: none; }
+.gooseui-wizard > details[open] > .gooseui-wizard-summary { cursor: pointer; outline: none; }
 .gooseui-wizard > details[open] > .gooseui-wizard-summary > .gooseui-wizard-title { display: block; }
 .gooseui-wizard > details[open] > .gooseui-wizard-summary:focus-visible :is(h2, h3, h4) { text-decoration: underline; text-underline-offset: 4px; }
 .gooseui-wizard-body { border: 0; margin: 0; padding: 0; min-inline-size: 0; }

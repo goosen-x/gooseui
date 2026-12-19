@@ -46,6 +46,7 @@
   - В `class` символ `>` пишется как есть (`has-[>svg]:px-3`): с `&gt;` такой класс не находит ни Tailwind в проекте, ни генератор plainCss.
   - Проверено: 64 компонента × (HTML + CSS, Tailwind из CDN) × (Chrome, WebKit) × (светлая, тёмная тема). Без ошибок консоли и битых запросов, CSS-вариант совпадает с Tailwind попиксельно. CodePen автоматом не проверить (защита Cloudflare от ботов), только руками.
 - [x] 18.12: кнопка «Открыть в CodePen» рядом с «Скопировать всё» на всех 64 страницах (`CodePenButton` в `usage-code.client.tsx`). Предзагрузка CodePen (POST на `/pen/define`): пен открывается несохранённым, аккаунт не нужен. Всегда вариант с обычным CSS, тема пена как у сайта в момент клика. Проверено перехватом запроса: поля, тема, JS у Tabs, рендер пена без ошибок.
+- [x] 19.12, решение владельца: у HTML один формат, самостоятельный HTML + ручной CSS + минимальный vanilla JS. HTML + Tailwind и генерация из React (`scripts/html-examples`, renderToStaticMarkup) удалены. Источник HTML-версий: `scripts/html-plain/<slug>.html|.css[.js]`, генератор только читает их, добавляет токены и проверяет (`lintPlain`). Пункты выше про генерацию из React и `plainCss` из Tailwind — история.
 - [ ] Пены на аккаунте пользователя и коллекция GooseUI на CodePen (решение 25.11). API для создания пенов у CodePen нет: открыть кнопкой, Save, добавить в коллекцию. Сохранённый пен сам не обновляется.
 - [ ] Группа 2, нужен маленький скрипт, как у Tabs и Hint: dialog, alert-dialog, sheet, drawer, popover, tooltip, collapsible, toggle, toggle-group, select, copy-button, copy-field, video-dialog, theme-toggle, carousel, resizable, range-slider, slider, compare-slider, cookie-consent, relative-time, digital-clock, animated-timer, activity-heatmap, gantt-chart, fade-scroller, reveal-on-scroll, scroll-to-top, toc-scrollspy, rating. Проверять каждый отдельно.
 - Не переводим (много состояния, без React по сути переписывать): calendar, combobox, context-menu, data-table, dropzone, image-viewer, phone-input, search-panel, searchbar, tag-input, toast, theme-customizer, signature-pad, otp-input и похожие.
@@ -63,7 +64,7 @@
 
 Одна страница гайда, единый шаблон:
 1. Проверенная версия стека и ссылка на живой пример (playground / репозиторий-стартер).
-2. Установка: Tailwind v4 + токены GooseUI (CSS-переменные shadcn, `.dark`), куда положить `globals.css`.
+2. Установка: CSS компонента уже несёт нужные токены GooseUI (CSS-переменные shadcn, `.dark`); общий файл токенов — открытый вопрос. Tailwind для HTML-версии не нужен.
 3. Подключение скрипта GooseUI (ванильный JS): тег `<script type="module">` или импорт во входной точке (Vite entry, `app.js` у Laravel, клиентский компонент в Next.js).
 4. Повторная инициализация после клиентской навигации и частичных обновлений: Next.js (`pathname`), Turbo (`turbo:load`), Livewire (`livewire:navigated`), HTMX (`htmx:afterSwap`), Astro (`astro:page-load`), SPA-роутеры. Если скрипт построен на делегировании событий от `document` и `MutationObserver`, этот шаг почти не нужен — заложить так в архитектуру.
 5. Тёмная тема: переключение класса `.dark` и запоминание без мигания.

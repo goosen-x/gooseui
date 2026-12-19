@@ -76,6 +76,13 @@ const features: Feature[] = [
   [/график(?!\S* работ)|диаграм|\bcharts?\b|\bgraphs?\b/, ["chart"]],
   [/таблиц|data table|\btables\b|\btable (?:of|view)\b/, ["data-table"]],
   [/сайдбар|боков\S* (меню|панел)|sidebar/, ["sidebar"]],
+  [
+    /(?:наверх|прокрут\S* вверх|в начало страницы|back to (?:the )?top|scroll to (?:the )?top)/,
+    ["scroll-to-top"],
+  ],
+  [/скопир|копирова|\bcopy\b|clipboard/, ["copy-button"]],
+  [/поделиться|шаринг|\bshare buttons?\b/, ["share-buttons"]],
+  [/смен\S* язык|переключ\S* язык|language switch/, ["language-switcher"]],
   [/пагинац|постранич|pagination/, ["pagination"]],
   [/режим\S* тем|переключ\S* тем|theme toggle|dark mode/, ["theme-toggle"]],
   [/чекбокс|галочк|согласие|checkbox/, ["checkbox"]],
@@ -109,6 +116,11 @@ function matches(brief: string, negated = false) {
     names.add(name.toLowerCase())
   }
   return names
+}
+
+// Resolve later additions separately: a page kit must not hide an unmatched action.
+export function matchInteraction(action: string) {
+  return [...matches(action)]
 }
 
 export function planSite(task?: Task, brief = "") {

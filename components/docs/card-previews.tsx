@@ -13,6 +13,7 @@ const SLUGS = [
   "avatar",
   "avatar-group",
   "badge",
+  "baseline-status",
   "booking-calendar",
   "breadcrumb",
   "bubble",

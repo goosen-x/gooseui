@@ -117,6 +117,20 @@ function lockScroll() {
   }
 }
 
+// A controlled dialog often clears its selected item in the same render that
+// closes it. Keep the last open subtree until the native exit transition ends.
+const DialogBody = React.memo(
+  function DialogBody({
+    children,
+  }: {
+    children: React.ReactNode
+    exiting: boolean
+  }) {
+    return <>{children}</>
+  },
+  (_, next) => next.exiting,
+)
+
 function DialogContent({
   className,
   children,
@@ -129,10 +143,12 @@ function DialogContent({
   const { open, setOpen, triggerRef, titleId, descriptionId } = useDialog()
   const ref = React.useRef<HTMLDialogElement>(null)
   const ignoreClose = React.useRef(0)
-  React.useEffect(() => {
+  const [present, setPresent] = React.useState(open)
+  React.useLayoutEffect(() => {
     const dialog = ref.current
     if (!dialog) return
     if (open && !dialog.open) {
+      setPresent(true)
       if (!triggerRef.current && document.activeElement instanceof HTMLElement)
         triggerRef.current = document.activeElement
       dialog.showModal()
@@ -147,10 +163,31 @@ function DialogContent({
       }
     }
   }, [open, triggerRef])
+  React.useLayoutEffect(() => {
+    if (open || !present) return
+    const animations = ref.current
+      ?.getAnimations?.()
+      .filter(
+        (animation) => animation.effect?.getTiming().iterations !== Infinity,
+      )
+    if (!animations?.length) {
+      setPresent(false)
+      return
+    }
+    let cancelled = false
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(
+      () => {
+        if (!cancelled) setPresent(false)
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [open, present])
   return (
     <>
       <style href="goose-dialog" precedence="default">{`
-      dialog[data-goose-dialog] { display: none; opacity: 0; scale: .95; transition: opacity 200ms, scale 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+      dialog[data-goose-dialog] { display: none; opacity: 0; scale: 1; transition: opacity 200ms, scale 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; }
       dialog[data-goose-dialog][open] { display: grid; opacity: 1; scale: 1; }
       dialog[data-goose-dialog]::backdrop { background: rgb(0 0 0 / .5); opacity: 0; transition: opacity 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; }
       dialog[data-goose-dialog][open]::backdrop { opacity: 1; }
@@ -194,14 +231,14 @@ function DialogContent({
         }}
         {...props}
       >
-        {children}
+        <DialogBody exiting={!open && present}>{children}</DialogBody>
         {showCloseButton && (
           <DialogClose asChild>
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              className="absolute top-2 right-2 cursor-pointer opacity-70 hover:opacity-100"
+              className="absolute top-2 right-2 cursor-pointer rounded-full bg-muted opacity-70 hover:opacity-100 focus-visible:opacity-100"
             >
               <XIcon />
               <span className="sr-only">Close</span>

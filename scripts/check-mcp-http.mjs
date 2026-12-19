@@ -38,10 +38,21 @@ const kitReply = await request("tools/call", {
   arguments: {
     brief: "Стоматология с записью на приём, галереей до и после и FAQ",
     packageManager: "pnpm",
+    interactions: ["Наверх", "Поделиться"],
+    includeAudit: true,
   },
 })
 const kit = JSON.parse(kitReply.content[0].text)
 assert.equal(kit.task, "booking")
+assert.deepEqual(
+  kit.review.map((row) => row.candidates[0]?.name),
+  ["scroll-to-top", "share-buttons"],
+)
+const audit = await fetch(new URL("/gooseui-audit.mjs", base), {
+  signal: AbortSignal.timeout(15000),
+})
+assert.equal(audit.status, 200)
+assert.equal(await audit.text(), kit.audit.source)
 for (const name of [
   "booking-calendar",
   "select",

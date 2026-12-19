@@ -81,7 +81,8 @@ export function DetailsAccordionItem({
         framed
           ? ({
               cornerShape: "squircle",
-              borderRadius: "1rem",
+              "--accordion-radius": "1rem",
+              borderRadius: "var(--accordion-radius)",
               ...props.style,
             } as React.CSSProperties)
           : props.style
@@ -93,9 +94,10 @@ export function DetailsAccordionItem({
       <summary
         className={cn(
           "flex cursor-pointer list-none items-center justify-between gap-4 text-left font-medium outline-none select-none [&::-webkit-details-marker]:hidden",
-          "focus-visible:ring-[3px] focus-visible:ring-ring/50",
-          !framed && "rounded-md",
-          variant === "line" && "py-4",
+          "focus-visible:outline-[length:0.125rem] focus-visible:outline-solid focus-visible:-outline-offset-[0.375rem] focus-visible:outline-ring",
+          variant === "line" && "rounded-lg p-4",
+          variant !== "line" &&
+            "rounded-[max(0rem,calc(var(--accordion-radius,var(--radius,0.625rem))-0.0625rem))]",
           variant === "card" && "px-4 py-3.5",
           framed && "p-5",
         )}
@@ -132,7 +134,7 @@ export function DetailsAccordionItem({
       <div
         className={cn(
           "text-sm text-muted-foreground",
-          variant === "line" && "pr-11 pb-4",
+          variant === "line" && "ps-4 pe-15 pb-4",
           variant === "card" && "px-4 pb-4",
           framed && "px-5 pb-5",
           framed && marker != null && "pl-[4.5rem]",

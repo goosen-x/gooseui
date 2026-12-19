@@ -23,6 +23,7 @@ function PageHit() {
 }
 
 export function YandexMetrika() {
+  if (process.env.NEXT_PUBLIC_DEPLOY_ENV === "preview") return null
   if (process.env.NODE_ENV !== "production" || !YANDEX_METRIKA_ID) return null
 
   return (

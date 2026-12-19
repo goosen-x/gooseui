@@ -112,8 +112,23 @@ export default async function PaginationPage({ params }: Props) {
           <h2 id="preview" className={h2}>
             {t.preview}
           </h2>
+          {/* Narrow screens get the compact form (arrows only, no siblings) so both
+              arrows fit at 375px; the full row starts at sm. */}
           <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-12">
             <Pagination
+              className="sm:hidden"
+              page={5}
+              pageCount={20}
+              siblings={0}
+              iconOnly
+              href="#page-{page}"
+              previousLabel={t.previous}
+              nextLabel={t.next}
+              label={ru ? "Постраничная навигация" : "Pagination"}
+              pageLabel={(n) => (ru ? `Страница ${n}` : `Page ${n}`)}
+            />
+            <Pagination
+              className="hidden sm:flex"
               page={5}
               pageCount={20}
               href="#page-{page}"

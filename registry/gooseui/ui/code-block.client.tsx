@@ -137,6 +137,26 @@ export type CodeBlockContentProps = Omit<React.ComponentProps<"pre">, "dir"> & {
   scrollLabels?: { previous: string; next: string }
 }
 
+function ScrollArrow({ left = false }: { left?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-5"
+    >
+      <path d={left ? "M20 12H4m7-7-7 7 7 7" : "M4 12h16m-7-7 7 7-7 7"} />
+    </svg>
+  )
+}
+
+const scrollButtonClass =
+  "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 rounded-full border-foreground/15 bg-background text-foreground shadow-md transition-colors hover:scale-100 hover:border-foreground/30 hover:bg-accent active:scale-100 motion-reduce:transition-none md:pointer-fine:inline-flex dark:border-foreground/20 dark:bg-popover dark:hover:bg-accent"
+
 export function CodeBlockContent({
   className,
   children,
@@ -246,17 +266,17 @@ export function CodeBlockContent({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-linear-to-r from-background to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 w-4 md:pointer-fine:w-14 bg-linear-to-r from-background to-transparent"
           />
           <Button
             type="button"
             variant="outline"
             size="icon"
             aria-label={scrollLabels.previous}
-            className="absolute top-1/2 left-2 z-10 size-7 -translate-y-1/2 rounded-full hover:scale-100 active:scale-100 motion-reduce:transition-none"
+            className={cn(scrollButtonClass, "left-2")}
             onClick={() => scroll(false)}
           >
-            ←
+            <ScrollArrow left />
           </Button>
         </>
       )}
@@ -264,17 +284,17 @@ export function CodeBlockContent({
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-linear-to-l from-background to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 w-4 md:pointer-fine:w-14 bg-linear-to-l from-background to-transparent"
           />
           <Button
             type="button"
             variant="outline"
             size="icon"
             aria-label={scrollLabels.next}
-            className="absolute top-1/2 right-2 z-10 size-7 -translate-y-1/2 rounded-full hover:scale-100 active:scale-100 motion-reduce:transition-none"
+            className={cn(scrollButtonClass, "right-2")}
             onClick={() => scroll(true)}
           >
-            →
+            <ScrollArrow />
           </Button>
         </>
       )}

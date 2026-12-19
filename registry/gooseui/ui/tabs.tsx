@@ -38,6 +38,15 @@ function useTabs() {
  * the active tab paints its own background, the switch is instant there.
  */
 const css = `
+[data-slot="tabs-list"][data-variant="default"] {
+  --tabs-outer: var(--radius, .625rem);
+  --tabs-pad: .1875rem;
+  padding: var(--tabs-pad);
+  border-radius: var(--tabs-outer);
+}
+[data-slot="tabs-list"][data-variant="default"] > :is([data-slot="tabs-trigger"],[data-slot="tabs-indicator"]) {
+  border-radius: max(0rem, calc(var(--tabs-outer) - var(--tabs-pad)));
+}
 [data-slot="tabs-indicator"] {
   display: none;
 }
@@ -139,7 +148,7 @@ function TabsList({
         "relative inline-flex w-fit text-foreground/70",
         vertical ? "flex-col items-stretch" : "items-center justify-center",
         variant === "default" &&
-          cn("bg-muted rounded-lg p-[0.1875rem]", !vertical && "h-9"),
+          cn("bg-muted", !vertical && "h-[var(--control-height,2.25rem)]"),
         variant === "underline" &&
           (vertical
             ? "gap-0.5 self-start border-l"
@@ -153,7 +162,7 @@ function TabsList({
         data-slot="tabs-indicator"
         className={cn(
           variant === "default"
-            ? "rounded-md bg-background shadow-sm"
+            ? "bg-background shadow-sm"
             : "rounded-full bg-foreground",
           indicatorClassName,
         )}

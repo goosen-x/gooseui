@@ -5,12 +5,16 @@ import { z } from "zod"
 import registry from "../../public/r/registry.json"
 import { getNavItemBySlug } from "../config/docs-navigation"
 import { getInstallPackageName } from "../config/registry"
-import { planSite } from "./site-brief"
+import { matchInteraction, planSite } from "./site-brief"
 import { siteKits } from "./site-kits"
-import { readGooseUISkill } from "./skill"
+import { readControlAudit, readGooseUISkill } from "./skill"
+
+const behaviorPolicy =
+  "Start with the unmodified component. Preserve its documented placement, visibility, interaction, keyboard and focus behavior unless the user requests a change. Use variants and theme tokens first. Keep one focus target per action. Avoid styling decorative icons as extra buttons. Check focus outlines clear labels, icons and adjacent content. Compare the rendered page with the reference before and after the action, on desktop and phone. Avoid forcing visibility or scrolling a control into view to make a test pass."
 
 const componentPolicy =
-  "Map every interaction, including nested and mobile controls, to the main GooseUI registry. Search beyond the kit. Use matching registry implementations throughout. Check for raw controls and custom substitutes before handoff. Ask before adding an unavailable control."
+  "Map every interaction including footer links, nested and mobile controls. Pass late additions through interactions again. Search the main registry by behavior before using a generic Button, icon or link. Check the theme, review the local interaction inventory and run the audit before handoff. Ask before adding an unavailable control. " +
+  behaviorPolicy
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/)
 const annotations = { readOnlyHint: true, openWorldHint: false }
@@ -62,7 +66,7 @@ function install(names: readonly string[], manager: keyof typeof runners) {
 
 export function createGooseUIServer() {
   const server = new McpServer(
-    { name: "gooselabs", version: "1.2.0" },
+    { name: "gooselabs", version: "1.3.0" },
     {
       instructions:
         "For full GooseUI sites, pass the feature brief without private data to get_site_kit. Use search_components and get_component for each control. The build_site prompt provides the complete workflow. " +
@@ -96,26 +100,63 @@ export function createGooseUIServer() {
     "get_site_kit",
     {
       description:
-        "Pass a Russian or English feature brief, a task, or both. The task sets the primary guide. The brief adds matching controls. Review optional suggestions separately before installing.",
+        "Pass a Russian or English feature brief, a task, or both. The task sets the primary guide. The brief adds matching controls. Send interactions for each new action including additions after the initial brief. Inspect unmatched actions with search_components. Request includeAudit to obtain the local checker. Never send source files or private data.",
       inputSchema: z.object({
         task: z
           .enum(Object.keys(siteKits) as (keyof typeof siteKits)[])
           .optional(),
         brief: z.string().trim().min(1).max(8000).optional(),
+        interactions: z
+          .array(z.string().trim().min(1).max(180))
+          .max(80)
+          .optional(),
+        includeAudit: z.boolean().optional(),
         packageManager: packageManagerSchema,
       }),
       annotations,
     },
-    ({ task, brief, packageManager }) => {
+    ({ task, brief, packageManager, interactions = [], includeAudit }) => {
       if (!task && !brief) return failure("Provide a task or feature brief.")
       const plan = planSite(task, brief)
       const published = (name: string) => items.has(name)
       const describe = (name: string) => ({ name, docs: items.get(name)?.docs })
+      const review = interactions.map((action) => {
+        const exact = action.toLowerCase().replace(/^@gooseui\//, "")
+        const matches = published(exact)
+          ? [exact]
+          : matchInteraction(action).filter(published)
+        return {
+          action,
+          candidates: matches.map(describe),
+          next: matches.length ? "get_component" : "search_components",
+        }
+      })
       const names = plan.names.filter(published)
       return result({
         task: plan.task,
         ...plan.guide,
         componentPolicy,
+        review,
+        theme: {
+          radius: "0.625rem",
+          scrollToTop:
+            "Preserve the fixed bottom-right position and scroll threshold of page-level ScrollToTop variants. Keep them outside the footer. Check visibility and position mid-page and at the bottom without scrolling the button into view.",
+          closeButton:
+            "Keep icon-only close buttons circular with equal width and height and rounded-full or 50% radius. Check hover and keyboard focus. Preserve text action sizing.",
+          controlRow:
+            "Set --control-height and --radius once on the parent for segmented OptionPicker, horizontal default Tabs and medium Select (defaults 2.25rem and 0.625rem). Match text size and line height. Compare rendered bounds, radii and alignment on desktop and phone after interaction and reload.",
+          tailwind:
+            "@theme inline { --radius-sm: calc(var(--radius) - 0.25rem); --radius-md: calc(var(--radius) - 0.125rem); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) + 0.25rem); }",
+          nested:
+            "Use max(0rem, outer radius - border width - padding) per axis. Measure actual insets in the rendered theme.",
+        },
+        audit: {
+          command:
+            "node check-controls.mjs --theme app/globals.css --exclude components/ui --review gooseui-controls.json app components",
+          instructions:
+            "First use --inventory instead of --review <file>. Review every action and prop override against the registry locally. Keep a test of the actual behavior. Resolve all findings before saving the verified inventory for the build. Repeat after any change. Never upload the inventory.",
+          ...(includeAudit ? { source: readControlAudit() } : {}),
+        },
         components: names.map(describe),
         suggestions: plan.suggestions.filter(published).map(describe),
         command: names.length ? install(names, packageManager) : null,
@@ -207,6 +248,7 @@ export function createGooseUIServer() {
       return result({
         name,
         docs: item.docs,
+        behaviorPolicy,
         dependencies: entry.dependencies ?? [],
         registryDependencies: entry.registryDependencies ?? [],
         cssVars: entry.cssVars,

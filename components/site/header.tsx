@@ -7,7 +7,11 @@ import { LanguageSwitcher } from "./language-switcher"
 import { MobileNav } from "./mobile-nav"
 import { SiteSearch } from "./site-search"
 
-export async function SiteHeader() {
+export async function SiteHeader({
+  pagesEnabled = false,
+}: {
+  pagesEnabled?: boolean
+}) {
   const stars = await getGitHubStars("goosen-x", "gooseui")
 
   return (
@@ -22,7 +26,7 @@ export async function SiteHeader() {
           <span className="font-bold">{siteConfig.name}</span>
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <HeaderNav />
+          <HeaderNav pagesEnabled={pagesEnabled} />
           <div className="hidden md:flex">
             <SiteSearch />
           </div>
@@ -33,7 +37,7 @@ export async function SiteHeader() {
             className="hidden shrink-0 sm:flex"
           />
           <LanguageSwitcher className="hidden lg:inline-flex" />
-          <MobileNav />
+          <MobileNav pagesEnabled={pagesEnabled} />
         </div>
       </div>
     </header>

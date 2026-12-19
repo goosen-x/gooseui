@@ -44,13 +44,33 @@ const MAX_INDEX = 24
 const P = ".gooseui-option-picker"
 const on = (i: number) => `${P}:has([data-i="${i}"]>:checked)`
 
+// React keeps hoisted styles by href across Fast Refresh. Let edits to the
+// track and indicator update together in development, deduplicate in production.
+const styleProps =
+  process.env.NODE_ENV === "development"
+    ? {}
+    : { href: "gooseui-option-picker", precedence: "default" }
+
 const styles = `
 ${Array.from(
   { length: MAX_INDEX },
   (_, i) =>
     `${on(i)}{--op-i:${i}}${on(i)} .op-cur>[data-c="${i}"]{display:block}${on(i)} [data-t="${i}"]{color:var(--foreground);font-weight:500}`,
 ).join("\n")}
-${P} .op-pill{position:absolute;inset-block:.25rem;left:.25rem;width:calc((100% - .5rem - (var(--op-n) - 1) * .25rem) / var(--op-n));translate:calc(var(--op-i,0) * (100% + .25rem)) 0;border-radius:calc(var(--radius) - 2px);background:var(--background);box-shadow:0 1px 2px rgb(0 0 0 / .08);opacity:0;transition:translate 250ms cubic-bezier(.3,.7,.4,1),opacity 150ms}
+${P} .op-track {
+  --op-outer:var(--radius,.625rem);
+  --op-pad:var(--op-inset,.25rem);
+  --op-inner:max(0rem,calc(var(--op-outer) - var(--op-pad)));
+  border-radius:var(--op-outer);padding:var(--op-pad);gap:var(--op-pad);
+}
+${P} .op-track > :is(.op-pill,label){border-radius:var(--op-inner)}
+${P} .op-pill{
+  position:absolute;inset-block:var(--op-pad);left:var(--op-pad);
+  width:calc((100% - (var(--op-n) + 1) * var(--op-pad)) / var(--op-n));
+  translate:calc(var(--op-i,0) * (100% + var(--op-pad))) 0;
+  background:var(--background);box-shadow:0 .0625rem .125rem rgb(0 0 0 / .08);opacity:0;
+  transition:translate 250ms cubic-bezier(.3,.7,.4,1),opacity 150ms
+}
 ${P}:has(:checked) .op-pill{opacity:1}
 ${P} .op-cur>span{display:none}
 ${P}:not(:has(:checked)) .op-cur>[data-c=empty]{display:block}
@@ -134,14 +154,14 @@ function OptionPicker({
 
   if (variant === "segment") {
     body = (
-      <div className="relative grid auto-cols-fr grid-flow-col gap-1 rounded-lg bg-muted p-1">
+      <div className="op-track relative grid min-h-[var(--control-height,2.25rem)] box-border auto-cols-fr grid-flow-col bg-muted">
         <span aria-hidden="true" className="op-pill" />
         {options.map((o, i) => (
           <label
             key={o.value}
             data-i={i}
             className={cn(
-              "relative flex items-center justify-center gap-2 rounded-md px-3 py-2 text-center text-sm leading-tight text-muted-foreground transition-colors motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
+              "relative flex items-center justify-center gap-2 px-3 py-1 text-center text-sm leading-5 text-muted-foreground transition-colors motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0",
               "hover:text-foreground has-[:checked]:font-medium has-[:checked]:text-foreground",
               ring,
               off,
@@ -320,9 +340,7 @@ function OptionPicker({
       }
       {...props}
     >
-      <style href="gooseui-option-picker" precedence="default">
-        {styles}
-      </style>
+      <style {...styleProps}>{styles}</style>
       {body}
     </div>
   )
