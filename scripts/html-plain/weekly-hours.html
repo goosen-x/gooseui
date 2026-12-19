@@ -1,0 +1,118 @@
+<form class="goose-weekly-hours" novalidate>
+  <fieldset class="goose-weekly-hours__fieldset">
+    <legend class="goose-weekly-hours__legend">Opening hours</legend>
+    <ul class="goose-weekly-hours__days">
+      <li class="goose-weekly-hours__day" data-day="monday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-monday" type="checkbox" role="switch" checked>
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-monday">Monday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="09:00" aria-label="Monday opening" aria-describedby="wh-monday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="18:00" aria-label="Monday closing" aria-describedby="wh-monday-error">
+          <p class="goose-weekly-hours__error" id="wh-monday-error" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="goose-weekly-hours__day" data-day="tuesday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-tuesday" type="checkbox" role="switch" checked>
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-tuesday">Tuesday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="09:00" aria-label="Tuesday opening" aria-describedby="wh-tuesday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="18:00" aria-label="Tuesday closing" aria-describedby="wh-tuesday-error">
+          <p class="goose-weekly-hours__error" id="wh-tuesday-error" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="goose-weekly-hours__day" data-day="wednesday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-wednesday" type="checkbox" role="switch" checked>
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-wednesday">Wednesday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="09:00" aria-label="Wednesday opening" aria-describedby="wh-wednesday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="18:00" aria-label="Wednesday closing" aria-describedby="wh-wednesday-error">
+          <p class="goose-weekly-hours__error" id="wh-wednesday-error" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="goose-weekly-hours__day" data-day="thursday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-thursday" type="checkbox" role="switch" checked>
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-thursday">Thursday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="09:00" aria-label="Thursday opening" aria-describedby="wh-thursday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="18:00" aria-label="Thursday closing" aria-describedby="wh-thursday-error">
+          <p class="goose-weekly-hours__error" id="wh-thursday-error" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="goose-weekly-hours__day" data-day="friday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-friday" type="checkbox" role="switch" checked>
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-friday">Friday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="09:00" aria-label="Friday opening" aria-describedby="wh-friday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="17:00" aria-label="Friday closing" aria-describedby="wh-friday-error">
+          <p class="goose-weekly-hours__error" id="wh-friday-error" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="goose-weekly-hours__day" data-day="saturday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-saturday" type="checkbox" role="switch">
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-saturday">Saturday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="10:00" aria-label="Saturday opening" aria-describedby="wh-saturday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="15:00" aria-label="Saturday closing" aria-describedby="wh-saturday-error">
+          <p class="goose-weekly-hours__error" id="wh-saturday-error" aria-live="polite"></p>
+        </div>
+      </li>
+      <li class="goose-weekly-hours__day" data-day="sunday">
+        <div class="goose-weekly-hours__day-header">
+          <input class="goose-weekly-hours__toggle" id="wh-sunday" type="checkbox" role="switch">
+          <span class="goose-weekly-hours__day-text">
+            <label class="goose-weekly-hours__label" for="wh-sunday">Sunday</label>
+            <span class="goose-weekly-hours__closed">Closed</span>
+          </span>
+        </div>
+        <div class="goose-weekly-hours__range">
+          <input class="goose-weekly-hours__input" type="time" step="900" value="10:00" aria-label="Sunday opening" aria-describedby="wh-sunday-error">
+          <span class="goose-weekly-hours__dash" aria-hidden="true">–</span>
+          <input class="goose-weekly-hours__input" type="time" step="900" value="15:00" aria-label="Sunday closing" aria-describedby="wh-sunday-error">
+          <p class="goose-weekly-hours__error" id="wh-sunday-error" aria-live="polite"></p>
+        </div>
+      </li>
+    </ul>
+    <input class="goose-weekly-hours__value" type="hidden" name="hours">
+  </fieldset>
+  <div class="goose-weekly-hours__actions">
+    <button class="goose-weekly-hours__button" type="submit">Save hours</button>
+    <button class="goose-weekly-hours__button goose-weekly-hours__button--outline" type="reset">Reset</button>
+  </div>
+  <p class="goose-weekly-hours__status" role="status" aria-live="polite"></p>
+</form>

@@ -1,0 +1,35 @@
+{
+  "slug": "activity-heatmap-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/activity-heatmap/activity-heatmap.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/activity-heatmap/activity-heatmap.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/activity-heatmap/activity-heatmap.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/activity-heatmap/activity-heatmap.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/activity-heatmap/activity-heatmap.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/activity-heatmap/activity-heatmap.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Activity Heatmap with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Activity Heatmap с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

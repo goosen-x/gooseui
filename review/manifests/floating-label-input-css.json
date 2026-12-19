@@ -1,0 +1,30 @@
+{
+  "slug": "floating-label-input-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/floating-label-input/floating-label-input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/floating-label-input/floating-label-input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/floating-label-input/floating-label-input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/floating-label-input/floating-label-input.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Floating Label Input with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Floating Label Input с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

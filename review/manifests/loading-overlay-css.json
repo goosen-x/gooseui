@@ -1,0 +1,31 @@
+{
+  "slug": "loading-overlay-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/loading-overlay/loading-overlay.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/loading-overlay/loading-overlay.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/loading-overlay/loading-overlay.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/loading-overlay/loading-overlay.module.css"
+    }
+  ],
+  "features": [
+    "inert",
+    "has",
+    "backdrop-filter"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Loading Overlay with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Loading Overlay с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

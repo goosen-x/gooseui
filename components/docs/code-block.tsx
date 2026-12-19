@@ -10,27 +10,43 @@ interface CodeBlockProps {
   children: string
   className?: string
   enableHighlight?: boolean
+  /** Language for syntax coloring; languages the highlighter does not know (css) stay plain. */
+  language?: string
+  /** File name shown above the code, e.g. index.html. */
+  title?: string
 }
 
 export function CodeBlock({
   children,
   className,
   enableHighlight = true,
+  language = "tsx",
+  title,
 }: CodeBlockProps) {
   const ru = useLocale() === "ru"
 
   return (
     <RegistryCodeBlock
       code={children}
-      language={enableHighlight ? "tsx" : undefined}
+      language={enableHighlight ? language : undefined}
       enableHighlight={enableHighlight}
       className={className}
     >
-      <CodeBlockActions className="justify-end px-2 pt-2">
+      <CodeBlockActions
+        className={`${title ? "justify-between" : "justify-end"} px-2 pt-2`}
+      >
+        {title && (
+          <span
+            data-code-title
+            className="min-w-0 truncate px-2 font-mono text-xs font-medium text-muted-foreground"
+          >
+            {title}
+          </span>
+        )}
         <DocsCodeBlockCopyButton />
       </CodeBlockActions>
       <CodeBlockContent
-        aria-label={ru ? "Исходный код" : "Source code"}
+        aria-label={title ?? (ru ? "Исходный код" : "Source code")}
         className="max-h-[22.75rem] pt-1"
         scrollLabels={{
           previous: ru ? "Прокрутить код влево" : "Scroll code left",

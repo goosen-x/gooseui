@@ -1,0 +1,59 @@
+/* Corner Badge: a tab cut into the card corner.
+   Two concave fillets (::before, ::after) blend it into the card edges. */
+.goose-corner-card {
+  position: relative;
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-corner-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.goose-corner-badge {
+  --badge-size: 3rem;
+  --fillet: 1.1875rem;
+  position: absolute;
+  inset-block-start: -0.0625rem;
+  inset-inline-end: -0.0625rem;
+  display: grid;
+  place-items: center;
+  inline-size: var(--badge-size);
+  block-size: var(--badge-size);
+  border-start-end-radius: inherit;
+  border-end-start-radius: var(--fillet);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-corner-badge::before,
+.goose-corner-badge::after {
+  content: "";
+  position: absolute;
+  inline-size: var(--fillet);
+  block-size: var(--fillet);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.03rem), var(--primary) var(--fillet));
+  pointer-events: none;
+}
+
+/* Left of the tab, along the top edge. */
+.goose-corner-badge::before {
+  inset-block-start: 0;
+  inset-inline-end: 100%;
+}
+
+/* Below the tab, along the side edge. */
+.goose-corner-badge::after {
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+}
+
+.goose-corner-badge__icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}

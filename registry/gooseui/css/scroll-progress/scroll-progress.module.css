@@ -1,0 +1,80 @@
+/* ScrollProgress: a bar driven by a scroll() timeline, no JavaScript. The
+   percentage is a CSS counter fed by an animated @property. Without
+   animation-timeline support the bar stays empty and the label is hidden. */
+@property --gsp {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+.root {
+  position: sticky;
+  inset-inline: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.root[data-target="root"] {
+  position: fixed;
+  z-index: 100;
+}
+.root[data-position="top"] {
+  inset-block-start: 0;
+}
+.root[data-position="bottom"] {
+  inset-block-end: 0;
+}
+.rail {
+  flex: 1;
+}
+.bar {
+  border-radius: 999rem;
+  transform: scaleX(0);
+  /* physical: the fill grows from the left like the scroll position reads */
+  transform-origin: left;
+}
+.label {
+  display: none;
+  inline-size: 2.5rem;
+  padding-inline-end: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes count {
+  to {
+    --gsp: 100;
+  }
+}
+/* Intentionally not gated by prefers-reduced-motion: the bar follows the
+   user's own scrolling (no time-based motion), as in the public version. */
+@supports (animation-timeline: scroll()) {
+  .root {
+    animation: count linear both;
+  }
+  .bar {
+    animation: grow linear both;
+  }
+  .root[data-target="root"],
+  .root[data-target="root"] .bar {
+    animation-timeline: scroll(root);
+  }
+  .root[data-target="nearest"],
+  .root[data-target="nearest"] .bar {
+    animation-timeline: scroll(nearest);
+  }
+  .label {
+    display: block;
+    counter-reset: gsp var(--gsp);
+  }
+  .label::after {
+    content: counter(gsp) "%";
+  }
+}

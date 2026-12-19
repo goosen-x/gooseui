@@ -1,0 +1,178 @@
+/* AnimatedTimer: each digit is a vertical 0..9 strip. The ticker writes the
+   current digit to data-v; the strip slides to it and that digit grows while
+   the neighbours stay small and faint. Sizes step up at 48rem and 64rem. */
+.root {
+  --timer-big: 2.25rem;
+  --timer-small: 1.5rem;
+  --timer-row: 3.75rem;
+  --timer-digit: 1.875rem;
+  --timer-colon: 1.25rem;
+  --timer-colon-size: 2.25rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(to bottom right, oklch(0.546 0.245 262.881), oklch(0.637 0.237 25.331));
+}
+.face {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  background: oklch(0.21 0.006 285.885);
+  color: white;
+}
+.colon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--timer-colon);
+  block-size: var(--timer-row);
+  font-size: var(--timer-colon-size);
+  line-height: 1;
+}
+.slot {
+  position: relative;
+  inline-size: var(--timer-digit);
+  block-size: var(--timer-row);
+  overflow: hidden;
+}
+.strip {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+.digit {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: var(--timer-row);
+}
+.digit > span {
+  font-size: var(--timer-small);
+  line-height: 1;
+  opacity: 0.05;
+}
+/* Before the first tick every slot shows a dim 0 */
+.root:not([data-ready]) .strip > [data-digit="0"] > span {
+  font-size: var(--timer-big);
+  opacity: 0.2;
+}
+.root[data-ready] [data-v="0"] > .strip {
+  translate: 0 -0%;
+}
+.root[data-ready] [data-v="1"] > .strip {
+  translate: 0 -10%;
+}
+.root[data-ready] [data-v="2"] > .strip {
+  translate: 0 -20%;
+}
+.root[data-ready] [data-v="3"] > .strip {
+  translate: 0 -30%;
+}
+.root[data-ready] [data-v="4"] > .strip {
+  translate: 0 -40%;
+}
+.root[data-ready] [data-v="5"] > .strip {
+  translate: 0 -50%;
+}
+.root[data-ready] [data-v="6"] > .strip {
+  translate: 0 -60%;
+}
+.root[data-ready] [data-v="7"] > .strip {
+  translate: 0 -70%;
+}
+.root[data-ready] [data-v="8"] > .strip {
+  translate: 0 -80%;
+}
+.root[data-ready] [data-v="9"] > .strip {
+  translate: 0 -90%;
+}
+.root[data-ready] [data-v="0"] > .strip > [data-digit="0"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="1"] > .strip > [data-digit="1"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="2"] > .strip > [data-digit="2"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="3"] > .strip > [data-digit="3"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="4"] > .strip > [data-digit="4"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="5"] > .strip > [data-digit="5"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="6"] > .strip > [data-digit="6"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="7"] > .strip > [data-digit="7"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="8"] > .strip > [data-digit="8"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.root[data-ready] [data-v="9"] > .strip > [data-digit="9"] > span {
+  font-size: var(--timer-big);
+  opacity: 1;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 48rem) {
+  .root {
+    --timer-big: 3.75rem;
+    --timer-small: 1.875rem;
+    --timer-row: 6.25rem;
+    --timer-digit: 3.125rem;
+    --timer-colon: 2.5rem;
+    --timer-colon-size: 3.75rem;
+    border-radius: 1rem;
+  }
+  .face {
+    padding-inline: 1rem;
+    border-radius: 0.75rem;
+  }
+}
+@media (min-width: 64rem) {
+  .root {
+    --timer-big: 6rem;
+    --timer-small: 2.25rem;
+    --timer-row: 9.375rem;
+    --timer-digit: 5rem;
+    --timer-colon: 3rem;
+    --timer-colon-size: 6rem;
+    border-radius: 1.375rem;
+  }
+  .face {
+    padding-inline: 1.25rem;
+    border-radius: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    transition: translate 0.2s ease-out;
+  }
+  .digit > span {
+    transition:
+      font-size 0.3s,
+      opacity 0.3s;
+  }
+}

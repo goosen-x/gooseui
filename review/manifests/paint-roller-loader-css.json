@@ -1,0 +1,29 @@
+{
+  "slug": "paint-roller-loader-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/paint-roller-loader/paint-roller-loader.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/paint-roller-loader/paint-roller-loader.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/paint-roller-loader/paint-roller-loader.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/paint-roller-loader/paint-roller-loader.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Paint Roller Loader with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Paint Roller Loader с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

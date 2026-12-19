@@ -1,0 +1,391 @@
+/* Carousel: a native scroll-snap scroller. Dots and thumbnails are links to
+   the slides, so they work without JavaScript; the client part enables the
+   arrows, loop and auto-play and marks the current slide. Without scripting
+   the counter and progress hide, and browsers with ::scroll-button draw
+   native arrows instead of the disabled buttons. The current dot comes from
+   aria-current set by the client part: :target-current, which marks it
+   without JavaScript, does not pass the CSS Modules parser yet. */
+.root {
+  position: relative;
+  inline-size: 100%;
+}
+.root[data-orientation="vertical"] {
+  block-size: 100%;
+}
+.root[data-thumbs="side"] {
+  display: flex;
+  gap: 0.75rem;
+}
+.root[data-thumbs="side"] .main {
+  flex: 1;
+  min-inline-size: 0;
+}
+.root[data-orientation="vertical"] :is(.main, .stage) {
+  block-size: 100%;
+}
+.stage {
+  position: relative;
+}
+.viewport {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: inherit;
+  outline: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+.root[data-orientation="vertical"] .viewport {
+  flex-direction: column;
+  block-size: 100%;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+}
+.root[data-orientation="vertical"] .viewport > * {
+  flex-shrink: 0;
+  block-size: 100%;
+}
+.viewport:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.25rem var(--ring);
+}
+.content {
+  display: flex;
+  gap: 1rem;
+}
+.item {
+  flex-shrink: 0;
+  inline-size: 100%;
+  scroll-snap-align: start;
+}
+.item[data-size="1/2"] {
+  inline-size: 50%;
+}
+.item[data-size="1/3"] {
+  inline-size: calc(100% / 3);
+}
+.item[data-size="1/4"] {
+  inline-size: 25%;
+}
+.item[data-size="auto"] {
+  inline-size: auto;
+}
+
+/* Arrows */
+.nav {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 8%, transparent);
+  cursor: pointer;
+  backdrop-filter: blur(0.25rem);
+}
+.nav:hover:not(:disabled) {
+  background: var(--background);
+  scale: 1.05;
+}
+.nav:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+.nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.root[data-orientation="horizontal"] .nav {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+.root[data-orientation="horizontal"] .previous {
+  inset-inline-start: 0.5rem;
+}
+.root[data-orientation="horizontal"] .next {
+  inset-inline-end: 0.5rem;
+}
+.root[data-orientation="vertical"] .nav {
+  inset-inline: 0;
+  margin-inline: auto;
+  rotate: 90deg;
+}
+.root[data-orientation="vertical"] .previous {
+  inset-block-start: 0.5rem;
+}
+.root[data-orientation="vertical"] .next {
+  inset-block-end: 0.5rem;
+}
+.chevron {
+  flex-shrink: 0;
+}
+.flip {
+  rotate: 180deg;
+}
+.root[data-orientation="horizontal"]:dir(rtl) .chevron {
+  scale: -1 1;
+}
+
+/* Dots */
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 1rem;
+}
+.dot {
+  cursor: pointer;
+  outline: none;
+}
+.dot:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+.dots[data-variant="dots"] .dot,
+.dots[data-variant="line"] .dot {
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+}
+.dots[data-variant="dots"] .dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+}
+.dots[data-variant="line"] .dot {
+  inline-size: 0.5rem;
+  block-size: 0.25rem;
+}
+.dots:is([data-variant="dots"], [data-variant="line"]) .dot:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+}
+.dots[data-variant="numbers"] .dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.dots[data-variant="numbers"] .dot:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 20%, var(--muted));
+}
+.dots .dot[aria-current="true"] {
+  background: var(--primary);
+}
+.dots[data-variant="numbers"] .dot[aria-current="true"] {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .dots[data-variant="numbers"] .dot[aria-current="true"] {
+  background: var(--primary);
+}
+.dots[data-variant="dots"] .dot[aria-current="true"] {
+  scale: 1.25;
+}
+.dots[data-variant="line"] .dot[aria-current="true"] {
+  inline-size: 1.5rem;
+}
+
+/* Thumbnails */
+.thumbnails {
+  position: relative;
+  flex-shrink: 0;
+  margin-block-start: 0.75rem;
+}
+.thumbnails:is([data-position="left"], [data-position="right"]) {
+  inline-size: 5rem;
+  margin-block-start: 0;
+}
+.thumbnails[data-position="left"] {
+  order: -1;
+}
+.strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.thumbnails:is([data-position="left"], [data-position="right"]) .strip {
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  overflow: hidden auto;
+}
+.thumb {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 5rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0.125rem solid transparent;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--muted);
+  opacity: 0.6;
+  cursor: pointer;
+  outline: none;
+}
+.thumbnails:is([data-position="left"], [data-position="right"]) .thumb {
+  inline-size: 100%;
+}
+.thumb:hover,
+.thumb[aria-current="true"] {
+  opacity: 1;
+}
+.thumb[aria-current="true"] {
+  border-color: var(--primary);
+}
+.thumb:focus-visible {
+  box-shadow:
+    0 0 0 0.0625rem var(--background),
+    0 0 0 0.1875rem var(--ring);
+}
+.thumbImage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+@media (min-width: 40rem) {
+  .thumbnails:is([data-position="left"], [data-position="right"]) {
+    inline-size: 6rem;
+  }
+  .thumbnails[data-position="bottom"] .thumb {
+    inline-size: 6rem;
+  }
+}
+
+/* Progress and counter */
+.progress {
+  inline-size: 100%;
+  block-size: 0.25rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+.progressFill {
+  block-size: 100%;
+  background: var(--primary);
+}
+.counter {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.current {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.slash {
+  margin-inline: 0.25rem;
+}
+
+@media (scripting: none) {
+  .counter,
+  .progress {
+    display: none;
+  }
+  @supports selector(::scroll-button(*)) {
+    .nav {
+      display: none;
+    }
+    .viewport::scroll-button(*) {
+      position: absolute;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      border: 0.0625rem solid var(--border);
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--background) 80%, transparent);
+      color: var(--foreground);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .viewport::scroll-button(*):disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+    .viewport::scroll-button(*):focus-visible {
+      outline: 0.125rem solid var(--ring);
+      outline-offset: 0.125rem;
+    }
+    .root[data-orientation="horizontal"] .viewport::scroll-button(left) {
+      /* physical: ::scroll-button(left) is a physical direction */
+      content: "\2039" / "Previous slide";
+      top: 50%;
+      left: 0.5rem;
+      translate: 0 -50%;
+    }
+    .root[data-orientation="horizontal"] .viewport::scroll-button(right) {
+      /* physical: ::scroll-button(right) is a physical direction */
+      content: "\203A" / "Next slide";
+      top: 50%;
+      right: 0.5rem;
+      translate: 0 -50%;
+    }
+    .root[data-orientation="vertical"] .viewport::scroll-button(up) {
+      /* physical: ::scroll-button(up) is a physical direction */
+      content: "\2039" / "Previous slide";
+      top: 0.5rem;
+      left: 50%;
+      translate: -50% 0;
+      rotate: 90deg;
+    }
+    .root[data-orientation="vertical"] .viewport::scroll-button(down) {
+      /* physical: ::scroll-button(down) is a physical direction */
+      content: "\203A" / "Next slide";
+      bottom: 0.5rem;
+      left: 50%;
+      translate: -50% 0;
+      rotate: 90deg;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewport,
+  .strip {
+    scroll-behavior: smooth;
+  }
+  .nav {
+    transition:
+      scale 0.15s,
+      opacity 0.15s,
+      background-color 0.15s;
+  }
+  .dot {
+    transition:
+      background-color 0.15s,
+      inline-size 0.15s,
+      scale 0.15s;
+  }
+  .thumb {
+    transition:
+      opacity 0.15s,
+      border-color 0.15s;
+  }
+  .progressFill {
+    transition: inline-size 0.3s ease-out;
+  }
+}

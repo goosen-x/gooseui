@@ -1,0 +1,29 @@
+{
+  "slug": "checkbox-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/checkbox/checkbox.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox/checkbox.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/checkbox/checkbox.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox/checkbox.module.css"
+    }
+  ],
+  "features": [
+    "has"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Checkbox with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Checkbox с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

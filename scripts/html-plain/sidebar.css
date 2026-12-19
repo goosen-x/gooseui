@@ -1,0 +1,301 @@
+/* Sidebar: a collapsible side navigation built on checkboxes, no script.
+   In a wide container the toggle collapses the panel; in a narrow one (< 40rem)
+   the panel slides in over the content with a backdrop that closes it. */
+.goose-sidebar-layout {
+  --sidebar-width: 16rem;
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  block-size: 24rem;
+  min-block-size: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  container: goose-sidebar / inline-size;
+}
+
+.goose-sidebar {
+  flex-shrink: 0;
+  inline-size: var(--sidebar-width);
+  overflow: hidden;
+  border-inline-end: 0.0625rem solid var(--sidebar-border);
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+  transition: inline-size 200ms ease, translate 200ms ease, visibility 200ms;
+}
+
+.goose-sidebar__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  inline-size: var(--sidebar-width);
+  block-size: 100%;
+  overflow: hidden auto;
+}
+
+.goose-sidebar__group {
+  padding: 0.5rem;
+}
+
+.goose-sidebar__group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2rem;
+  padding-inline: 0.5rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  color: color-mix(in oklab, var(--sidebar-foreground) 70%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.goose-sidebar__group-label::-webkit-details-marker {
+  display: none;
+}
+
+.goose-sidebar__group-label:hover {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+
+.goose-sidebar__group-label:focus-visible,
+.goose-sidebar__link:focus-visible {
+  outline: 0.125rem solid var(--sidebar-ring);
+  outline-offset: -0.125rem;
+}
+
+.goose-sidebar__group-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-sidebar__chevron {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  transition: rotate 150ms;
+}
+
+.goose-sidebar__group[open] .goose-sidebar__chevron {
+  rotate: 90deg;
+}
+
+.goose-sidebar__chevron:dir(rtl) {
+  scale: -1 1;
+}
+
+.goose-sidebar__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.goose-sidebar__link {
+  display: flex;
+  align-items: center;
+  block-size: 2rem;
+  padding-inline: 0.5rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 0.125rem);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goose-sidebar__link:hover {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+
+.goose-sidebar__link[aria-current="page"] {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+  font-weight: 500;
+}
+
+.goose-sidebar-layout__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: auto;
+  background: var(--background);
+}
+
+.goose-sidebar-layout__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 3rem;
+  padding-inline: 0.75rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+
+/* Page content next to the sidebar: a title and a short list of recent projects. */
+.goose-sidebar-layout__crumb {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-sidebar-layout__body {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.goose-sidebar-layout__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.goose-sidebar-layout__text {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-sidebar-layout__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-sidebar-layout__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-size: 0.875rem;
+}
+
+.goose-sidebar-layout__meta {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* A checkbox stretched over the icon is the toggle. */
+.goose-sidebar__toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  cursor: pointer;
+}
+
+.goose-sidebar__toggle:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-sidebar__toggle:has(:focus-visible) {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-sidebar__toggle[data-for="open"] {
+  display: none;
+}
+
+.goose-sidebar__toggle svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-sidebar__toggle-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.goose-sidebar__backdrop {
+  display: none;
+}
+
+/* Wide container: collapse hides the panel. */
+@container goose-sidebar (min-width: 40rem) {
+  .goose-sidebar-layout:has([data-toggle="collapse"]:checked) .goose-sidebar {
+    inline-size: 0;
+    border-inline-end-width: 0;
+    visibility: hidden;
+  }
+}
+
+/* Narrow container: an off-canvas panel. */
+@container goose-sidebar (max-width: 39.99rem) {
+  .goose-sidebar__toggle[data-for="collapse"] {
+    display: none;
+  }
+
+  .goose-sidebar__toggle[data-for="open"] {
+    display: inline-grid;
+  }
+
+  .goose-sidebar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+    inline-size: min(var(--sidebar-width), 85%);
+    visibility: hidden;
+    translate: -100% 0;
+  }
+
+  .goose-sidebar:dir(rtl) {
+    translate: 100% 0;
+  }
+
+  .goose-sidebar__content {
+    inline-size: 100%;
+  }
+
+  .goose-sidebar__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    background: color-mix(in oklab, var(--foreground) 40%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    transition: opacity 200ms;
+  }
+
+  .goose-sidebar-layout:has([data-toggle="open"]:checked) .goose-sidebar {
+    visibility: visible;
+    translate: 0 0;
+  }
+
+  .goose-sidebar-layout:has([data-toggle="open"]:checked) .goose-sidebar__backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-sidebar,
+  .goose-sidebar__chevron,
+  .goose-sidebar__backdrop {
+    transition: none;
+  }
+}

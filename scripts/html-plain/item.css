@@ -1,0 +1,91 @@
+/* Item: media, text and actions in one row. Wraps on narrow screens. */
+.goose-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-size: 0.875rem;
+}
+
+.goose-item__media {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--muted);
+}
+
+.goose-item__media svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.goose-item__title {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.375;
+}
+
+.goose-item__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.goose-item__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-item__button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.goose-item__button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-item__button:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-item__button {
+    transition: none;
+  }
+}

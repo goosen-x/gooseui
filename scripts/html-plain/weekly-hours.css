@@ -1,0 +1,246 @@
+/* Weekly Hours: a fieldset with one row per day. A native checkbox with
+   role="switch" opens or closes the day, :has(:checked) swaps the time range
+   for a "Closed" note, and <input type="time" step="900"> brings the
+   browser's own time picker. The script only compares the times, disables
+   closed days and serialises the week into one hidden JSON field. */
+.goose-weekly-hours {
+  display: grid;
+  gap: 1rem;
+  inline-size: min(100%, 36rem);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.goose-weekly-hours__fieldset {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.75rem, 4%, 1.5rem);
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-weekly-hours__legend {
+  padding-inline: 0.5rem;
+  font-weight: 600;
+}
+
+.goose-weekly-hours__days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Day row */
+.goose-weekly-hours__day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.goose-weekly-hours__day + .goose-weekly-hours__day {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-weekly-hours__day:last-child {
+  padding-block-end: 0;
+}
+
+.goose-weekly-hours__day-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 10rem;
+  max-inline-size: 100%;
+  min-block-size: 2.25rem;
+}
+
+.goose-weekly-hours__day-text {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.goose-weekly-hours__label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-weekly-hours__closed {
+  display: none;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-weekly-hours__day:has(.goose-weekly-hours__toggle:not(:checked)) .goose-weekly-hours__closed {
+  display: block;
+}
+
+.goose-weekly-hours__day:has(.goose-weekly-hours__toggle:not(:checked)) .goose-weekly-hours__range {
+  display: none;
+}
+
+/* Switch */
+.goose-weekly-hours__toggle {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  margin: 0;
+  padding: 0.125rem;
+  border: 0;
+  border-radius: 999rem;
+  background: var(--input);
+  cursor: pointer;
+}
+
+.goose-weekly-hours__toggle::before {
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
+.goose-weekly-hours__toggle:checked {
+  background: var(--primary);
+}
+
+.goose-weekly-hours__toggle:checked::before {
+  background: var(--primary-foreground);
+  translate: 100%;
+}
+
+.goose-weekly-hours__toggle:dir(rtl):checked::before {
+  translate: -100%;
+}
+
+.goose-weekly-hours__toggle:focus-visible,
+.goose-weekly-hours__input:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Time range */
+.goose-weekly-hours__range {
+  display: grid;
+  flex: 1 1 13rem;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.goose-weekly-hours__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding-inline: 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+
+.goose-weekly-hours__input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.dark .goose-weekly-hours__input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.goose-weekly-hours__input[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.goose-weekly-hours__dash {
+  color: var(--muted-foreground);
+}
+
+.goose-weekly-hours__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--destructive);
+  font-size: 0.75rem;
+}
+
+.goose-weekly-hours__error:empty {
+  display: none;
+}
+
+.goose-weekly-hours__value {
+  display: none;
+}
+
+/* Form actions */
+.goose-weekly-hours__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Primary fill darkened in the light theme so the label keeps 4.5:1 */
+.goose-weekly-hours__button {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--fill);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .goose-weekly-hours__button {
+  --fill: var(--primary);
+}
+
+.goose-weekly-hours__button:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-weekly-hours__button--outline {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-weekly-hours__button--outline:hover {
+  background: var(--accent);
+}
+
+.goose-weekly-hours__button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-weekly-hours__status {
+  min-block-size: 1.25rem;
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-weekly-hours__toggle,
+  .goose-weekly-hours__button {
+    transition: background-color 0.2s;
+  }
+
+  .goose-weekly-hours__toggle::before {
+    transition: translate 0.2s ease-out;
+  }
+}

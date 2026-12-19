@@ -1,0 +1,48 @@
+/* RippleLoader: a grid of cells lit by a wave. Each cell gets its delay and its
+   ring index (--ripple-step) from the origin prop. Cells use currentColor. */
+.root {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.grid {
+  display: grid;
+}
+.cell {
+  display: block;
+  background: currentColor;
+  /* Still frame for reduced motion: rings fade out from the origin */
+  opacity: max(0.25, calc(1 - var(--ripple-step) * 0.2));
+}
+.cell[data-shape="rounded"] {
+  border-radius: 20%;
+}
+.cell[data-shape="circle"] {
+  border-radius: 50%;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes ripple {
+  0%,
+  60%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.82);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cell {
+    animation: ripple var(--ripple-duration) ease-in-out infinite backwards;
+    animation-delay: var(--ripple-delay);
+  }
+}

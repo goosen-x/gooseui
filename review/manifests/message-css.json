@@ -1,0 +1,27 @@
+{
+  "slug": "message-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/message/message.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/message/message.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/message/message.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/message/message.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Message with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Message с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

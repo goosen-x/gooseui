@@ -1,0 +1,34 @@
+{
+  "slug": "scratch-card-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/scratch-card/scratch-card.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scratch-card/scratch-card.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scratch-card/scratch-card.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scratch-card/scratch-card.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scratch-card/scratch-card.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/scratch-card/scratch-card.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Scratch Card with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Scratch Card с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,99 @@
+/* AlertDialog: native modal <dialog role="alertdialog">. A backdrop click does
+   not close it; the page behind stops scrolling while it is open. */
+.action {
+  cursor: pointer;
+}
+.content {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  gap: 1rem;
+  inline-size: 100%;
+  max-inline-size: calc(100% - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 1.875rem color-mix(in oklab, black 18%, transparent);
+  outline: none;
+}
+.content[open] {
+  display: grid;
+}
+.content::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+}
+:global(body):has(.content[open]) {
+  overflow: hidden;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+}
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+}
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+@media (min-width: 40rem) {
+  .content {
+    max-inline-size: 32rem;
+  }
+  .header {
+    text-align: start;
+  }
+  .footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      opacity 0.2s,
+      scale 0.2s,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .content[open] {
+    opacity: 1;
+    scale: 1;
+  }
+  .content::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .content[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .content[open],
+    .content[open]::backdrop {
+      opacity: 0;
+    }
+    .content[open] {
+      scale: 0.95;
+    }
+  }
+}

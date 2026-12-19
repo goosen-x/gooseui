@@ -1,0 +1,160 @@
+/* Signature Pad: a canvas inside a dashed box. Ink follows the text colour,
+   so it switches with the theme; the saved PNG is dark ink on a transparent
+   background, trimmed to the drawing. A guide line and a "Sign here" hint
+   sit under the canvas and never catch the pointer. */
+.goose-signature-pad {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 28rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-signature-pad__pad {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 12rem;
+  overflow: hidden;
+  border: 0.0625rem dashed var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-signature-pad__guide {
+  position: absolute;
+  inset-inline: 1.5rem;
+  inset-block-end: 2.5rem;
+  border-block-end: 0.0625rem solid var(--border);
+  pointer-events: none;
+}
+
+.goose-signature-pad__placeholder {
+  position: absolute;
+  inset-inline: 1.5rem;
+  inset-block-end: 3rem;
+  color: var(--muted-foreground);
+  line-height: 1.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.goose-signature-pad__pad[data-dirty] .goose-signature-pad__placeholder {
+  visibility: hidden;
+}
+
+.goose-signature-pad__canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Toolbar */
+.goose-signature-pad__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-signature-pad__count {
+  margin-inline-end: auto;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-signature-pad__button {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-signature-pad__button:hover:enabled {
+  background: var(--accent);
+}
+
+/* Primary fill darkened in the light theme so the label keeps 4.5:1 */
+.goose-signature-pad__button--primary {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-signature-pad__button--primary {
+  --fill: var(--primary);
+}
+
+.goose-signature-pad__button--primary:hover:enabled {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-signature-pad__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-signature-pad__button:focus-visible,
+.goose-signature-pad__download:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-signature-pad__status {
+  min-block-size: 1.25rem;
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+/* Saved result on a checkerboard, so the transparency shows */
+.goose-signature-pad__result {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.goose-signature-pad__result[hidden] {
+  display: none;
+}
+
+.goose-signature-pad__image {
+  max-inline-size: 100%;
+  max-block-size: 8rem;
+  justify-self: start;
+  padding: 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background:
+    repeating-conic-gradient(var(--muted) 0 25%, white 0 50%) 0 0 / 1rem 1rem;
+}
+
+.goose-signature-pad__caption {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-signature-pad__download {
+  border-radius: 0.125rem;
+  color: var(--foreground);
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-signature-pad__button {
+    transition: background-color 0.15s;
+  }
+}

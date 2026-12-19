@@ -1,0 +1,92 @@
+/* Details Accordion: native <details>. name="faq" keeps one item open at a time.
+   The plus turns into a cross, the content height animates where ::details-content is supported. */
+.goose-accordion {
+  inline-size: 100%;
+  border-block: 0.0625rem solid var(--border);
+}
+
+.goose-accordion__item {
+  interpolate-size: allow-keywords;
+}
+
+.goose-accordion__item + .goose-accordion__item {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-accordion__item::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 300ms ease, content-visibility 300ms allow-discrete;
+}
+
+.goose-accordion__item[open]::details-content {
+  block-size: auto;
+}
+
+.goose-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.goose-accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.goose-accordion__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-accordion__title {
+  min-inline-size: 0;
+}
+
+.goose-accordion__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  color: var(--muted-foreground);
+  transition: rotate 300ms ease-out, color 300ms ease-out, background-color 300ms ease-out;
+}
+
+.goose-accordion__icon svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-accordion__trigger:hover .goose-accordion__icon {
+  color: var(--foreground);
+}
+
+.goose-accordion__item[open] .goose-accordion__icon {
+  rotate: 45deg;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-accordion__content {
+  padding-block-end: 1rem;
+  padding-inline-end: 2.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-accordion__item::details-content,
+  .goose-accordion__icon {
+    transition: none;
+  }
+}

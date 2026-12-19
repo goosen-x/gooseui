@@ -1,0 +1,29 @@
+{
+  "slug": "avatar-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/avatar/avatar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/avatar/avatar.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/avatar/avatar.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/avatar/avatar.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Avatar with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Avatar с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

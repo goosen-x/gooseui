@@ -1,0 +1,30 @@
+{
+  "slug": "table-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/table/table.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/table/table.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/table/table.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/table/table.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Table with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Table с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

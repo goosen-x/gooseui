@@ -1,0 +1,49 @@
+/* SignaturePad: a canvas inside a dashed box. Ink follows the text colour
+   unless penColor is set, so it switches with the theme. A guide line and a
+   "Sign here" hint sit under the canvas and never catch the pointer. */
+.pad {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 12rem;
+  overflow: hidden;
+  border: 0.0625rem dashed var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.pad[data-disabled] {
+  opacity: 0.6;
+}
+.pad:has(.canvas:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.guide {
+  position: absolute;
+  inset-inline: 1.5rem;
+  inset-block-end: 2.5rem;
+  border-block-end: 0.0625rem solid var(--border);
+  pointer-events: none;
+}
+.placeholder {
+  position: absolute;
+  inset-inline: 1.5rem;
+  inset-block-end: 3rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.pad[data-disabled] .canvas {
+  cursor: not-allowed;
+}

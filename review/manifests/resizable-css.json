@@ -1,0 +1,36 @@
+{
+  "slug": "resizable-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/resizable/resizable.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/resizable/resizable.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/resizable/resizable.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/resizable/resizable.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/resizable/resizable.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/resizable/resizable.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Resizable with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Resizable с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

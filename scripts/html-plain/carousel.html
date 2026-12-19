@@ -1,0 +1,141 @@
+<div class="goose-carousel-demo">
+  <h3 class="goose-carousel-demo__title">Dots</h3>
+  <section class="goose-carousel" aria-roledescription="carousel" aria-label="Mountain photos">
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Mountain photo slides, scroll or use arrow keys">
+        <div class="goose-carousel__item" id="goose-car1-1" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false"></div>
+        <div class="goose-carousel__item" id="goose-car1-2" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car1-3" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car1-4" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car1-5" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__nav goose-carousel__nav--previous" type="button" data-step="-1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-carousel__sr">Previous slide</span></button>
+      <button class="goose-carousel__nav goose-carousel__nav--next" type="button" data-step="1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-carousel__sr">Next slide</span></button>
+    </div>
+    <nav class="goose-carousel__dots" aria-label="Choose a mountain photo">
+      <a class="goose-carousel__dot" href="#goose-car1-1" aria-label="Go to photo 1" aria-current="true"></a>
+      <a class="goose-carousel__dot" href="#goose-car1-2" aria-label="Go to photo 2"></a>
+      <a class="goose-carousel__dot" href="#goose-car1-3" aria-label="Go to photo 3"></a>
+      <a class="goose-carousel__dot" href="#goose-car1-4" aria-label="Go to photo 4"></a>
+      <a class="goose-carousel__dot" href="#goose-car1-5" aria-label="Go to photo 5"></a>
+    </nav>
+  </section>
+
+  <h3 class="goose-carousel-demo__title">Progress and counter</h3>
+  <section class="goose-carousel" aria-roledescription="carousel" aria-label="Mountain photos with progress">
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Slides with progress, scroll or use arrow keys">
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__nav goose-carousel__nav--previous" type="button" data-step="-1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-carousel__sr">Previous slide</span></button>
+      <button class="goose-carousel__nav goose-carousel__nav--next" type="button" data-step="1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-carousel__sr">Next slide</span></button>
+    </div>
+    <div class="goose-carousel__meta">
+      <div class="goose-carousel__progress" aria-hidden="true"><div class="goose-carousel__progress-fill"></div></div>
+      <p class="goose-carousel__counter" aria-live="polite"><span class="goose-carousel__current">1</span><span class="goose-carousel__slash">/</span><span class="goose-carousel__total">5</span></p>
+    </div>
+  </section>
+
+  <h3 class="goose-carousel-demo__title">Numbers</h3>
+  <section class="goose-carousel" aria-roledescription="carousel" aria-label="Mountain photos with numbered pages">
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Numbered slides, scroll or use arrow keys">
+        <div class="goose-carousel__item" id="goose-car3-1" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car3-2" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car3-3" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car3-4" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car3-5" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__nav goose-carousel__nav--previous" type="button" data-step="-1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-carousel__sr">Previous slide</span></button>
+      <button class="goose-carousel__nav goose-carousel__nav--next" type="button" data-step="1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-carousel__sr">Next slide</span></button>
+    </div>
+    <nav class="goose-carousel__dots goose-carousel__dots--numbers" aria-label="Choose a numbered photo">
+      <a class="goose-carousel__dot" href="#goose-car3-1" aria-current="true"><span class="goose-carousel__sr">Go to photo </span>1</a>
+      <a class="goose-carousel__dot" href="#goose-car3-2"><span class="goose-carousel__sr">Go to photo </span>2</a>
+      <a class="goose-carousel__dot" href="#goose-car3-3"><span class="goose-carousel__sr">Go to photo </span>3</a>
+      <a class="goose-carousel__dot" href="#goose-car3-4"><span class="goose-carousel__sr">Go to photo </span>4</a>
+      <a class="goose-carousel__dot" href="#goose-car3-5"><span class="goose-carousel__sr">Go to photo </span>5</a>
+    </nav>
+  </section>
+
+  <h3 class="goose-carousel-demo__title">Three per view</h3>
+  <section class="goose-carousel goose-carousel--thirds" aria-roledescription="carousel" aria-label="Square photos, three at a time">
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Square photo slides, scroll or use arrow keys">
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo goose-carousel__photo--square" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo goose-carousel__photo--square" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo goose-carousel__photo--square" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo goose-carousel__photo--square" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo goose-carousel__photo--square" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__nav goose-carousel__nav--previous" type="button" data-step="-1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-carousel__sr">Previous slides</span></button>
+      <button class="goose-carousel__nav goose-carousel__nav--next" type="button" data-step="1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-carousel__sr">Next slides</span></button>
+    </div>
+  </section>
+
+  <h3 class="goose-carousel-demo__title">Auto-play with loop</h3>
+  <section class="goose-carousel" aria-roledescription="carousel" aria-label="Auto-playing mountain photos" data-autoplay="3000" data-loop>
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Auto-playing slides, scroll or use arrow keys" aria-live="off">
+        <div class="goose-carousel__item" id="goose-car5-1" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car5-2" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car5-3" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car5-4" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car5-5" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__play" type="button" aria-pressed="false">
+        <svg class="goose-carousel__play-icon goose-carousel__play-icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="goose-carousel__play-icon goose-carousel__play-icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+        <span class="goose-carousel__sr">Pause auto-play</span>
+      </button>
+    </div>
+    <nav class="goose-carousel__dots goose-carousel__dots--line" aria-label="Choose an auto-playing photo">
+      <a class="goose-carousel__dot" href="#goose-car5-1" aria-label="Go to photo 1" aria-current="true"></a>
+      <a class="goose-carousel__dot" href="#goose-car5-2" aria-label="Go to photo 2"></a>
+      <a class="goose-carousel__dot" href="#goose-car5-3" aria-label="Go to photo 3"></a>
+      <a class="goose-carousel__dot" href="#goose-car5-4" aria-label="Go to photo 4"></a>
+      <a class="goose-carousel__dot" href="#goose-car5-5" aria-label="Go to photo 5"></a>
+    </nav>
+  </section>
+
+  <h3 class="goose-carousel-demo__title">Vertical</h3>
+  <section class="goose-carousel goose-carousel--vertical" data-orientation="vertical" aria-roledescription="carousel" aria-label="Mountain photos, vertical">
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Vertical slides, scroll or use arrow keys">
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo goose-carousel__photo--fill" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo goose-carousel__photo--fill" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo goose-carousel__photo--fill" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo goose-carousel__photo--fill" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo goose-carousel__photo--fill" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__nav goose-carousel__nav--previous" type="button" data-step="-1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-carousel__sr">Previous slide</span></button>
+      <button class="goose-carousel__nav goose-carousel__nav--next" type="button" data-step="1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-carousel__sr">Next slide</span></button>
+    </div>
+  </section>
+
+  <h3 class="goose-carousel-demo__title">Thumbnails</h3>
+  <section class="goose-carousel" aria-roledescription="carousel" aria-label="Product gallery">
+    <div class="goose-carousel__stage">
+      <div class="goose-carousel__viewport" role="region" tabindex="0" aria-label="Product gallery slides, scroll or use arrow keys">
+        <div class="goose-carousel__item" id="goose-car7-1" role="group" aria-roledescription="slide" aria-label="1 of 5"><img class="goose-carousel__photo goose-carousel__photo--wide" src="https://gooseui.pro/demo/carousel/clouds.webp" alt="Alpine peaks at sunrise above a sea of clouds" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car7-2" role="group" aria-roledescription="slide" aria-label="2 of 5"><img class="goose-carousel__photo goose-carousel__photo--wide" src="https://gooseui.pro/demo/carousel/firs.webp" alt="Mountain valley with firs and a glacier lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car7-3" role="group" aria-roledescription="slide" aria-label="3 of 5"><img class="goose-carousel__photo goose-carousel__photo--wide" src="https://gooseui.pro/demo/carousel/boat.webp" alt="Wooden boat on a turquoise mountain lake" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car7-4" role="group" aria-roledescription="slide" aria-label="4 of 5"><img class="goose-carousel__photo goose-carousel__photo--wide" src="https://gooseui.pro/demo/carousel/mist.webp" alt="Misty mountain ridge in soft light" draggable="false" loading="lazy"></div>
+        <div class="goose-carousel__item" id="goose-car7-5" role="group" aria-roledescription="slide" aria-label="5 of 5"><img class="goose-carousel__photo goose-carousel__photo--wide" src="https://gooseui.pro/demo/carousel/hills.webp" alt="Green hillside under a sunset sky" draggable="false" loading="lazy"></div>
+      </div>
+      <button class="goose-carousel__nav goose-carousel__nav--previous" type="button" data-step="-1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-carousel__sr">Previous slide</span></button>
+      <button class="goose-carousel__nav goose-carousel__nav--next" type="button" data-step="1"><svg class="goose-carousel__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-carousel__sr">Next slide</span></button>
+    </div>
+    <nav class="goose-carousel__thumbs" aria-label="Choose a product photo">
+      <a class="goose-carousel__thumb goose-carousel__dot" href="#goose-car7-1" aria-current="true"><img class="goose-carousel__thumb-image" src="https://gooseui.pro/demo/carousel/clouds-thumb.webp" alt="Go to photo 1" draggable="false"></a>
+      <a class="goose-carousel__thumb goose-carousel__dot" href="#goose-car7-2"><img class="goose-carousel__thumb-image" src="https://gooseui.pro/demo/carousel/firs-thumb.webp" alt="Go to photo 2" draggable="false"></a>
+      <a class="goose-carousel__thumb goose-carousel__dot" href="#goose-car7-3"><img class="goose-carousel__thumb-image" src="https://gooseui.pro/demo/carousel/boat-thumb.webp" alt="Go to photo 3" draggable="false"></a>
+      <a class="goose-carousel__thumb goose-carousel__dot" href="#goose-car7-4"><img class="goose-carousel__thumb-image" src="https://gooseui.pro/demo/carousel/mist-thumb.webp" alt="Go to photo 4" draggable="false"></a>
+      <a class="goose-carousel__thumb goose-carousel__dot" href="#goose-car7-5"><img class="goose-carousel__thumb-image" src="https://gooseui.pro/demo/carousel/hills-thumb.webp" alt="Go to photo 5" draggable="false"></a>
+    </nav>
+  </section>
+</div>

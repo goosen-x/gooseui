@@ -1,0 +1,263 @@
+/* Testimonial Rotator: avatars are radio buttons, each shows its quote.
+   Autoplay is CSS too: every element runs one 12 s cycle (2 quotes × 6 s), shifted by its index
+   (--i) relative to the chosen quote (--k). Choosing another avatar swaps to an identical copy
+   of the keyframes, which restarts the cycle from that quote. Hovering the playing avatar pauses. */
+.goose-testimonials {
+  --k: 0;
+  --slot: 6000ms;
+  --count: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  inline-size: 100%;
+}
+
+.goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) {
+  --k: 1;
+}
+
+.goose-testimonials__people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  order: 1;
+}
+
+.goose-testimonials__person {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 300ms, scale 300ms;
+}
+
+.goose-testimonials__person:hover {
+  opacity: 0.9;
+  scale: 1.05;
+}
+
+.goose-testimonials__person:has(:checked) {
+  opacity: 1;
+  scale: 1.1;
+}
+
+.goose-testimonials__person:has(:focus-visible) {
+  box-shadow: 0 0 0 0.25rem var(--background), 0 0 0 0.4375rem color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+.goose-testimonials__input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.goose-testimonials__photo {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  background: var(--muted);
+  object-fit: cover;
+}
+
+/* A ring around the active avatar that fills while its quote is shown. */
+.goose-testimonials__timer {
+  position: absolute;
+  inset: -0.375rem;
+  overflow: visible;
+  rotate: -90deg;
+  pointer-events: none;
+}
+
+.goose-testimonials__track,
+.goose-testimonials__progress {
+  fill: none;
+  stroke-width: 4;
+}
+
+.goose-testimonials__track {
+  stroke: var(--border);
+  opacity: 0;
+}
+
+.goose-testimonials__progress {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.goose-testimonials__person:has(:checked) .goose-testimonials__track {
+  opacity: 1;
+}
+
+.goose-testimonials__person:has(:checked) .goose-testimonials__progress {
+  stroke-dashoffset: 0;
+}
+
+/* A hover target that exists only while its avatar is playing. */
+.goose-testimonials__hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  visibility: hidden;
+}
+
+.goose-testimonials__slides {
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 42rem;
+  min-block-size: 10rem;
+  text-align: center;
+}
+
+.goose-testimonials__slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms, visibility 250ms allow-discrete;
+}
+
+.goose-testimonials:has(.goose-testimonials__person:nth-child(1) :checked) .goose-testimonials__slide:nth-child(1),
+.goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) .goose-testimonials__slide:nth-child(2) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.goose-testimonials__quote {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.goose-testimonials__author {
+  margin-block-start: 1.25rem;
+}
+
+.goose-testimonials__name {
+  display: block;
+  font-weight: 600;
+}
+
+.goose-testimonials__role {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+  .goose-testimonials__person {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+  }
+
+  .goose-testimonials__quote {
+    font-size: 1.25rem;
+  }
+}
+
+/* Each step is half of the cycle: fade in, hold, fade out, wait for the other quote. */
+@keyframes goose-testimonials-slide-a {
+  0% { opacity: 0; visibility: visible; translate: 0 0.5rem; }
+  2.9167%, 47.0833% { opacity: 1; visibility: visible; translate: 0 0; }
+  50%, 100% { opacity: 0; visibility: hidden; translate: 0 -0.5rem; }
+}
+
+@keyframes goose-testimonials-person-a {
+  0%, 49.999% { opacity: 1; scale: 1.1; }
+  50%, 100% { opacity: 0.5; scale: 1; }
+}
+
+@keyframes goose-testimonials-progress-a {
+  0% { opacity: 1; stroke-dashoffset: 100; }
+  49.999% { opacity: 1; stroke-dashoffset: 0; }
+  50%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes goose-testimonials-track-a {
+  0%, 49.999% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes goose-testimonials-hit-a {
+  0%, 2.9157%, 47.0843%, 100% { visibility: hidden; }
+  2.9167%, 47.0833% { visibility: visible; }
+}
+
+/* Identical copies: switching names restarts the animation from the chosen quote. */
+@keyframes goose-testimonials-slide-b {
+  0% { opacity: 0; visibility: visible; translate: 0 0.5rem; }
+  2.9167%, 47.0833% { opacity: 1; visibility: visible; translate: 0 0; }
+  50%, 100% { opacity: 0; visibility: hidden; translate: 0 -0.5rem; }
+}
+
+@keyframes goose-testimonials-person-b {
+  0%, 49.999% { opacity: 1; scale: 1.1; }
+  50%, 100% { opacity: 0.5; scale: 1; }
+}
+
+@keyframes goose-testimonials-progress-b {
+  0% { opacity: 1; stroke-dashoffset: 100; }
+  49.999% { opacity: 1; stroke-dashoffset: 0; }
+  50%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes goose-testimonials-track-b {
+  0%, 49.999% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes goose-testimonials-hit-b {
+  0%, 2.9157%, 47.0843%, 100% { visibility: hidden; }
+  2.9167%, 47.0833% { visibility: visible; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-testimonials :is(.goose-testimonials__slide, .goose-testimonials__person, .goose-testimonials__track, .goose-testimonials__progress, .goose-testimonials__hit) {
+    animation-duration: calc(var(--slot) * var(--count));
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    /* Negative delay: element i is (i − k) slots into the cycle. */
+    animation-delay: calc((var(--i) - var(--k) - var(--count)) * var(--slot));
+    transition: none;
+  }
+
+  .goose-testimonials .goose-testimonials__slide { animation-name: goose-testimonials-slide-a; }
+  .goose-testimonials .goose-testimonials__person { animation-name: goose-testimonials-person-a; }
+  .goose-testimonials .goose-testimonials__track { animation-name: goose-testimonials-track-a; }
+  .goose-testimonials .goose-testimonials__progress { animation-name: goose-testimonials-progress-a; }
+  .goose-testimonials .goose-testimonials__hit { animation-name: goose-testimonials-hit-a; }
+
+  .goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) .goose-testimonials__slide { animation-name: goose-testimonials-slide-b; }
+  .goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) .goose-testimonials__person { animation-name: goose-testimonials-person-b; }
+  .goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) .goose-testimonials__track { animation-name: goose-testimonials-track-b; }
+  .goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) .goose-testimonials__progress { animation-name: goose-testimonials-progress-b; }
+  .goose-testimonials:has(.goose-testimonials__person:nth-child(2) :checked) .goose-testimonials__hit { animation-name: goose-testimonials-hit-b; }
+
+  @media (hover: hover) {
+    .goose-testimonials:has(.goose-testimonials__hit:hover) :is(.goose-testimonials__slide, .goose-testimonials__person, .goose-testimonials__track, .goose-testimonials__progress, .goose-testimonials__hit) {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-testimonials__slide,
+  .goose-testimonials__person {
+    transition: none;
+  }
+}

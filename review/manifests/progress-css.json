@@ -1,0 +1,29 @@
+{
+  "slug": "progress-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/progress/progress.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/progress/progress.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/progress/progress.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/progress/progress.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Progress with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Progress с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

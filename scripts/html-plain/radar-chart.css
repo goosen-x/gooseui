@@ -1,0 +1,257 @@
+/* Radar Chart: each series is a polygon over a pentagon grid.
+   Hovering or focusing a point shows its value and fades the other series;
+   hovering a legend item highlights its series. */
+.goose-radar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+  margin: 0;
+}
+
+/* Room for the axis labels around the plot. */
+.goose-radar__frame {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 26.25rem;
+  padding: 2rem 3.5rem;
+}
+
+.goose-radar__plot {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1;
+}
+
+.goose-radar__grid,
+.goose-radar__shape {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.goose-radar__grid :is(polygon, line) {
+  fill: none;
+  stroke: var(--border);
+}
+
+.goose-radar__axis {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  inline-size: max-content;
+  max-inline-size: 7rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.goose-radar__axis[data-side="top"] {
+  text-align: center;
+  translate: -50% -100%;
+}
+
+.goose-radar__axis[data-side="start"][data-place="above"] {
+  translate: 0 -100%;
+}
+
+.goose-radar__axis[data-side="end"] {
+  text-align: end;
+}
+
+.goose-radar__axis[data-side="end"][data-place="above"] {
+  translate: -100% -100%;
+}
+
+.goose-radar__axis[data-side="end"][data-place="below"] {
+  translate: -100% 0;
+}
+
+.goose-radar__series {
+  --fill: 0.18;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+.goose-radar__shape polygon {
+  fill: var(--series);
+  fill-opacity: var(--fill);
+  stroke: var(--series);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill-opacity 200ms;
+}
+
+/* Focus on one series: the rest fade back. */
+.goose-radar:has(.goose-radar__point:is(:hover, :focus-visible)) .goose-radar__series:not(:has(.goose-radar__point:is(:hover, :focus-visible))),
+.goose-radar:has(.goose-radar__legend-item[data-series="0"]:hover) .goose-radar__series:not([data-series="0"]),
+.goose-radar:has(.goose-radar__legend-item[data-series="1"]:hover) .goose-radar__series:not([data-series="1"]) {
+  opacity: 0.3;
+}
+
+.goose-radar__series:has(.goose-radar__point:is(:hover, :focus-visible)),
+.goose-radar:has(.goose-radar__legend-item[data-series="0"]:hover) .goose-radar__series[data-series="0"],
+.goose-radar:has(.goose-radar__legend-item[data-series="1"]:hover) .goose-radar__series[data-series="1"] {
+  --fill: 0.35;
+  z-index: 1;
+}
+
+.goose-radar__point {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  display: grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-radar__point:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+
+/* The dot on the vertex. */
+.goose-radar__point::before {
+  content: "";
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  box-sizing: border-box;
+  border: 0.09375rem solid var(--series);
+  border-radius: 50%;
+  background: var(--background);
+  transition: scale 150ms;
+}
+
+.goose-radar__point:is(:hover, :focus-visible)::before {
+  background: var(--series);
+  scale: 1.5;
+}
+
+.goose-radar__tip {
+  position: absolute;
+  inset-block-end: calc(100% + 0.25rem);
+  inset-inline-start: 50%;
+  z-index: 1;
+  padding: 0.375rem 0.625rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, var(--foreground) 12%, transparent);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  translate: -50% 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+
+.goose-radar__point:is(:hover, :focus-visible) .goose-radar__tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.goose-radar__tip-series,
+.goose-radar__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.goose-radar__tip-series {
+  font-weight: 500;
+}
+
+.goose-radar__tip-series::before,
+.goose-radar__legend-item::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--series);
+}
+
+.goose-radar__tip-value {
+  display: block;
+  color: var(--muted-foreground);
+}
+
+.goose-radar__tip-value strong {
+  color: var(--foreground);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-radar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem 1rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.goose-radar__legend-item {
+  color: var(--muted-foreground);
+}
+
+.goose-radar__legend-item::before {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 0.1875rem;
+}
+
+.goose-radar__table {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-radar-in {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-radar__series {
+    animation: goose-radar-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards;
+  }
+
+  /* Where supported, the series grow as the chart scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .goose-radar__series {
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-radar__series,
+  .goose-radar__shape polygon,
+  .goose-radar__point::before,
+  .goose-radar__tip {
+    transition: none;
+  }
+}

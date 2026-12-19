@@ -1,0 +1,71 @@
+<div class="goose-image-viewer-demo">
+  <div class="goose-image-viewer" data-min-zoom="0.5" data-max-zoom="4" data-zoom-step="0.25">
+    <div class="goose-image-viewer__viewport" role="region" tabindex="0" aria-label="Image viewer: Aerial view of a city street at sunset between tall skyscrapers" aria-describedby="iv-hint-1" data-cursor="zoom">
+      <span class="goose-image-viewer__sr" id="iv-hint-1">Use plus and minus to zoom, arrow keys to pan, R to rotate and 0 to fit the image.</span>
+      <img class="goose-image-viewer__image" src="https://gooseui.pro/demo/image-viewer/city-aerial.webp" alt="Aerial view of a city street at sunset between tall skyscrapers" draggable="false">
+      <p class="goose-image-viewer__error" hidden>The image could not be loaded</p>
+    </div>
+    <div class="goose-image-viewer__toolbar" role="toolbar" aria-label="Image viewer">
+      <button class="goose-image-viewer__button" type="button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out">
+        <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <output class="goose-image-viewer__zoom" aria-label="Zoom level">100%</output>
+      <button class="goose-image-viewer__button" type="button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in">
+        <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
+      <span class="goose-image-viewer__divider" aria-hidden="true"></span>
+      <button class="goose-image-viewer__button" type="button" data-action="rotate" aria-label="Rotate 90 degrees" title="Rotate 90 degrees">
+        <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+      <button class="goose-image-viewer__button" type="button" data-action="fit" aria-label="Fit to view" title="Fit to view">
+        <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+      </button>
+      <button class="goose-image-viewer__button" type="button" data-action="reset" aria-label="Reset view" title="Reset view">
+        <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <button class="goose-image-viewer-demo__trigger" type="button" aria-haspopup="dialog" command="show-modal" commandfor="iv-dialog">
+    <img class="goose-image-viewer-demo__poster" src="https://gooseui.pro/demo/image-viewer/starry-mountains.webp" alt="Snowy mountains under a starry night sky with the Milky Way">
+    <span class="goose-image-viewer-demo__open">
+      <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      Open photo
+    </span>
+  </button>
+
+  <dialog class="goose-image-viewer-dialog" id="iv-dialog" aria-labelledby="iv-dialog-title">
+    <div class="goose-image-viewer-dialog__header">
+      <h2 class="goose-image-viewer-dialog__title" id="iv-dialog-title">Snowy mountains under a starry night sky with the Milky Way</h2>
+      <button class="goose-image-viewer__button" type="button" command="close" commandfor="iv-dialog" aria-label="Close" title="Close">
+        <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="goose-image-viewer goose-image-viewer--embedded" data-min-zoom="0.5" data-max-zoom="4" data-zoom-step="0.25">
+      <div class="goose-image-viewer__viewport" role="region" tabindex="0" aria-label="Image viewer: Snowy mountains under a starry night sky with the Milky Way" aria-describedby="iv-hint-2" data-cursor="zoom">
+        <span class="goose-image-viewer__sr" id="iv-hint-2">Use plus and minus to zoom, arrow keys to pan, R to rotate and 0 to fit the image.</span>
+        <img class="goose-image-viewer__image" src="https://gooseui.pro/demo/image-viewer/starry-mountains.webp" alt="Snowy mountains under a starry night sky with the Milky Way" draggable="false">
+        <p class="goose-image-viewer__error" hidden>The image could not be loaded</p>
+      </div>
+      <div class="goose-image-viewer__toolbar" role="toolbar" aria-label="Image viewer">
+        <button class="goose-image-viewer__button" type="button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out">
+          <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <output class="goose-image-viewer__zoom" aria-label="Zoom level">100%</output>
+        <button class="goose-image-viewer__button" type="button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in">
+          <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+        <span class="goose-image-viewer__divider" aria-hidden="true"></span>
+        <button class="goose-image-viewer__button" type="button" data-action="rotate" aria-label="Rotate 90 degrees" title="Rotate 90 degrees">
+          <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <button class="goose-image-viewer__button" type="button" data-action="fit" aria-label="Fit to view" title="Fit to view">
+          <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+        </button>
+        <button class="goose-image-viewer__button" type="button" data-action="reset" aria-label="Reset view" title="Reset view">
+          <svg class="goose-image-viewer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>

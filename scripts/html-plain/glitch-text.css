@@ -1,0 +1,101 @@
+/* Glitch Text: two colored copies of the word (::before, ::after, from data-text) jitter
+   and get sliced by changing clip-paths, while the word itself skews now and then. */
+.goose-glitch-stage {
+  padding: 2rem;
+}
+
+.goose-glitch {
+  --offset: 0.1875rem;
+  --skew: 10deg;
+  --duration: 5s;
+  --glitch-a: var(--chart-2);
+  --glitch-b: var(--destructive);
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  color: var(--foreground);
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 1.5rem color-mix(in oklab, currentColor 20%, transparent);
+  animation: goose-glitch-skew var(--duration) linear infinite alternate-reverse;
+}
+
+.dark .goose-glitch {
+  text-shadow: 0 0 1.5rem color-mix(in oklab, currentColor 50%, transparent);
+}
+
+.goose-glitch::before,
+.goose-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  animation: goose-glitch-shift 0.3s linear infinite alternate-reverse, goose-glitch-slice-a var(--duration) linear infinite alternate-reverse;
+}
+
+.dark .goose-glitch::before,
+.dark .goose-glitch::after {
+  mix-blend-mode: screen;
+}
+
+.goose-glitch::before {
+  color: var(--glitch-a);
+  translate: calc(var(--offset) * -1) 0;
+}
+
+.goose-glitch::after {
+  color: var(--glitch-b);
+  translate: var(--offset) 0;
+  animation-name: goose-glitch-shift, goose-glitch-slice-b;
+}
+
+@keyframes goose-glitch-skew {
+  0%, 4%, 100% { transform: skewX(0deg); }
+  2% { transform: skewX(var(--skew)); }
+}
+
+@keyframes goose-glitch-shift {
+  0%, 100% { transform: translate(0); }
+  20%, 60% { transform: translate(calc(var(--offset) * -1), var(--offset)); }
+  40%, 80% { transform: translate(var(--offset), calc(var(--offset) * -1)); }
+}
+
+@keyframes goose-glitch-slice-a {
+  0%, 100% { clip-path: inset(40% 0 61% 0); }
+  10% { clip-path: inset(92% 0 1% 0); }
+  20% { clip-path: inset(43% 0 1% 0); }
+  30% { clip-path: inset(25% 0 58% 0); }
+  40% { clip-path: inset(54% 0 7% 0); }
+  50% { clip-path: inset(58% 0 43% 0); }
+  60% { clip-path: inset(91% 0 7% 0); }
+  70% { clip-path: inset(46% 0 43% 0); }
+  80% { clip-path: inset(12% 0 62% 0); }
+  90% { clip-path: inset(67% 0 13% 0); }
+}
+
+@keyframes goose-glitch-slice-b {
+  0%, 100% { clip-path: inset(65% 0 14% 0); }
+  10% { clip-path: inset(14% 0 75% 0); }
+  20% { clip-path: inset(79% 0 5% 0); }
+  30% { clip-path: inset(3% 0 87% 0); }
+  40% { clip-path: inset(88% 0 3% 0); }
+  50% { clip-path: inset(21% 0 68% 0); }
+  60% { clip-path: inset(74% 0 17% 0); }
+  70% { clip-path: inset(8% 0 83% 0); }
+  80% { clip-path: inset(56% 0 32% 0); }
+  90% { clip-path: inset(33% 0 55% 0); }
+}
+
+/* Reduced motion: a still word, no colored copies. */
+@media (prefers-reduced-motion: reduce) {
+  .goose-glitch {
+    animation: none;
+  }
+
+  .goose-glitch::before,
+  .goose-glitch::after {
+    content: none;
+  }
+}

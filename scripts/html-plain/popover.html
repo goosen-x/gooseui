@@ -1,0 +1,31 @@
+<div class="goose-popover">
+  <button class="goose-popover__trigger" type="button" popovertarget="layer-dimensions">
+    Open popover
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+
+  <div class="goose-popover__content" id="layer-dimensions" popover role="dialog" aria-labelledby="layer-dimensions-title">
+    <div class="goose-popover__header">
+      <h3 class="goose-popover__title" id="layer-dimensions-title">Dimensions</h3>
+      <p class="goose-popover__description">Set the dimensions for the layer.</p>
+    </div>
+    <div class="goose-popover__fields">
+      <label class="goose-popover__row">
+        <span class="goose-popover__label">Width</span>
+        <input class="goose-popover__input" name="width" value="100%" autofocus>
+      </label>
+      <label class="goose-popover__row">
+        <span class="goose-popover__label">Max. width</span>
+        <input class="goose-popover__input" name="max-width" value="300px">
+      </label>
+      <label class="goose-popover__row">
+        <span class="goose-popover__label">Height</span>
+        <input class="goose-popover__input" name="height" value="25px">
+      </label>
+      <label class="goose-popover__row">
+        <span class="goose-popover__label">Max. height</span>
+        <input class="goose-popover__input" name="max-height" value="none">
+      </label>
+    </div>
+  </div>
+</div>

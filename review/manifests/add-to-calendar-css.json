@@ -1,0 +1,36 @@
+{
+  "slug": "add-to-calendar-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/ics"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/add-to-calendar/add-to-calendar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/add-to-calendar/add-to-calendar.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/add-to-calendar/add-to-calendar.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/add-to-calendar/add-to-calendar.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Add to Calendar with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Add to Calendar с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,18 @@
+/* Label: dims with a disabled control next to it or inside a disabled group. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+}
+:global([data-disabled="true"]) .label {
+  pointer-events: none;
+  opacity: 0.5;
+}
+:disabled ~ .label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

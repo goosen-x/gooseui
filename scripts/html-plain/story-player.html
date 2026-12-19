@@ -1,0 +1,51 @@
+<section class="goose-story-player" tabindex="0" aria-roledescription="story" aria-label="Story by Mei Tanaka" aria-describedby="story-help" data-running="false" style="--story-duration: 5000ms">
+  <p class="goose-story-player__sr-only" id="story-help">Left and right arrows switch slides, Space pauses.</p>
+  <p class="goose-story-player__sr-only" aria-live="polite" data-story-status></p>
+
+  <div class="goose-story-player__slides">
+    <figure class="goose-story-player__slide" data-pos="active" aria-hidden="false">
+      <img class="goose-story-player__media goose-story-player__media--image" src="https://gooseui.pro/demo/story-player/dawn-clouds.webp" alt="Clouds filling a mountain valley at dawn" width="720" height="1280">
+      <figcaption class="goose-story-player__caption"><strong class="goose-story-player__title">First light</strong><span class="goose-story-player__subtitle">Clouds fill the valley before sunrise</span></figcaption>
+    </figure>
+    <figure class="goose-story-player__slide" data-pos="after" aria-hidden="true" data-drift="b">
+      <img class="goose-story-player__media goose-story-player__media--image" src="https://gooseui.pro/demo/story-player/valley.webp" alt="A green glacier valley between steep slopes" width="720" height="1280" loading="lazy">
+      <figcaption class="goose-story-player__caption"><strong class="goose-story-player__title">The long way down</strong><span class="goose-story-player__subtitle">A glacier valley, five hours in</span></figcaption>
+    </figure>
+    <figure class="goose-story-player__slide" data-pos="after" aria-hidden="true" data-video>
+      <video class="goose-story-player__media" src="https://gooseui.pro/demo/story-player/sun-over-hills.mp4" poster="https://gooseui.pro/demo/story-player/sun-over-hills-poster.webp" muted playsinline preload="metadata" aria-label="The sun rising over rolling hills"></video>
+      <figcaption class="goose-story-player__caption"><strong class="goose-story-player__title">Sun over the hills</strong><span class="goose-story-player__subtitle">Eleven seconds of a real video</span></figcaption>
+    </figure>
+    <figure class="goose-story-player__slide" data-pos="after" aria-hidden="true" data-drift="b">
+      <img class="goose-story-player__media goose-story-player__media--image" src="https://gooseui.pro/demo/story-player/peaks.webp" alt="Snowy peaks above a sea of clouds" width="720" height="1280" loading="lazy">
+      <figcaption class="goose-story-player__caption"><strong class="goose-story-player__title">Above the snow line</strong><span class="goose-story-player__subtitle">The air gets thin and quiet</span></figcaption>
+    </figure>
+    <figure class="goose-story-player__slide" data-pos="after" aria-hidden="true">
+      <img class="goose-story-player__media goose-story-player__media--image" src="https://gooseui.pro/demo/story-player/lake-boat.webp" alt="A wooden boat on a calm mountain lake" width="720" height="1280" loading="lazy">
+      <figcaption class="goose-story-player__caption"><strong class="goose-story-player__title">Last stop: the lake</strong><span class="goose-story-player__subtitle">Worth every step</span></figcaption>
+    </figure>
+  </div>
+
+  <span class="goose-story-player__scrim" aria-hidden="true"></span>
+
+  <button class="goose-story-player__zone goose-story-player__zone--prev" type="button" aria-label="Previous" tabindex="-1"></button>
+  <button class="goose-story-player__zone goose-story-player__zone--next" type="button" aria-label="Next" tabindex="-1"></button>
+
+  <div class="goose-story-player__chrome">
+    <ol class="goose-story-player__segments" aria-hidden="true">
+      <li class="goose-story-player__segment" data-state="active"><span class="goose-story-player__fill"></span></li>
+      <li class="goose-story-player__segment"><span class="goose-story-player__fill"></span></li>
+      <li class="goose-story-player__segment"><span class="goose-story-player__fill"></span></li>
+      <li class="goose-story-player__segment"><span class="goose-story-player__fill"></span></li>
+      <li class="goose-story-player__segment"><span class="goose-story-player__fill"></span></li>
+    </ol>
+    <div class="goose-story-player__header">
+      <span class="goose-story-player__avatar" aria-hidden="true">MT</span>
+      <span class="goose-story-player__author">Mei Tanaka</span>
+      <span class="goose-story-player__meta">2h</span>
+      <button class="goose-story-player__toggle" type="button" aria-label="Pause">
+        <svg class="goose-story-player__icon goose-story-player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>
+        <svg class="goose-story-player__icon goose-story-player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</section>

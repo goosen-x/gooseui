@@ -1,0 +1,56 @@
+/* SlidingNumber: each digit is a 0..9 column shifted by --d. React only updates
+   --d, the transition slides the column; linear() approximates a spring. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.chars {
+  display: inline-flex;
+  align-items: center;
+}
+.digit {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  inline-size: 0.65em;
+  block-size: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+.column {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(calc(var(--d) * -10%));
+}
+.glyph {
+  display: flex;
+  align-items: center;
+  block-size: 1em;
+}
+.separator {
+  inline-size: 0.25em;
+}
+.char {
+  display: inline-flex;
+  white-space: pre;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .column {
+    transition: transform 0.6s
+      linear(0, 0.2 6%, 0.55 13%, 0.85 21%, 1.03 30%, 1.07 37%, 1.05 45%, 1.01 56%, 0.995 70%, 1);
+  }
+}

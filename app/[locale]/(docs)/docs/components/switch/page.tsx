@@ -133,7 +133,7 @@ export default async function SwitchPage({ params }: Props) {
         <DocsSection id="usage" title={t.usage}>
           <UsageCode
             slug="switch"
-            react={`import { Switch } from "@/components/ui/switch"\nimport { Label } from "@/components/ui/label"\n\n<Switch id="airplane" name="airplane" defaultChecked />\n<Label htmlFor="airplane">Airplane mode</Label>`}
+            react={`import { Switch } from "@/components/ui/switch"\n\n<Switch aria-label="Airplane mode" name="airplane" defaultChecked />`}
           />
         </DocsSection>
         <DocsSection id="examples" title={t.examples}>

@@ -1,0 +1,17 @@
+/* Aspect Ratio: the box keeps its proportions, the media fills it and is cropped. */
+.goose-aspect-ratio {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: var(--ratio, 16 / 9);
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.goose-aspect-ratio__media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,155 @@
+/* Empty: an empty state with an animated folder, a title, a hint and an action.
+   The folder opens and closes in a loop: the closed outline retracts while the front wall is drawn. */
+.goose-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-inline-size: 0;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.goose-empty__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 24rem;
+}
+
+.goose-empty__media {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-block-end: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.goose-empty__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.goose-empty__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.goose-empty__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+}
+
+/* Contrast: the light theme's --primary under white text is about 3:1, so the fill is
+   darkened locally to keep 4.5:1. The dark theme pairs --primary with dark text and stays. */
+.goose-empty__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  --goose-fill: color-mix(in oklab, var(--primary) 78%, black);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 70%, black);
+  background: var(--goose-fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.goose-empty__action:hover {
+  background: var(--goose-fill-hover);
+}
+
+.dark .goose-empty__action {
+  --goose-fill: var(--primary);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.goose-empty__action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+@media (min-width: 48rem) {
+  .goose-empty {
+    padding: 3rem;
+  }
+}
+
+.goose-folder-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  overflow: visible;
+}
+
+/* pathLength="1": a dash of 1 and a gap of 2 show or hide a whole path through its offset. */
+.goose-folder-icon__closed,
+.goose-folder-icon__stub,
+.goose-folder-icon__front {
+  stroke-dasharray: 1 2;
+}
+
+.goose-folder-icon__stub,
+.goose-folder-icon__front {
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-folder-icon__closed {
+    animation: goose-folder-closed 3.4s infinite;
+  }
+
+  .goose-folder-icon__stub {
+    animation: goose-folder-stub 3.4s infinite;
+  }
+
+  .goose-folder-icon__front {
+    animation: goose-folder-front 3.4s infinite;
+  }
+}
+
+/* Open, hold, close, rest. */
+@keyframes goose-folder-closed {
+  0%, 6% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  14%, 54% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  66%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes goose-folder-stub {
+  0%, 6% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  14%, 54% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  62%, 100% { stroke-dashoffset: 1; }
+}
+
+@keyframes goose-folder-front {
+  0%, 9% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  22%, 48% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  57%, 100% { stroke-dashoffset: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-empty__action {
+    transition: none;
+  }
+}

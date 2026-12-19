@@ -1,0 +1,34 @@
+{
+  "slug": "device-frame-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/device-frame/device-frame.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/device-frame/device-frame.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/device-frame/device-frame.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/device-frame/device-frame.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/device-frame/device-frame.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/device-frame/device-frame.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Device Frame with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Device Frame с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

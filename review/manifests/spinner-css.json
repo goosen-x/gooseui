@@ -1,0 +1,27 @@
+{
+  "slug": "spinner-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/spinner/spinner.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/spinner.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/spinner/spinner.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/spinner/spinner.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Spinner with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Spinner с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

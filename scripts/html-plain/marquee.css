@@ -1,0 +1,72 @@
+/* Marquee: two identical copies scroll by one copy width and loop seamlessly.
+   Hover or focus inside pauses it. With reduced motion the logos simply wrap in place. */
+.goose-marquee {
+  --gap: 2rem;
+  --duration: 20s;
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent);
+}
+
+.goose-marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  inline-size: max-content;
+  animation: goose-marquee-scroll var(--duration) linear infinite;
+}
+
+.goose-marquee:is(:hover, :focus-within) .goose-marquee__track {
+  animation-play-state: paused;
+}
+
+.goose-marquee__copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--gap);
+  padding-inline-end: var(--gap);
+}
+
+.goose-marquee__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.goose-marquee__logo svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+}
+
+@keyframes goose-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-marquee {
+    mask-image: none;
+  }
+
+  .goose-marquee__track {
+    inline-size: 100%;
+    animation: none;
+  }
+
+  .goose-marquee__copy {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    inline-size: 100%;
+    padding: 0;
+  }
+
+  .goose-marquee__copy[aria-hidden="true"] {
+    display: none;
+  }
+}

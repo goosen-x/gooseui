@@ -1,0 +1,32 @@
+{
+  "slug": "tabs-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/tabs/tabs.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/tabs/tabs.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/tabs/tabs.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/tabs/tabs.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Tabs with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Tabs с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

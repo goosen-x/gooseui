@@ -2619,6 +2619,3442 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "empty-css",
+      "type": "registry:ui",
+      "title": "Empty (CSS Modules)",
+      "description": "Empty state with an icon, a title, a description and actions. Plain markup, no JavaScript, animated icons from AnimatedIcon. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/empty/empty.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty/empty.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/empty/animated-icon.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/empty/animated-icon.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/empty/animated-icon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty/animated-icon.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/empty/empty.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/empty/empty.module.css"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm-css",
+      "type": "registry:ui",
+      "title": "Slide to Confirm (CSS Modules)",
+      "description": "Slide-to-confirm button: the handle stretches across the track, its arrow morphs into a check mark, a returned promise shows a spinner, and onComplete receives a record of the drag or key press for a server-side bot check. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/slide-to-confirm/slide-to-confirm.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slide-to-confirm/slide-to-confirm.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/slide-to-confirm/slide-to-confirm.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/slide-to-confirm/slide-to-confirm.module.css"
+        }
+      ]
+    },
+    {
+      "name": "loading-overlay-css",
+      "type": "registry:ui",
+      "title": "Loading Overlay (CSS Modules)",
+      "description": "Overlay with a spinner, dots or bars over a block or the whole viewport; no JavaScript: inert content, a delayed CSS fade and a scroll lock on :has(). Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/loading-overlay/loading-overlay.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/loading-overlay/loading-overlay.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/loading-overlay/loading-overlay.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/loading-overlay/loading-overlay.module.css"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-css",
+      "type": "registry:ui",
+      "title": "Date Picker (CSS Modules)",
+      "description": "Date and range picker with ISO values, localization and form fields. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/date-picker/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker/date-picker.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/date-picker/calendar.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker/calendar.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/date-picker/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker/calendar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/date-picker/date-picker-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker/date-picker-utils.ts"
+        },
+        {
+          "path": "registry/gooseui/css/date-picker/date-picker.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker/date-picker.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/popover.module.css"
+        }
+      ]
+    },
+    {
+      "name": "hover-card-css",
+      "type": "registry:ui",
+      "title": "Hover Card (CSS Modules)",
+      "description": "Rich profile and link previews on hover and keyboard focus. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/hover-card/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card/hover-card.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/hover-card/hover-card.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card/hover-card.module.css"
+        }
+      ]
+    },
+    {
+      "name": "attachment-css",
+      "type": "registry:ui",
+      "title": "Attachment (CSS Modules)",
+      "description": "File and image cards with metadata, upload states, progress and actions. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/attachment/attachment.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/attachment/attachment.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/attachment/attachment.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/attachment/attachment.module.css"
+        }
+      ]
+    },
+    {
+      "name": "bubble-css",
+      "type": "registry:ui",
+      "title": "Bubble (CSS Modules)",
+      "description": "Message surfaces with alignment, groups and reactions. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/bubble/bubble.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bubble/bubble.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/bubble/bubble.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bubble/bubble.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/bubble/bubble.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/bubble/bubble.module.css"
+        }
+      ]
+    },
+    {
+      "name": "message-css",
+      "type": "registry:ui",
+      "title": "Message (CSS Modules)",
+      "description": "Conversation messages with author, avatar, content and actions. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/message/message.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/message/message.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/message/message.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/message/message.module.css"
+        }
+      ]
+    },
+    {
+      "name": "marker-css",
+      "type": "registry:ui",
+      "title": "Marker (CSS Modules)",
+      "description": "Inline conversation statuses, notes and labeled separators. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/marker/marker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marker/marker.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/marker/marker.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/marker/marker.module.css"
+        }
+      ]
+    },
+    {
+      "name": "trace-css",
+      "type": "registry:ui",
+      "title": "Trace (CSS Modules)",
+      "description": "Expandable action logs with status, descriptions and output. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/trace/trace.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trace/trace.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/trace/trace.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/trace/trace.module.css"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller-css",
+      "type": "registry:ui",
+      "title": "Message Scroller (CSS Modules)",
+      "description": "Conversation scrolling that follows new messages and preserves reading position. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/message-scroller/message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/message-scroller/message-scroller.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/message-scroller/message-scroller.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/message-scroller/message-scroller.module.css"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire-css",
+      "type": "registry:ui",
+      "title": "Questionnaire (CSS Modules)",
+      "description": "Multi-step questionnaires with choices, freeform answers, validation and async submission. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/questionnaire/questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/questionnaire/questionnaire.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/questionnaire/questionnaire.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/questionnaire/questionnaire.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "code-block-css",
+      "type": "registry:ui",
+      "title": "Code Block (CSS Modules)",
+      "description": "Safe code and output display with line numbers, diffs, highlighting and copy. Styled with CSS Modules.",
+      "dependencies": [
+        "sugar-high@^0.9.5"
+      ],
+      "registryDependencies": [
+        "@gooseui/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/code-block/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-block/code-block.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/code-block/code-block.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-block/code-block.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/code-block/code-block.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/code-block/code-block.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/code-block/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-block/copy-button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "split-button-css",
+      "type": "registry:ui",
+      "title": "Split Button (CSS Modules)",
+      "description": "A primary action joined to a keyboard-accessible menu of alternatives. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/split-button/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/split-button/split-button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/split-button/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/split-button/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/split-button/split-button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/split-button/split-button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "weekly-hours-css",
+      "type": "registry:ui",
+      "title": "Weekly Hours (CSS Modules)",
+      "description": "A weekly hours editor with themed time pickers, validation and day switches. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/weekly-hours/weekly-hours.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/weekly-hours/weekly-hours.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/weekly-hours/weekly-hours-time.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/weekly-hours/weekly-hours-time.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/weekly-hours/weekly-hours.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/weekly-hours/weekly-hours.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/weekly-hours/weekly-hours.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/weekly-hours/weekly-hours.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/popover.module.css"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-grid-gallery-css",
+      "type": "registry:ui",
+      "title": "Dynamic Grid Gallery (CSS Modules)",
+      "description": "A CSS photo gallery with one or two rows and expanding tiles. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/dynamic-grid-gallery/dynamic-grid-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dynamic-grid-gallery/dynamic-grid-gallery.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/dynamic-grid-gallery/dynamic-grid-gallery.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/dynamic-grid-gallery/dynamic-grid-gallery.module.css"
+        }
+      ]
+    },
+    {
+      "name": "button-css",
+      "type": "registry:ui",
+      "title": "Button (CSS Modules)",
+      "description": "Displays a button or a component that looks like a button. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "badge-css",
+      "type": "registry:ui",
+      "title": "Badge (CSS Modules)",
+      "description": "Small label with state variants, icons, status dot, sizes, link and removable tag, and a round counter. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/badge/badge.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.module.css"
+        }
+      ]
+    },
+    {
+      "name": "card-css",
+      "type": "registry:ui",
+      "title": "Card (CSS Modules)",
+      "description": "Displays a card with header, content, and footer. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/card/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card/card.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/card/card.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/card/card.module.css"
+        }
+      ]
+    },
+    {
+      "name": "input-css",
+      "type": "registry:ui",
+      "title": "Input (CSS Modules)",
+      "description": "Displays an input field. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        }
+      ]
+    },
+    {
+      "name": "separator-css",
+      "type": "registry:ui",
+      "title": "Separator (CSS Modules)",
+      "description": "A semantic or decorative divider. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/separator/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/separator/separator.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/separator/separator.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/separator/separator.module.css"
+        }
+      ]
+    },
+    {
+      "name": "kbd-css",
+      "type": "registry:ui",
+      "title": "Kbd (CSS Modules)",
+      "description": "Kbd displays a keyboard key or shortcut. It uses the native kbd element for semantic markup. Combine keys in a group to show shortcuts. It works without JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kbd/kbd.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/kbd/kbd.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/kbd/kbd.module.css"
+        }
+      ]
+    },
+    {
+      "name": "spinner-css",
+      "type": "registry:ui",
+      "title": "Spinner (CSS Modules)",
+      "description": "Loading indicator with role=status and hidden text for screen readers. No JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/spinner/spinner.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.module.css"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio-css",
+      "type": "registry:ui",
+      "title": "Aspect Ratio (CSS Modules)",
+      "description": "A box that keeps a fixed width to height ratio using the CSS aspect-ratio property. Server component. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/aspect-ratio/aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/aspect-ratio/aspect-ratio.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/aspect-ratio/aspect-ratio.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/aspect-ratio/aspect-ratio.module.css"
+        }
+      ]
+    },
+    {
+      "name": "alert-css",
+      "type": "registry:ui",
+      "title": "Alert (CSS Modules)",
+      "description": "Callout with an optional icon, a title and a description, in default and destructive variants. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/alert/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert/alert.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/alert/alert.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/alert/alert.module.css"
+        }
+      ]
+    },
+    {
+      "name": "typography-css",
+      "type": "registry:ui",
+      "title": "Typography (CSS Modules)",
+      "description": "Consistent text styling with semantic variants and gradient effects. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/typography/typography.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/typography/typography.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/typography/typography.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/typography/typography.module.css"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-css",
+      "type": "registry:ui",
+      "title": "Checkbox (CSS Modules)",
+      "description": "A checkbox with smooth SVG path animation when checked. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.module.css"
+        }
+      ]
+    },
+    {
+      "name": "radio-css",
+      "type": "registry:ui",
+      "title": "Radio (CSS Modules)",
+      "description": "A native radio input for selecting one option in a group. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/radio/radio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio/radio.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/radio/radio.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/radio/radio.module.css"
+        }
+      ]
+    },
+    {
+      "name": "toggle-css",
+      "type": "registry:ui",
+      "title": "Toggle (CSS Modules)",
+      "description": "Toggle is a two-state button. It exposes its state through aria-pressed. Use it for settings that can be switched on and off. It supports controlled and uncontrolled state. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/toggle.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/toggle/toggle.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/toggle.module.css"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group-css",
+      "type": "registry:ui",
+      "title": "Toggle Group (CSS Modules)",
+      "description": "Toggle Group lets users choose one option from a set. It uses native radio inputs for keyboard interaction. The selected option can be controlled by the parent. Each option can contain text or an icon. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/toggle-group/toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group/toggle-group.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/toggle-group/toggle-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toggle-group/toggle-group.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/toggle.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/toggle/toggle.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toggle/toggle.module.css"
+        }
+      ]
+    },
+    {
+      "name": "progress-css",
+      "type": "registry:ui",
+      "title": "Progress (CSS Modules)",
+      "description": "Linear progress bar with value, max and an indeterminate state. No JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress/progress.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/progress/progress.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/progress/progress.module.css"
+        }
+      ]
+    },
+    {
+      "name": "avatar-css",
+      "type": "registry:ui",
+      "title": "Avatar (CSS Modules)",
+      "description": "User image with a fallback that stays visible while the image loads or when it fails. No JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar/avatar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/avatar/avatar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/avatar/avatar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-css",
+      "type": "registry:ui",
+      "title": "Skeleton (CSS Modules)",
+      "description": "Skeleton placeholders for loading content in plain CSS, no JavaScript. Three animations (pulse, shimmer, wave), ready-made shapes, SkeletonGroup that runs one shimmer across all blocks, SkeletonText with natural line widths and SkeletonReveal that fades real content in. Reduced motion keeps the blocks still. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/skeleton/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton/skeleton.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/skeleton/skeleton.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton/skeleton.module.css"
+        }
+      ]
+    },
+    {
+      "name": "table-css",
+      "type": "registry:ui",
+      "title": "Table (CSS Modules)",
+      "description": "Plain table markup with a scroll container, edge fades and native scroll buttons. No JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/table/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table/table.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/table/table.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/table/table.module.css"
+        }
+      ]
+    },
+    {
+      "name": "button-group-css",
+      "type": "registry:ui",
+      "title": "Button Group (CSS Modules)",
+      "description": "Buttons joined into one segmented control with shared corners, horizontal or vertical. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button-group/button-group.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button-group/button-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button-group/button-group.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "item-css",
+      "type": "registry:ui",
+      "title": "Item (CSS Modules)",
+      "description": "List row with media, title, description and actions; optionally a link. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/item/item.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/item/item.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/item/item.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/item/item.module.css"
+        }
+      ]
+    },
+    {
+      "name": "field-css",
+      "type": "registry:ui",
+      "title": "Field (CSS Modules)",
+      "description": "Label, control, hint and error in one block; the error shows through :user-invalid. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.module.css"
+        }
+      ]
+    },
+    {
+      "name": "form-css",
+      "type": "registry:ui",
+      "title": "Form (CSS Modules)",
+      "description": "Form on native browser validation, composed with Field; no form library. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/form/form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/form/form.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/form/form.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/form/form.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.module.css"
+        }
+      ]
+    },
+    {
+      "name": "input-group-css",
+      "type": "registry:ui",
+      "title": "Input Group (CSS Modules)",
+      "description": "Input with a prefix or suffix (icon, text, button), one focus ring around the group and a CSS-only clear animation. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/input-group/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/input-group.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input-group/input-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/input-group.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb-css",
+      "type": "registry:ui",
+      "title": "Breadcrumb (CSS Modules)",
+      "description": "Breadcrumb trail with CSS-drawn separators (chevron, slash, dot, arrow), a pill variant, an animated underline and a horizontally scrollable list with faded edges. No JavaScript. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumb/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/breadcrumb/breadcrumb.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumb/breadcrumb.module.css"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-css",
+      "type": "registry:ui",
+      "title": "Collapsible (CSS Modules)",
+      "description": "Collapsible shows and hides a block of content when its trigger is clicked. Keep the state inside with defaultOpen or control it from outside with open and onOpenChange. Height animates through interpolate-size, and the closed panel gets hidden=\"until-found\", so in-page search opens it on its own. The trigger accepts asChild and sets aria-expanded and aria-controls for you. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/collapsible/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible/collapsible.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/collapsible/collapsible.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible/collapsible.module.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-container-css",
+      "type": "registry:ui",
+      "title": "Scroll Container (CSS Modules)",
+      "description": "Container with custom styled scrollbar. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/scroll-container/scroll-container.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-container/scroll-container.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scroll-container/scroll-container.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-container/scroll-container.module.css"
+        }
+      ]
+    },
+    {
+      "name": "tabs-css",
+      "type": "registry:ui",
+      "title": "Tabs (CSS Modules)",
+      "description": "Tabs organize related content into selectable panels. Native radio inputs handle selection and keyboard navigation. Use a controlled value when other interface elements need the selected tab. Each panel displays content for its corresponding option. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs/tabs.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/tabs/tabs.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/tabs/tabs.module.css"
+        }
+      ]
+    },
+    {
+      "name": "adaptive-grid-css",
+      "type": "registry:ui",
+      "title": "Adaptive Grid (CSS Modules)",
+      "description": "Grid and cards that adapt to container size with container queries and :has(). Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/adaptive-grid/adaptive-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/adaptive-grid/adaptive-grid.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/adaptive-grid/adaptive-grid.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/adaptive-grid/adaptive-grid.module.css"
+        }
+      ]
+    },
+    {
+      "name": "masonry-grid-css",
+      "type": "registry:ui",
+      "title": "Masonry Grid (CSS Modules)",
+      "description": "Pinterest-style layout on CSS Grid Lanes with a multi-column fallback, no JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/masonry-grid/masonry-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/masonry-grid/masonry-grid.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/masonry-grid/masonry-grid.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/masonry-grid/masonry-grid.module.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-css",
+      "type": "registry:ui",
+      "title": "Tooltip (CSS Modules)",
+      "description": "Accessible hints using the Popover API and CSS anchor positioning. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip/tooltip.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/tooltip/tooltip.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip/tooltip.module.css"
+        }
+      ]
+    },
+    {
+      "name": "hint-css",
+      "type": "registry:ui",
+      "title": "Hint (CSS Modules)",
+      "description": "Tiny text hint on hover and focus. Native interestfor and popover=\"hint\" with a pure CSS fallback. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/hint/hint.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hint/hint.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/hint/hint.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/hint/hint.module.css"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu-css",
+      "type": "registry:ui",
+      "title": "Dropdown Menu (CSS Modules)",
+      "description": "Keyboard-accessible actions using the Popover API and CSS anchor positioning. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu/dropdown-menu.module.css"
+        }
+      ]
+    },
+    {
+      "name": "dialog-css",
+      "type": "registry:ui",
+      "title": "Dialog (CSS Modules)",
+      "description": "An accessible native modal dialog. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog/dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/dialog/dialog.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/dialog/dialog.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "sheet-css",
+      "type": "registry:ui",
+      "title": "Sheet (CSS Modules)",
+      "description": "An accessible native modal panel from any screen edge. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/sheet/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sheet/sheet.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sheet/sheet.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sheet/sheet.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog/dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/dialog/dialog.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/dialog/dialog.module.css"
+        }
+      ]
+    },
+    {
+      "name": "popover-css",
+      "type": "registry:ui",
+      "title": "Popover (CSS Modules)",
+      "description": "Rich content in a native popover next to its trigger, placed with CSS anchor positioning and a small script fallback. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.module.css"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog-css",
+      "type": "registry:ui",
+      "title": "Alert Dialog (CSS Modules)",
+      "description": "Confirmation dialog on a native dialog element with role alertdialog, opened with Invoker Commands. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert-dialog/alert-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/alert-dialog/alert-dialog.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert-dialog/alert-dialog.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/alert-dialog/alert-dialog.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/alert-dialog/alert-dialog.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "drawer-css",
+      "type": "registry:ui",
+      "title": "Drawer (CSS Modules)",
+      "description": "Bottom sheet on a native dialog element, closed with a swipe down, Escape or a click on the backdrop. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer/drawer.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/drawer/drawer.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer/drawer.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/drawer/drawer.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/drawer/drawer.module.css"
+        }
+      ]
+    },
+    {
+      "name": "hover-scroll-screenshot-css",
+      "type": "registry:ui",
+      "title": "Hover Scroll Screenshot (CSS Modules)",
+      "description": "Tall screenshot that scrolls inside a fixed frame on hover. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/hover-scroll-screenshot/hover-scroll-screenshot.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-scroll-screenshot/hover-scroll-screenshot.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/hover-scroll-screenshot/hover-scroll-screenshot.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/hover-scroll-screenshot/hover-scroll-screenshot.module.css"
+        }
+      ]
+    },
+    {
+      "name": "step-progress-css",
+      "type": "registry:ui",
+      "title": "Step Progress (CSS Modules)",
+      "description": "Step bar with running dashes, a marker dot and a 04 / 05 counter. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/step-progress/step-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/step-progress/step-progress.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/step-progress/step-progress.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/step-progress/step-progress.module.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress-css",
+      "type": "registry:ui",
+      "title": "Scroll Progress (CSS Modules)",
+      "description": "Scroll progress bar for the page or any scrolling container, pure CSS scroll-driven animations. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/scroll-progress/scroll-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-progress/scroll-progress.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scroll-progress/scroll-progress.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-progress/scroll-progress.module.css"
+        }
+      ]
+    },
+    {
+      "name": "relative-time-css",
+      "type": "registry:ui",
+      "title": "Relative Time (CSS Modules)",
+      "description": "“5 minutes ago” that updates itself and flags stale data. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-now"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/relative-time/relative-time.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/relative-time/relative-time.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/relative-time/relative-time.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/relative-time/relative-time.module.css"
+        }
+      ]
+    },
+    {
+      "name": "sliding-number-css",
+      "type": "registry:ui",
+      "title": "Sliding Number (CSS Modules)",
+      "description": "Animated number display with smooth sliding transitions between digits. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.module.css"
+        }
+      ]
+    },
+    {
+      "name": "paint-roller-loader-css",
+      "type": "registry:ui",
+      "title": "Paint Roller Loader (CSS Modules)",
+      "description": "CSS loader where a paint roller covers a stripe. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/paint-roller-loader/paint-roller-loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/paint-roller-loader/paint-roller-loader.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/paint-roller-loader/paint-roller-loader.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/paint-roller-loader/paint-roller-loader.module.css"
+        }
+      ]
+    },
+    {
+      "name": "ripple-loader-css",
+      "type": "registry:ui",
+      "title": "Ripple Loader (CSS Modules)",
+      "description": "Grid of dots lit by a wave from the center or a corner. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/ripple-loader/ripple-loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ripple-loader/ripple-loader.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/ripple-loader/ripple-loader.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/ripple-loader/ripple-loader.module.css"
+        }
+      ]
+    },
+    {
+      "name": "copy-button-css",
+      "type": "registry:ui",
+      "title": "Copy Button (CSS Modules)",
+      "description": "Copy button in three variants: icon, label and inline. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button/copy-button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/copy-button/copy-button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button/copy-button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "copy-field-css",
+      "type": "registry:ui",
+      "title": "Copy Field (CSS Modules)",
+      "description": "Label and value row with an inline copy button. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/copy-field/copy-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-field/copy-field.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/copy-field/copy-field.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/copy-field/copy-field.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button/copy-button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/copy-button/copy-button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button/copy-button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-timer-css",
+      "type": "registry:ui",
+      "title": "Animated Timer (CSS Modules)",
+      "description": "A beautiful animated clock with sliding digits and gradient border. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/animated-timer/animated-timer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-timer/animated-timer.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/animated-timer/animated-timer.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-timer/animated-timer.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/animated-timer/animated-timer.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-timer/animated-timer.module.css"
+        }
+      ]
+    },
+    {
+      "name": "digital-clock-css",
+      "type": "registry:ui",
+      "title": "Digital Clock (CSS Modules)",
+      "description": "A retro 7-segment LED digital clock with customizable colors and blinking colons. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/digital-clock/digital-clock.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/digital-clock/digital-clock.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/digital-clock/digital-clock.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/digital-clock/digital-clock.module.css"
+        }
+      ]
+    },
+    {
+      "name": "stacking-cards-css",
+      "type": "registry:ui",
+      "title": "Stacking Cards (CSS Modules)",
+      "description": "Cards that stick and stack on top of each other while scrolling, CSS only. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/stacking-cards/stacking-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stacking-cards/stacking-cards.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/stacking-cards/stacking-cards.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/stacking-cards/stacking-cards.module.css"
+        }
+      ]
+    },
+    {
+      "name": "silhouette-reveal-css",
+      "type": "registry:ui",
+      "title": "Silhouette Reveal (CSS Modules)",
+      "description": "Image shown as a silhouette that smoothly reveals itself. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/silhouette-reveal/silhouette-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/silhouette-reveal/silhouette-reveal.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/silhouette-reveal/silhouette-reveal.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/silhouette-reveal/silhouette-reveal.module.css"
+        }
+      ]
+    },
+    {
+      "name": "range-slider-css",
+      "type": "registry:ui",
+      "title": "Range Slider (CSS Modules)",
+      "description": "Two-thumb range slider built on native range inputs. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/range-slider/range-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/range-slider/range-slider.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/range-slider/range-slider.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/range-slider/range-slider.module.css"
+        }
+      ]
+    },
+    {
+      "name": "language-switcher-css",
+      "type": "registry:ui",
+      "title": "Language Switcher (CSS Modules)",
+      "description": "Dropdown language picker. Items are links that work without JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/language-switcher/language-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/language-switcher/language-switcher.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/language-switcher/language-switcher.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/language-switcher/language-switcher.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu/dropdown-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu/dropdown-menu.module.css"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring-css",
+      "type": "registry:ui",
+      "title": "Progress Ring (CSS Modules)",
+      "description": "SVG progress ring with thresholds and indeterminate mode. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/progress-ring/progress-ring.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress-ring/progress-ring.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/progress-ring/progress-ring.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/progress-ring/progress-ring.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.module.css"
+        }
+      ]
+    },
+    {
+      "name": "rating-css",
+      "type": "registry:ui",
+      "title": "Rating (CSS Modules)",
+      "description": "Star rating input with keyboard support and a read-only mode. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/rating/rating.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rating/rating.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/rating/rating.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/rating/rating.module.css"
+        }
+      ]
+    },
+    {
+      "name": "rating-breakdown-css",
+      "type": "registry:ui",
+      "title": "Rating Breakdown (CSS Modules)",
+      "description": "Average score with stars and a per-score vote distribution. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/rating-breakdown/rating-breakdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rating-breakdown/rating-breakdown.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/rating-breakdown/rating-breakdown.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/rating-breakdown/rating-breakdown.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/rating/rating.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rating/rating.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/rating/rating.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/rating/rating.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.module.css"
+        }
+      ]
+    },
+    {
+      "name": "marquee-css",
+      "type": "registry:ui",
+      "title": "Marquee (CSS Modules)",
+      "description": "Infinite CSS ticker with faded edges and a smooth stop on hover. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/marquee/marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee/marquee.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/marquee/marquee.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee/marquee.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/marquee/marquee.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/marquee/marquee.module.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle-css",
+      "type": "registry:ui",
+      "title": "Theme Toggle (CSS Modules)",
+      "description": "Theme Toggle is a button that switches between light and dark themes with a sun and moon animation. The component knows nothing about a theme provider: it takes the current theme in theme and reports a change through onThemeChange. That lets you wire it to next-themes or any store of your own. It is built on Button, the icon size comes from the size prop, and the animation turns off under prefers-reduced-motion. The transition prop adds a View Transitions API animation of the whole page (fade, scale, slide, circle, wipe, blur, diamond); without the API or with reduced motion the theme changes instantly. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot",
+        "@gooseui/theme-view-transition"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/theme-toggle/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/theme-toggle/theme-toggle.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/theme-toggle/theme-toggle.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/theme-toggle/theme-toggle.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "details-accordion-css",
+      "type": "registry:ui",
+      "title": "Details Accordion (CSS Modules)",
+      "description": "Accordion on native details elements: exclusive mode via a shared name, smooth height via ::details-content. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/details-accordion/details-accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/details-accordion/details-accordion.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/details-accordion/details-accordion.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/details-accordion/details-accordion.module.css"
+        }
+      ]
+    },
+    {
+      "name": "pagination-css",
+      "type": "registry:ui",
+      "title": "Pagination (CSS Modules)",
+      "description": "Server-rendered page links with ellipsis, previous/next and aria-current. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/pagination/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination/pagination.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/pagination/pagination.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/pagination/pagination.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "compare-slider-css",
+      "type": "registry:ui",
+      "title": "Compare Slider (CSS Modules)",
+      "description": "Before/after comparison with a draggable divider. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/compare-slider/compare-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/compare-slider/compare-slider.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/compare-slider/compare-slider-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/compare-slider/compare-slider-input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/compare-slider/compare-slider.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/compare-slider/compare-slider.module.css"
+        }
+      ]
+    },
+    {
+      "name": "slider-css",
+      "type": "registry:ui",
+      "title": "Slider (CSS Modules)",
+      "description": "Range slider input component with customizable styling. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/slider/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider/slider.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/slider/slider.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/slider/slider.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.module.css"
+        }
+      ]
+    },
+    {
+      "name": "burger-button-css",
+      "type": "registry:ui",
+      "title": "Burger Button (CSS Modules)",
+      "description": "Menu toggle with uneven lines, hover alignment and several open animations. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/burger-button/burger-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/burger-button/burger-button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/burger-button/burger-button.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/burger-button/burger-button.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/burger-button/burger-button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/burger-button/burger-button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-spy-css",
+      "type": "registry:ui",
+      "title": "ScrollSpy (CSS Modules)",
+      "description": "Floating section navigation: an icon rail that appears on scroll and expands on hover. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-scroll-spy"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/scroll-spy/scroll-spy.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-spy/scroll-spy.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scroll-spy/scroll-spy.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-spy/scroll-spy.module.css"
+        }
+      ]
+    },
+    {
+      "name": "fade-scroller-css",
+      "type": "registry:ui",
+      "title": "Fade Scroller (CSS Modules)",
+      "description": "Scroll container that fades its edges when there is more to scroll. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-horizontal-wheel"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/fade-scroller/fade-scroller.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/fade-scroller/fade-scroller.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/fade-scroller/fade-scroller.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/fade-scroller/fade-scroller.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/fade-scroller/fade-scroller.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/fade-scroller/fade-scroller.module.css"
+        }
+      ]
+    },
+    {
+      "name": "otp-input-css",
+      "type": "registry:ui",
+      "title": "OTP Input (CSS Modules)",
+      "description": "Accessible one-time code input with responsive slots and groups. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/otp-input/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/otp-input/otp-input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/otp-input/otp-input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/otp-input/otp-input.module.css"
+        }
+      ]
+    },
+    {
+      "name": "install-command-css",
+      "type": "registry:ui",
+      "title": "Install Command (CSS Modules)",
+      "description": "Install command with npm, pnpm, yarn and bun tabs, a gliding pill and a remembered choice. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/install-command/install-command.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/install-command/install-command.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/install-command/install-command.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/install-command/install-command.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button/copy-button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/copy-button/copy-button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button/copy-button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs/tabs.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/tabs/tabs.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/tabs/tabs.module.css"
+        }
+      ]
+    },
+    {
+      "name": "gauge-css",
+      "type": "registry:ui",
+      "title": "Gauge (CSS Modules)",
+      "description": "Value meter as a half-circle arc or a linear scale. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/gauge/gauge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gauge/gauge.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gauge/gauge.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gauge/gauge.module.css"
+        }
+      ]
+    },
+    {
+      "name": "stat-counter-css",
+      "type": "registry:ui",
+      "title": "Stat Counter (CSS Modules)",
+      "description": "Number that counts up on first paint or with container scroll, in CSS. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/stat-counter/stat-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stat-counter/stat-counter.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/stat-counter/stat-counter.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/stat-counter/stat-counter.module.css"
+        }
+      ]
+    },
+    {
+      "name": "floating-label-input-css",
+      "type": "registry:ui",
+      "title": "Floating Label Input (CSS Modules)",
+      "description": "Input and textarea with a CSS-only floating label, hint, error and prefix/suffix slots. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/floating-label-input/floating-label-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/floating-label-input/floating-label-input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/floating-label-input/floating-label-input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/floating-label-input/floating-label-input.module.css"
+        }
+      ]
+    },
+    {
+      "name": "select-css",
+      "type": "registry:ui",
+      "title": "Select (CSS Modules)",
+      "description": "Native select rendered on the server, with a fully styled picker (icons, descriptions, check mark) through appearance: base-select and an Input-styled native select elsewhere. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/select/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.module.css"
+        }
+      ]
+    },
+    {
+      "name": "resizable-css",
+      "type": "registry:ui",
+      "title": "Resizable (CSS Modules)",
+      "description": "Split panes with draggable separators, horizontal or vertical and nestable, sized by flex-grow, with ARIA window splitter keyboard control. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/resizable/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/resizable/resizable.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/resizable/resizable.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/resizable/resizable.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/resizable/resizable.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/resizable/resizable.module.css"
+        }
+      ]
+    },
+    {
+      "name": "video-dialog-css",
+      "type": "registry:ui",
+      "title": "Video Dialog (CSS Modules)",
+      "description": "Video preview that expands into a modal player. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/video-dialog/video-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/video-dialog/video-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/video-dialog/video-dialog.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/video-dialog/video-dialog.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/video-dialog/video-dialog.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/video-dialog/video-dialog.module.css"
+        }
+      ]
+    },
+    {
+      "name": "notification-prompt-css",
+      "type": "registry:ui",
+      "title": "Notification Prompt (CSS Modules)",
+      "description": "Banner that asks the user to turn on browser notifications. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot",
+        "@gooseui/use-notification-permission"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/notification-prompt/notification-prompt.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notification-prompt/notification-prompt.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/notification-prompt/notification-prompt.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/notification-prompt/notification-prompt.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "toc-scrollspy-css",
+      "type": "registry:ui",
+      "title": "Table of Contents (CSS Modules)",
+      "description": "Sticky table of contents with a sliding active marker, smooth scroll and nested levels. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-scroll-spy"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/toc-scrollspy/toc-scrollspy.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toc-scrollspy/toc-scrollspy.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/toc-scrollspy/toc-scrollspy.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toc-scrollspy/toc-scrollspy.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/toc-scrollspy/toc-scrollspy.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toc-scrollspy/toc-scrollspy.module.css"
+        }
+      ]
+    },
+    {
+      "name": "responsive-hint-css",
+      "type": "registry:ui",
+      "title": "Responsive Hint (CSS Modules)",
+      "description": "Help icon that shows a tooltip on fine pointers and a bottom sheet on touch devices. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/responsive-hint/responsive-hint.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/responsive-hint/responsive-hint.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/responsive-hint/responsive-hint.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/responsive-hint/responsive-hint.module.css"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-rotator-css",
+      "type": "registry:ui",
+      "title": "Testimonial Rotator (CSS Modules)",
+      "description": "Auto-rotating testimonials with a progress ring around the avatar. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/testimonial-rotator/testimonial-rotator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-rotator/testimonial-rotator.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/testimonial-rotator/testimonial-rotator.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-rotator/testimonial-rotator.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/testimonial-rotator/testimonial-rotator.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-rotator/testimonial-rotator.module.css"
+        }
+      ]
+    },
+    {
+      "name": "add-to-calendar-css",
+      "type": "registry:ui",
+      "title": "Add to Calendar (CSS Modules)",
+      "description": "Button with links to Google, Apple, Outlook and an .ics download. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/ics"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/add-to-calendar/add-to-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/add-to-calendar/add-to-calendar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/add-to-calendar/add-to-calendar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/add-to-calendar/add-to-calendar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "option-picker-css",
+      "type": "registry:ui",
+      "title": "Option Picker (CSS Modules)",
+      "description": "Single choice as segments, rows, tiles, a slider or bars. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/option-picker/option-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/option-picker/option-picker.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/option-picker/option-picker.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/option-picker/option-picker.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/radio/radio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio/radio.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/radio/radio.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/radio/radio.module.css"
+        }
+      ]
+    },
+    {
+      "name": "timeline-css",
+      "type": "registry:ui",
+      "title": "Timeline (CSS Modules)",
+      "description": "Vertical or horizontal timeline with step statuses. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/timeline/timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/timeline/timeline.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/timeline/timeline.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/timeline/timeline.module.css"
+        }
+      ]
+    },
+    {
+      "name": "corner-badge-css",
+      "type": "registry:ui",
+      "title": "Corner Badge (CSS Modules)",
+      "description": "Badge in a card corner with concave notches on both sides. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/corner-badge/corner-badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/corner-badge/corner-badge.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/corner-badge/corner-badge.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/corner-badge/corner-badge.module.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-to-top-css",
+      "type": "registry:ui",
+      "title": "Scroll To Top (CSS Modules)",
+      "description": "Floating scroll-to-top button with 4 variants: default, pill, minimal, and progress indicator. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/scroll-to-top/scroll-to-top.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-to-top/scroll-to-top.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scroll-to-top/scroll-to-top.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-to-top/scroll-to-top.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scroll-to-top/scroll-to-top.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-to-top/scroll-to-top.module.css"
+        }
+      ]
+    },
+    {
+      "name": "share-buttons-css",
+      "type": "registry:ui",
+      "title": "Share Buttons (CSS Modules)",
+      "description": "Share buttons for social networks with copy link fallback and native share on touch devices. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/share-buttons/share-buttons.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/share-buttons/share-buttons.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/share-buttons/share-buttons.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/share-buttons/share-buttons.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/share-buttons/share-buttons.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/share-buttons/share-buttons.module.css"
+        }
+      ]
+    },
+    {
+      "name": "baseline-status-css",
+      "type": "registry:ui",
+      "title": "Baseline Status (CSS Modules)",
+      "description": "Display browser support status for web features based on the W3C WebDX Baseline specification. Includes real-time browser feature detection for 50+ web features. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/baseline-status/baseline-status.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/baseline-status/baseline-status.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/baseline-status/baseline-status.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/baseline-status/baseline-status.module.css"
+        },
+        {
+          "path": "lib/baseline.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/gooseui/lib/baseline-checks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group-css",
+      "type": "registry:ui",
+      "title": "Avatar Group (CSS Modules)",
+      "description": "Avatars with initials fallback and status dots, stacked into a group with a +N bubble that fans out on hover and focus. No JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/avatar-group/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group/avatar-group.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/avatar-group/avatar-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group/avatar-group.module.css"
+        }
+      ]
+    },
+    {
+      "name": "promo-banner-css",
+      "type": "registry:ui",
+      "title": "Promo Banner (CSS Modules)",
+      "description": "Floating promotional banner with marquee animation, discount badges, and localStorage persistence. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/promo-banner/promo-banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/promo-banner/promo-banner.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/promo-banner/promo-banner.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/promo-banner/promo-banner.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/promo-banner/promo-banner.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/promo-banner/promo-banner.module.css"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad-css",
+      "type": "registry:ui",
+      "title": "Signature Pad (CSS Modules)",
+      "description": "Canvas signature field with smooth strokes, undo and PNG export. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/signature-pad/signature-pad.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/signature-pad/signature-pad.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/signature-pad/signature-pad.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/signature-pad/signature-pad.module.css"
+        }
+      ]
+    },
+    {
+      "name": "scratch-card-css",
+      "type": "registry:ui",
+      "title": "Scratch Card (CSS Modules)",
+      "description": "Content under an erasable canvas layer, like a scratch-off ticket, with foil, silver, gold and holographic finishes, flakes, shimmer, keyboard reveal and an imperative ref. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/scratch-card/scratch-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-card/scratch-card.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scratch-card/scratch-card.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-card/scratch-card.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/scratch-card/scratch-card.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-card/scratch-card.module.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-css",
+      "type": "registry:ui",
+      "title": "Toast (CSS Modules)",
+      "description": "Toast notifications on native HTML and CSS: popover top layer, stacked cards, swipe to dismiss, no dependencies. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast/toast.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/toast/toast.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/toast/toast.module.css"
+        }
+      ]
+    },
+    {
+      "name": "device-frame-css",
+      "type": "registry:ui",
+      "title": "Device Frame (CSS Modules)",
+      "description": "A 3D phone mockup drawn with CSS layers, classic or foldable with an animated fold: metal finishes, bezel, Dynamic Island, side buttons, glass glare and contact shadow, with tilt, lift, float, drag and intro, and any content on the screen. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/device-frame/device-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/device-frame/device-frame.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/device-frame/device-frame.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/device-frame/device-frame.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/device-frame/device-frame.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/device-frame/device-frame.module.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-dialog-css",
+      "type": "registry:ui",
+      "title": "Morphing Dialog (CSS Modules)",
+      "description": "Dialog with morphing animation using native View Transitions API. Supports click-outside and Escape key. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/morphing-dialog/morphing-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-dialog/morphing-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/morphing-dialog/morphing-dialog.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-dialog/morphing-dialog.module.css"
+        }
+      ]
+    },
+    {
+      "name": "searchbar-css",
+      "type": "registry:ui",
+      "title": "Searchbar (CSS Modules)",
+      "description": "Input with async suggestions, debounce, request cancelling and the ARIA combobox pattern. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/searchbar/searchbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/searchbar/searchbar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/searchbar/searchbar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/searchbar/searchbar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "tag-input-css",
+      "type": "registry:ui",
+      "title": "Tag Input (CSS Modules)",
+      "description": "Text input that turns typed or pasted text into removable tags, with validation, suggestions and form support. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/tag-input/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tag-input/tag-input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/tag-input/tag-input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/tag-input/tag-input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/badge/badge.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.module.css"
+        }
+      ]
+    },
+    {
+      "name": "rotary-dial-css",
+      "type": "registry:ui",
+      "title": "Rotary Dial (CSS Modules)",
+      "description": "Circular selector that snaps to the nearest item, with an optional fixed outer ring. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/rotary-dial/rotary-dial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rotary-dial/rotary-dial.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/rotary-dial/rotary-dial.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/rotary-dial/rotary-dial.module.css"
+        }
+      ]
+    },
+    {
+      "name": "video-synced-steps-css",
+      "type": "registry:ui",
+      "title": "Video Synced Steps (CSS Modules)",
+      "description": "Looping video with a step list that follows playback. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/video-synced-steps/video-synced-steps.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/video-synced-steps/video-synced-steps.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/video-synced-steps/video-synced-steps.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/video-synced-steps/video-synced-steps.module.css"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart-css",
+      "type": "registry:ui",
+      "title": "Radar Chart (CSS Modules)",
+      "description": "SVG radar chart with several series, legend and tooltips. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/radar-chart/radar-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radar-chart/radar-chart.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/radar-chart/radar-chart.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/radar-chart/radar-chart.module.css"
+        }
+      ]
+    },
+    {
+      "name": "quantity-slider-css",
+      "type": "registry:ui",
+      "title": "Quantity Slider (CSS Modules)",
+      "description": "Quantity input with stepper buttons, a slider and a live total. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/quantity-slider/quantity-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quantity-slider/quantity-slider.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/quantity-slider/quantity-slider.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/quantity-slider/quantity-slider.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-number/sliding-number.module.css"
+        }
+      ]
+    },
+    {
+      "name": "activity-heatmap-css",
+      "type": "registry:ui",
+      "title": "Activity Heatmap (CSS Modules)",
+      "description": "Yearly activity grid with weeks as columns and five levels. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/activity-heatmap/activity-heatmap.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/activity-heatmap/activity-heatmap.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/activity-heatmap/activity-heatmap.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/activity-heatmap/activity-heatmap.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/activity-heatmap/activity-heatmap.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/activity-heatmap/activity-heatmap.module.css"
+        }
+      ]
+    },
+    {
+      "name": "calendar-css",
+      "type": "registry:ui",
+      "title": "Calendar (CSS Modules)",
+      "description": "Month calendar on a table with role grid: single date and range selection, keyboard navigation, Intl locale. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/calendar/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar/calendar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/calendar/calendar.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar/calendar.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/calendar/calendar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/calendar/calendar.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooseui-internal/button.module.css"
+        }
+      ]
+    },
+    {
+      "name": "menubar-css",
+      "type": "registry:ui",
+      "title": "Menubar (CSS Modules)",
+      "description": "Horizontal menu bar (File, Edit, View) on native popovers with CSS anchor positioning and full menubar keyboard navigation, with checkbox and radio items. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/menubar/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menubar/menubar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/menubar/menubar.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menubar/menubar.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/menubar/menubar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/menubar/menubar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-css",
+      "type": "registry:ui",
+      "title": "Context Menu (CSS Modules)",
+      "description": "Right-click, long-press and Shift+F10 menu on the Popover API, placed at the pointer with anchor positioning, with checkbox, radio and submenu items. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu/context-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/context-menu/context-menu.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu/context-menu.module.css"
+        }
+      ]
+    },
+    {
+      "name": "image-viewer-css",
+      "type": "registry:ui",
+      "title": "Image Viewer (CSS Modules)",
+      "description": "Zoom, pan and rotate an image inline or in a fullscreen dialog. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/image-viewer/image-viewer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-viewer/image-viewer.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/image-viewer/image-viewer.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/image-viewer/image-viewer.module.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-css",
+      "type": "registry:ui",
+      "title": "Chart (CSS Modules)",
+      "description": "Line, area and bar charts as server-rendered SVG with theme colors, native tooltips and a hidden data table. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/chart/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chart/chart.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/chart/chart.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/chart/chart.module.css"
+        }
+      ]
+    },
+    {
+      "name": "combobox-css",
+      "type": "registry:ui",
+      "title": "Combobox (CSS Modules)",
+      "description": "Autocomplete input with a filtered listbox in a manual popover placed by CSS anchor positioning, with single, multiple (chips) and custom-value modes. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox/combobox.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/combobox/combobox.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/combobox/combobox.module.css"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent-css",
+      "type": "registry:ui",
+      "title": "Cookie Consent (CSS Modules)",
+      "description": "Cookie banner with categories, stored choice and a hook. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/cookie-consent/cookie-consent.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cookie-consent/cookie-consent.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/cookie-consent/cookie-consent.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cookie-consent/cookie-consent.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/cookie-consent/cookie-consent.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/cookie-consent/cookie-consent.module.css"
+        }
+      ]
+    },
+    {
+      "name": "step-wizard-css",
+      "type": "registry:ui",
+      "title": "Step Wizard (CSS Modules)",
+      "description": "One question per screen with progress, validation and transitions. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/step-wizard/step-wizard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/step-wizard/step-wizard.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/step-wizard/step-wizard-client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/step-wizard/step-wizard-client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/step-wizard/step-wizard.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/step-wizard/step-wizard.module.css"
+        }
+      ]
+    },
+    {
+      "name": "dropzone-css",
+      "type": "registry:ui",
+      "title": "Dropzone (CSS Modules)",
+      "description": "File upload area with image previews, type/size/count validation, paste support and a single-image slot. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/use-file-drop"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/dropzone/dropzone.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropzone/dropzone.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/dropzone/dropzone.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/dropzone/dropzone.module.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-css",
+      "type": "registry:ui",
+      "title": "Sidebar (CSS Modules)",
+      "description": "Collapsible application sidebar with foldable details groups, an icon rail and an off-canvas panel on narrow containers, with no JavaScript (checkbox + :has() + container queries). Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/sidebar/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar/sidebar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sidebar/sidebar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar/sidebar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "phone-input-css",
+      "type": "registry:ui",
+      "title": "Phone Input (CSS Modules)",
+      "description": "Phone field with a searchable country list and live mask, returns E.164. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/phone-countries"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/phone-input/phone-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/phone-input/phone-input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/phone-input/phone-input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/phone-input/phone-input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input-css",
+      "type": "registry:ui",
+      "title": "Prompt Input (CSS Modules)",
+      "description": "Chat prompt composer with an auto-growing textarea, file attachments, a toolbar slot and a send button that turns into stop while streaming. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot",
+        "@gooseui/use-file-drop"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/prompt-input/prompt-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-input/prompt-input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/prompt-input/prompt-input.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-input/prompt-input.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/prompt-input/prompt-input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-input/prompt-input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/badge/badge.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/badge/badge.module.css"
+        }
+      ]
+    },
+    {
+      "name": "video-hover-preview-css",
+      "type": "registry:ui",
+      "title": "Video Hover Preview (CSS Modules)",
+      "description": "Video card: muted preview with captions on hover, sound on click. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/video-hover-preview/video-hover-preview.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/video-hover-preview/video-hover-preview.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/video-hover-preview/video-hover-preview.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/video-hover-preview/video-hover-preview.module.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-css",
+      "type": "registry:ui",
+      "title": "Carousel (CSS Modules)",
+      "description": "A zero-dependency carousel on CSS scroll-snap with dots, thumbnails, auto-play, and accessible navigation. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/carousel/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel/carousel.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/carousel/carousel.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel/carousel.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/carousel/carousel.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/carousel/carousel.module.css"
+        }
+      ]
+    },
+    {
+      "name": "github-star-dialog-css",
+      "type": "registry:ui",
+      "title": "GitHub Star Dialog (CSS Modules)",
+      "description": "Modal asking users to star a GitHub repository: CSS aurora dot background with film grain, a counter that ticks up to the live star count, a \"Be the Nth\" title and a star burst on click. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/github-star-dialog/github-star-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/github-star-dialog/github-star-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/github-star-dialog/github-star-dialog.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/github-star-dialog/github-star-dialog.module.css"
+        }
+      ]
+    },
+    {
+      "name": "booking-calendar-css",
+      "type": "registry:ui",
+      "title": "Booking Calendar (CSS Modules)",
+      "description": "Month grid with free time slots and an async book button. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/booking-calendar/booking-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/booking-calendar/booking-calendar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/booking-calendar/booking-calendar.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/booking-calendar/booking-calendar.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/booking-calendar/booking-calendar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/booking-calendar/booking-calendar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "gantt-chart-css",
+      "type": "registry:ui",
+      "title": "Gantt Chart (CSS Modules)",
+      "description": "Gantt chart for a day or a span of hours with plan and fact. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/gantt-chart/gantt-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-chart/gantt-chart.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gantt-chart/gantt-chart.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-chart/gantt-chart.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/gantt-chart/gantt-chart.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-chart/gantt-chart.module.css"
+        }
+      ]
+    },
+    {
+      "name": "story-player-css",
+      "type": "registry:ui",
+      "title": "Story Player (CSS Modules)",
+      "description": "Stories-style player: a 9:16 card with segmented progress, tap zones, hold to pause, photo and video slides, fade/slide/blur transitions, Ken Burns drift and an imperative ref. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/story-player/story-player.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/story-player/story-player.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/story-player/story-player.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/story-player/story-player.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/story-player/story-player.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/story-player/story-player.module.css"
+        }
+      ]
+    },
+    {
+      "name": "theme-customizer-css",
+      "type": "registry:ui",
+      "title": "Theme Customizer (CSS Modules)",
+      "description": "Floating theme and color picker with 5 different variants. Styled with CSS Modules.",
+      "dependencies": [
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot",
+        "@gooseui/theme-view-transition"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/theme-customizer/theme-customizer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/theme-customizer/theme-customizer.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/theme-customizer/theme-customizer.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/theme-customizer/theme-customizer.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/theme-toggle/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/theme-toggle/theme-toggle.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/theme-toggle/theme-toggle.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/theme-toggle/theme-toggle.module.css"
+        }
+      ]
+    },
+    {
+      "name": "data-table-css",
+      "type": "registry:ui",
+      "title": "Data Table (CSS Modules)",
+      "description": "Server-rendered table with sorting, search, pagination, sticky header and first column, and checkbox selection highlighted by :has(:checked). Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/data-table/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/data-table/data-table.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/data-table/data-table.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/data-table/data-table.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/data-table/data-table.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/data-table/data-table.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input-group/input-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/input-group.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input-group/input-group.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-group/input-group.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.module.css"
+        }
+      ]
+    },
+    {
+      "name": "search-panel-css",
+      "type": "registry:ui",
+      "title": "Search Panel (CSS Modules)",
+      "description": "Versatile search component with 5 variants: instant search, command palette, scoped search, contextual suggestions, and federated multi-source search. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/search-panel/search-panel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/search-panel/search-panel.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/search-panel/highlight.ts",
+          "type": "registry:ui",
+          "target": "components/ui/search-panel/highlight.ts"
+        },
+        {
+          "path": "registry/gooseui/css/search-panel/search-panel.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/search-panel/search-panel.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kbd/kbd.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/kbd/kbd.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/kbd/kbd.module.css"
+        }
+      ]
     }
   ]
 }

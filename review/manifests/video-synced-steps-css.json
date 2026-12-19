@@ -1,0 +1,29 @@
+{
+  "slug": "video-synced-steps-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/video-synced-steps/video-synced-steps.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/video-synced-steps/video-synced-steps.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/video-synced-steps/video-synced-steps.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/video-synced-steps/video-synced-steps.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Video Synced Steps with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Video Synced Steps с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

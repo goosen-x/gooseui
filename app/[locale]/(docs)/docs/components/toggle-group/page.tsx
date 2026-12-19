@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import {
   ToggleGroupDemo,
   ToggleGroupFormattingDemo,
@@ -50,12 +50,15 @@ export default async function Page({ params }: Props) {
           <ToggleGroupDemo />
         </DocsSection>
         <DocsSection id="installation" title={sections[2][1]}>
-          <InstallCommand packageName="@gooseui/toggle-group" />
+          <CodeInstall slug="toggle-group" />
         </DocsSection>
         <DocsSection id="usage" title={sections[3][1]}>
-          <CodeBlock>{`import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+          <UsageCode
+            slug="toggle-group"
+            react={`import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-<ToggleGroup type="single" defaultValue="one"><ToggleGroupItem value="one">One</ToggleGroupItem><ToggleGroupItem value="two">Two</ToggleGroupItem></ToggleGroup>`}</CodeBlock>
+<ToggleGroup type="single" defaultValue="one"><ToggleGroupItem value="one">One</ToggleGroupItem><ToggleGroupItem value="two">Two</ToggleGroupItem></ToggleGroup>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[4][1]}>
           <ToggleGroupDemo />

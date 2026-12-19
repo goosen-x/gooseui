@@ -1,0 +1,251 @@
+/* RadarChart: grid and axes in one SVG, each series in its own layer with
+   focusable points and hover tooltips. Hovering a point or a legend entry
+   dims the other series (legend rules cover up to 8 series). A hidden table
+   carries the data for screen readers. The draw-in runs on time, or on the
+   view timeline where supported, only with no-preference motion. */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+}
+/* Padding leaves room for axis labels outside the plot */
+.plot {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 26.25rem;
+  padding: 2rem 3.5rem;
+}
+.square {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.grid {
+  color: var(--border);
+}
+/* physical: labels are placed in chart coordinates around the circle */
+.axisLabel {
+  position: absolute;
+  inline-size: max-content;
+  max-inline-size: 7rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.axisLabel[data-align="center"] {
+  text-align: center;
+}
+.axisLabel[data-align="start"] {
+  /* wrapped lines hug the circle side; only matters past 7rem */
+  text-align: start;
+}
+.axisLabel[data-align="end"] {
+  text-align: end;
+}
+.series {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.area {
+  fill-opacity: var(--radar-fill, 0.18);
+}
+.root:has(.point:is(:hover, :focus-visible)) .series:not(:has(.point:is(:hover, :focus-visible))) {
+  opacity: 0.3;
+}
+.series:has(.point:is(:hover, :focus-visible)) {
+  --radar-fill: 0.35;
+  z-index: 10;
+}
+.root:has([data-legend="0"]:hover) .series:not([data-i="0"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="0"]:hover) .series[data-i="0"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="1"]:hover) .series:not([data-i="1"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="1"]:hover) .series[data-i="1"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="2"]:hover) .series:not([data-i="2"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="2"]:hover) .series[data-i="2"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="3"]:hover) .series:not([data-i="3"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="3"]:hover) .series[data-i="3"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="4"]:hover) .series:not([data-i="4"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="4"]:hover) .series[data-i="4"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="5"]:hover) .series:not([data-i="5"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="5"]:hover) .series[data-i="5"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="6"]:hover) .series:not([data-i="6"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="6"]:hover) .series[data-i="6"] {
+  --radar-fill: 0.35;
+}
+.root:has([data-legend="7"]:hover) .series:not([data-i="7"]) {
+  opacity: 0.3;
+}
+.root:has([data-legend="7"]:hover) .series[data-i="7"] {
+  --radar-fill: 0.35;
+}
+/* physical: points sit on chart coordinates */
+.point {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+.point:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+.dot {
+  box-sizing: border-box;
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border: 0.09375rem solid;
+  border-radius: 50%;
+  background: var(--background);
+}
+.point:is(:hover, :focus-visible) .dot {
+  scale: 1.5;
+  background: var(--radar-color);
+}
+/* physical: the tooltip is centred above its point */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  z-index: 10;
+  translate: -50% 0;
+  padding: 0.375rem 0.625rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  box-shadow: 0 0.25rem 0.375rem -0.0625rem color-mix(in oklab, black 10%, transparent);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.point:is(:hover, :focus-visible) .tip {
+  visibility: visible;
+  opacity: 1;
+}
+.tipName {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 500;
+}
+.tipSwatch {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+}
+.tipRow {
+  display: block;
+  color: var(--muted-foreground);
+}
+.tipValue {
+  color: var(--foreground);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem 1rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted-foreground);
+}
+.legendSwatch {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 0.1875rem;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes drawIn {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .series {
+    transition: opacity 200ms;
+    animation: drawIn var(--radar-duration, 700ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--radar-delay, 0ms) backwards;
+  }
+  .area {
+    transition: fill-opacity 200ms;
+  }
+  .dot {
+    transition: scale 150ms;
+  }
+  .tip {
+    transition: opacity 150ms;
+  }
+  @supports (animation-timeline: view()) {
+    .series {
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}

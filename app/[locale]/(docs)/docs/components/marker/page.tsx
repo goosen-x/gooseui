@@ -1,9 +1,8 @@
 import { setRequestLocale } from "next-intl/server"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { MarkerDemo } from "./marker-demo"
@@ -88,17 +87,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/marker" />
+          <CodeInstall slug="marker" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="marker"
+            react={
               'import { Marker, MarkerContent } from "@/components/ui/marker"\n\nexport function Example() {\n  return (\n    <>\n      <Marker variant="separator"><MarkerContent>Unread messages</MarkerContent></Marker>\n      <Marker variant="border" role="status" aria-atomic="true">\n        <MarkerContent>Connection restored</MarkerContent>\n      </Marker>\n    </>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

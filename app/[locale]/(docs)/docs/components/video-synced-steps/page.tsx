@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -183,14 +183,16 @@ export default async function VideoSyncedStepsPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/video-synced-steps" />
+          <CodeInstall slug="video-synced-steps" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { VideoSyncedSteps } from "@/components/ui/video-synced-steps"
+          <UsageCode
+            slug="video-synced-steps"
+            react={`import { VideoSyncedSteps } from "@/components/ui/video-synced-steps"
 
 const steps = [
   { title: "Open the editor", description: "Pick a project.", start: 0 },
@@ -207,7 +209,8 @@ export default function Example() {
       steps={steps}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

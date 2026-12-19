@@ -1,0 +1,114 @@
+/* Drawer: a native modal <dialog> anchored to the bottom edge. It slides up on
+   open; the handle and the header are drag areas for the swipe-down gesture. */
+.action {
+  cursor: pointer;
+}
+.content {
+  position: fixed;
+  inset-inline: 0;
+  inset-block: auto 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: 85dvh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-block-start: 0.0625rem solid var(--border);
+  border-start-start-radius: 0.75rem;
+  border-start-end-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 -0.5rem 1.875rem color-mix(in oklab, black 14%, transparent);
+  outline: none;
+}
+.content[open] {
+  display: flex;
+}
+.content::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+}
+:global(body):has(.content[open]) {
+  overflow: hidden;
+}
+.handle {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding-block: 0.75rem 0.25rem;
+  cursor: grab;
+  touch-action: none;
+}
+.handle:active {
+  cursor: grabbing;
+}
+.grip {
+  inline-size: 3rem;
+  block-size: 0.375rem;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+  text-align: center;
+  touch-action: none;
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: auto;
+  padding: 1rem;
+}
+.title {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1;
+}
+.description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+@media (min-width: 40rem) {
+  .header {
+    text-align: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    translate: 0 100%;
+    transition:
+      translate 0.3s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .content[open] {
+    translate: 0 0;
+  }
+  .content::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .content[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .content[open] {
+      translate: 0 100%;
+    }
+    .content[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

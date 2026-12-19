@@ -1,0 +1,376 @@
+/* StepWizard: every step is a <details> with one shared name, so the
+   browser keeps exactly one open. The summary of the open step is its title;
+   the summaries of its neighbours turn into the Back and Next buttons. A step
+   with an invalid field hides the next summary and shows a disabled button.
+   --sw-step comes from the open step's position (indexed up to 12 here,
+   inline rules beyond), --sw-total from the props. */
+.root {
+  --sw-shift: 2.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  counter-reset: sw-step var(--sw-step, 1) sw-total var(--sw-total, 1);
+}
+:dir(rtl) .root {
+  --sw-shift: -2.5rem;
+}
+.root[data-controls] {
+  padding-block-end: 3.75rem;
+}
+.root:has(> .step:nth-of-type(1)[open]) {
+  --sw-step: 1;
+}
+.root:has(> .step:nth-of-type(2)[open]) {
+  --sw-step: 2;
+}
+.root:has(> .step:nth-of-type(3)[open]) {
+  --sw-step: 3;
+}
+.root:has(> .step:nth-of-type(4)[open]) {
+  --sw-step: 4;
+}
+.root:has(> .step:nth-of-type(5)[open]) {
+  --sw-step: 5;
+}
+.root:has(> .step:nth-of-type(6)[open]) {
+  --sw-step: 6;
+}
+.root:has(> .step:nth-of-type(7)[open]) {
+  --sw-step: 7;
+}
+.root:has(> .step:nth-of-type(8)[open]) {
+  --sw-step: 8;
+}
+.root:has(> .step:nth-of-type(9)[open]) {
+  --sw-step: 9;
+}
+.root:has(> .step:nth-of-type(10)[open]) {
+  --sw-step: 10;
+}
+.root:has(> .step:nth-of-type(11)[open]) {
+  --sw-step: 11;
+}
+.root:has(> .step:nth-of-type(12)[open]) {
+  --sw-step: 12;
+}
+.icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+:dir(rtl) .icon:not(.spinner) {
+  scale: -1 1;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Progress */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
+}
+.track {
+  flex: 1;
+  block-size: 0.375rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+.fill {
+  inline-size: calc(var(--sw-step, 1) / var(--sw-total, 1) * 100%);
+  block-size: 100%;
+  border-radius: 999rem;
+  background: var(--primary);
+}
+.counter {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.counter::before {
+  content: counter(sw-step, decimal-leading-zero) " / " counter(sw-total, decimal-leading-zero);
+}
+
+/* Steps */
+.step {
+  display: flex;
+  flex-direction: column;
+}
+.summary {
+  list-style: none;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.summary > span {
+  display: none;
+}
+.step:not([open]) > .summary {
+  display: none;
+}
+.step[open] > .summary {
+  cursor: pointer;
+  outline: none;
+}
+.step[open] > .summary > .title {
+  display: grid;
+  gap: 0.375rem;
+}
+.step[open] > .summary:focus-visible {
+  border-radius: calc(var(--radius) - 0.125rem);
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.25rem;
+}
+.step[open] > .summary:focus-visible .heading {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.body {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-start: 0.375rem;
+}
+.description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.error {
+  margin: 1rem 0 0;
+  color: var(--destructive);
+  font-size: 0.875rem;
+}
+
+/* Back and Next: neighbour summaries; Finish and the blocked Next: buttons */
+.control,
+.root[data-controls] > .step:not([open]) > .summary {
+  position: absolute;
+  inset-block-end: 0;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+  outline: none;
+}
+.control,
+.root[data-controls] > .step[open] + .step > .summary {
+  padding-inline: 1rem;
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+:global(.dark) .control,
+:global(.dark) .root[data-controls] > .step[open] + .step > .summary {
+  background: var(--primary);
+}
+.finish:hover,
+.root[data-controls] > .step[open] + .step > .summary:hover {
+  background: color-mix(in oklab, var(--primary) 68%, black);
+}
+:global(.dark) .finish:hover,
+:global(.dark) .root[data-controls] > .step[open] + .step > .summary:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.control:focus-visible,
+.root[data-controls] > .step:not([open]) > .summary:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.root[data-controls] > .step[open] + .step > .summary {
+  display: inline-flex;
+  inset-inline-end: 0;
+}
+.root[data-controls] > .step[open] + .step > .summary > .next {
+  display: contents;
+}
+.root[data-controls] > .step:has(+ .step[open]) > .summary {
+  display: inline-flex;
+  inset-inline-start: 0;
+}
+.root[data-controls] > .step:has(+ .step[open]) > .summary > .back {
+  display: contents;
+}
+.root[data-controls] > .step:has(+ .step[open]) > .summary:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.finish {
+  display: inline-flex;
+  inset-inline-end: 0;
+}
+.blocked {
+  display: none;
+  inset-inline-end: 0;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.root[data-controls] > .step[open]:has(.body:invalid) + .step > .summary {
+  display: none;
+}
+.root[data-controls] > .step[open]:has(.body:invalid) .blocked {
+  display: inline-flex;
+}
+.spinner {
+  display: none;
+}
+.root[aria-busy="true"] .spinner {
+  display: block;
+}
+.root[aria-busy="true"] .arrow {
+  display: none;
+}
+.root[aria-busy="true"] .control {
+  pointer-events: none;
+  opacity: 0.6;
+}
+/* Nothing open (the open title was toggled from the keyboard): list the steps */
+.root:not(:has(> .step[open])) > .step > .summary {
+  position: static;
+  display: block;
+  block-size: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.root:not(:has(> .step[open])) > .step > .summary > span {
+  display: none;
+}
+.root:not(:has(> .step[open])) > .step > .summary > .title {
+  display: grid;
+}
+
+/* Transitions between steps */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    translate: var(--sw-shift) 0;
+  }
+}
+@keyframes clipInline {
+  from,
+  to {
+    overflow-x: clip;
+  }
+}
+@keyframes scaleBlur {
+  from {
+    opacity: 0;
+    scale: 0.97;
+    filter: blur(0.375rem);
+  }
+}
+@keyframes wipe {
+  from {
+    opacity: 0.4;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes item {
+  from {
+    opacity: 0;
+    translate: 0 0.625rem;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.step[open] :is(.title, .content) {
+  animation: fade 0.15s ease-out both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: inline-size 0.3s;
+  }
+  .control,
+  .root[data-controls] > .step:not([open]) > .summary {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .spinner {
+    animation: spin 1s linear infinite;
+  }
+  .step[open] :is(.title, .content) {
+    animation: fadeRise 0.28s ease-in-out both;
+  }
+  .root[data-transition="slide"] > .step[open] :is(.title, .content) {
+    animation-name: slide;
+  }
+  /* The shifted title and content would widen the page while they move in.
+     Clip the inline axis of the open step for the same 0.28s only; the clip
+     margin keeps focus rings (outline 0.125rem at offset 0.25rem) visible. */
+  .root[data-transition="slide"] > .step[open] {
+    overflow-clip-margin: 0.5rem;
+    animation: clipInline 0.28s;
+  }
+  .root[data-transition="scale-blur"] > .step[open] :is(.title, .content) {
+    animation-name: scaleBlur;
+  }
+  .root[data-transition="wipe"] > .step[open] :is(.title, .content) {
+    animation-name: wipe;
+    animation-duration: 0.38s;
+  }
+  .root[data-transition="stagger"] > .step[open] .title {
+    animation-name: item;
+  }
+  .root[data-transition="stagger"] > .step[open] .content {
+    animation: none;
+  }
+  .root[data-transition="stagger"] > .step[open] .content > * {
+    animation: item 0.28s ease-out both;
+  }
+  .root[data-transition="stagger"] > .step[open] .content > :nth-child(1) {
+    animation-delay: 70ms;
+  }
+  .root[data-transition="stagger"] > .step[open] .content > :nth-child(2) {
+    animation-delay: 140ms;
+  }
+  .root[data-transition="stagger"] > .step[open] .content > :nth-child(n + 3) {
+    animation-delay: 210ms;
+  }
+}

@@ -1,9 +1,8 @@
 import { setRequestLocale } from "next-intl/server"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { BubbleDemo } from "./bubble-demo"
@@ -95,17 +94,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/bubble" />
+          <CodeInstall slug="bubble" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="bubble"
+            react={
               '"use client"\n\nimport { Bubble, BubbleContent, BubbleReactions, BubbleReaction } from "@/components/ui/bubble"\n\nexport function Example() {\n  return (\n    <Bubble align="end" variant="secondary">\n      <BubbleContent>Ready to review.</BubbleContent>\n      <BubbleReactions>\n        <BubbleReaction aria-label="Like this message">👍</BubbleReaction>\n      </BubbleReactions>\n    </Bubble>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

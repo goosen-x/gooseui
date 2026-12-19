@@ -1,0 +1,27 @@
+{
+  "slug": "digital-clock-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/digital-clock/digital-clock.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/digital-clock/digital-clock.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/digital-clock/digital-clock.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/digital-clock/digital-clock.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Digital Clock with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Digital Clock с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,214 @@
+/* PhoneInput: a country button inside the start of a tel input and a
+   searchable country list in an auto popover. With anchor positioning the
+   list sits under the field and flips at the screen edges; without it the
+   component writes viewport coordinates into --phone-top/bottom/left/width
+   on open, scroll and resize. */
+.root {
+  inline-size: 100%;
+}
+.field {
+  position: relative;
+  inline-size: 100%;
+}
+/* Room for the country button until its width is measured */
+.field .input {
+  padding-inline-start: 6rem;
+  font-variant-numeric: tabular-nums;
+}
+.trigger {
+  position: absolute;
+  inset-block: 0.0625rem;
+  inset-inline-start: 0.0625rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 0.75rem 0.5rem;
+  border: 0;
+  border-inline-end: 0.0625rem solid var(--input);
+  border-start-start-radius: calc(var(--radius) - 0.1875rem);
+  border-end-start-radius: calc(var(--radius) - 0.1875rem);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  outline: none;
+}
+.trigger:hover {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.trigger:focus-visible {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 0.125rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.root:has(input[aria-invalid="true"]) .trigger {
+  border-inline-end-color: var(--destructive);
+}
+.flag {
+  font-size: 1rem;
+  line-height: 1;
+}
+.dial {
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-variant-numeric: tabular-nums;
+}
+.chevron {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.field:has(:popover-open) .chevron {
+  rotate: 180deg;
+}
+
+/* Country list */
+.list {
+  /* physical: fallback viewport coordinates written by the component */
+  position: fixed;
+  inset: auto;
+  top: var(--phone-top, auto);
+  bottom: var(--phone-bottom, auto);
+  left: var(--phone-left, 0);
+  box-sizing: border-box;
+  inline-size: var(--phone-width, 18rem);
+  max-inline-size: calc(100vw - 1rem);
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, black 12%, transparent);
+}
+@supports (anchor-name: --a) {
+  .field {
+    anchor-name: var(--phone-anchor);
+  }
+  .list {
+    /* physical: anchored to the field's bottom-left corner */
+    top: anchor(bottom);
+    bottom: auto;
+    left: anchor(left);
+    inline-size: max(anchor-size(width), 18rem);
+    margin-block-start: 0.25rem;
+    position-anchor: var(--phone-anchor);
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+.searchIcon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--muted-foreground);
+}
+.searchInput {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.searchInput::placeholder {
+  color: var(--muted-foreground);
+}
+.empty {
+  margin: 0;
+  padding: 1.5rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.options {
+  max-block-size: 15rem;
+  margin: 0;
+  overflow-y: auto;
+  padding: 0.25rem;
+  list-style: none;
+}
+.divider {
+  block-size: 0.0625rem;
+  margin: 0.25rem -0.25rem;
+  background: var(--border);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.option[data-active] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.optionName {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.check {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.option[aria-selected="false"] .check {
+  opacity: 0;
+}
+.error {
+  margin: 0.5rem 0 0;
+  color: var(--destructive);
+  font-size: 0.875rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trigger {
+    transition: background-color 0.15s;
+  }
+  .chevron {
+    transition: rotate 0.15s;
+  }
+  .list {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition:
+      opacity 0.15s ease-out,
+      translate 0.15s ease-out,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+  .list:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .list:popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+/* Sheet: a Dialog that slides in from one edge. The side prop sets data-side;
+   sides are physical, as in the API (right means the right edge in any direction).
+   [data-side] raises specificity above the base dialog rules. */
+.content[data-side] {
+  flex-direction: column;
+  gap: 1rem;
+  max-block-size: none;
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.content[data-side][open] {
+  display: flex;
+}
+.content[data-side="right"],
+.content[data-side="left"] {
+  inset-block: 0;
+  inline-size: 75%;
+  block-size: 100%;
+}
+/* physical edges: the side prop names a screen edge */
+.content[data-side="right"] {
+  right: 0;
+  left: auto;
+  border-left: 0.0625rem solid var(--border);
+  --sheet-offset: 100% 0;
+}
+.content[data-side="left"] {
+  /* physical edge, mirrors the right side */
+  right: auto;
+  left: 0;
+  border-right: 0.0625rem solid var(--border);
+  --sheet-offset: -100% 0;
+}
+.content[data-side="top"],
+.content[data-side="bottom"] {
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: auto;
+}
+.content[data-side="top"] {
+  inset-block: 0 auto;
+  border-block-end: 0.0625rem solid var(--border);
+  --sheet-offset: 0 -100%;
+}
+.content[data-side="bottom"] {
+  inset-block: auto 0;
+  border-block-start: 0.0625rem solid var(--border);
+  --sheet-offset: 0 100%;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: auto;
+  padding: 1rem;
+}
+@media (min-width: 40rem) {
+  .content:is([data-side="right"], [data-side="left"]) {
+    max-inline-size: 24rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content[data-side] {
+    scale: 1;
+    translate: var(--sheet-offset);
+    transition:
+      translate 0.3s ease-in-out,
+      opacity 0.3s,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .content[data-side][open] {
+    translate: 0 0;
+  }
+  @starting-style {
+    .content[data-side][open] {
+      scale: 1;
+      translate: var(--sheet-offset);
+    }
+  }
+}

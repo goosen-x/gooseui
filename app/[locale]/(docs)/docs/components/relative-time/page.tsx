@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -176,7 +176,7 @@ export default async function RelativeTimePage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/relative-time" />
+          <CodeInstall slug="relative-time" />
           <p className="text-sm text-muted-foreground">
             {t.installNote}{" "}
             <Link
@@ -194,7 +194,9 @@ export default async function RelativeTimePage({ params }: Props) {
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { RelativeTime } from "@/components/ui/relative-time"
+          <UsageCode
+            slug="relative-time"
+            react={`import { RelativeTime } from "@/components/ui/relative-time"
 
 export function LastUpdated({ at }: { at: string }) {
   return (
@@ -202,7 +204,8 @@ export function LastUpdated({ at }: { at: string }) {
       Updated <RelativeTime date={at} />
     </p>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

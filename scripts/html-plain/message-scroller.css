@@ -1,0 +1,150 @@
+/* GooseUI Message Scroller: a chat viewport that follows new messages while you are at the
+   bottom and keeps your reading position (anchored to the first visible message) when content
+   is added above, below or grows while you read history. Native overflow-anchor is turned off
+   so the script is the only thing moving the scroll. */
+.goose-message-scroller-demo {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 36rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-message-scroller-demo__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-message-scroller-demo__actions,
+.goose-message-scroller__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.goose-message-scroller {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.goose-message-scroller__status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-message-scroller__viewport {
+  box-sizing: border-box;
+  block-size: 16rem;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  scrollbar-color: var(--muted-foreground) transparent;
+  scrollbar-width: thin;
+}
+
+.goose-message-scroller__viewport:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-message-scroller__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.goose-message-scroller__message {
+  flex: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-message-scroller__message[data-target] {
+  box-shadow: inset 0 0 0 0.125rem var(--ring);
+}
+
+.goose-message-scroller__button {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.dark .goose-message-scroller__button {
+  --fill: var(--primary);
+}
+
+.goose-message-scroller__button:hover:enabled {
+  background: var(--muted);
+}
+
+.goose-message-scroller__button--primary,
+.goose-message-scroller__button--primary:hover:enabled {
+  border-color: transparent;
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+
+.goose-message-scroller__button--primary:hover:enabled {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-message-scroller__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-message-scroller__button:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-message-scroller__jump {
+  font-weight: 500;
+}
+
+.goose-message-scroller__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-message-scroller__message {
+    transition:
+      opacity 0.18s ease-out,
+      box-shadow 0.3s ease-out;
+  }
+
+  @starting-style {
+    .goose-message-scroller__message {
+      opacity: 0.5;
+    }
+  }
+}

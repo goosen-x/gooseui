@@ -1,0 +1,147 @@
+/* Form: fields stacked with even spacing and a row of actions. Validation is native. */
+.goose-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  inline-size: 100%;
+}
+
+.goose-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.goose-field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Required fields get an asterisk without extra markup. */
+.goose-field:has(:required) .goose-field__label::after {
+  content: " *";
+  color: var(--destructive);
+}
+
+/* The error appears only after the user has interacted with the field (:user-invalid). */
+.goose-field__error {
+  display: none;
+  margin: 0;
+  color: var(--destructive);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-field:has(:user-invalid) .goose-field__label {
+  color: var(--destructive);
+}
+
+.goose-field:has(:user-invalid) .goose-field__error {
+  display: block;
+}
+
+.goose-field .goose-input:user-invalid {
+  border-color: var(--destructive);
+}
+
+.goose-field .goose-input:user-invalid:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.goose-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-input::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .goose-input {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-input {
+    transition: none;
+  }
+}
+
+/* Contrast: the light theme's --primary under white text is about 3:1, so the fill is
+   darkened locally to keep 4.5:1. The dark theme pairs --primary with dark text and stays. */
+.goose-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  --goose-fill: color-mix(in oklab, var(--primary) 78%, black);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 70%, black);
+  background: var(--goose-fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.goose-button:hover {
+  background: var(--goose-fill-hover);
+}
+
+.dark .goose-button {
+  --goose-fill: var(--primary);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.goose-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-button {
+    transition: none;
+  }
+}

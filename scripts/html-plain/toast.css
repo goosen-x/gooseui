@@ -1,0 +1,353 @@
+/* Toast: a manual popover in the top layer holds the stack, so it floats over
+   any dialog. All toasts share one grid cell at the bottom edge; collapsed,
+   older ones (--i = 1, 2, ...) peek out above the newest, scaled down a
+   little; on hover or focus the region gets data-expanded and each toast
+   moves up by --o, the heights of the newer ones that the script measures.
+   The progress bar is the auto-close timer and pauses with the stack. */
+.goose-toast {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 34rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+/* Demo buttons */
+.goose-toast__triggers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.goose-toast__trigger {
+  block-size: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-toast__trigger:hover {
+  background: var(--accent);
+}
+
+.goose-toast__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+/* Region */
+.goose-toast__region {
+  --gap: 0.875rem;
+  --offset: 1.5rem;
+  position: fixed;
+  inset: auto var(--offset) var(--offset) auto;
+  inline-size: min(22.25rem, calc(100vw - var(--offset) * 2));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.goose-toast__list {
+  display: grid;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Item */
+.goose-toast__item {
+  --tone: var(--primary);
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: calc(100 - var(--i, 0));
+  overflow-wrap: anywhere;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--i, 0) * var(--gap) * -1)) scale(calc(1 - var(--i, 0) * 0.05));
+}
+
+.goose-toast__item[data-type="success"] {
+  --tone: var(--success);
+}
+
+.goose-toast__item[data-type="error"] {
+  --tone: var(--destructive);
+}
+
+.goose-toast__item[data-type="warning"] {
+  --tone: var(--warning);
+}
+
+.goose-toast__item[data-type="info"] {
+  --tone: var(--info);
+}
+
+.goose-toast__item[data-type="loading"] {
+  --tone: var(--muted-foreground);
+}
+
+.goose-toast__item[data-hidden],
+.goose-toast__item[data-removed] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Collapsed toasts behind the front one take its height and show only their edge */
+.goose-toast__region:not([data-expanded]) .goose-toast__item:not([data-front]) {
+  block-size: var(--front-height, auto);
+}
+
+.goose-toast__region:not([data-expanded]) .goose-toast__item:not([data-front]) .goose-toast__surface {
+  block-size: 100%;
+}
+
+.goose-toast__region:not([data-expanded]) .goose-toast__item:not([data-front]) .goose-toast__surface > * {
+  opacity: 0;
+}
+
+.goose-toast__region[data-expanded] .goose-toast__item {
+  transform: translateY(calc(var(--o, 0rem) * -1));
+}
+
+/* Keeps the hover alive across the gaps of the expanded stack */
+.goose-toast__region[data-expanded] .goose-toast__item::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--gap) * -1) 0;
+  z-index: -1;
+}
+
+/* Surface */
+.goose-toast__surface {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  padding: 1rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-inline-start: 0.25rem solid var(--tone);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow:
+    0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 10%, transparent),
+    0 0.25rem 0.375rem -0.25rem color-mix(in oklab, black 10%, transparent);
+}
+
+.goose-toast__icon {
+  display: grid;
+  flex: none;
+  color: var(--tone);
+}
+
+.goose-toast__item[data-type="default"] .goose-toast__icon {
+  display: none;
+}
+
+.goose-toast__glyph {
+  display: none;
+  grid-area: 1 / 1;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.goose-toast__item[data-type="success"] .goose-toast__glyph--success,
+.goose-toast__item[data-type="error"] .goose-toast__glyph--error,
+.goose-toast__item[data-type="warning"] .goose-toast__glyph--warning,
+.goose-toast__item[data-type="info"] .goose-toast__glyph--info,
+.goose-toast__item[data-type="loading"] .goose-toast__glyph--loading {
+  display: block;
+}
+
+.goose-toast__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.goose-toast__title {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.goose-toast__description {
+  display: block;
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+  line-height: 1.25rem;
+}
+
+.goose-toast__description:empty,
+.goose-toast__actions:not(:has(.goose-toast__action)) {
+  display: none;
+}
+
+.goose-toast__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+/* The fill is darkened in the light theme so the label keeps 4.5:1 */
+.goose-toast__action {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .goose-toast__action {
+  background: var(--primary);
+}
+
+.goose-toast__action:hover {
+  opacity: 0.85;
+}
+
+.goose-toast__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-toast__close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-toast__close-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.goose-toast__trigger:focus-visible,
+.goose-toast__action:focus-visible,
+.goose-toast__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-toast__region:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.25rem;
+}
+
+/* Timer bar: a timer, not decoration, so it also runs with reduced motion */
+.goose-toast__bar {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 0.125rem;
+  background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+.goose-toast__bar::after {
+  content: "";
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--tone);
+  animation: goose-toast-timer var(--duration, 4s) linear forwards;
+}
+
+.goose-toast__item:not([data-timed]) .goose-toast__bar {
+  display: none;
+}
+
+.goose-toast__region[data-paused] .goose-toast__bar::after {
+  animation-play-state: paused;
+}
+
+@keyframes goose-toast-timer {
+  to {
+    inline-size: 0;
+  }
+}
+
+@keyframes goose-toast-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes goose-toast-enter {
+  from {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-toast__item {
+    animation: goose-toast-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 400ms, opacity 300ms, block-size 400ms;
+  }
+
+  .goose-toast__item[data-removed] {
+    translate: 0 40%;
+  }
+
+  .goose-toast__surface > * {
+    transition: opacity 300ms;
+  }
+
+  .goose-toast__item[data-type="loading"] .goose-toast__glyph--loading {
+    animation: goose-toast-spin 1s linear infinite;
+  }
+
+  .goose-toast__trigger,
+  .goose-toast__close,
+  .goose-toast__action {
+    transition: background-color 150ms, opacity 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-toast__item {
+    transition: opacity 200ms;
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .goose-toast__region {
+    --offset: 1rem;
+  }
+}

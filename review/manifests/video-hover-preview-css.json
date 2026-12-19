@@ -1,0 +1,29 @@
+{
+  "slug": "video-hover-preview-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/video-hover-preview/video-hover-preview.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/video-hover-preview/video-hover-preview.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/video-hover-preview/video-hover-preview.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/video-hover-preview/video-hover-preview.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Video Hover Preview with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Video Hover Preview с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

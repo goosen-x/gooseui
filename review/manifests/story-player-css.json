@@ -1,0 +1,34 @@
+{
+  "slug": "story-player-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/story-player/story-player.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/story-player/story-player.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/story-player/story-player.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/story-player/story-player.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/story-player/story-player.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/story-player/story-player.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Story Player with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Story Player с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

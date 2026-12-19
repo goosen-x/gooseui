@@ -1,0 +1,944 @@
+.icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex-shrink: 0;
+  overflow: visible;
+  --gi-duration: 600ms;
+  --gi-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --gi-fade: 160ms;
+  --gi-iter: 1;
+}
+.icon[data-loop] {
+  --gi-iter: infinite;
+}
+.icon :where(.transform) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* A dash window: shows [--ao, --ao + --al] at rest and [--bo, --bo + --bl] when active */
+.icon .windowPath {
+  stroke-dasharray: var(--al) 999;
+  stroke-dashoffset: calc(var(--ao, 0) * -1);
+  transition:
+    stroke-dasharray var(--gi-duration) var(--gi-ease) var(--gi-delay, 0s),
+    stroke-dashoffset var(--gi-duration) var(--gi-ease) var(--gi-delay, 0s),
+    opacity var(--gi-fade) linear var(--gi-delay, 0s);
+}
+/* Parts that exist only in the active state: fade in at the start, out at the end of the way back */
+.icon .enter {
+  opacity: 0;
+  transition-delay:
+    var(--gi-delay, 0s), var(--gi-delay, 0s),
+    calc(var(--gi-delay, 0s) + var(--gi-duration) - var(--gi-fade));
+}
+/*
+ * menu → x: the middle bar shrinks to the centre and fades, the outer bars
+ * slide to the centre, then turn into the cross (lucide x: 6,6 → 18,18, so a
+ * bar is stretched to 16.97). Back: they turn first, then slide apart.
+ */
+.icon :is(.menuTop, .menuBottom) {
+  transition:
+    translate 200ms var(--gi-ease) 220ms,
+    rotate 220ms var(--gi-ease),
+    scale 220ms var(--gi-ease);
+}
+.icon .menuMid {
+  transition:
+    scale 200ms var(--gi-ease) 220ms,
+    opacity 80ms linear 220ms;
+}
+
+/*
+ * sun → moon. The rays slide into the disc one after another and shrink, the
+ * disc grows to the moon size while turning, and a mask circle slides in from
+ * the top right and cuts out the crescent. Its stroked edge is clipped to the
+ * disc, so the end pose is the lucide moon (r 9, cut centre 16.5,7.5).
+ * Back: the mask slides out, the disc shrinks, the rays come out in turn.
+ */
+.icon .sunRay {
+  stroke-dasharray: 1 2;
+  transition:
+    stroke-dashoffset 260ms var(--gi-ease) calc(var(--gi-i) * 30ms + 260ms),
+    translate 260ms var(--gi-ease) calc(var(--gi-i) * 30ms + 260ms),
+    opacity 0s linear calc(var(--gi-i) * 30ms + 260ms);
+}
+.icon .sunBody {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  rotate: -60deg;
+  transition: rotate 420ms var(--gi-ease) 60ms;
+}
+.icon .sunDisc {
+  r: 16.66667%;
+  transition: r 360ms var(--gi-ease) 120ms;
+}
+.icon .sunClip {
+  r: 20.83333%;
+  transition: r 360ms var(--gi-ease) 120ms;
+}
+.icon .sunCut {
+  translate: 33.33333% -33.33333%;
+  transition: translate 340ms var(--gi-ease);
+}
+
+/*
+ * brush-cleaning: the brush sweeps left and right around the top of the
+ * handle, the head lags behind like soft bristles, and dust specks fly off
+ * to the side of each sweep and fade.
+ */
+.icon .brush {
+  transform-box: view-box;
+  transform-origin: 50% 8.33333%;
+}
+.icon .brushHead {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.icon .brushDust {
+  opacity: 0;
+}
+@keyframes gi-brush {
+  0% {
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  14% {
+    rotate: -12deg;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  36% {
+    rotate: 10deg;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  54% {
+    rotate: -5deg;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  66%,
+  100% {
+    rotate: 0deg;
+  }
+}
+@keyframes gi-brush-head {
+  0% {
+    transform: skewX(0);
+    animation-timing-function: ease-in-out;
+  }
+  8% {
+    transform: skewX(-6deg);
+    animation-timing-function: ease-in-out;
+  }
+  26% {
+    transform: skewX(8deg);
+    animation-timing-function: ease-in-out;
+  }
+  46% {
+    transform: skewX(-5deg);
+    animation-timing-function: ease-in-out;
+  }
+  62% {
+    transform: skewX(2deg);
+    animation-timing-function: ease-in-out;
+  }
+  74%,
+  100% {
+    transform: skewX(0);
+  }
+}
+@keyframes gi-brush-dust-l {
+  0%,
+  24% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  48%,
+  100% {
+    opacity: 0;
+    translate: var(--gi-dx) var(--gi-dy);
+  }
+}
+@keyframes gi-brush-dust-r {
+  0%,
+  44% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  68%,
+  100% {
+    opacity: 0;
+    translate: var(--gi-dx) var(--gi-dy);
+  }
+}
+
+/* chevron: turns over */
+.icon .chevron {
+  transition: transform var(--gi-duration) var(--gi-ease);
+}
+
+/*
+ * copy-check, finished like the GooseUI Checkbox: the back sheet slides onto
+ * the front one and merges with it, then the outline of the front sheet flows
+ * into the Checkbox tick (same path and dash window, scaled to the 14 px
+ * sheet, 500 ms ease-out), and the tick pops to the centre at 1.5x, about
+ * the size of the lucide check, with the stroke width compensated.
+ * Back: the tick shrinks and flows back into the sheet, then the back sheet
+ * slides out.
+ */
+.icon .copyBack {
+  transition:
+    transform 320ms var(--gi-ease) 520ms,
+    opacity 0s linear 520ms;
+}
+.icon .copyFront {
+  --gi-duration: 500ms;
+  --gi-ease: ease-out;
+  --gi-delay: 120ms;
+}
+.icon .copyPop {
+  transform-box: view-box;
+  transform-origin: 68.95833% 62.5%;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* the stroke keeps its width while the tick is scaled up */
+.icon .copyFront {
+  stroke-width: var(--gi-sw, 2);
+  transition-property:
+    stroke-dasharray, stroke-dashoffset, opacity, stroke-width;
+  transition-duration:
+    var(--gi-duration), var(--gi-duration), var(--gi-fade), 220ms;
+  transition-delay: var(--gi-delay), var(--gi-delay), var(--gi-delay), 0s;
+}
+
+/* heart: fills and beats once */
+.icon .heart {
+  fill: currentColor;
+  fill-opacity: 0;
+  transition: fill-opacity 300ms ease-out;
+}
+@keyframes gi-heart-beat {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* download: the arrow drops into the tray, the tray is redrawn, the arrow comes back from above */
+@keyframes gi-download-arrow {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  35% {
+    transform: translateY(25%);
+    opacity: 0;
+  }
+  36% {
+    transform: translateY(-29.16667%);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes gi-download-tray {
+  0%,
+  30% {
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  30.01% {
+    stroke-dashoffset: 0;
+  }
+  45% {
+    stroke-dashoffset: -1;
+  }
+  45.01% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* circle-check: the circle is drawn again, then the tick */
+@keyframes gi-cc-circle {
+  0% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  64%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes gi-cc-check {
+  0%,
+  41% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  73%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * Empty-state icons. Each animation is one cycle with a pause at the end, it
+ * starts and ends in the rest pose (plain lucide drawing), so it can repeat
+ * with loop and stop at any moment without a jump in the pose.
+ */
+
+/*
+ * folder → folder-open (lucide). The back and the left side stay. The right
+ * side and the bottom of the closed folder retract up into the top-right
+ * corner, and the front wall of the open folder is drawn from the bottom-left
+ * corner, falling forward over the bottom line. Back: the front wall is
+ * erased first, then the closed outline is drawn down again.
+ */
+.icon :is(.folderClosed, .folderStub, .folderFront) {
+  stroke-dasharray: 1 2;
+}
+.icon .folderClosed {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 380ms var(--gi-ease) 200ms;
+}
+.icon :is(.folderStub, .folderFront) {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms var(--gi-ease);
+}
+.icon .folderStub {
+  transition-delay: 200ms;
+}
+/* loop: open, hold, close, rest */
+@keyframes gi-folder-closed {
+  0%,
+  6% {
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  14%,
+  54% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  66%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes gi-folder-stub {
+  0%,
+  6% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  14%,
+  54% {
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  62%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes gi-folder-front {
+  0%,
+  9% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  22%,
+  48% {
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  57%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* search: the magnifier circles around looking for something, then a glint runs over the glass */
+.icon .searchGlint {
+  opacity: 0;
+}
+@keyframes gi-search-lens {
+  0%,
+  6% {
+    transform: rotate(-90deg) translateX(0) rotate(90deg);
+    animation-timing-function: ease-out;
+  }
+  14% {
+    transform: rotate(-90deg) translateX(6.66667%) rotate(90deg);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: rotate(270deg) translateX(6.66667%) rotate(-270deg);
+    animation-timing-function: ease-in-out;
+  }
+  58%,
+  100% {
+    transform: rotate(270deg) translateX(0) rotate(-270deg);
+  }
+}
+@keyframes gi-search-glint {
+  0%,
+  58% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  60% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  72%,
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  92%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/*
+ * inbox (lucide inbox at rest): a letter appears above the box, drops into
+ * the opening (clipped at the front edge, so it goes inside), and the box
+ * gives a little under it.
+ */
+.icon .inboxLetter {
+  opacity: 0;
+}
+@keyframes gi-inbox-letter {
+  0%,
+  4% {
+    translate: 0 -16.66667%;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  18%,
+  26% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  36% {
+    translate: 0 41.66667%;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  42%,
+  100% {
+    translate: 0 45.83333%;
+    opacity: 0;
+  }
+}
+@keyframes gi-inbox-box {
+  0%,
+  36% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  41% {
+    translate: 0 5%;
+    animation-timing-function: ease-in-out;
+  }
+  48% {
+    translate: 0 -1.66667%;
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* file: the text lines are erased and written again one by one */
+@keyframes gi-file-line-1 {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  8% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  9%,
+  13% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  14% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  24%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes gi-file-line-2 {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  8% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  9%,
+  25% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  26% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes gi-file-line-3 {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  8% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  9%,
+  43% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  44% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  56%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* wifi-off: the slash slides off, the waves light up one by one, flicker, the signal drops and the slash is drawn back */
+.icon :is(.wifiWave1, .wifiWave2, .wifiWave3) {
+  opacity: 0.3;
+}
+@keyframes gi-wifi-wave-1 {
+  0%,
+  10% {
+    opacity: 0.3;
+  }
+  14%,
+  40% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0.3;
+  }
+  46%,
+  52% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0.3;
+  }
+}
+@keyframes gi-wifi-wave-2 {
+  0%,
+  15% {
+    opacity: 0.3;
+  }
+  19%,
+  40% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0.3;
+  }
+  46%,
+  50% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0.3;
+  }
+}
+@keyframes gi-wifi-wave-3 {
+  0%,
+  20% {
+    opacity: 0.3;
+  }
+  24%,
+  40% {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0.3;
+  }
+  46%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0.3;
+  }
+}
+@keyframes gi-wifi-slash {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  8% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  8.1% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  8.2%,
+  57% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  58% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* bell: the body swings from the top, the clapper lags behind, sound arcs flash at the sides */
+.icon .bellBody {
+  transform-origin: 50% 0;
+}
+.icon .bellClapper {
+  transform-box: view-box;
+  transform-origin: 50% 8.33333%;
+}
+.icon .bellRing {
+  opacity: 0;
+}
+@keyframes gi-bell-body {
+  0% {
+    transform: rotate(0);
+  }
+  6% {
+    transform: rotate(11deg);
+  }
+  14% {
+    transform: rotate(-9deg);
+  }
+  22% {
+    transform: rotate(6deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  37% {
+    transform: rotate(2deg);
+  }
+  44%,
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes gi-bell-clapper {
+  0%,
+  2% {
+    transform: rotate(0);
+  }
+  8% {
+    transform: rotate(14deg);
+  }
+  16% {
+    transform: rotate(-12deg);
+  }
+  24% {
+    transform: rotate(8deg);
+  }
+  32% {
+    transform: rotate(-5deg);
+  }
+  39% {
+    transform: rotate(2deg);
+  }
+  46%,
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes gi-bell-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  7% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+.icon[data-active="true"],
+:is(
+    [data-icon-trigger]:not([data-icon-trigger="state"]):is(
+        :hover,
+        :focus-within
+      ),
+    [data-icon-trigger]:is(
+      :has(input:checked),
+      [aria-pressed="true"],
+      [aria-expanded="true"],
+      [data-state="on"],
+      [data-state="open"],
+      [data-state="checked"]
+    ),
+    details[open] > summary[data-icon-trigger]
+  )
+  .icon:not([data-active="false"]) {
+  & .windowPath {
+    stroke-dasharray: var(--bl) 999;
+    stroke-dashoffset: calc(var(--bo, 0) * -1);
+  }
+  & .enter {
+    opacity: 1;
+    transition-delay: var(--gi-delay, 0s);
+  }
+  & .exit {
+    opacity: 0;
+    transition-delay:
+      var(--gi-delay, 0s), var(--gi-delay, 0s),
+      calc(var(--gi-delay, 0s) + var(--gi-duration) - var(--gi-fade));
+  }
+  & :is(.menuTop, .menuBottom) {
+    scale: 1.0607 1;
+    transition:
+      translate 200ms var(--gi-ease),
+      rotate 220ms var(--gi-ease) 200ms,
+      scale 220ms var(--gi-ease) 200ms;
+  }
+  & .menuTop {
+    translate: 0 25%;
+    rotate: 45deg;
+  }
+  & .menuBottom {
+    translate: 0 -25%;
+    rotate: -45deg;
+  }
+  & .menuMid {
+    scale: 0 1;
+    opacity: 0;
+    transition:
+      scale 200ms var(--gi-ease),
+      opacity 80ms linear 120ms;
+  }
+  & .sunRay {
+    stroke-dashoffset: 1;
+    translate: var(--gi-dx) var(--gi-dy);
+    opacity: 0;
+    transition:
+      stroke-dashoffset 240ms var(--gi-ease) calc(var(--gi-i) * 30ms),
+      translate 240ms var(--gi-ease) calc(var(--gi-i) * 30ms),
+      opacity 0s linear calc(var(--gi-i) * 30ms + 240ms);
+  }
+  & .sunBody {
+    rotate: 0deg;
+    transition-delay: 160ms;
+  }
+  & .sunDisc {
+    r: 37.5%;
+    transition-delay: 160ms;
+  }
+  & .sunClip {
+    r: 41.66667%;
+    transition-delay: 160ms;
+  }
+  & .sunCut {
+    translate: 0 0;
+    transition: translate 420ms var(--gi-ease) 220ms;
+  }
+  & .brush {
+    animation: gi-brush 2.2s var(--gi-iter);
+  }
+  & .brushHead {
+    animation: gi-brush-head 2.2s var(--gi-iter);
+  }
+  & .brushDust {
+    animation: gi-brush-dust-l 2.2s ease-out var(--gi-iter);
+  }
+  & .brushDustRight {
+    animation-name: gi-brush-dust-r;
+  }
+  & .chevron {
+    transform: rotate(180deg);
+  }
+  & .copyBack {
+    transform: translate(25%, 25%);
+    opacity: 0;
+    transition:
+      transform 320ms var(--gi-ease),
+      opacity 0s linear 320ms;
+  }
+  & .copyFront {
+    --gi-delay: 280ms;
+  }
+  & .copyPop {
+    transform: translate(-18.95833%, -14.58333%) scale(1.5);
+    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 620ms;
+  }
+  & .copyFront {
+    stroke-width: calc(var(--gi-sw, 2) / 1.5);
+    transition-duration:
+      var(--gi-duration), var(--gi-duration), var(--gi-fade), 420ms;
+    transition-delay: var(--gi-delay), var(--gi-delay), var(--gi-delay), 620ms;
+  }
+  & .heart {
+    fill-opacity: 1;
+    animation: gi-heart-beat 450ms cubic-bezier(0.34, 1.56, 0.64, 1)
+      var(--gi-iter);
+  }
+  & .downloadArrow {
+    animation: gi-download-arrow 900ms var(--gi-iter) both;
+  }
+  & .downloadTray {
+    animation: gi-download-tray 900ms var(--gi-iter) both;
+  }
+  & .ccCircle {
+    animation: gi-cc-circle 1100ms var(--gi-iter) both;
+  }
+  & .ccCheck {
+    animation: gi-cc-check 1100ms var(--gi-iter) both;
+  }
+  & .folderClosed {
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 280ms var(--gi-ease);
+  }
+  & .folderStub {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 280ms var(--gi-ease);
+  }
+  & .folderFront {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  }
+  &[data-loop] .folderClosed {
+    animation: gi-folder-closed 3.4s var(--gi-iter);
+  }
+  &[data-loop] .folderStub {
+    animation: gi-folder-stub 3.4s var(--gi-iter);
+  }
+  &[data-loop] .folderFront {
+    animation: gi-folder-front 3.4s var(--gi-iter);
+  }
+  & .searchLens {
+    animation: gi-search-lens 3.6s var(--gi-iter);
+  }
+  & .searchGlint {
+    animation: gi-search-glint 3.6s var(--gi-iter);
+  }
+  & .inboxLetter {
+    animation: gi-inbox-letter 3.4s var(--gi-iter);
+  }
+  & .inboxBox {
+    animation: gi-inbox-box 3.4s var(--gi-iter);
+  }
+  & .fileLine1 {
+    animation: gi-file-line-1 3.6s var(--gi-iter);
+  }
+  & .fileLine2 {
+    animation: gi-file-line-2 3.6s var(--gi-iter);
+  }
+  & .fileLine3 {
+    animation: gi-file-line-3 3.6s var(--gi-iter);
+  }
+  & .wifiWave1 {
+    animation: gi-wifi-wave-1 3.8s ease-in-out var(--gi-iter);
+  }
+  & .wifiWave2 {
+    animation: gi-wifi-wave-2 3.8s ease-in-out var(--gi-iter);
+  }
+  & .wifiWave3 {
+    animation: gi-wifi-wave-3 3.8s ease-in-out var(--gi-iter);
+  }
+  & .wifiSlash {
+    animation: gi-wifi-slash 3.8s var(--gi-iter);
+  }
+  & .bellBody {
+    animation: gi-bell-body 3.2s ease-in-out var(--gi-iter);
+  }
+  & .bellClapper {
+    animation: gi-bell-clapper 3.2s ease-in-out var(--gi-iter);
+  }
+  & .bellRing {
+    animation: gi-bell-ring 3.2s ease-out var(--gi-iter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .icon * {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* parts that only show up mid-animation stay hidden */
+  .icon :is(.searchGlint, .bellRing) {
+    opacity: 0 !important;
+  }
+}

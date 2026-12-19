@@ -1,0 +1,34 @@
+{
+  "slug": "responsive-hint-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/responsive-hint/responsive-hint.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/responsive-hint/responsive-hint.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/responsive-hint/responsive-hint.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/responsive-hint/responsive-hint.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Responsive Hint with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Responsive Hint с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

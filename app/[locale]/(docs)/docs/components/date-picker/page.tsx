@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { DatePickerDemo, DatePickerRangeDemo } from "./date-picker-demo"
@@ -230,13 +230,15 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/date-picker" />
+          <CodeInstall slug="date-picker" />
         </div>
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`"use client"
+          <UsageCode
+            slug="date-picker"
+            react={`"use client"
 
 import { useState } from "react"
 import { DatePicker } from "@/components/ui/date-picker"
@@ -245,7 +247,8 @@ export function Appointment() {
   const [date, setDate] = useState<string | null>(null)
   return <DatePicker name="appointment" value={date}
     onValueChange={setDate} locale="en-US" clearable />
-}`}</CodeBlock>
+}`}
+          />
         </div>
         <div className="space-y-8">
           <h2 id="examples" className={h2}>

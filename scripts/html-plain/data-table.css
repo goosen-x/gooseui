@@ -1,0 +1,641 @@
+/* GooseUI Data Table: a real <table> with the rows in the markup, so it reads and works without
+   JS (all rows shown, no paging). The script sorts by moving the existing <tr>, and flips
+   data-filtered-out / data-page-hidden for search and paging. Every cell paints --dt-row-bg,
+   so sticky cells (header, checkbox + first column, Actions) cover what scrolls under them,
+   and hover and selection reach them too. Selection highlight is :has(:checked); the bulk
+   toolbar only shows while something is selected. Status: coloured dot + plain text (4.5:1). */
+.goose-data-table-demo {
+  display: grid;
+  gap: 1rem;
+  inline-size: min(100%, 48rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-data-table-demo__title {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.goose-data-table-demo__text {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-data-table {
+  --dt-bg: var(--card, var(--background));
+  --dt-head-bg: color-mix(in oklab, var(--muted) 40%, var(--dt-bg));
+  --dt-line: color-mix(in oklab, var(--border) 60%, transparent);
+  --dt-select-w: 2.75rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.goose-data-table__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Toolbar */
+.goose-data-table__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-data-table__search {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 20rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--muted-foreground);
+  cursor: text;
+}
+
+.goose-data-table__search:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 40%, transparent);
+}
+
+.goose-data-table__search-icon,
+.goose-data-table__tool-icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-data-table__search-input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .goose-data-table__search-input {
+    font-size: 0.875rem;
+  }
+}
+
+.goose-data-table__bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}
+
+.goose-data-table:not(:has(.goose-data-table__body .goose-data-table__check:checked)) .goose-data-table__bulk,
+.goose-data-table:not([data-ready]) .goose-data-table__search,
+.goose-data-table:not([data-ready]) .goose-data-table__pagination,
+.goose-data-table:not([data-ready]) .goose-data-table__check--all {
+  display: none;
+}
+
+.goose-data-table__count {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-data-table__count-value,
+.goose-data-table__total {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.goose-data-table__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.05);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goose-data-table__tool--icon {
+  justify-content: center;
+  inline-size: 2rem;
+  padding: 0;
+}
+
+.goose-data-table__tool:hover,
+.goose-data-table__page-button:hover:enabled {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.dark .goose-data-table__tool,
+.dark .goose-data-table__page-button {
+  border-color: var(--input);
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-data-table__status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.goose-data-table__status:empty {
+  display: none;
+}
+
+/* Frame and scroll area */
+.goose-data-table__frame {
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--dt-bg);
+  color: var(--card-foreground, var(--foreground));
+}
+
+.goose-data-table__viewport {
+  position: relative;
+}
+
+.goose-data-table__scroll {
+  position: relative;
+  max-block-size: var(--dt-max, none);
+  overflow: auto;
+  outline: none;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+}
+
+.goose-data-table__scroll:focus-visible {
+  box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+
+/* Table */
+.goose-data-table__table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.goose-data-table__caption {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-data-table__head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  block-size: 2.5rem;
+  padding-inline: 0.75rem;
+  background: var(--dt-head-bg);
+  box-shadow: inset 0 -0.0625rem 0 var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.goose-data-table__head[aria-sort] {
+  padding-inline: 0.25rem;
+}
+
+.goose-data-table__head--select {
+  inline-size: var(--dt-select-w);
+  min-inline-size: var(--dt-select-w);
+  padding: 0 0.75rem;
+}
+
+.goose-data-table__head--end {
+  text-align: end;
+}
+
+.goose-data-table__cell,
+.goose-data-table__select {
+  padding: 0.75rem;
+  background: var(--dt-row-bg);
+  box-shadow: inset 0 -0.0625rem 0 var(--dt-line);
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.goose-data-table__cell--first {
+  font-weight: 500;
+}
+
+.goose-data-table__cell--num {
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-data-table__cell--end {
+  text-align: end;
+}
+
+.goose-data-table__check {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.goose-data-table__client,
+.goose-data-table__email {
+  display: block;
+  max-inline-size: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.goose-data-table__client {
+  font-weight: 500;
+}
+
+.goose-data-table__email {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-data-table__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  --dot: var(--muted-foreground);
+}
+
+.goose-data-table__status::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.goose-data-table__status[data-tone="success"] {
+  --dot: oklch(0.65 0.15 150);
+}
+
+.goose-data-table__status[data-tone="warning"] {
+  --dot: oklch(0.76 0.15 75);
+}
+
+.goose-data-table__status[data-tone="danger"] {
+  --dot: var(--destructive);
+
+  font-weight: 500;
+}
+
+.goose-data-table__nomatch[hidden] {
+  display: none;
+}
+
+/* The wide demo is twelve columns: give it room to overflow on any screen */
+.goose-data-table--wide .goose-data-table__table {
+  min-inline-size: 64rem;
+}
+
+.goose-data-table__message {
+  padding: 3rem 1rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+/* Sorting */
+.goose-data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 1.75rem;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.goose-data-table__head--end .goose-data-table__sort {
+  flex-direction: row-reverse;
+}
+
+.goose-data-table__sort:hover,
+[aria-sort="ascending"] .goose-data-table__sort,
+[aria-sort="descending"] .goose-data-table__sort {
+  color: var(--foreground);
+}
+
+.goose-data-table__sort:hover {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.goose-data-table__sort-icon {
+  flex: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.goose-data-table__sort-up,
+.goose-data-table__sort-down {
+  opacity: 0.45;
+}
+
+[aria-sort="ascending"] .goose-data-table__sort-up,
+[aria-sort="descending"] .goose-data-table__sort-down {
+  opacity: 1;
+}
+
+[aria-sort="ascending"] .goose-data-table__sort-down,
+[aria-sort="descending"] .goose-data-table__sort-up {
+  opacity: 0;
+}
+
+.goose-data-table__sort:focus-visible,
+.goose-data-table__tool:focus-visible,
+.goose-data-table__page-button:focus-visible,
+.goose-data-table__page-select:focus-visible,
+.goose-data-table__check:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Rows */
+.goose-data-table__row {
+  --dt-row-bg: var(--dt-bg);
+}
+
+.goose-data-table__row[data-filtered-out],
+.goose-data-table__row[data-page-hidden] {
+  display: none;
+}
+
+.goose-data-table__row:hover {
+  --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
+}
+
+.goose-data-table__row:has(.goose-data-table__check:checked) {
+  --dt-row-bg: var(--muted);
+}
+
+.goose-data-table__row:has(.goose-data-table__check:checked):hover {
+  --dt-row-bg: color-mix(in oklab, var(--foreground) 5%, var(--muted));
+}
+
+.goose-data-table__body .goose-data-table__row:nth-last-child(1 of :not([data-filtered-out], [data-page-hidden])) > * {
+  box-shadow: none;
+}
+
+/* Pinned columns */
+.goose-data-table [data-pin] {
+  position: sticky;
+  z-index: 1;
+}
+
+.goose-data-table thead [data-pin] {
+  z-index: 3;
+}
+
+.goose-data-table [data-pin="select"] {
+  inset-inline-start: 0;
+  inline-size: var(--dt-select-w);
+  min-inline-size: var(--dt-select-w);
+}
+
+.goose-data-table [data-pin="first"] {
+  inset-inline-start: var(--dt-select-w);
+  border-inline-end: 0.0625rem solid var(--border);
+}
+
+.goose-data-table [data-pin="last"] {
+  inset-inline-end: 0;
+  border-inline-start: 0.0625rem solid var(--border);
+}
+
+/* Shade on the pinned column edges while something hides under them */
+.goose-data-table [data-pin="first"]::after,
+.goose-data-table [data-pin="last"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 0.625rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.goose-data-table [data-pin="first"]::after {
+  inset-inline-end: -0.625rem;
+  background: linear-gradient(to right, color-mix(in oklab, var(--foreground) 10%, transparent), transparent);
+}
+
+.goose-data-table [data-pin="last"]::before {
+  inset-inline-start: -0.625rem;
+  background: linear-gradient(to left, color-mix(in oklab, var(--foreground) 10%, transparent), transparent);
+}
+
+.goose-data-table[data-overflow]:not([data-at-start]) [data-pin="first"]::after,
+.goose-data-table[data-overflow]:not([data-at-end]) [data-pin="last"]::before {
+  opacity: 1;
+}
+
+/* Edge fades and scroll arrows, only while that side has more to show */
+.goose-data-table__fade,
+.goose-data-table__arrow {
+  position: absolute;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.goose-data-table__fade {
+  inset-block: 0 var(--dt-hbar, 0rem);
+  inline-size: 3rem;
+}
+
+.goose-data-table__fade[data-side="start"] {
+  inset-inline-start: var(--dt-pin-start, 0rem);
+  background: linear-gradient(to right, var(--dt-bg), transparent);
+}
+
+.goose-data-table__fade[data-side="end"] {
+  inset-inline-end: var(--dt-pin-end, 0rem);
+  background: linear-gradient(to left, var(--dt-bg), transparent);
+}
+
+.goose-data-table__arrow {
+  display: grid;
+  place-items: center;
+  inset-block-start: calc((100% - var(--dt-hbar, 0rem)) / 2);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.25rem 0.5rem oklch(0 0 0 / 0.12);
+  translate: 0 -50%;
+  backdrop-filter: blur(0.25rem);
+  cursor: pointer;
+}
+
+.goose-data-table__arrow[data-side="start"] {
+  inset-inline-start: calc(var(--dt-pin-start, 0rem) + 0.5rem);
+}
+
+.goose-data-table__arrow[data-side="end"] {
+  inset-inline-end: calc(var(--dt-pin-end, 0rem) + 0.5rem);
+}
+
+.goose-data-table:dir(rtl) .goose-data-table__fade[data-side="start"] {
+  background: linear-gradient(to left, var(--dt-bg), transparent);
+}
+
+.goose-data-table:dir(rtl) .goose-data-table__fade[data-side="end"] {
+  background: linear-gradient(to right, var(--dt-bg), transparent);
+}
+
+.goose-data-table:dir(rtl) .goose-data-table__arrow,
+.goose-data-table:dir(rtl) .goose-data-table__page-button .goose-data-table__tool-icon {
+  scale: -1 1;
+}
+
+.goose-data-table[data-overflow]:not([data-at-start]) :is(.goose-data-table__fade, .goose-data-table__arrow)[data-side="start"],
+.goose-data-table[data-overflow]:not([data-at-end]) :is(.goose-data-table__fade, .goose-data-table__arrow)[data-side="end"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.goose-data-table[data-overflow]:not([data-at-start]) .goose-data-table__arrow[data-side="start"],
+.goose-data-table[data-overflow]:not([data-at-end]) .goose-data-table__arrow[data-side="end"] {
+  pointer-events: auto;
+}
+
+@media (pointer: coarse) {
+  .goose-data-table__arrow {
+    display: none;
+  }
+}
+
+/* Pagination */
+.goose-data-table__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.875rem;
+}
+
+.goose-data-table__page-size,
+.goose-data-table__pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-data-table__page-select {
+  min-inline-size: 4rem;
+  min-block-size: 2rem;
+  padding-inline: 0.5rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.goose-data-table__range {
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-data-table__page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.goose-data-table__page-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-data-table__cell,
+  .goose-data-table__select {
+    transition: background-color 0.15s;
+  }
+
+  .goose-data-table__fade,
+  .goose-data-table__arrow {
+    transition:
+      opacity 0.2s,
+      visibility 0s 0.2s;
+  }
+
+  .goose-data-table[data-overflow]:not([data-at-start]) :is(.goose-data-table__fade, .goose-data-table__arrow)[data-side="start"],
+  .goose-data-table[data-overflow]:not([data-at-end]) :is(.goose-data-table__fade, .goose-data-table__arrow)[data-side="end"] {
+    transition:
+      opacity 0.2s,
+      visibility 0s;
+  }
+
+  .goose-data-table [data-pin="first"]::after,
+  .goose-data-table [data-pin="last"]::before,
+  .goose-data-table__sort,
+  .goose-data-table__tool {
+    transition:
+      opacity 0.2s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

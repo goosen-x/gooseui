@@ -1,0 +1,41 @@
+{
+  "slug": "share-buttons-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-copy-to-clipboard"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/share-buttons/share-buttons.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/share-buttons/share-buttons.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/share-buttons/share-buttons.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/share-buttons/share-buttons.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/share-buttons/share-buttons.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/share-buttons/share-buttons.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Share Buttons with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Share Buttons с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

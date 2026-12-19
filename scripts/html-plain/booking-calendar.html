@@ -1,0 +1,28 @@
+<div class="goose-booking-calendar-demo">
+  <section class="goose-booking-calendar-demo__case" aria-labelledby="goose-bc-main-title">
+    <h3 class="goose-booking-calendar-demo__title" id="goose-bc-main-title">Book a call</h3>
+    <form class="goose-booking-calendar-demo__form" action="#" method="post">
+      <div class="goose-booking-calendar" data-days="60" data-week-start="1" data-note="Times are shown in your local time zone">
+        <p class="goose-booking-calendar__empty">Free times load with JavaScript.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="goose-booking-calendar-demo__case goose-booking-calendar-demo__case--compact" aria-labelledby="goose-bc-range-title">
+    <h3 class="goose-booking-calendar-demo__title" id="goose-bc-range-title">Next two weeks only</h3>
+    <form class="goose-booking-calendar-demo__form" action="#" method="post">
+      <div class="goose-booking-calendar" data-days="14" data-max="14" data-week-start="1" data-note="Booking is open for the next two weeks">
+        <p class="goose-booking-calendar__empty">Free times load with JavaScript.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="goose-booking-calendar-demo__case" aria-labelledby="goose-bc-error-title">
+    <h3 class="goose-booking-calendar-demo__title" id="goose-bc-error-title">Sunday start, booking fails</h3>
+    <form class="goose-booking-calendar-demo__form" action="#" method="post">
+      <div class="goose-booking-calendar" data-days="30" data-week-start="0" data-fail="">
+        <p class="goose-booking-calendar__empty">Free times load with JavaScript.</p>
+      </div>
+    </form>
+  </section>
+</div>

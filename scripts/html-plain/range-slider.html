@@ -1,0 +1,33 @@
+<div class="goose-range-slider">
+  <div class="goose-range-slider__field" data-format="usd" data-gap="100">
+    <div class="goose-range-slider__header">
+      <span class="goose-range-slider__label" id="price-label">Price</span>
+      <output class="goose-range-slider__summary" for="price-min price-max">$250 – $1,500</output>
+    </div>
+    <div class="goose-range-slider__control" role="group" aria-labelledby="price-label">
+      <span class="goose-range-slider__rail"></span>
+      <input class="goose-range-slider__input" id="price-min" name="price-min" type="range" min="0" max="2000" step="50" value="250" aria-label="Minimum price" aria-valuetext="$250">
+      <input class="goose-range-slider__input" id="price-max" name="price-max" type="range" min="0" max="2000" step="50" value="1500" aria-label="Maximum price" aria-valuetext="$1,500">
+    </div>
+    <div class="goose-range-slider__scale" aria-hidden="true">
+      <span>$0</span>
+      <span>$2,000</span>
+    </div>
+  </div>
+
+  <div class="goose-range-slider__field" data-format="hour" data-gap="2">
+    <div class="goose-range-slider__header">
+      <span class="goose-range-slider__label" id="hours-label">Working hours</span>
+      <output class="goose-range-slider__summary" for="hours-from hours-to">09:00 – 18:00</output>
+    </div>
+    <div class="goose-range-slider__control" role="group" aria-labelledby="hours-label">
+      <span class="goose-range-slider__rail"></span>
+      <input class="goose-range-slider__input" id="hours-from" name="hours-from" type="range" min="0" max="24" value="9" aria-label="From" aria-valuetext="09:00">
+      <input class="goose-range-slider__input" id="hours-to" name="hours-to" type="range" min="0" max="24" value="18" aria-label="To" aria-valuetext="18:00">
+    </div>
+    <div class="goose-range-slider__scale" aria-hidden="true">
+      <span>00:00</span>
+      <span>24:00</span>
+    </div>
+  </div>
+</div>

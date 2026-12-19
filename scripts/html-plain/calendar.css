@@ -1,0 +1,251 @@
+/* GooseUI Calendar: an inline month grid on <table role="grid"> with a roving tabindex.
+   Without JS the native date inputs are shown (same names, so a form still works); with JS
+   they become hidden fields and the grid appears. Range days tint their cells, the start and
+   end cells round their outer corners, and the body slides in from the side of the month
+   change. Selected days use a darkened primary in light so the numbers keep 4.5:1. */
+.goose-calendar-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  inline-size: min(100%, 58rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-calendar-demo__case {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.goose-calendar-demo__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-calendar-demo__readout {
+  margin: 0;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-calendar {
+  box-sizing: border-box;
+  inline-size: 17.375rem;
+  max-inline-size: 100%;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card, var(--background));
+  color: var(--card-foreground, var(--foreground));
+  font-size: 0.875rem;
+}
+
+.goose-calendar__native {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  margin-block-end: 0.5rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+}
+
+.goose-calendar:not([data-ready]) :is(.goose-calendar__toolbar, .goose-calendar__grid) {
+  display: none;
+}
+
+.goose-calendar__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+
+.goose-calendar__nav {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.goose-calendar__nav:hover:enabled {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-calendar__nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.goose-calendar__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-calendar__icon:dir(rtl) {
+  scale: -1 1;
+}
+
+.goose-calendar__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-calendar__month {
+  font-weight: 500;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.goose-calendar__grid {
+  inline-size: 100%;
+  border-spacing: 0 0.25rem;
+  border-collapse: separate;
+  table-layout: fixed;
+}
+
+.goose-calendar__weekdays {
+  vertical-align: middle;
+}
+
+.goose-calendar__weekday {
+  block-size: 2rem;
+  padding: 0;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.goose-calendar__cell {
+  padding: 0;
+  text-align: center;
+}
+
+.goose-calendar__cell[data-range] {
+  background: var(--accent);
+}
+
+.goose-calendar__cell[data-start] {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+
+.goose-calendar__cell[data-end] {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+
+.goose-calendar__day {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.dark .goose-calendar__day {
+  --fill: var(--primary);
+}
+
+.goose-calendar__day:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-calendar__day[data-today]:not([data-endpoint]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 600;
+}
+
+.goose-calendar__day[data-preview] {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+  box-shadow: inset 0 0 0 0.0625rem var(--border);
+}
+
+.goose-calendar__day[data-endpoint],
+.goose-calendar__day[data-endpoint]:hover {
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+
+.goose-calendar__day[aria-disabled="true"] {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.goose-calendar__day[aria-disabled="true"]:hover {
+  background: transparent;
+}
+
+.goose-calendar__day:focus-visible,
+.goose-calendar__nav:focus-visible,
+.goose-calendar__native:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+@keyframes goose-calendar-enter {
+  from {
+    opacity: 0;
+    translate: var(--cal-offset, 0.5rem) 0;
+  }
+}
+
+@keyframes goose-calendar-select {
+  from {
+    scale: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-calendar__days[data-dir] {
+    animation: goose-calendar-enter 0.2s ease-out;
+  }
+
+  .goose-calendar__days[data-dir="prev"] {
+    --cal-offset: -0.5rem;
+  }
+
+  .goose-calendar__day[data-pop] {
+    animation: goose-calendar-select 0.18s ease-out;
+  }
+
+  .goose-calendar__day,
+  .goose-calendar__nav {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

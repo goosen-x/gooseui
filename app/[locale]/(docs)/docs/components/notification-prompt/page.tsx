@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -200,7 +200,7 @@ export default async function NotificationPromptPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/notification-prompt" />
+          <CodeInstall slug="notification-prompt" />
           <p className="text-sm text-muted-foreground">
             {t.installNote}{" "}
             <Link
@@ -219,7 +219,9 @@ export default async function NotificationPromptPage({ params }: Props) {
             {t.usage}
           </h2>
           <p className="text-sm text-muted-foreground">{t.usageText}</p>
-          <CodeBlock>{`import { NotificationPrompt } from "@/components/ui/notification-prompt"
+          <UsageCode
+            slug="notification-prompt"
+            react={`import { NotificationPrompt } from "@/components/ui/notification-prompt"
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -231,7 +233,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       />
     </>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

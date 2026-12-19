@@ -1,0 +1,58 @@
+/* Avatar: the image layer covers the fallback; hover adds a ring and zooms the image. */
+.avatar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  overflow: hidden;
+  border-radius: 50%;
+  user-select: none;
+  transition: box-shadow 0.2s;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: transform 0.3s ease-out;
+}
+.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  background: var(--muted);
+  /* --muted-foreground on --muted is just under 4.5:1; a step toward the text colour fixes it. */
+  color: color-mix(in oklab, var(--muted-foreground) 75%, var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.avatar[data-hover]:hover {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.25rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+.avatar[data-hover]:hover .fallback {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar[data-hover]:hover .image {
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar,
+  .image,
+  .fallback {
+    transition: none;
+  }
+}

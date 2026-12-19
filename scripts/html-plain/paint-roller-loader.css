@@ -1,0 +1,136 @@
+/* Paint Roller Loader: a roller paints a strip, the paint fades, the roller rolls back.
+   All sizes are in em, so font-size scales the whole drawing. */
+.goose-paint-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.goose-paint-loader__label {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-paint-roller {
+  --paint: var(--primary);
+  --frame: var(--foreground);
+  --track: var(--muted);
+  --duration: 2400ms;
+  position: relative;
+  inline-size: 12.4em;
+  block-size: 7.6em;
+  font-size: 1.1rem;
+}
+
+.goose-paint-roller__strip {
+  position: absolute;
+  inset-block-start: 0.9em;
+  inset-inline-start: 0.7em;
+  inline-size: 11em;
+  block-size: 3em;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: var(--track);
+}
+
+.goose-paint-roller__paint {
+  position: absolute;
+  inset: 0;
+  background: var(--paint);
+  transform-origin: left center;
+  animation: goose-paint-roller-paint var(--duration) ease-in-out infinite;
+}
+
+.goose-paint-roller__tool {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1.4em;
+  block-size: 7.6em;
+  animation: goose-paint-roller-move var(--duration) ease-in-out infinite;
+}
+
+.goose-paint-roller__bob {
+  position: absolute;
+  inset: 0;
+  animation: goose-paint-roller-bob calc(var(--duration) / 4) ease-in-out infinite alternate;
+}
+
+.goose-paint-roller__roller {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 0.5em;
+  inset-inline-start: 0;
+  inline-size: 1.4em;
+  block-size: 3.8em;
+  border: 0.18em solid var(--frame);
+  border-radius: 0.4em;
+  background: linear-gradient(to right, var(--paint) 0 62%, color-mix(in oklab, var(--paint), var(--foreground) 22%) 62%);
+}
+
+/* A soft highlight on the roller. */
+.goose-paint-roller__roller::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.3em;
+  inset-inline-start: 0.18em;
+  inline-size: 0.22em;
+  block-size: 1.8em;
+  border-radius: 1em;
+  background: color-mix(in oklab, var(--background) 65%, transparent);
+}
+
+.goose-paint-roller__arm {
+  position: absolute;
+  inset-block-start: 4.2em;
+  inset-inline-start: 0.59em;
+  inline-size: 0.22em;
+  block-size: 1.4em;
+  background: var(--frame);
+}
+
+.goose-paint-roller__grip {
+  position: absolute;
+  inset-block-start: 5.5em;
+  inset-inline-start: 0.3em;
+  inline-size: 0.8em;
+  block-size: 2.05em;
+  border-radius: 0.35em;
+  background: var(--frame);
+}
+
+@keyframes goose-paint-roller-paint {
+  0% { transform: scaleX(0); opacity: 1; }
+  65%, 80% { transform: scaleX(1); opacity: 1; }
+  95% { transform: scaleX(1); opacity: 0; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes goose-paint-roller-move {
+  0%, 100% { transform: translateX(0); }
+  65%, 80% { transform: translateX(11em); }
+}
+
+@keyframes goose-paint-roller-bob {
+  from { transform: translateY(-0.08em) rotate(-2deg); }
+  to { transform: translateY(0.08em) rotate(2deg); }
+}
+
+/* Reduced motion: a still picture of a half-painted strip. */
+@media (prefers-reduced-motion: reduce) {
+  .goose-paint-roller__paint {
+    transform: scaleX(0.6);
+    animation: none;
+  }
+
+  .goose-paint-roller__tool {
+    transform: translateX(6.6em);
+    animation: none;
+  }
+
+  .goose-paint-roller__bob {
+    animation: none;
+  }
+}

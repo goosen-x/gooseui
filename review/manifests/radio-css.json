@@ -1,0 +1,29 @@
+{
+  "slug": "radio-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/radio/radio.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/radio/radio.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/radio/radio.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/radio/radio.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Radio with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Radio с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,133 @@
+/* NotificationPrompt: a card asking to enable browser notifications (or, when
+   blocked, explaining how to unblock). It fades and slides in after a delay
+   and out on answer; display animates with allow-discrete. floating pins it
+   to the bottom edge above the safe area. */
+.root {
+  --np-offset: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.625rem 1rem -0.25rem color-mix(in oklab, black 12%, transparent);
+}
+.root[data-compact] {
+  align-items: center;
+  padding: 0.75rem;
+}
+.root[data-floating] {
+  --np-offset: 1.5rem;
+  position: fixed;
+  inset-inline: 1rem;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  inline-size: auto;
+  margin-inline: auto;
+}
+.root[data-open="false"] {
+  display: none;
+  opacity: 0;
+}
+.badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .badge {
+  background: var(--primary);
+}
+.badge[data-denied] {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.root[data-compact] .badge {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.badge svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.body {
+  flex: 1;
+  min-inline-size: 0;
+}
+.root[data-compact] .body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+.text {
+  min-inline-size: 0;
+}
+.title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.description {
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+.root[data-compact] .actions {
+  margin-block-start: 0;
+}
+/* [data-slot] lifts the size over the Button icon size */
+.close[data-slot] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-block-start: -0.25rem;
+  margin-inline-end: -0.25rem;
+  color: var(--muted-foreground);
+}
+.closeIcon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.root {
+  transition-property: opacity, translate, display;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+@starting-style {
+  .root[data-open="true"] {
+    opacity: 0;
+  }
+}
+/* With reduced motion it only fades (shorter); otherwise it also slides */
+@media (prefers-reduced-motion: no-preference) {
+  .root {
+    transition-duration: 0.25s;
+  }
+  .root[data-open="false"] {
+    translate: 0 var(--np-offset);
+  }
+  @starting-style {
+    .root[data-open="true"] {
+      translate: 0 var(--np-offset);
+    }
+  }
+}

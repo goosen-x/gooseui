@@ -1,10 +1,9 @@
 import { setRequestLocale } from "next-intl/server"
 import { BrowserSupport } from "@/components/docs/browser-support"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { AttachmentDemo } from "./attachment-demo"
@@ -112,17 +111,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/attachment" />
+          <CodeInstall slug="attachment" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="attachment"
+            react={
               'import { Attachment, AttachmentContent, AttachmentTitle, AttachmentDescription } from "@/components/ui/attachment"\n\nexport function Example() {\n  return (\n    <Attachment status="uploading" progress={35} progressLabel="Upload design" statusText="Uploading: 35%">\n      <AttachmentContent>\n        <AttachmentTitle>design.pdf</AttachmentTitle>\n        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>\n      </AttachmentContent>\n    </Attachment>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

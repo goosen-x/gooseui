@@ -1,0 +1,29 @@
+{
+  "slug": "relative-time-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-now"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/relative-time/relative-time.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/relative-time/relative-time.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/relative-time/relative-time.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/relative-time/relative-time.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Relative Time with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Relative Time с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

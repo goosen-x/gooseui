@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { ActivityHeatmapMondayDemo } from "./activity-heatmap-click-demo"
@@ -193,14 +193,16 @@ export default async function ActivityHeatmapPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/activity-heatmap" />
+          <CodeInstall slug="activity-heatmap" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { ActivityHeatmap } from "@/components/ui/activity-heatmap"
+          <UsageCode
+            slug="activity-heatmap"
+            react={`import { ActivityHeatmap } from "@/components/ui/activity-heatmap"
 
 const data = [
   { date: "2026-11-20", count: 4 },
@@ -210,7 +212,8 @@ const data = [
 
 export default function Example() {
   return <ActivityHeatmap data={data} to="2026-11-22" />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

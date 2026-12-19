@@ -1,0 +1,24 @@
+<div class="goose-phone-input">
+  <label class="goose-phone-input__label" for="phone-number">Phone</label>
+  <div class="goose-phone-input__field">
+    <span class="goose-phone-input__country">
+      <span class="goose-phone-input__flag" aria-hidden="true">🇺🇸</span>
+      <span class="goose-phone-input__dial" aria-hidden="true">+1</span>
+      <svg class="goose-phone-input__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <select class="goose-phone-input__select" name="country" aria-label="Country">
+        <option value="US" data-dial="1" data-mask="(###) ###-####" selected>United States (+1)</option>
+        <option value="GB" data-dial="44" data-mask="#### ######">United Kingdom (+44)</option>
+        <option value="DE" data-dial="49" data-mask="#### #######" data-min="10">Germany (+49)</option>
+        <option value="FR" data-dial="33" data-mask="# ## ## ## ##">France (+33)</option>
+        <option value="IN" data-dial="91" data-mask="##### #####">India (+91)</option>
+        <option value="JP" data-dial="81" data-mask="##-####-####">Japan (+81)</option>
+        <option value="BR" data-dial="55" data-mask="(##) #####-####" data-min="10">Brazil (+55)</option>
+        <option value="AU" data-dial="61" data-mask="### ### ###">Australia (+61)</option>
+      </select>
+    </span>
+    <input class="goose-phone-input__input" id="phone-number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(000) 000-0000" aria-describedby="phone-hint">
+    <input class="goose-phone-input__value" type="hidden" name="phone">
+  </div>
+  <p class="goose-phone-input__hint" id="phone-hint" aria-live="polite">We call only to confirm the order</p>
+  <p class="goose-phone-input__sent">Sent to the form: <output class="goose-phone-input__output" for="phone-number">nothing entered</output></p>
+</div>

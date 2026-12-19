@@ -1,0 +1,93 @@
+/* SilhouetteReveal: the image starts as a flat silhouette (its own alpha used
+   as a mask over currentColor) and fades in on click, hover/focus or when the
+   revealed prop is set. The click trigger is a visually hidden checkbox, so it
+   works without JavaScript. */
+.root {
+  position: relative;
+  display: inline-block;
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  outline: none;
+}
+.root:not([data-trigger="manual"]) {
+  cursor: pointer;
+}
+.input {
+  cursor: pointer;
+}
+.root:focus-visible,
+.root:has(> .input:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  user-select: none;
+  opacity: 0;
+  scale: 0.95;
+  filter: blur(0.25rem);
+}
+.silhouette {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  pointer-events: none;
+  /* webkit prefix for older Safari */
+  -webkit-mask: var(--sr-mask) center / contain no-repeat;
+  mask: var(--sr-mask) center / contain no-repeat;
+}
+.shownText {
+  display: none;
+}
+.root:is(
+    [data-revealed],
+    :has(> .input:checked),
+    [data-trigger="hover"]:hover,
+    [data-trigger="hover"]:focus-visible
+  ) {
+  & .image {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+  & .silhouette {
+    opacity: 0;
+    scale: 1.05;
+  }
+  & .hiddenText {
+    display: none;
+  }
+  & .shownText {
+    display: inline;
+  }
+  & > .input {
+    visibility: hidden;
+  }
+  &[data-trigger="click"] {
+    cursor: default;
+  }
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    transition:
+      opacity var(--sr-duration) ease-out,
+      scale var(--sr-duration) ease-out,
+      filter var(--sr-duration) ease-out;
+  }
+  .silhouette {
+    transition:
+      opacity var(--sr-duration) ease-out,
+      scale var(--sr-duration) ease-out;
+  }
+}

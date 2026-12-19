@@ -1,0 +1,29 @@
+{
+  "slug": "typography-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/typography/typography.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/typography/typography.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/typography/typography.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/typography/typography.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Typography with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Typography с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

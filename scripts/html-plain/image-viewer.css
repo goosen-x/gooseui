@@ -1,0 +1,291 @@
+/* GooseUI Image Viewer: the image is centred in the viewport; pan, rotation and zoom come from
+   a transform the script writes. The cursor follows data-cursor: zoom-in when the image fits,
+   grab when it can pan. The dialog version is a full-screen modal <dialog> opened with
+   command="show-modal". Without the script the image still shows, fitted with object-fit. */
+.goose-image-viewer-demo {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  inline-size: min(100%, 48rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-image-viewer {
+  position: relative;
+  inline-size: 100%;
+  block-size: clamp(18rem, 60vw, 26rem);
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--muted) 40%, var(--background));
+}
+
+.goose-image-viewer__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-image-viewer__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+}
+
+.goose-image-viewer__viewport[data-cursor="grab"] {
+  cursor: grab;
+}
+
+.goose-image-viewer__viewport[data-cursor="grabbing"] {
+  cursor: grabbing;
+}
+
+.goose-image-viewer__viewport:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--ring);
+}
+
+/* Before the script measures it (or without it), the image is simply fitted */
+.goose-image-viewer__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The script places it at the geometric centre and drives it with a transform */
+.goose-image-viewer__image[data-ready] {
+  inset: 50% auto auto 50%;
+  max-inline-size: none;
+  transform-origin: center;
+}
+
+.goose-image-viewer__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1.5rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.goose-image-viewer__error[hidden] {
+  display: none;
+}
+
+.goose-image-viewer__toolbar {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 1.5rem);
+  margin-inline: auto;
+  padding: 0.25rem;
+  overflow-x: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+  backdrop-filter: blur(0.5rem);
+}
+
+.goose-image-viewer__button {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in oklab, var(--muted-foreground) 70%, var(--foreground));
+  cursor: pointer;
+}
+
+.goose-image-viewer__button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-image-viewer__button:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+.goose-image-viewer__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.goose-image-viewer__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-image-viewer__zoom {
+  min-inline-size: 3rem;
+  color: color-mix(in oklab, var(--muted-foreground) 70%, var(--foreground));
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: center;
+}
+
+.goose-image-viewer__divider {
+  flex-shrink: 0;
+  inline-size: 0.0625rem;
+  block-size: 1.25rem;
+  margin-inline: 0.25rem;
+  background: var(--border);
+}
+
+/* Trigger card */
+.goose-image-viewer-demo__trigger {
+  display: flex;
+  flex-direction: column;
+  max-inline-size: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.goose-image-viewer-demo__trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-image-viewer-demo__poster {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: 14rem;
+  object-fit: cover;
+}
+
+.goose-image-viewer-demo__open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  border-block-start: 0.0625rem solid var(--border);
+  background: var(--background);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-image-viewer-demo__trigger:hover .goose-image-viewer-demo__open {
+  background: var(--muted);
+}
+
+/* Full-screen dialog */
+.goose-image-viewer-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100dvw;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in oklab, var(--background) 95%, transparent);
+  color: var(--foreground);
+  backdrop-filter: blur(0.25rem);
+}
+
+.goose-image-viewer-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.goose-image-viewer-dialog::backdrop {
+  background: transparent;
+}
+
+html:has(.goose-image-viewer-dialog[open]) {
+  overflow: hidden;
+}
+
+.goose-image-viewer-dialog__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+
+.goose-image-viewer-dialog__title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-image-viewer--embedded {
+  flex: 1;
+  block-size: auto;
+  min-block-size: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-image-viewer__image[data-smooth] {
+    transition: transform 0.2s ease-out;
+  }
+
+  .goose-image-viewer__button,
+  .goose-image-viewer-demo__open {
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  .goose-image-viewer-dialog {
+    transition:
+      opacity 0.2s ease-out,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .goose-image-viewer-dialog:not([open]) {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .goose-image-viewer-dialog[open] {
+      opacity: 0;
+    }
+  }
+}

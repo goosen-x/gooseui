@@ -1,0 +1,27 @@
+{
+  "slug": "aspect-ratio-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/aspect-ratio/aspect-ratio.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/aspect-ratio.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/aspect-ratio/aspect-ratio.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/aspect-ratio.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Aspect Ratio with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Aspect Ratio с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

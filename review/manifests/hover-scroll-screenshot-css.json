@@ -1,0 +1,29 @@
+{
+  "slug": "hover-scroll-screenshot-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/hover-scroll-screenshot/hover-scroll-screenshot.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/hover-scroll-screenshot/hover-scroll-screenshot.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/hover-scroll-screenshot/hover-scroll-screenshot.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/hover-scroll-screenshot/hover-scroll-screenshot.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Hover Scroll Screenshot with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Hover Scroll Screenshot с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

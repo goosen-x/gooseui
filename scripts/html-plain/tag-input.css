@@ -1,0 +1,196 @@
+/* Tag Input: chips and a text input inside one box, with an ARIA combobox
+   of suggestions. The box takes the input's focus ring through :has(), and
+   field-sizing lets the input hug its text where supported. Chips are small
+   secondary badges with their own remove button. */
+.goose-tag-input {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  inline-size: min(100%, 28rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-tag-input__label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-tag-input__field {
+  position: relative;
+}
+
+/* Box */
+.goose-tag-input__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: 0.375rem 0.5rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: transparent;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+  cursor: text;
+}
+
+.dark .goose-tag-input__control {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-tag-input__control:focus-within {
+  border-color: var(--ring);
+}
+
+.goose-tag-input__control:has(.goose-tag-input__input:focus-visible) {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.3125rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-tag-input__tags {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chip */
+.goose-tag-input__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  max-inline-size: 100%;
+  block-size: 1.5rem;
+  padding-inline: 0.5rem 0.125rem;
+  border-radius: 0.375rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.goose-tag-input__tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-tag-input__remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.goose-tag-input__remove:hover {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.goose-tag-input__remove:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0;
+}
+
+.goose-tag-input__remove-icon {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Text input: hugs its content where field-sizing exists, else starts at 8ch */
+.goose-tag-input__input {
+  flex: 1;
+  box-sizing: border-box;
+  inline-size: 8ch;
+  min-inline-size: 6ch;
+  max-inline-size: 100%;
+  block-size: 1.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  field-sizing: content;
+  outline: none;
+}
+
+.goose-tag-input__input::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Suggestions */
+.goose-tag-input__suggestions {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  z-index: 50;
+  max-block-size: 15rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  list-style: none;
+  box-shadow: 0 0.25rem 0.375rem -0.0625rem color-mix(in oklab, black 10%, transparent);
+  scrollbar-width: thin;
+}
+
+.goose-tag-input__suggestions[hidden] {
+  display: none;
+}
+
+.goose-tag-input__option {
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.goose-tag-input__option:hover,
+.goose-tag-input__option[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-tag-input__empty {
+  padding: 0.375rem 0.5rem;
+  color: var(--muted-foreground);
+}
+
+.goose-tag-input__hint,
+.goose-tag-input__status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.goose-tag-input__status:empty {
+  display: none;
+}
+
+.goose-tag-input__value {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-tag-input__control {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+}

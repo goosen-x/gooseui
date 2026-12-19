@@ -1,0 +1,51 @@
+/* Tooltip: a manual popover in the top layer, placed with anchor positioning
+   (a script places it where anchors are missing). Inverted colours, small text. */
+.trigger {
+  cursor: pointer;
+}
+.trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.content {
+  position: fixed;
+  inset: auto;
+  z-index: 50;
+  inline-size: fit-content;
+  max-inline-size: min(18rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-wrap: balance;
+  position-anchor: var(--goose-anchor);
+  position-area: var(--goose-side);
+  position-try-fallbacks:
+    flip-block,
+    flip-inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+  .content:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    .content:popover-open {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}

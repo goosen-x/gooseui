@@ -1,0 +1,46 @@
+{
+  "slug": "split-button-css",
+  "verdict": "css-first",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/split-button/split-button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/split-button/split-button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/split-button/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/split-button/dropdown-menu.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/split-button/split-button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/split-button/split-button.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gooseui-internal/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/gooseui-internal/button.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Split Button with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Split Button с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

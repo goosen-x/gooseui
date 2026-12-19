@@ -1,0 +1,91 @@
+/* Floating Label Input: the label sits inside the field and moves onto the border
+   when the field is focused or filled. placeholder=" " makes :placeholder-shown mean "empty". */
+.goose-floating-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.goose-floating-field {
+  position: relative;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-floating-field:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-floating-field__control {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.goose-floating-field__control:focus-visible {
+  outline: none;
+}
+
+.goose-floating-field[data-multiline] .goose-floating-field__control {
+  block-size: auto;
+  padding-block: 0.75rem;
+  resize: vertical;
+}
+
+.goose-floating-field__control::placeholder {
+  color: transparent;
+}
+
+.goose-floating-field__label {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: 0 -50%;
+  pointer-events: none;
+  transition: inset-block-start 150ms ease-out, translate 150ms ease-out, font-size 150ms ease-out, padding 150ms ease-out, margin 150ms ease-out, color 150ms;
+}
+
+.goose-floating-field[data-multiline] .goose-floating-field__label {
+  inset-block-start: 0.875rem;
+  translate: 0 0;
+}
+
+/* Focused or filled: the label shrinks onto the top border. */
+.goose-floating-field:has(.goose-floating-field__control:focus, .goose-floating-field__control:not(:placeholder-shown), .goose-floating-field__control:autofill) .goose-floating-field__label {
+  inset-block-start: 0;
+  margin-inline-start: -0.25rem;
+  padding-inline: 0.25rem;
+  font-size: 0.75rem;
+  translate: 0 -50%;
+}
+
+.goose-floating-field:focus-within .goose-floating-field__label {
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-floating-field,
+  .goose-floating-field__label {
+    transition: none;
+  }
+}

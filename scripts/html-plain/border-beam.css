@@ -1,0 +1,45 @@
+/* Border Beam: a light that runs along the card border.
+   A conic angle (--beam-angle) rotates a gradient; the mask keeps only the border ring. */
+.goose-beam-card {
+  position: relative;
+  padding: 1rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+}
+
+.goose-beam-card > p {
+  margin: 0;
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.goose-border-beam {
+  --beam-width: 0.09375rem;
+  --beam-from: var(--chart-1);
+  --beam-to: var(--primary);
+  position: absolute;
+  inset: 0;
+  padding: var(--beam-width);
+  border-radius: inherit;
+  background: linear-gradient(var(--beam-angle), transparent 35%, var(--beam-from) 50%, var(--beam-to) 65%, transparent 80%);
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+  pointer-events: none;
+  animation: goose-border-beam-spin 12s linear infinite;
+}
+
+@keyframes goose-border-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-border-beam {
+    animation: none;
+  }
+}

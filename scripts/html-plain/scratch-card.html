@@ -1,0 +1,32 @@
+<div class="goose-scratch-card">
+  <fieldset class="goose-scratch-card__finishes">
+    <legend class="goose-scratch-card__legend">Finish</legend>
+    <label class="goose-scratch-card__finish"><input class="goose-scratch-card__radio" type="radio" name="scratch-finish" value="foil" checked>Foil</label>
+    <label class="goose-scratch-card__finish"><input class="goose-scratch-card__radio" type="radio" name="scratch-finish" value="silver">Silver</label>
+    <label class="goose-scratch-card__finish"><input class="goose-scratch-card__radio" type="radio" name="scratch-finish" value="gold">Gold</label>
+    <label class="goose-scratch-card__finish"><input class="goose-scratch-card__radio" type="radio" name="scratch-finish" value="holographic">Holographic</label>
+  </fieldset>
+
+  <div class="goose-scratch-card__card" data-finish="foil" data-state="covered">
+    <div class="goose-scratch-card__content" aria-live="polite">
+      <p class="goose-scratch-card__eyebrow">Winter promo</p>
+      <p class="goose-scratch-card__prize">You won a free month</p>
+      <p class="goose-scratch-card__code-row">
+        <code class="goose-scratch-card__code">GOOSE-2026</code>
+        <button class="goose-scratch-card__copy" type="button" tabindex="-1">Copy</button>
+      </p>
+      <p class="goose-scratch-card__hint">Show this card at the checkout.</p>
+    </div>
+    <div class="goose-scratch-card__layer" aria-hidden="true">
+      <span class="goose-scratch-card__label">Scratch to reveal</span>
+      <canvas class="goose-scratch-card__canvas"></canvas>
+      <span class="goose-scratch-card__shimmer"></span>
+    </div>
+    <button class="goose-scratch-card__reveal" type="button">Reveal</button>
+  </div>
+
+  <div class="goose-scratch-card__footer">
+    <span class="goose-scratch-card__progress" role="status">Scratched: 0%</span>
+    <button class="goose-scratch-card__reset" type="button">Reset</button>
+  </div>
+</div>

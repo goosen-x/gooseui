@@ -1,0 +1,63 @@
+/* Button: the primary action. */
+/* Contrast: the light theme's --primary under white text is about 3:1, so the fill is
+   darkened locally to keep 4.5:1. The dark theme pairs --primary with dark text and stays. */
+.goose-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  --goose-fill: color-mix(in oklab, var(--primary) 78%, black);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 70%, black);
+  background: var(--goose-fill);
+  color: var(--primary-foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms, box-shadow 150ms, scale 150ms;
+}
+
+.goose-button:hover {
+  background: var(--goose-fill-hover);
+}
+
+.dark .goose-button {
+  --goose-fill: var(--primary);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.goose-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-button:hover {
+    scale: 1.02;
+  }
+
+  .goose-button:active {
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-button {
+    transition: none;
+  }
+}

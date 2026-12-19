@@ -1,0 +1,196 @@
+/* FadeScroller: edges fade out only where there is more to scroll. Two
+   registered lengths are driven by a scroll() timeline and feed the mask;
+   the arrows fade in on the same timeline. Without scroll-driven animations
+   the arrows stay visible; without JavaScript they are hidden. */
+@property --fs-start {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0rem;
+}
+@property --fs-end {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0rem;
+}
+@keyframes fade-start {
+  from {
+    --fs-start: 0rem;
+  }
+  to {
+    --fs-start: var(--fs-size);
+  }
+}
+@keyframes fade-end {
+  from {
+    --fs-end: var(--fs-size);
+  }
+  to {
+    --fs-end: 0rem;
+  }
+}
+@keyframes show-arrow {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.root {
+  --fs-dir: to right;
+  position: relative;
+  /* As a flex or grid item it must not grow to the scrolled content */
+  min-inline-size: 0;
+  border-radius: 0.375rem;
+  timeline-scope: --fs;
+}
+.root[data-orientation="vertical"] {
+  --fs-dir: to bottom;
+}
+.root[data-orientation="horizontal"]:dir(rtl) {
+  --fs-dir: to left;
+}
+.root:has(> .viewport:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.viewport {
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  outline: none;
+  scroll-timeline: --fs inline;
+  -webkit-mask-image: linear-gradient( /* webkit prefix for older Safari */
+    var(--fs-dir),
+    transparent 0,
+    black var(--fs-start),
+    black calc(100% - var(--fs-end)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    var(--fs-dir),
+    transparent 0,
+    black var(--fs-start),
+    black calc(100% - var(--fs-end)),
+    transparent 100%
+  );
+}
+.root[data-orientation="vertical"] > .viewport {
+  block-size: 100%;
+  overflow: hidden auto;
+  overscroll-behavior-block: contain;
+  scroll-timeline: --fs block;
+}
+.viewport[data-hide-scrollbar] {
+  scrollbar-width: none;
+}
+.viewport[data-hide-scrollbar]::-webkit-scrollbar {
+  display: none;
+}
+.root[data-orientation="horizontal"] .content {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+.arrow {
+  position: absolute;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 10%, transparent);
+  backdrop-filter: blur(0.5rem);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+}
+.arrow:hover {
+  background: var(--accent);
+}
+.chevron {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.root[data-orientation="horizontal"] > .arrow {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+.root[data-orientation="horizontal"] > .arrow[data-fade-scroller-arrow="prev"] {
+  inset-inline-start: 0.25rem;
+}
+.root[data-orientation="horizontal"] > .arrow[data-fade-scroller-arrow="next"] {
+  inset-inline-end: 0.25rem;
+}
+/* The chevron points right in its SVG; flip it per side and direction */
+.root[data-orientation="horizontal"] > .arrow[data-fade-scroller-arrow="prev"] .chevron {
+  rotate: 180deg;
+}
+.root[data-orientation="horizontal"]:dir(rtl) > .arrow[data-fade-scroller-arrow="prev"] .chevron {
+  rotate: 0deg;
+}
+.root[data-orientation="horizontal"]:dir(rtl) > .arrow[data-fade-scroller-arrow="next"] .chevron {
+  rotate: 180deg;
+}
+.root[data-orientation="vertical"] > .arrow {
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+.root[data-orientation="vertical"] > .arrow[data-fade-scroller-arrow="prev"] {
+  inset-block-start: 0.25rem;
+}
+.root[data-orientation="vertical"] > .arrow[data-fade-scroller-arrow="next"] {
+  inset-block-end: 0.25rem;
+}
+.root[data-orientation="vertical"] > .arrow[data-fade-scroller-arrow="prev"] .chevron {
+  rotate: -90deg;
+}
+.root[data-orientation="vertical"] > .arrow[data-fade-scroller-arrow="next"] .chevron {
+  rotate: 90deg;
+}
+/* Intentionally not gated by prefers-reduced-motion: the fades and arrows
+   follow the user's own scrolling (no time-based motion). */
+@supports (animation-timeline: scroll()) {
+  .root {
+    animation:
+      fade-start linear both,
+      fade-end linear both;
+    animation-timeline: --fs, --fs;
+    animation-range:
+      0rem var(--fs-size),
+      calc(100% - var(--fs-size)) 100%;
+  }
+  .arrow {
+    animation: show-arrow linear both;
+    animation-timeline: --fs;
+  }
+  .arrow[data-fade-scroller-arrow="prev"] {
+    animation-range: 0rem var(--fs-size);
+  }
+  .arrow[data-fade-scroller-arrow="next"] {
+    animation-direction: reverse;
+    animation-range: calc(100% - var(--fs-size)) 100%;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .arrow {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (scripting: none) {
+  .arrow {
+    display: none;
+  }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  .arrow[data-auto] {
+    display: none;
+  }
+}

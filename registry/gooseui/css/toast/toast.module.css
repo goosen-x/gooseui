@@ -1,0 +1,330 @@
+/* Toaster: a manual popover in the top layer holding a stack of toasts.
+   Collapsed, toasts sit behind the front one, scaled down a little; on hover
+   or focus the stack expands using the heights the component measures
+   (--h, --o, --fh). Swipe distance arrives as --sx. data-x / data-y place the
+   region; --d flips the stacking direction for the bottom edge. */
+.toaster {
+  all: unset;
+  --d: 1;
+  --gap: 0.875rem;
+  --off: 1.5rem;
+  position: fixed;
+  z-index: 2147483647;
+  display: block;
+  inline-size: min(var(--w, 22.25rem), calc(100vw - var(--off) * 2));
+  block-size: 0;
+  font: 1rem/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+/* physical: data-y / data-x name screen edges */
+.toaster[data-y="top"] {
+  --d: 1;
+  top: calc(var(--oy, var(--off)) + env(safe-area-inset-top, 0rem));
+}
+/* physical: data-y / data-x name screen edges */
+.toaster[data-y="bottom"] {
+  --d: -1;
+  bottom: calc(var(--oy, var(--off)) + env(safe-area-inset-bottom, 0rem));
+}
+/* physical: data-y / data-x name screen edges */
+.toaster[data-x="left"] {
+  left: var(--off);
+}
+/* physical: data-y / data-x name screen edges */
+.toaster[data-x="right"] {
+  right: var(--off);
+}
+/* physical: centered between both screen edges */
+.toaster[data-x="center"] {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* physical: toasts grow away from the edge the region is pinned to */
+.toaster[data-y="top"] .toast {
+  top: 0;
+}
+/* physical: toasts grow away from the edge the region is pinned to */
+.toaster[data-y="bottom"] .toast {
+  bottom: 0;
+}
+/* physical: toasts align with the pinned side */
+.toaster[data-x="left"] .toast {
+  left: 0;
+}
+/* physical: toasts align with the pinned side */
+.toaster[data-x="right"] .toast {
+  right: 0;
+}
+.toaster :focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.toast {
+  --tone: var(--primary);
+  position: absolute;
+  z-index: calc(1000 - var(--i, 0));
+  inline-size: 100%;
+  block-size: var(--h, auto);
+  overflow-wrap: anywhere;
+  touch-action: none;
+  transform: translateY(calc(var(--d) * var(--i, 0) * var(--gap))) scale(calc(1 - var(--i, 0) * 0.05));
+  translate: var(--sx, 0rem);
+}
+.toast[data-type="success"] {
+  --tone: oklch(0.723 0.219 149.579);
+}
+.toast[data-type="error"] {
+  --tone: oklch(0.637 0.237 25.331);
+}
+.toast[data-type="warning"] {
+  --tone: oklch(0.769 0.188 70.08);
+}
+.toast[data-type="info"] {
+  --tone: oklch(0.623 0.214 259.815);
+}
+.toast[data-type="loading"] {
+  --tone: var(--muted-foreground);
+}
+.toast:is([data-removed], [data-visible="false"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+.toast[data-sw] {
+  cursor: grabbing;
+  user-select: none;
+}
+.toaster:not([data-exp]) .toast:not([data-front]) {
+  block-size: var(--fh, auto);
+}
+/* Collapsed toasts behind the front one take its height and show only their
+   edge, so a taller toast does not stick out under the front one. */
+.toaster:not([data-exp]) .toast:not([data-front]) .surface {
+  block-size: 100%;
+}
+.toaster:not([data-exp]) .toast:not([data-front]) .surface > * {
+  opacity: 0;
+}
+.toaster[data-exp] .toast {
+  transform: translateY(calc(var(--d) * var(--o, 0rem)));
+}
+/* Keeps the hover alive across the gaps of the expanded stack */
+.toaster[data-exp] .toast::after {
+  content: "";
+  position: absolute;
+  inset: calc(-0.0625rem - var(--gap)) 0;
+  z-index: -1;
+}
+
+.surface {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  padding: 1rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-inline-start: 0.25rem solid var(--tone);
+  border-radius: var(--radius, 0.625rem);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow:
+    0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 10%, transparent),
+    0 0.25rem 0.375rem -0.25rem color-mix(in oklab, black 10%, transparent);
+}
+.toaster[data-rich] .toast:not([data-type="default"], [data-type="loading"]) .surface {
+  background: color-mix(in oklab, var(--tone) 12%, var(--popover));
+  color: color-mix(in oklab, var(--tone) 55%, var(--popover-foreground));
+}
+.toaster[data-rich] .toast:not([data-type="default"], [data-type="loading"]) .description {
+  color: inherit;
+}
+.icon {
+  display: flex;
+  flex: none;
+  color: var(--tone);
+}
+.icon svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.125rem;
+}
+.body {
+  flex: 1;
+  min-inline-size: 0;
+}
+.title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.title:not(:last-child) {
+  margin-block-end: 0.25rem;
+}
+.description {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: pre-line;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+/* Primary action: the fill is darkened locally in the light theme so the
+   label keeps 4.5:1 */
+.action {
+  flex: none;
+  align-self: center;
+  block-size: 2rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius, 0.625rem) - 0.125rem);
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+:global(.dark) .action {
+  background: var(--primary);
+}
+.action:hover {
+  opacity: 0.85;
+}
+.cancel,
+:global(.dark) .cancel {
+  background: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 75%, var(--foreground));
+}
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius, 0.625rem) - 0.125rem);
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  opacity: 1;
+}
+.toaster .close:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 0.125rem;
+  background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+.bar::after {
+  content: "";
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--tone);
+  animation: bar var(--dur) linear forwards;
+}
+.toaster[data-paused] .bar::after {
+  animation-play-state: paused;
+}
+@media (max-width: 37.5rem) {
+  .toaster {
+    --off: 1rem;
+  }
+  .toast {
+    inset-inline: 0;
+  }
+}
+
+/* The progress bar is a timer, not decoration: it also runs with reduced
+   motion (prefers-reduced-motion only shortens the movement below). */
+@keyframes bar {
+  to {
+    inline-size: 0;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@starting-style {
+  .toast {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    transition: transform 400ms, translate 400ms, opacity 400ms, block-size 400ms, box-shadow 200ms;
+    transition-delay: 30ms;
+  }
+  .toast[data-sw] {
+    transition: none;
+  }
+  .toast[data-out] {
+    transition: translate 200ms ease-out, opacity 200ms ease-out;
+    transition-delay: 0s;
+  }
+  .toaster:not([data-exp]) .toast[data-removed]:not([data-front]) {
+    translate: 0 40%;
+    transition: transform 500ms, translate 500ms, opacity 200ms;
+  }
+  @starting-style {
+    .toast {
+      translate: 0 calc(var(--d) * -100%);
+    }
+  }
+  .toast[data-removed] {
+    translate: var(--sx, 0rem) var(--sy, calc(var(--d) * -100%));
+  }
+  .toast[data-type="loading"] .icon svg {
+    animation: spin 1s linear infinite;
+  }
+  .close {
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .close:hover {
+    scale: 1.02;
+  }
+  .close:active {
+    scale: 0.98;
+  }
+  .action {
+    transition: opacity 150ms;
+  }
+  .surface > * {
+    transition: opacity 400ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: opacity 200ms;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "avatar-group-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/avatar-group/avatar-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/avatar-group/avatar-group.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/avatar-group/avatar-group.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/avatar-group/avatar-group.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Avatar Group with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Avatar Group с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

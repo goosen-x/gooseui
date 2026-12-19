@@ -1,0 +1,101 @@
+/* RangeSlider: two native range inputs stacked on one rail. Only the thumbs
+   take pointer events. Each thumb paints the rail to its right with a wide
+   border-image: the low thumb in primary, the high thumb (on top) in muted,
+   so the primary part stays between them. */
+.root {
+  inline-size: 100%;
+}
+/* Dim the control only: the values stay readable */
+.root[data-disabled] .control {
+  opacity: 0.5;
+}
+.control {
+  position: relative;
+  block-size: 1.75rem;
+}
+.rail {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 0.375rem;
+  border-radius: 999rem;
+  background: var(--muted);
+  translate: 0 -50%;
+}
+.input {
+  --rs-c: var(--primary);
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  overflow: hidden;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+  outline: none;
+}
+.input + .input {
+  --rs-c: var(--muted);
+}
+.input:focus-visible {
+  --rs-f: 0 0 0 0.25rem color-mix(in oklab, var(--ring) 40%, transparent);
+}
+.input::-webkit-slider-runnable-track {
+  block-size: 100%;
+  background: none;
+}
+.input::-moz-range-track {
+  background: none;
+}
+.input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block-start: 0.3125rem;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--background);
+  box-shadow:
+    inset 0 0 0 0.125rem var(--primary),
+    var(--rs-f, 0 0.0625rem 0.125rem color-mix(in oklab, black 12%, transparent));
+  border-image: linear-gradient(90deg, transparent 50%, var(--rs-c) 0) 0 1 / 0.375rem 100vw / 0 100vw;
+  pointer-events: auto;
+  cursor: grab;
+}
+.input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--background);
+  box-shadow:
+    inset 0 0 0 0.125rem var(--primary),
+    var(--rs-f, 0 0.0625rem 0.125rem color-mix(in oklab, black 12%, transparent));
+  border-image: linear-gradient(90deg, transparent 50%, var(--rs-c) 0) 0 1 / 0.375rem 100vw / 0 100vw;
+  pointer-events: auto;
+  cursor: grab;
+}
+.input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+.input:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+.input:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+}
+.input:disabled::-moz-range-thumb {
+  cursor: not-allowed;
+}
+.values {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,96 @@
+/* Silhouette Reveal: a solid silhouette of the picture; click (a native checkbox) reveals the image.
+   The silhouette is the same image used as a mask over a block of text color. */
+.goose-silhouette {
+  position: relative;
+  display: inline-block;
+  inline-size: 12rem;
+  block-size: 12rem;
+  border-radius: var(--radius);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.goose-silhouette:has(.goose-silhouette__input:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-silhouette__input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.goose-silhouette__input:focus-visible {
+  outline: none;
+}
+
+.goose-silhouette__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  user-select: none;
+  opacity: 0;
+  filter: blur(0.25rem);
+  scale: 0.95;
+  transition: opacity 700ms ease-out, scale 700ms ease-out, filter 700ms ease-out;
+}
+
+.goose-silhouette__shape {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: var(--image) center / contain no-repeat;
+  pointer-events: none;
+  transition: opacity 700ms ease-out, scale 700ms ease-out;
+}
+
+/* Status text for screen readers; it swaps with the state. */
+.goose-silhouette__status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-silhouette__status[data-state="shown"] {
+  display: none;
+}
+
+/* Revealed. */
+.goose-silhouette:has(.goose-silhouette__input:checked) {
+  cursor: default;
+}
+
+.goose-silhouette:has(.goose-silhouette__input:checked) .goose-silhouette__image {
+  opacity: 1;
+  filter: none;
+  scale: 1;
+}
+
+.goose-silhouette:has(.goose-silhouette__input:checked) .goose-silhouette__shape {
+  opacity: 0;
+  scale: 1.05;
+}
+
+.goose-silhouette:has(.goose-silhouette__input:checked) .goose-silhouette__status[data-state="hidden"] {
+  display: none;
+}
+
+.goose-silhouette:has(.goose-silhouette__input:checked) .goose-silhouette__status[data-state="shown"] {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-silhouette__image,
+  .goose-silhouette__shape {
+    transition: none;
+  }
+}

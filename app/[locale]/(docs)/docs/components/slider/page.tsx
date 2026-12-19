@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -239,7 +239,7 @@ export default async function SliderPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/slider" />
+          <CodeInstall slug="slider" />
         </div>
 
         <div className="space-y-4">
@@ -249,7 +249,9 @@ export default async function SliderPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Slider } from "@/components/ui/slider"
+          <UsageCode
+            slug="slider"
+            react={`import { Slider } from "@/components/ui/slider"
 
 export default function Example() {
   const [value, setValue] = useState(50)
@@ -262,7 +264,8 @@ export default function Example() {
       max={100}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

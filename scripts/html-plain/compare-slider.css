@@ -1,0 +1,491 @@
+/* GooseUI Compare Slider: "after" fills the frame, "before" sits on top clipped at
+   --compare-slider-pos. A transparent native range input covers everything, so pointer, touch
+   and keyboard all go through it; its one-unit-wide thumb maps the value to the pointer
+   exactly. The geometry is physical on purpose (0% is the left or top edge whatever the
+   writing direction, like an image), so the frame is laid out in ltr; the labels keep the
+   page direction. The position is a registered property and eases between values. */
+@property --compare-slider-pos {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.goose-compare-slider-demo {
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 42rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-compare-slider-demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.goose-compare-slider {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  direction: ltr;
+  user-select: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.goose-compare-slider--photo {
+  flex: 1 1 18rem;
+  max-inline-size: 26rem;
+  aspect-ratio: 4 / 3;
+}
+
+.goose-compare-slider--portrait {
+  flex: 0 1 15rem;
+  aspect-ratio: 3 / 4;
+}
+
+.goose-compare-slider[data-orientation="vertical"] {
+  cursor: ns-resize;
+  touch-action: pan-x;
+}
+
+.goose-compare-slider:not([data-ready]) {
+  cursor: default;
+}
+
+.goose-compare-slider__layer {
+  position: absolute;
+  inset: 0;
+  background: var(--muted);
+}
+
+.goose-compare-slider--checkerboard .goose-compare-slider__layer {
+  background-image: conic-gradient(var(--muted) 25%, var(--background) 0 50%, var(--muted) 0 75%, var(--background) 0);
+  background-size: 1rem 1rem;
+}
+
+.goose-compare-slider__layer--before {
+  clip-path: inset(0 calc(100% - var(--compare-slider-pos)) 0 0);
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__layer--before {
+  clip-path: inset(0 0 calc(100% - var(--compare-slider-pos)) 0);
+}
+
+.goose-compare-slider__label {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  z-index: 10;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.1);
+  font-size: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: blur(0.5rem);
+  pointer-events: none;
+}
+
+.goose-compare-slider__label--before {
+  inset-inline-start: 0.75rem;
+}
+
+.goose-compare-slider__label--after {
+  inset-inline-end: 0.75rem;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__label--after {
+  inset-block: auto 0.75rem;
+  inset-inline: 0.75rem auto;
+}
+
+.goose-compare-slider__divider {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--compare-slider-pos);
+  z-index: 20;
+  inline-size: 0.125rem;
+  background: var(--background);
+  box-shadow: 0 0 0 0.0625rem oklch(0 0 0 / 0.15);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__divider {
+  inset-block: var(--compare-slider-pos) auto;
+  inset-inline: 0;
+  inline-size: auto;
+  block-size: 0.125rem;
+  translate: 0 -50%;
+}
+
+.goose-compare-slider__handle {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--compare-slider-pos);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.25rem 0.5rem oklch(0 0 0 / 0.12);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__handle {
+  inset-block-start: var(--compare-slider-pos);
+  inset-inline-start: 50%;
+}
+
+.goose-compare-slider:has(.goose-compare-slider__input:focus-visible) .goose-compare-slider__handle {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-compare-slider__grip {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__grip {
+  rotate: 90deg;
+}
+
+.goose-compare-slider__input {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: inherit;
+  appearance: none;
+}
+
+.goose-compare-slider:not([data-ready]) .goose-compare-slider__input {
+  visibility: hidden;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__input {
+  writing-mode: vertical-lr;
+}
+
+.goose-compare-slider__input::-webkit-slider-thumb {
+  inline-size: 0.0625rem;
+  block-size: 2.25rem;
+  appearance: none;
+}
+
+.goose-compare-slider__input::-moz-range-thumb {
+  inline-size: 0.0625rem;
+  block-size: 2.25rem;
+  border: 0;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__input::-webkit-slider-thumb {
+  inline-size: 2.25rem;
+  block-size: 0.0625rem;
+}
+
+.goose-compare-slider[data-orientation="vertical"] .goose-compare-slider__input::-moz-range-thumb {
+  inline-size: 2.25rem;
+  block-size: 0.0625rem;
+}
+
+/* Demo artwork */
+.goose-compare-slider-demo__landscape,
+.goose-compare-slider-demo__sticker {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.goose-compare-slider-demo__landscape {
+  --sky-top: oklch(0.75 0.14 233);
+  --sky-bottom: oklch(0.92 0.12 95);
+  --sun: oklch(0.75 0.16 55);
+  --far: oklch(0.59 0.2 277);
+  --near: oklch(0.51 0.09 186);
+  --ground: oklch(0.43 0.09 167);
+}
+
+.goose-compare-slider-demo__landscape--muted {
+  --sky-top: oklch(0.71 0.02 262);
+  --sky-bottom: oklch(0.87 0.01 258);
+  --sun: oklch(0.93 0.01 265);
+  --far: oklch(0.55 0.02 264);
+  --near: oklch(0.45 0.03 257);
+  --ground: oklch(0.37 0.03 260);
+}
+
+.goose-compare-slider-demo__sky-top {
+  stop-color: var(--sky-top);
+}
+
+.goose-compare-slider-demo__sky-bottom {
+  stop-color: var(--sky-bottom);
+}
+
+.goose-compare-slider-demo__sun {
+  fill: var(--sun);
+}
+
+.goose-compare-slider-demo__far {
+  fill: var(--far);
+  opacity: 0.85;
+}
+
+.goose-compare-slider-demo__near {
+  fill: var(--near);
+}
+
+.goose-compare-slider-demo__ground {
+  fill: var(--ground);
+}
+
+.goose-compare-slider-demo__wall {
+  fill: oklch(0.93 0.01 255);
+}
+
+.goose-compare-slider-demo__floor {
+  fill: oklch(0.87 0.02 253);
+}
+
+.goose-compare-slider-demo__lamp {
+  fill: oklch(0.97 0.005 248);
+}
+
+.goose-compare-slider-demo__shadow {
+  fill: black;
+  opacity: 0.15;
+}
+
+.goose-compare-slider-demo__body {
+  fill: oklch(0.7 0.19 48);
+}
+
+.goose-compare-slider-demo__face {
+  fill: oklch(0.98 0.02 74);
+}
+
+.goose-compare-slider-demo__cap {
+  fill: oklch(0.65 0.2 41);
+}
+
+/* Pricing cards */
+.goose-compare-slider-demo__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem;
+  background: var(--card, var(--background));
+  color: var(--card-foreground, var(--foreground));
+  direction: initial;
+}
+
+.goose-compare-slider-demo__card--old {
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.goose-compare-slider-demo__plan,
+.goose-compare-slider-demo__price,
+.goose-compare-slider-demo__per {
+  margin: 0;
+}
+
+.goose-compare-slider-demo__plan {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__plan {
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.goose-compare-slider-demo__price {
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__price {
+  font-size: 1.875rem;
+  font-weight: 400;
+}
+
+.goose-compare-slider-demo__per {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__per {
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-compare-slider-demo__features {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__features {
+  gap: 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+  text-align: start;
+}
+
+.goose-compare-slider-demo__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-compare-slider-demo__feature::before {
+  content: "";
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__feature {
+  display: list-item;
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__feature::before {
+  content: none;
+}
+
+.goose-compare-slider-demo__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dark .goose-compare-slider-demo__cta {
+  background: var(--primary);
+}
+
+.goose-compare-slider-demo__card--old .goose-compare-slider-demo__cta,
+.dark .goose-compare-slider-demo__card--old .goose-compare-slider-demo__cta {
+  min-block-size: 0;
+  margin-block-start: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--foreground);
+  border-radius: 0;
+  background: none;
+  color: var(--foreground);
+}
+
+/* Controlled demo */
+.goose-compare-slider-demo__controlled {
+  display: grid;
+  gap: 1rem;
+}
+
+.goose-compare-slider-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-compare-slider-demo__value {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.goose-compare-slider-demo__position {
+  margin-inline-end: auto;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-compare-slider-demo__preset {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  min-inline-size: 2.5rem;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .goose-compare-slider-demo__preset {
+  --fill: var(--primary);
+}
+
+.goose-compare-slider-demo__preset:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-compare-slider-demo__preset[aria-pressed="true"] {
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.goose-compare-slider-demo__preset[aria-pressed="true"]:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-compare-slider-demo__preset:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-compare-slider:not([data-dragging]) {
+    transition: --compare-slider-pos 0.16s ease-out;
+  }
+}

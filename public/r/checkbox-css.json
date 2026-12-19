@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-css",
+  "title": "Checkbox (CSS Modules)",
+  "description": "A checkbox with smooth SVG path animation when checked. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/checkbox/checkbox.tsx",
+      "content": "import * as React from \"react\"\nimport styles from \"./checkbox.module.css\"\n\nconst variants = {\n  default: styles.default,\n  destructive: styles.destructive,\n  success: styles.success,\n} as const\n\nconst sizes = { sm: styles.sm, default: styles.md, lg: styles.lg } as const\n\nexport interface CheckboxProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\"> {\n  variant?: keyof typeof variants | null\n  size?: keyof typeof sizes | null\n  label?: string\n}\n\n/**\n * Native checkbox with a drawn check mark. The box turns into a tick through\n * an SVG stroke animation on :checked, so it needs no JavaScript.\n */\nexport function Checkbox({\n  className,\n  variant,\n  size,\n  label,\n  id,\n  ...props\n}: CheckboxProps) {\n  const generatedId = React.useId()\n  const inputId = id || generatedId\n  return (\n    <label\n      htmlFor={inputId}\n      data-slot=\"checkbox\"\n      className={[\n        styles.root,\n        variants[variant ?? \"default\"],\n        sizes[size ?? \"default\"],\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <input id={inputId} type=\"checkbox\" className={styles.input} {...props} />\n      <svg aria-hidden=\"true\" className={styles.box} viewBox=\"0 0 64 64\">\n        <path\n          className={styles.path}\n          d=\"M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16\"\n        />\n      </svg>\n      {label && <span className={styles.label}>{label}</span>}\n    </label>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox/checkbox.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/checkbox/checkbox.module.css",
+      "content": "/* Checkbox: one SVG path is both the box and the tick; :checked moves the dash along it. */\n.root {\n  --checkbox-unchecked: var(--border);\n  display: inline-flex;\n  align-items: center;\n  gap: 0.5rem;\n  cursor: pointer;\n  user-select: none;\n}\n.root:has(:disabled) {\n  cursor: not-allowed;\n  opacity: 0.5;\n}\n.default {\n  --checkbox-checked: var(--primary);\n}\n.destructive {\n  --checkbox-checked: var(--destructive);\n}\n.success {\n  --checkbox-checked: var(--success);\n}\n.sm {\n  --checkbox-size: 1rem;\n}\n.md {\n  --checkbox-size: 1.5rem;\n}\n.lg {\n  --checkbox-size: 2rem;\n}\n/* Visually hidden, still focusable and announced. */\n.input {\n  position: absolute;\n  inline-size: 0.0625rem;\n  block-size: 0.0625rem;\n  margin: -0.0625rem;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  cursor: pointer;\n}\n.box {\n  flex-shrink: 0;\n  inline-size: var(--checkbox-size);\n  block-size: var(--checkbox-size);\n  overflow: visible;\n  border-radius: 22%;\n}\n.input:focus-visible + .box {\n  outline: 0.125rem solid var(--ring);\n  outline-offset: 0.125rem;\n}\n.path {\n  fill: none;\n  stroke: var(--checkbox-unchecked);\n  stroke-width: 6;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  stroke-dasharray: 241 9999999;\n  stroke-dashoffset: 0;\n  transition:\n    stroke 0.5s ease-out,\n    stroke-dasharray 0.5s ease-out,\n    stroke-dashoffset 0.5s ease-out;\n}\n.input:checked + .box .path {\n  stroke: var(--checkbox-checked);\n  stroke-dasharray: 70.5096664428711 9999999;\n  stroke-dashoffset: -262.2723388671875;\n}\n.label {\n  color: var(--foreground);\n  font-size: 0.875rem;\n  line-height: 1.25rem;\n}\n@media (prefers-reduced-motion: reduce) {\n  .path {\n    transition: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/checkbox/checkbox.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

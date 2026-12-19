@@ -1,0 +1,504 @@
+/* GooseUI Device Frame: a 3D phone drawn with CSS layers. Everything is sized from the short
+   side of the phone (the width of the root, a size container) with cqw; colours are custom
+   properties per finish. Thickness is a stack of slices pushed back in Z; the front has a
+   metal shell (conic gradient that follows the angle), a bezel and the screen. The script only
+   writes the pointer tilt and the drag angle (--df-px/py, --df-dx/dy); bobbing and the intro
+   are CSS and stop with reduced motion. The finish picker in the demo is radios via :has(). */
+@property --df-px { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-py { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-dx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-dy { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-iy { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.goose-device-frame-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3rem 4rem;
+  inline-size: min(100%, 44rem);
+  padding: 2rem 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-device-frame-demo__case {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.goose-device-frame-demo__finishes {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-device-frame-demo__legend,
+.goose-device-frame-demo__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-device-frame-demo__swatch {
+  position: relative;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 0.125rem solid var(--background);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 0.0625rem var(--border);
+  cursor: pointer;
+}
+
+.goose-device-frame-demo__swatch:has(:checked) {
+  box-shadow: 0 0 0 0.125rem var(--foreground);
+}
+
+.goose-device-frame-demo__swatch:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.25rem;
+}
+
+.goose-device-frame-demo__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-device-frame-demo__hint {
+  max-inline-size: 16rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* The phone */
+.goose-device-frame {
+  --device-frame: oklch(0.27 0.006 260);
+  --df-hi: 30%;
+  --df-lo: 50%;
+  --df-short: 100cqw;
+  --df-radius: calc(var(--df-short) * 0.165);
+  --df-rim: calc(var(--df-short) * 0.02);
+  --df-depth: calc(var(--df-short) * 0.118);
+  --df-bezel: calc(var(--df-short) * 0.034);
+  --df-inset: calc(var(--df-rim) + var(--df-bezel));
+  --df-light: color-mix(in oklab, var(--device-frame) calc(100% - var(--df-hi)), white);
+  --df-dark: color-mix(in oklab, var(--device-frame) calc(100% - var(--df-lo)), black);
+  --df-ax: calc(var(--df-rx, 0) + var(--df-px) + var(--df-dx));
+  --df-ay: calc(var(--df-ry, 0) + var(--df-py) + var(--df-dy) + var(--df-iy));
+
+  position: relative;
+  container-type: inline-size;
+  inline-size: min(14rem, 70vw);
+  transition:
+    --df-px 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-py 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-dx 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-dy 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.goose-device-frame[data-finish="titanium"],
+.goose-device-frame-demo__case:has([value="titanium"]:checked) .goose-device-frame {
+  --device-frame: oklch(0.6 0.014 75);
+  --df-hi: 35%;
+  --df-lo: 40%;
+}
+
+.goose-device-frame-demo__case:has([value="black"]:checked) .goose-device-frame {
+  --device-frame: oklch(0.27 0.006 260);
+  --df-hi: 30%;
+  --df-lo: 50%;
+}
+
+.goose-device-frame-demo__case:has([value="silver"]:checked) .goose-device-frame {
+  --device-frame: oklch(0.84 0.005 250);
+  --df-hi: 55%;
+  --df-lo: 28%;
+}
+
+.goose-device-frame-demo__case:has([value="gold"]:checked) .goose-device-frame {
+  --device-frame: oklch(0.78 0.075 85);
+  --df-hi: 35%;
+  --df-lo: 38%;
+}
+
+.goose-device-frame-demo__case:has([value="blue"]:checked) .goose-device-frame {
+  --device-frame: oklch(0.42 0.045 255);
+  --df-hi: 32%;
+  --df-lo: 45%;
+}
+
+.goose-device-frame[data-dragging] {
+  transition-duration: 0.05s;
+  user-select: none;
+}
+
+.goose-device-frame[data-dragging],
+.goose-device-frame[data-dragging] * {
+  cursor: grabbing;
+}
+
+.goose-device-frame__stage {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 70 / 146;
+  perspective: calc(100cqw * 5);
+}
+
+.goose-device-frame__float,
+.goose-device-frame__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.goose-device-frame__body {
+  transform:
+    rotateX(calc(var(--df-ax) * 1deg))
+    rotateY(calc(var(--df-ay) * 1deg));
+}
+
+.goose-device-frame__shadow {
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: calc(var(--df-short) * -0.08);
+  block-size: calc(var(--df-short) * 0.1);
+  background: radial-gradient(closest-side, oklch(0 0 0 / 0.45), transparent);
+  pointer-events: none;
+}
+
+.goose-device-frame__slice {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--df-radius);
+  background: var(--device-frame);
+  transform: translateZ(calc(var(--df-depth) * var(--i) / -5));
+}
+
+.goose-device-frame__slice--back {
+  background: linear-gradient(145deg, var(--df-light), var(--device-frame) 45%, var(--df-dark));
+}
+
+.goose-device-frame__button {
+  position: absolute;
+  inset-block-start: calc(var(--df-short) * var(--pos) * 2.08);
+  inset-inline-start: calc(var(--df-short) * -0.01);
+  inline-size: calc(var(--df-short) * 0.013);
+  block-size: calc(var(--df-short) * var(--len) * 2.08);
+  border-radius: calc(var(--df-short) * 0.006);
+  background: linear-gradient(90deg, var(--df-dark), var(--device-frame) 50%, var(--df-light));
+  transform: translateZ(calc(var(--df-depth) * -0.5));
+}
+
+.goose-device-frame__button--end {
+  inset-inline: auto calc(var(--df-short) * -0.01);
+}
+
+.goose-device-frame__front {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--df-radius);
+  backface-visibility: hidden;
+}
+
+.goose-device-frame__shell {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--df-radius);
+  background: conic-gradient(
+    from calc(30deg + var(--df-ay) * 2deg),
+    var(--device-frame),
+    var(--df-light) 6%,
+    var(--device-frame) 14%,
+    var(--df-dark) 30%,
+    var(--device-frame) 44%,
+    var(--df-light) 52%,
+    var(--device-frame) 64%,
+    var(--df-dark) 82%,
+    var(--device-frame)
+  );
+  box-shadow:
+    inset 0 0 0 calc(var(--df-short) * 0.004) color-mix(in oklab, var(--df-light) 60%, transparent),
+    inset 0 0 calc(var(--df-short) * 0.012) oklch(0 0 0 / 0.35);
+  cursor: grab;
+  touch-action: none;
+}
+
+.goose-device-frame__bezel {
+  position: absolute;
+  inset: var(--df-rim);
+  border-radius: max(0rem, calc(var(--df-radius) - var(--df-rim)));
+  background: oklch(0.1 0 0);
+  box-shadow: 0 0 0 calc(var(--df-short) * 0.002) oklch(0 0 0 / 0.6);
+  cursor: grab;
+  touch-action: none;
+}
+
+.goose-device-frame__screen {
+  position: absolute;
+  inset: var(--df-inset);
+  overflow: hidden;
+  border-radius: max(0rem, calc(var(--df-radius) - var(--df-inset)));
+  background: black;
+  isolation: isolate;
+}
+
+.goose-device-frame__screen--app {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-device-frame__media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.goose-device-frame__island {
+  position: absolute;
+  inset-block-start: calc(var(--df-short) * 0.03);
+  inset-inline: 0;
+  z-index: 2;
+  inline-size: calc(var(--df-short) * 0.3);
+  block-size: calc(var(--df-short) * 0.085);
+  margin-inline: auto;
+  border-radius: 999rem;
+  background: black;
+  pointer-events: none;
+}
+
+.goose-device-frame__glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    calc(115deg + var(--df-ay) * 1.5deg),
+    transparent 35%,
+    oklch(1 0 0 / 0.12) 48%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.goose-device-frame__content {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.goose-device-frame__content:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+/* App screen content: sized from the screen width so it scales with the phone */
+.goose-device-frame-app {
+  display: grid;
+  gap: 0.75rem;
+  padding-block-end: 1rem;
+  font-size: 0.75rem;
+}
+
+.goose-device-frame-app__cover {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.goose-device-frame-app__profile {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-block-start: -1.75rem;
+  padding-inline: 0.75rem;
+}
+
+.goose-device-frame-app__avatar {
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 0.1875rem solid var(--background);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.goose-device-frame-app__who {
+  min-inline-size: 0;
+}
+
+.goose-device-frame-app__name {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.goose-device-frame-app__badge {
+  padding: 0 0.375rem;
+  border-radius: 999rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.625rem;
+  font-weight: 500;
+}
+
+.goose-device-frame-app__role {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.goose-device-frame-app__title {
+  margin: 0.25rem 0 0;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.goose-device-frame-app__rows {
+  margin: 0 0.75rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.625rem;
+  list-style: none;
+}
+
+.goose-device-frame-app__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.goose-device-frame-app__row + .goose-device-frame-app__row {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-device-frame-app__label {
+  cursor: pointer;
+}
+
+.goose-device-frame-app__switch {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 1.125rem;
+  margin: 0;
+  border-radius: 999rem;
+  background: var(--input);
+  cursor: pointer;
+  appearance: none;
+}
+
+.goose-device-frame-app__switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.25);
+}
+
+.goose-device-frame-app__switch:checked {
+  background: var(--primary);
+}
+
+.goose-device-frame-app__switch:checked::before {
+  translate: 0.875rem 0;
+}
+
+.goose-device-frame-app__switch:checked:dir(rtl)::before {
+  translate: -0.875rem 0;
+}
+
+.goose-device-frame-app__switch:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-device-frame-app__save {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  margin-inline: 0.75rem;
+  min-block-size: 2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .goose-device-frame-app__save {
+  --fill: var(--primary);
+}
+
+.goose-device-frame-app__save:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-device-frame-app__save:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-device-frame-app__status {
+  min-block-size: 1rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+@keyframes goose-device-frame-bob {
+  50% {
+    translate: 0 calc(var(--df-short) * -0.03);
+  }
+}
+
+@keyframes goose-device-frame-intro {
+  from {
+    --df-iy: -60;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-device-frame__float {
+    animation: goose-device-frame-bob 6s ease-in-out infinite;
+  }
+
+  .goose-device-frame[data-intro] {
+    animation: goose-device-frame-intro 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .goose-device-frame-app__switch,
+  .goose-device-frame-app__switch::before {
+    transition:
+      background-color 0.15s,
+      translate 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-device-frame {
+    transition: none;
+  }
+}

@@ -1,0 +1,183 @@
+/* Timeline: steps with a marker, a connecting line and content.
+   data-status sets the look: completed (filled, ticked, line drawn), current (ring and dot),
+   upcoming (dashed outline). Changing it animates the marker and the line. */
+.goose-timeline {
+  --marker: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-timeline__item {
+  display: grid;
+  grid-template: "marker content" auto "line content" 1fr / var(--marker) minmax(0, 1fr);
+  column-gap: 0.875rem;
+}
+
+.goose-timeline__marker {
+  position: relative;
+  z-index: 1;
+  grid-area: marker;
+  display: grid;
+  place-items: center;
+  inline-size: var(--marker);
+  block-size: var(--marker);
+  border: 0.125rem solid color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--muted-foreground);
+  transition: background-color 300ms, border-color 300ms, color 300ms;
+}
+
+/* The halo of the current step. */
+.goose-timeline__marker::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem;
+  border: 0.25rem solid color-mix(in oklab, var(--primary) 15%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  scale: 0.5;
+  pointer-events: none;
+  transition: scale 300ms, opacity 300ms;
+}
+
+/* The dot of the current step. */
+.goose-timeline__marker::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0;
+  scale: 0.3;
+  transition: opacity 250ms ease, scale 350ms ease;
+}
+
+.goose-timeline__check {
+  grid-area: 1 / 1;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.goose-timeline__check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 350ms ease-out 100ms;
+}
+
+.goose-timeline__status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-timeline__item[data-status="completed"] .goose-timeline__marker {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-timeline__item[data-status="completed"] .goose-timeline__check path {
+  stroke-dashoffset: 0;
+}
+
+.goose-timeline__item[data-status="current"] .goose-timeline__marker {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.goose-timeline__item[data-status="current"] .goose-timeline__marker::before,
+.goose-timeline__item[data-status="current"] .goose-timeline__marker::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.goose-timeline__item[data-status="upcoming"] .goose-timeline__marker {
+  border-style: dashed;
+}
+
+/* The connector fills with the primary color once the step is completed. */
+.goose-timeline__line {
+  position: relative;
+  grid-area: line;
+  justify-self: center;
+  inline-size: 0.125rem;
+  min-block-size: 1rem;
+  margin-block: 0.25rem;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.goose-timeline__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 450ms ease-in-out;
+}
+
+.goose-timeline__item[data-status="completed"] .goose-timeline__line::after {
+  transform: none;
+}
+
+.goose-timeline__item:last-child .goose-timeline__line {
+  visibility: hidden;
+}
+
+.goose-timeline__content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  padding-block: 0.125rem 1.75rem;
+}
+
+.goose-timeline__item:last-child .goose-timeline__content {
+  padding-block-end: 0;
+}
+
+.goose-timeline__time {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-timeline__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  transition: color 300ms;
+}
+
+.goose-timeline__item[data-status="upcoming"] .goose-timeline__title {
+  color: var(--muted-foreground);
+}
+
+.goose-timeline__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-timeline__marker,
+  .goose-timeline__marker::before,
+  .goose-timeline__marker::after,
+  .goose-timeline__check path,
+  .goose-timeline__line::after,
+  .goose-timeline__title {
+    transition: none;
+  }
+}

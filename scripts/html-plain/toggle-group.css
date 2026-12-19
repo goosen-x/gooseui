@@ -1,0 +1,181 @@
+/* Toggle Group: a row of toggles built on native inputs inside labels, so no script
+   is needed. Single choice uses radios (arrow keys move between them, the browser
+   keeps one checked); multiple choice uses checkboxes (Tab and Space). The checked
+   input fills its label through :has(), and the preview text follows the same state. */
+.goose-toggle-group {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  inline-size: min(100%, 24rem);
+}
+
+/* Group: the default variant is a muted tray, the outline variant a bordered strip */
+.goose-toggle-group__group {
+  display: flex;
+  align-items: center;
+  inline-size: fit-content;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.dark .goose-toggle-group__group {
+  background: color-mix(in oklab, var(--input) 40%, transparent);
+}
+
+.goose-toggle-group__group--outline,
+.dark .goose-toggle-group__group--outline {
+  padding: 0;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+/* Item */
+.goose-toggle-group__item {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms, background-color 150ms, box-shadow 150ms;
+}
+
+.goose-toggle-group__item:hover {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.goose-toggle-group__item--icon {
+  inline-size: 2.25rem;
+  padding-inline: 0;
+}
+
+.goose-toggle-group__group--outline .goose-toggle-group__item {
+  border-radius: 0;
+}
+
+.goose-toggle-group__group--outline .goose-toggle-group__item:hover {
+  background: var(--accent);
+}
+
+.goose-toggle-group__group--outline .goose-toggle-group__item + .goose-toggle-group__item {
+  border-inline-start: 0.0625rem solid var(--input);
+}
+
+.goose-toggle-group__group--outline .goose-toggle-group__item:first-child {
+  border-start-start-radius: calc(var(--radius) - 0.3125rem);
+  border-end-start-radius: calc(var(--radius) - 0.3125rem);
+}
+
+.goose-toggle-group__group--outline .goose-toggle-group__item:last-child {
+  border-start-end-radius: calc(var(--radius) - 0.3125rem);
+  border-end-end-radius: calc(var(--radius) - 0.3125rem);
+}
+
+/* Checked: --primary is darkened in the light theme so white text keeps 4.5:1. */
+.goose-toggle-group__item:has(:checked),
+.goose-toggle-group__group--outline .goose-toggle-group__item:has(:checked) {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.goose-toggle-group__item:has(:checked):hover,
+.goose-toggle-group__group--outline .goose-toggle-group__item:has(:checked):hover {
+  background: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+.dark .goose-toggle-group__item:has(:checked),
+.dark .goose-toggle-group__group--outline .goose-toggle-group__item:has(:checked) {
+  background: var(--primary);
+}
+
+.dark .goose-toggle-group__item:has(:checked):hover,
+.dark .goose-toggle-group__group--outline .goose-toggle-group__item:has(:checked):hover {
+  background: color-mix(in oklab, var(--primary) 84%, var(--foreground));
+}
+
+.goose-toggle-group__item:has(:focus-visible) {
+  z-index: 1;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-toggle-group__item:has(:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Visually hidden, still focusable and announced */
+.goose-toggle-group__input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goose-toggle-group__input:focus-visible {
+  outline: none;
+}
+
+.goose-toggle-group__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  pointer-events: none;
+}
+
+/* Preview: alignment and formatting follow the checked inputs */
+.goose-toggle-group__preview {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 0.0625rem dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.goose-toggle-group:has([value="center"]:checked) .goose-toggle-group__preview {
+  text-align: center;
+}
+
+.goose-toggle-group:has([value="right"]:checked) .goose-toggle-group__preview {
+  text-align: end;
+}
+
+.goose-toggle-group:has([value="bold"]:checked) .goose-toggle-group__preview {
+  font-weight: 700;
+}
+
+.goose-toggle-group:has([value="italic"]:checked) .goose-toggle-group__preview {
+  font-style: italic;
+}
+
+.goose-toggle-group:has([value="underline"]:checked) .goose-toggle-group__preview {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-toggle-group__item {
+    transition: none;
+  }
+}

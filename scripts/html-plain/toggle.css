@@ -1,0 +1,121 @@
+/* Toggle: a two-state button. The state lives in aria-pressed, so screen readers
+   announce "pressed"; the fill and the formatting of the preview text are pure CSS
+   reading that attribute with :has(). The script only flips it on click. */
+.goose-toggle {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  inline-size: min(100%, 26rem);
+}
+
+.goose-toggle__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Item */
+.goose-toggle__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding-inline: 0.625rem;
+  border: 0.0625rem solid transparent;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms, background-color 150ms, box-shadow 150ms;
+}
+
+.goose-toggle__item:hover {
+  background: var(--muted);
+}
+
+.goose-toggle__item:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-toggle__item:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.goose-toggle__item--outline {
+  inline-size: 2.25rem;
+  padding: 0;
+  border-color: var(--input);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+/* Pressed: --primary is darkened in the light theme so white text keeps 4.5:1. */
+.goose-toggle__item[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+
+.goose-toggle__item[aria-pressed="true"]:hover {
+  background: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+.dark .goose-toggle__item[aria-pressed="true"] {
+  background: var(--primary);
+}
+
+.dark .goose-toggle__item[aria-pressed="true"]:hover {
+  background: color-mix(in oklab, var(--primary) 84%, var(--foreground));
+}
+
+.goose-toggle__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  pointer-events: none;
+}
+
+.goose-toggle__item[aria-pressed="true"] .goose-toggle__icon--star {
+  fill: currentColor;
+}
+
+/* Preview: each pressed toggle formats the sample sentence */
+.goose-toggle__preview {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 0.0625rem dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.goose-toggle:has([data-format="bold"][aria-pressed="true"]) .goose-toggle__preview {
+  font-weight: 700;
+}
+
+.goose-toggle:has([data-format="italic"][aria-pressed="true"]) .goose-toggle__preview {
+  font-style: italic;
+}
+
+.goose-toggle:has([data-format="underline"][aria-pressed="true"]) .goose-toggle__preview {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-toggle__item {
+    transition: none;
+  }
+}

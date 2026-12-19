@@ -1,0 +1,26 @@
+<div class="goose-drawer">
+  <button class="goose-drawer__button goose-drawer__button--outline" type="button" command="show-modal" commandfor="goal-drawer">Open drawer</button>
+  <p class="goose-drawer__status" role="status">Daily goal: <output class="goose-drawer__goal" for="drawer-goal">350</output> kcal</p>
+
+  <dialog class="goose-drawer__panel" id="goal-drawer" closedby="any" aria-labelledby="goal-drawer-title" aria-describedby="goal-drawer-text">
+    <div class="goose-drawer__handle" data-drag aria-hidden="true">
+      <span class="goose-drawer__grip"></span>
+    </div>
+    <form class="goose-drawer__form" method="dialog">
+      <header class="goose-drawer__header" data-drag>
+        <h2 class="goose-drawer__title" id="goal-drawer-title">Move goal</h2>
+        <p class="goose-drawer__description" id="goal-drawer-text">Set your daily activity goal.</p>
+      </header>
+
+      <div class="goose-drawer__body">
+        <label class="goose-drawer__label" for="drawer-goal">Calories per day</label>
+        <input class="goose-drawer__input" id="drawer-goal" name="goal" type="number" value="350" min="50" max="2000" step="10" inputmode="numeric" required>
+      </div>
+
+      <footer class="goose-drawer__footer">
+        <button class="goose-drawer__button goose-drawer__button--primary" type="submit" value="save">Submit</button>
+        <button class="goose-drawer__button goose-drawer__button--outline" type="button" command="close" commandfor="goal-drawer">Cancel</button>
+      </footer>
+    </form>
+  </dialog>
+</div>

@@ -1,0 +1,220 @@
+/* Video Dialog: a poster button that opens a native modal <dialog> with the
+   video (Invoker Commands, closedby="any"; the script covers older browsers
+   and starts/stops playback). The dialog keeps a 16:9 box that fits the
+   viewport, entry and exit run on @starting-style with allow-discrete. */
+.goose-video-dialog {
+  inline-size: min(100%, 36rem);
+}
+
+/* Poster trigger */
+.goose-video-dialog__trigger {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-video-dialog__trigger:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-video-dialog__poster {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.goose-video-dialog__trigger:hover .goose-video-dialog__poster {
+  scale: 1.03;
+}
+
+.goose-video-dialog__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in oklab, black 45%, transparent), transparent 45%);
+}
+
+.goose-video-dialog__trigger:hover .goose-video-dialog__shade {
+  background-color: color-mix(in oklab, black 10%, transparent);
+}
+
+.goose-video-dialog__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  margin: auto;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 1rem -0.25rem color-mix(in oklab, black 20%, transparent);
+  backdrop-filter: blur(0.5rem);
+}
+
+.goose-video-dialog__trigger:hover .goose-video-dialog__play {
+  scale: 1.1;
+}
+
+/* The triangle sits a little off centre to look optically centred */
+.goose-video-dialog__play-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-start: 0.125rem;
+  fill: currentColor;
+}
+
+.goose-video-dialog__caption {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 1rem;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-shadow: 0 0.0625rem 0.25rem color-mix(in oklab, black 50%, transparent);
+}
+
+/* Dialog */
+.goose-video-dialog__dialog {
+  inline-size: min(92vw, 68.75rem, calc((100dvh - 8rem) * 16 / 9));
+  max-inline-size: none;
+  max-block-size: none;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.goose-video-dialog__dialog::backdrop {
+  background-color: color-mix(in oklab, black 80%, transparent);
+  backdrop-filter: blur(0.25rem);
+}
+
+html:has(.goose-video-dialog__dialog[open]) {
+  overflow: hidden;
+}
+
+.goose-video-dialog__video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 0.75rem;
+  background: black;
+  object-fit: contain;
+}
+
+.goose-video-dialog__video:focus-visible {
+  outline: 0.1875rem solid color-mix(in oklab, var(--ring) 60%, transparent);
+  outline-offset: 0.125rem;
+}
+
+/* The close button hangs above the end corner of the video */
+.goose-video-dialog__close {
+  position: absolute;
+  inset-block-start: -3rem;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.25rem 0.5rem color-mix(in oklab, black 15%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-video-dialog__close:hover {
+  background: var(--background);
+}
+
+.goose-video-dialog__close:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+
+.goose-video-dialog__close-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-video-dialog__poster {
+    transition: scale 0.5s;
+  }
+
+  .goose-video-dialog__shade {
+    transition: background-color 0.2s;
+  }
+
+  .goose-video-dialog__play {
+    transition: scale 0.2s;
+  }
+
+  .goose-video-dialog__close {
+    transition: background-color 0.15s;
+  }
+
+  .goose-video-dialog__dialog {
+    transition:
+      opacity 0.2s ease-out,
+      scale 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 0.24s allow-discrete,
+      display 0.24s allow-discrete;
+  }
+
+  .goose-video-dialog__dialog:not([open]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .goose-video-dialog__dialog::backdrop {
+    transition:
+      background-color 0.2s ease-out,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .goose-video-dialog__dialog:not([open])::backdrop {
+    background-color: transparent;
+  }
+
+  @starting-style {
+    .goose-video-dialog__dialog[open] {
+      opacity: 0;
+      scale: 0.94;
+    }
+
+    .goose-video-dialog__dialog[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-video-dialog__trigger:hover .goose-video-dialog__poster,
+  .goose-video-dialog__trigger:hover .goose-video-dialog__play {
+    scale: none;
+  }
+}

@@ -1,0 +1,36 @@
+<div class="goose-prompt-input-chat">
+  <div class="goose-prompt-input-chat__log" role="log" aria-label="Conversation" tabindex="0">
+    <p class="goose-prompt-input-chat__message goose-prompt-input-chat__message--assistant">Hi! Ask me anything about your frontend. You can attach screenshots by pasting or dropping them here.</p>
+  </div>
+
+  <div class="goose-prompt-input-chat__composer">
+    <form class="goose-prompt-input" aria-label="Message composer" data-max-length="2000" data-max-files="10">
+      <input class="goose-prompt-input__file" type="file" multiple tabindex="-1" aria-hidden="true">
+      <ul class="goose-prompt-input__attachments" aria-label="Attachments" hidden></ul>
+      <textarea class="goose-prompt-input__textarea" name="message" rows="1" placeholder="Ask about your UI…" aria-label="Message" aria-describedby="pi-counter" aria-keyshortcuts="Enter" enterkeyhint="send"></textarea>
+      <div class="goose-prompt-input__toolbar">
+        <button class="goose-prompt-input__button goose-prompt-input__attach" type="button" aria-label="Attach files">
+          <svg class="goose-prompt-input__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.6-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+        </button>
+        <button class="goose-prompt-input__pill" type="button" aria-pressed="false">
+          <svg class="goose-prompt-input__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+          Search
+        </button>
+        <span class="goose-prompt-input__select-wrap">
+          <select class="goose-prompt-input__select" aria-label="Model">
+            <option>Fast</option>
+            <option selected>Balanced</option>
+            <option>Deep think</option>
+          </select>
+        </span>
+        <span class="goose-prompt-input__counter" id="pi-counter"><span class="goose-prompt-input__count">0</span> / 2000<span class="goose-prompt-input__sr"> characters</span></span>
+        <button class="goose-prompt-input__button goose-prompt-input__submit" type="submit" aria-label="Send message" disabled>
+          <svg class="goose-prompt-input__icon goose-prompt-input__send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+          <svg class="goose-prompt-input__icon goose-prompt-input__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
+          <svg class="goose-prompt-input__icon goose-prompt-input__stop-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        </button>
+      </div>
+      <div class="goose-prompt-input__drop" aria-hidden="true">Drop files to attach</div>
+    </form>
+  </div>
+</div>

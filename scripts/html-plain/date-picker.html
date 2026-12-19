@@ -1,0 +1,73 @@
+<div class="goose-date-picker-demo">
+  <form class="goose-date-picker-demo__card" id="goose-dp-form">
+    <label class="goose-date-picker-demo__label" id="goose-dp-label-1" for="goose-dp-appointment">Appointment date</label>
+    <div class="goose-date-picker" data-min="2026-12-01" data-month="2026-12" data-week-start="0" style="--dp-anchor: --goose-dp-1">
+      <input class="goose-date-picker__native" id="goose-dp-appointment" type="date" name="appointment" min="2026-12-01">
+      <button class="goose-date-picker__trigger" type="button" popovertarget="goose-dp-panel-1" aria-haspopup="dialog" aria-labelledby="goose-dp-label-1 goose-dp-value-1" data-placeholder>
+        <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        <span class="goose-date-picker__value" id="goose-dp-value-1">Pick a date</span>
+      </button>
+      <button class="goose-date-picker__clear" type="button" hidden>
+        <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        <span class="goose-date-picker__sr">Clear date</span>
+      </button>
+      <div class="goose-date-picker__panel" id="goose-dp-panel-1" popover role="dialog" aria-label="Choose date">
+        <div class="goose-date-picker__toolbar">
+          <button class="goose-date-picker__nav" type="button" data-step="-1">
+            <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="goose-date-picker__sr">Previous month</span>
+          </button>
+          <div class="goose-date-picker__month" id="goose-dp-month-1" aria-live="polite"></div>
+          <button class="goose-date-picker__nav" type="button" data-step="1">
+            <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            <span class="goose-date-picker__sr">Next month</span>
+          </button>
+        </div>
+        <table class="goose-date-picker__grid" role="grid" aria-labelledby="goose-dp-month-1">
+          <thead><tr class="goose-date-picker__weekdays"></tr></thead>
+          <tbody class="goose-date-picker__days"></tbody>
+        </table>
+        <p class="goose-date-picker__error" role="alert"></p>
+      </div>
+    </div>
+    <p class="goose-date-picker-demo__note">Form value: <code class="goose-date-picker-demo__code" data-dp-echo="appointment">none</code></p>
+    <button class="goose-date-picker-demo__submit" type="submit">Read form</button>
+    <p class="goose-date-picker-demo__status" role="status"></p>
+  </form>
+
+  <div class="goose-date-picker-demo__card">
+    <label class="goose-date-picker-demo__label" id="goose-dp-label-2" for="goose-dp-period">Report period</label>
+    <div class="goose-date-picker" data-mode="range" data-month="2026-12" data-week-start="1" data-disabled="2026-12-25" style="--dp-anchor: --goose-dp-2">
+      <input class="goose-date-picker__native" id="goose-dp-period" type="date" name="period-from" value="2026-12-10">
+      <input class="goose-date-picker__native" type="date" name="period-to" value="2026-12-16" aria-label="Report period end">
+      <button class="goose-date-picker__trigger" type="button" popovertarget="goose-dp-panel-2" aria-haspopup="dialog" aria-labelledby="goose-dp-label-2 goose-dp-value-2" data-placeholder>
+        <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        <span class="goose-date-picker__value" id="goose-dp-value-2">Pick a date range</span>
+      </button>
+      <button class="goose-date-picker__clear" type="button" hidden>
+        <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        <span class="goose-date-picker__sr">Clear date range</span>
+      </button>
+      <div class="goose-date-picker__panel" id="goose-dp-panel-2" popover role="dialog" aria-label="Choose date range">
+        <div class="goose-date-picker__toolbar">
+          <button class="goose-date-picker__nav" type="button" data-step="-1">
+            <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span class="goose-date-picker__sr">Previous month</span>
+          </button>
+          <div class="goose-date-picker__month" id="goose-dp-month-2" aria-live="polite"></div>
+          <button class="goose-date-picker__nav" type="button" data-step="1">
+            <svg class="goose-date-picker__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            <span class="goose-date-picker__sr">Next month</span>
+          </button>
+        </div>
+        <table class="goose-date-picker__grid" role="grid" aria-labelledby="goose-dp-month-2" aria-multiselectable="true">
+          <thead><tr class="goose-date-picker__weekdays"></tr></thead>
+          <tbody class="goose-date-picker__days"></tbody>
+        </table>
+        <p class="goose-date-picker__error" role="alert"></p>
+      </div>
+    </div>
+    <p class="goose-date-picker-demo__note">December 25 is unavailable. Select the start, then the end of the range.</p>
+    <output class="goose-date-picker-demo__output" data-dp-echo="period">2026-12-10 → 2026-12-16</output>
+  </div>
+</div>

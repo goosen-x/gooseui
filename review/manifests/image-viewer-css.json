@@ -1,0 +1,31 @@
+{
+  "slug": "image-viewer-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/image-viewer/image-viewer.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/image-viewer/image-viewer.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/image-viewer/image-viewer.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/image-viewer/image-viewer.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "starting-style",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Image Viewer with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Image Viewer с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "adaptive-grid-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/adaptive-grid/adaptive-grid.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/adaptive-grid/adaptive-grid.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/adaptive-grid/adaptive-grid.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/adaptive-grid/adaptive-grid.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "container-queries",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Adaptive Grid with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Adaptive Grid с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

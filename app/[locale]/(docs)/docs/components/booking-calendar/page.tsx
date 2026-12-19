@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { BookingCalendar } from "@/registry/gooseui/ui/booking-calendar"
@@ -266,14 +266,16 @@ export default async function BookingCalendarPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/booking-calendar" />
+          <CodeInstall slug="booking-calendar" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`"use client"
+          <UsageCode
+            slug="booking-calendar"
+            react={`"use client"
 
 import { BookingCalendar } from "@/components/ui/booking-calendar"
 
@@ -295,7 +297,8 @@ export default function Example() {
       }}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

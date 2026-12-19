@@ -1,10 +1,9 @@
 import { setRequestLocale } from "next-intl/server"
 import { BrowserSupport } from "@/components/docs/browser-support"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { QuestionnaireDemo } from "./questionnaire-demo"
@@ -113,17 +112,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/questionnaire" />
+          <CodeInstall slug="questionnaire" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="questionnaire"
+            react={
               '"use client"\nimport { Questionnaire } from "@/components/ui/questionnaire"\n\nexport function Brief() {\n  return (\n    <Questionnaire\n      items={[\n        { name: "goal", prompt: "What is your goal?", required: true,\n          choices: [{ value: "build", label: "Build a product" },\n                    { value: "learn", label: "Learn something new" }] },\n        { name: "notes", prompt: "Anything else?", freeform: true },\n      ]}\n      onSubmit={async (answers) => {\n        const response = await fetch("/api/brief", {\n          method: "POST",\n          headers: { "Content-Type": "application/json" },\n          body: JSON.stringify(answers),\n        })\n        if (!response.ok) throw new Error("Please try submitting again.")\n      }}\n    />\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

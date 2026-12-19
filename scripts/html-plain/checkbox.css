@@ -1,0 +1,66 @@
+/* Checkbox: one SVG path is both the box and the tick.
+   Checked, the visible dash slides from the outline to the tick. */
+.goose-checkbox {
+  --checkbox-size: 1.5rem;
+  --checkbox-unchecked: var(--border);
+  --checkbox-checked: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.goose-checkbox:has(.goose-checkbox__input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The native input stays focusable and readable by screen readers. */
+.goose-checkbox__input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-checkbox__box {
+  flex-shrink: 0;
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  overflow: visible;
+  border-radius: 22%;
+}
+
+.goose-checkbox__input:focus-visible + .goose-checkbox__box {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-checkbox__path {
+  fill: none;
+  stroke: var(--checkbox-unchecked);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 241 9999999;
+  stroke-dashoffset: 0;
+  transition: stroke 500ms ease-out, stroke-dasharray 500ms ease-out, stroke-dashoffset 500ms ease-out;
+}
+
+.goose-checkbox__input:checked + .goose-checkbox__box .goose-checkbox__path {
+  stroke: var(--checkbox-checked);
+  stroke-dasharray: 70.5096664428711 9999999;
+  stroke-dashoffset: -262.2723388671875;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-checkbox__path {
+    transition: none;
+  }
+}

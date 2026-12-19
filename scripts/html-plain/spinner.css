@@ -1,0 +1,36 @@
+/* Spinner: a rotating arc. With reduced motion it turns slower instead of stopping,
+   so the loading state stays visible. */
+.goose-spinner {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-spinner__icon {
+  inline-size: 100%;
+  block-size: 100%;
+  animation: goose-spinner-turn 1s linear infinite;
+}
+
+.goose-spinner__label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-spinner-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-spinner__icon {
+    animation-duration: 1.5s;
+  }
+}

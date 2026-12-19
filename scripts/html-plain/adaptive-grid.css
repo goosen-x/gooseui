@@ -1,0 +1,335 @@
+/* GooseUI Adaptive Grid: as many columns of at least --min-card-width as fit, never wider than
+   the grid. Each card is its own inline-size container, so a card with a picture turns into two
+   columns once the card itself is wide enough (24rem, wider picture from 28rem), whatever the
+   window size. The demo controls are plain radios: :has() changes the minimum width and the
+   frame width, no script. Pictures are inline SVG scenes coloured for both themes. */
+.goose-adaptive-grid-demo {
+  --soft-text: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  inline-size: min(100%, 56rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+/* Controls: radios styled as segmented buttons */
+.goose-adaptive-grid-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.goose-adaptive-grid-demo__group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-adaptive-grid-demo__legend {
+  margin-block-end: 0.375rem;
+  padding: 0;
+  color: var(--soft-text);
+  font-size: 0.75rem;
+}
+
+.goose-adaptive-grid-demo__options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+  max-inline-size: 100%;
+  padding: 0.1875rem;
+  border-radius: 0.5rem;
+  background: var(--muted);
+}
+
+.goose-adaptive-grid-demo__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--soft-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goose-adaptive-grid-demo__option:hover {
+  color: var(--foreground);
+}
+
+.goose-adaptive-grid-demo__option:has(.goose-adaptive-grid-demo__radio:checked) {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 14%, transparent);
+}
+
+.goose-adaptive-grid-demo__option:has(.goose-adaptive-grid-demo__radio:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-adaptive-grid-demo__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* The dashed frame shows the grid's own width */
+.goose-adaptive-grid-demo__frame {
+  --frame: 100%;
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--frame);
+  margin-inline: auto;
+  padding: 0.75rem;
+  border: 0.0625rem dashed var(--border);
+  border-radius: 1rem;
+}
+
+.goose-adaptive-grid-demo:has([name="goose-ag-frame"][value="medium"]:checked) .goose-adaptive-grid-demo__frame {
+  --frame: 36rem;
+}
+
+.goose-adaptive-grid-demo:has([name="goose-ag-frame"][value="narrow"]:checked) .goose-adaptive-grid-demo__frame {
+  --frame: 20rem;
+}
+
+.goose-adaptive-grid-demo:has([name="goose-ag-min"][value="12"]:checked) .goose-adaptive-grid {
+  --min-card-width: 12rem;
+}
+
+.goose-adaptive-grid-demo:has([name="goose-ag-min"][value="16"]:checked) .goose-adaptive-grid {
+  --min-card-width: 16rem;
+}
+
+.goose-adaptive-grid-demo:has([name="goose-ag-min"][value="20"]:checked) .goose-adaptive-grid {
+  --min-card-width: 20rem;
+}
+
+.goose-adaptive-grid-demo__note {
+  max-inline-size: 40rem;
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Component */
+.goose-adaptive-grid {
+  --min-card-width: 17.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--min-card-width), 100%), 1fr));
+  gap: 1rem;
+}
+
+.goose-adaptive-card {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+  container: goose-adaptive-card / inline-size;
+}
+
+/* Spans the whole row, so the side-by-side layout shows up as soon as there is room */
+.goose-adaptive-card--featured {
+  grid-column: 1 / -1;
+}
+
+/* A container query styles descendants only, so the layout lives on the inner wrapper */
+.goose-adaptive-card__inner {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.goose-adaptive-card__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.goose-adaptive-card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.goose-adaptive-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 1rem;
+}
+
+.goose-adaptive-card__title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.goose-adaptive-card__text,
+.goose-adaptive-card__list {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.goose-adaptive-card__list {
+  display: grid;
+  gap: 0.25rem;
+  padding-inline-start: 1.125rem;
+}
+
+.goose-adaptive-card__meta {
+  margin: auto 0 0;
+  padding-block-start: 0.25rem;
+  color: var(--soft-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@container goose-adaptive-card (inline-size >= 24rem) {
+  .goose-adaptive-card__inner:has(.goose-adaptive-card__media) {
+    display: grid;
+    grid-template-columns: 8.75rem minmax(0, 1fr);
+  }
+
+  .goose-adaptive-card__media {
+    min-block-size: 8rem;
+    aspect-ratio: auto;
+  }
+
+  .goose-adaptive-card__body {
+    padding: 1.25rem;
+  }
+
+  .goose-adaptive-card__title {
+    font-size: 1.125rem;
+  }
+}
+
+@container goose-adaptive-card (inline-size >= 28rem) {
+  .goose-adaptive-card__inner:has(.goose-adaptive-card__media) {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+}
+
+/* Scene colours: daylight in the light theme, dusk in the dark one */
+.goose-adaptive-card__sky {
+  fill: oklch(0.88 0.05 230);
+}
+
+.goose-adaptive-card__sun {
+  fill: oklch(0.9 0.13 88);
+}
+
+.goose-adaptive-card__sea {
+  fill: oklch(0.62 0.11 228);
+}
+
+.goose-adaptive-card__sand {
+  fill: oklch(0.87 0.07 82);
+}
+
+.goose-adaptive-card__rock {
+  fill: oklch(0.93 0.02 85);
+  stroke: oklch(0.75 0.03 70);
+  stroke-width: 2;
+}
+
+.goose-adaptive-card__dune-far {
+  fill: oklch(0.85 0.09 75);
+}
+
+.goose-adaptive-card__dune {
+  fill: oklch(0.76 0.12 62);
+}
+
+.goose-adaptive-card__hill {
+  fill: oklch(0.72 0.11 145);
+}
+
+.goose-adaptive-card__tree {
+  fill: oklch(0.47 0.09 155);
+}
+
+.dark .goose-adaptive-card__sky {
+  fill: oklch(0.3 0.06 265);
+}
+
+.dark .goose-adaptive-card__sun {
+  fill: oklch(0.92 0.04 95);
+}
+
+.dark .goose-adaptive-card__sea {
+  fill: oklch(0.4 0.08 245);
+}
+
+.dark .goose-adaptive-card__sand {
+  fill: oklch(0.58 0.06 70);
+}
+
+.dark .goose-adaptive-card__rock {
+  fill: oklch(0.7 0.02 80);
+  stroke: oklch(0.5 0.02 70);
+}
+
+.dark .goose-adaptive-card__dune-far {
+  fill: oklch(0.55 0.08 60);
+}
+
+.dark .goose-adaptive-card__dune {
+  fill: oklch(0.46 0.09 50);
+}
+
+.dark .goose-adaptive-card__hill {
+  fill: oklch(0.4 0.07 150);
+}
+
+.dark .goose-adaptive-card__tree {
+  fill: oklch(0.28 0.05 160);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-adaptive-card__image {
+    transition: scale 0.3s ease-out;
+  }
+
+  .goose-adaptive-card:hover .goose-adaptive-card__image {
+    scale: 1.05;
+  }
+
+  .goose-adaptive-grid-demo__frame {
+    transition: max-inline-size 0.25s ease-out;
+  }
+
+  .goose-adaptive-grid-demo__option {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

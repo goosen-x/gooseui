@@ -1,9 +1,8 @@
 import { setRequestLocale } from "next-intl/server"
 import { BrowserSupport } from "@/components/docs/browser-support"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -241,7 +240,7 @@ export default async function MorphingDialogPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/morphing-dialog" />
+          <CodeInstall slug="morphing-dialog" />
         </div>
 
         <div className="space-y-4">
@@ -251,7 +250,9 @@ export default async function MorphingDialogPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="morphing-dialog"
+            react={`import {
   MorphingDialog,
   MorphingDialogTrigger,
   MorphingDialogContainer,
@@ -285,7 +286,8 @@ export default function Example() {
       </MorphingDialogContainer>
     </MorphingDialog>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

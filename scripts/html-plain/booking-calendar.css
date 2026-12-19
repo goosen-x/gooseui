@@ -1,0 +1,499 @@
+/* GooseUI Booking Calendar: months, days and times are native radios. The checked month radio
+   shows its section, the checked day shows the time group right after it, and the Book button
+   stays muted until a time of that day is picked; all of that is CSS (:checked, :has()). A
+   container query moves the times beside the grid when there is room. JS only builds the
+   markup from slot data and runs the booking request (pending, success, error). */
+.goose-booking-calendar-demo {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  inline-size: min(100%, 44rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-booking-calendar-demo__case {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.goose-booking-calendar-demo__case--compact {
+  max-inline-size: 24rem;
+}
+
+.goose-booking-calendar-demo__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-booking-calendar-demo__form {
+  margin: 0;
+}
+
+/* Component */
+.goose-booking-calendar {
+  position: relative;
+  box-sizing: border-box;
+  container-type: inline-size;
+  inline-size: 100%;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius, 0.5rem) + 0.25rem);
+  background: var(--card, var(--background));
+  color: var(--card-foreground, var(--foreground));
+  font-size: 0.875rem;
+}
+
+.goose-booking-calendar__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* The hidden radios take the pointer of the label they belong to */
+.goose-booking-calendar__month-radio,
+.goose-booking-calendar__day-radio {
+  cursor: pointer;
+}
+
+/* Months */
+.goose-booking-calendar__month {
+  display: none;
+}
+
+.goose-booking-calendar__month-radio:checked + .goose-booking-calendar__month {
+  display: block;
+}
+
+.goose-booking-calendar__month-radio:focus-visible + .goose-booking-calendar__month .goose-booking-calendar__title {
+  border-radius: 0.25rem;
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.1875rem;
+}
+
+.goose-booking-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto auto repeat(var(--bc-weeks, 6), auto);
+  align-items: start;
+  gap: 0.125rem;
+}
+
+.goose-booking-calendar__head {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+
+.goose-booking-calendar__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.goose-booking-calendar__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: calc(var(--radius, 0.5rem) - 0.125rem);
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  user-select: none;
+}
+
+label.goose-booking-calendar__nav {
+  cursor: pointer;
+}
+
+label.goose-booking-calendar__nav:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-booking-calendar__nav[data-disabled] {
+  opacity: 0.4;
+}
+
+.goose-booking-calendar__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-booking-calendar__icon:dir(rtl) {
+  scale: -1 1;
+}
+
+.goose-booking-calendar__weekday {
+  grid-column: var(--col);
+  grid-row: 2;
+  padding-block-end: 0.25rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Days */
+.goose-booking-calendar__day,
+.goose-booking-calendar__closed {
+  display: flex;
+  grid-column: var(--col);
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin-inline: auto;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Days without times stay readable: muted and regular weight next to the bold open days */
+.goose-booking-calendar__closed {
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-weight: 400;
+}
+
+.goose-booking-calendar__day {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  border-radius: 62rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dark .goose-booking-calendar__day {
+  --fill: var(--primary);
+}
+
+.goose-booking-calendar__day:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-booking-calendar__day[data-today],
+.goose-booking-calendar__closed[data-today] {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.goose-booking-calendar__day-radio:checked + .goose-booking-calendar__day {
+  background: var(--fill);
+  color: var(--primary-foreground);
+  text-decoration: none;
+}
+
+.goose-booking-calendar__day-radio:focus-visible + .goose-booking-calendar__day {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Side heading, times and the empty hint */
+.goose-booking-calendar__side {
+  grid-column: 1 / -1;
+  order: 1;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-booking-calendar__side-title {
+  font-weight: 500;
+}
+
+.goose-booking-calendar__note {
+  margin-block-start: 0.125rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.75rem;
+}
+
+.goose-booking-calendar__times,
+.goose-booking-calendar__empty {
+  grid-column: 1 / -1;
+  order: 2;
+  margin-block-start: 0.5rem;
+}
+
+.goose-booking-calendar__times {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.goose-booking-calendar__day-radio:checked + .goose-booking-calendar__day + .goose-booking-calendar__times {
+  display: flex;
+}
+
+.goose-booking-calendar__empty {
+  margin-block-end: 0;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+
+.goose-booking-calendar__grid:has(.goose-booking-calendar__day-radio:checked) .goose-booking-calendar__empty {
+  display: none;
+}
+
+.goose-booking-calendar__slot {
+  display: block;
+}
+
+.goose-booking-calendar__time {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius, 0.5rem) - 0.125rem);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dark .goose-booking-calendar__time {
+  --fill: var(--primary);
+}
+
+.goose-booking-calendar__time:not(:has(:checked)):hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-booking-calendar__time:has(:checked) {
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.goose-booking-calendar__time:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Footer and Book button */
+.goose-booking-calendar__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-booking-calendar__error,
+.goose-booking-calendar__status {
+  inline-size: 100%;
+  margin: 0;
+}
+
+.goose-booking-calendar__error {
+  color: color-mix(in oklab, var(--destructive) 82%, var(--foreground));
+}
+
+.goose-booking-calendar__status:empty,
+.goose-booking-calendar__error:empty {
+  display: none;
+}
+
+.goose-booking-calendar__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.goose-booking-calendar__book {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: calc(var(--radius, 0.5rem) - 0.125rem);
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 500;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dark .goose-booking-calendar__book {
+  --fill: var(--primary);
+}
+
+.goose-booking-calendar__book:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-booking-calendar__book:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-booking-calendar__book[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* No time picked yet: muted instead of faded, so the label keeps its contrast. The button
+   stays clickable (aria-disabled, not disabled) and then says what is missing. */
+.goose-booking-calendar__book[aria-disabled="true"],
+.goose-booking-calendar:not(:has(.goose-booking-calendar__day-radio:checked + .goose-booking-calendar__day + .goose-booking-calendar__times input:checked)) .goose-booking-calendar__book {
+  background: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  box-shadow: none;
+}
+
+.goose-booking-calendar__book-states {
+  display: inline-grid;
+  place-items: center;
+}
+
+.goose-booking-calendar__book-state {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.goose-booking-calendar__book-state[data-hidden] {
+  opacity: 0;
+}
+
+.goose-booking-calendar__spinner {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@container (min-width: 36rem) {
+  .goose-booking-calendar__grid {
+    grid-template-columns: repeat(7, 2.5rem) minmax(0, 1fr);
+  }
+
+  .goose-booking-calendar__head {
+    grid-column: 1 / 8;
+  }
+
+  .goose-booking-calendar__side {
+    grid-column: 8;
+    grid-row: 1 / 3;
+    order: 0;
+    margin: 0;
+    margin-inline-start: 1.5rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .goose-booking-calendar__times,
+  .goose-booking-calendar__empty {
+    grid-column: 8;
+    grid-row: 3 / -1;
+    align-content: start;
+    margin: 0;
+    margin-inline-start: 1.5rem;
+  }
+
+  .goose-booking-calendar__book {
+    inline-size: auto;
+  }
+}
+
+@keyframes goose-booking-calendar-day-in {
+  from {
+    opacity: 0.6;
+    scale: 0.85;
+  }
+}
+
+@keyframes goose-booking-calendar-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.25rem;
+  }
+}
+
+@keyframes goose-booking-calendar-slot-in {
+  from {
+    scale: 0.96;
+  }
+}
+
+@keyframes goose-booking-calendar-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes goose-booking-calendar-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-booking-calendar__day,
+  .goose-booking-calendar__nav,
+  .goose-booking-calendar__time {
+    transition:
+      background-color 0.12s,
+      border-color 0.12s,
+      color 0.12s;
+  }
+
+  .goose-booking-calendar__day-radio:checked + .goose-booking-calendar__day {
+    animation: goose-booking-calendar-day-in 0.18s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .goose-booking-calendar__month-radio:checked + .goose-booking-calendar__month .goose-booking-calendar__grid {
+    animation: goose-booking-calendar-rise 0.2s ease;
+  }
+
+  .goose-booking-calendar__month-radio:checked + .goose-booking-calendar__month .goose-booking-calendar__title {
+    animation: goose-booking-calendar-fade 0.15s ease;
+  }
+
+  .goose-booking-calendar__slot {
+    animation: goose-booking-calendar-rise 0.16s ease backwards;
+    animation-delay: calc(var(--i, 0) * 0.03s);
+  }
+
+  .goose-booking-calendar__time:has(:checked) {
+    animation: goose-booking-calendar-slot-in 0.14s ease;
+  }
+
+  .goose-booking-calendar__book {
+    transition: background-color 0.2s;
+  }
+
+  .goose-booking-calendar__book-state {
+    transition: opacity 0.15s;
+  }
+
+  .goose-booking-calendar__spinner {
+    animation: goose-booking-calendar-spin 0.7s linear infinite;
+  }
+
+  .goose-booking-calendar__error,
+  .goose-booking-calendar__status {
+    animation: goose-booking-calendar-rise 0.18s ease;
+  }
+}

@@ -1,0 +1,209 @@
+/* Hint: popover="hint" opened natively by interestfor on buttons and links, by a few
+   lines of script elsewhere (data-mode="popover"), or by :hover / :focus-visible
+   where the Popover API or anchor positioning is missing. */
+.root {
+  position: relative;
+  display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.tip {
+  inline-size: max-content;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  inset: auto;
+  z-index: 50;
+  margin: 0;
+  overflow: visible;
+  padding: 0.125rem 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-align: start;
+  pointer-events: none;
+}
+.root > :not(.tip):focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+@supports (anchor-name: --a) {
+  .root {
+    display: contents;
+  }
+  .root > :not(.tip) {
+    anchor-name: var(--goose-hint-anchor);
+  }
+  .tip {
+    position: fixed;
+    position-anchor: var(--goose-hint-anchor);
+  }
+  .tip[data-side="top"] {
+    position-area: top;
+    margin-block-end: 0.375rem;
+    position-try-fallbacks:
+      flip-block,
+      top span-right,
+      top span-left;
+  }
+  .tip[data-side="bottom"] {
+    position-area: bottom;
+    margin-block-start: 0.375rem;
+    position-try-fallbacks:
+      flip-block,
+      bottom span-right,
+      bottom span-left;
+  }
+  .tip[data-side="left"] {
+    /* physical: position-area left is the physical left side */
+    position-area: left;
+    margin-right: 0.375rem;
+    position-try-fallbacks: flip-inline;
+  }
+  .tip[data-side="right"] {
+    /* physical: position-area right is the physical right side */
+    position-area: right;
+    margin-left: 0.375rem;
+    position-try-fallbacks: flip-inline;
+  }
+}
+@supports not (anchor-name: --a) {
+  .tip {
+    position: absolute;
+  }
+  .tip:is([data-side="top"], [data-side="bottom"]) {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+  .tip[data-side="top"] {
+    inset-block-end: calc(100% + 0.375rem);
+  }
+  .tip[data-side="bottom"] {
+    inset-block-start: calc(100% + 0.375rem);
+  }
+  .tip:is([data-side="left"], [data-side="right"]) {
+    inset-block: 0;
+    margin-block: auto;
+    block-size: fit-content;
+  }
+  .tip[data-side="left"] {
+    /* physical: the fallback mirrors position-area left */
+    right: calc(100% + 0.375rem);
+  }
+  .tip[data-side="right"] {
+    /* physical: the fallback mirrors position-area right */
+    left: calc(100% + 0.375rem);
+  }
+}
+
+/* Plain CSS display: before hydration and without the Popover API or anchors.
+   Buttons and links in browsers with interestfor are opened by the browser instead. */
+.root:not([data-mode]):not(:has(> :is(button, a[href], area))) > .tip {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+}
+@supports not (interest-delay: 0s) {
+  .root:not([data-mode]) > .tip {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .root:not([data-mode]):not([data-dismissed]):not(:has(> :is(button, a[href], area))):hover > .tip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+.root:not([data-mode]):not([data-dismissed]):not(:has(> :is(button, a[href], area))):has(:focus-visible) > .tip {
+  visibility: visible;
+  opacity: 1;
+}
+@supports not (interest-delay: 0s) {
+  @media (hover: hover) {
+    .root:not([data-mode]):not([data-dismissed]):hover > .tip {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+  .root:not([data-mode]):not([data-dismissed]):has(:focus-visible) > .tip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@supports (interest-delay: 0s) {
+  .root > :is(button, a[href], area) {
+    interest-delay: var(--goose-hint-delay) 100ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hover display waits for the delay, hiding is quick. */
+  .root:not([data-mode]) > .tip {
+    transition:
+      opacity 0.12s ease,
+      visibility 0s 0.12s;
+  }
+  .root:not([data-mode]):not([data-dismissed]):is(:hover, :has(:focus-visible)) > .tip {
+    transition:
+      opacity 0.12s ease var(--goose-hint-delay),
+      visibility 0s var(--goose-hint-delay);
+  }
+  /* Popover display (script mode, or native interestfor): a small fade and slide. */
+  .root[data-mode="popover"] > .tip {
+    opacity: 0;
+    translate: var(--hint-from, 0 0);
+    transition:
+      opacity 0.12s ease,
+      translate 0.12s ease,
+      display 0.12s allow-discrete,
+      overlay 0.12s allow-discrete;
+  }
+  .root[data-mode="popover"] > .tip:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .root[data-mode="popover"] > .tip:popover-open {
+      opacity: 0;
+      translate: var(--hint-from, 0 0);
+    }
+  }
+  @supports (interest-delay: 0s) {
+    .root:has(> :is(button, a[href], area)) > .tip {
+      opacity: 0;
+      translate: var(--hint-from, 0 0);
+      transition:
+        opacity 0.12s ease,
+        translate 0.12s ease,
+        display 0.12s allow-discrete,
+        overlay 0.12s allow-discrete;
+    }
+    .root:has(> :is(button, a[href], area)) > .tip:popover-open {
+      opacity: 1;
+      translate: 0 0;
+    }
+    @starting-style {
+      .root:has(> :is(button, a[href], area)) > .tip:popover-open {
+        opacity: 0;
+        translate: var(--hint-from, 0 0);
+      }
+    }
+  }
+  .tip[data-side="top"] {
+    --hint-from: 0 0.125rem;
+  }
+  .tip[data-side="bottom"] {
+    --hint-from: 0 -0.125rem;
+  }
+  .tip[data-side="left"] {
+    --hint-from: 0.125rem 0;
+  }
+  .tip[data-side="right"] {
+    --hint-from: -0.125rem 0;
+  }
+}

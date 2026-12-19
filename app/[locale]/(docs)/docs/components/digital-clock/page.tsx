@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { DigitalClock } from "@/registry/gooseui/ui/digital-clock"
@@ -109,7 +109,7 @@ export default async function DigitalClockPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/digital-clock" />
+          <CodeInstall slug="digital-clock" />
         </div>
 
         {/* Usage */}
@@ -120,11 +120,14 @@ export default async function DigitalClockPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { DigitalClock } from "@/components/ui/digital-clock"
+          <UsageCode
+            slug="digital-clock"
+            react={`import { DigitalClock } from "@/components/ui/digital-clock"
 
 export default function Example() {
   return <DigitalClock />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         {/* Examples */}

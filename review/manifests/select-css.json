@@ -1,0 +1,38 @@
+{
+  "slug": "select-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/select/select.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/select/select.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/select/select.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/select/select.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/select/select.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/select/select.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Select with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Select с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

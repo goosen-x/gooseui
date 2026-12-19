@@ -1,0 +1,32 @@
+{
+  "slug": "details-accordion-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/details-accordion/details-accordion.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/details-accordion/details-accordion.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/details-accordion/details-accordion.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/details-accordion/details-accordion.module.css"
+    }
+  ],
+  "features": [
+    "transition-behavior",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Details Accordion with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Details Accordion с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

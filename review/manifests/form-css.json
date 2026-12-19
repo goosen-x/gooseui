@@ -1,0 +1,72 @@
+{
+  "slug": "form-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/form/form.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/form/form.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/form/form.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/form/form.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/field/field.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/field/field.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/field/field.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/field/field.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/label/label.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/label/label.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/label/label.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/label/label.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Form with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Form с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

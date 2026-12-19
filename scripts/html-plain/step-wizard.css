@@ -1,0 +1,266 @@
+/* Step Wizard: a multi-step form without a script.
+   Steps are exclusive <details name> elements, so only one is open. The summary of the next step
+   becomes the "Next" button and the summary of the previous one the "Back" button.
+   While the open step has invalid fields, a disabled "Next" replaces the real one. */
+.goose-wizard {
+  --step: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block-end: 3.75rem;
+  counter-reset: step var(--step) total var(--total);
+}
+
+.goose-wizard:has(> .goose-wizard__step:nth-of-type(2)[open]) {
+  --step: 2;
+}
+
+.goose-wizard__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1.5rem;
+}
+
+.goose-wizard__track {
+  flex: 1;
+  block-size: 0.375rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+
+.goose-wizard__fill {
+  inline-size: calc(var(--step) / var(--total) * 100%);
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: inline-size 300ms;
+}
+
+.goose-wizard__counter {
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-wizard__counter::before {
+  content: counter(step, decimal-leading-zero) " / " counter(total, decimal-leading-zero);
+}
+
+.goose-wizard__summary {
+  list-style: none;
+}
+
+.goose-wizard__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Parts of a summary are shown by the rules below, depending on where the step is. */
+.goose-wizard__summary > span {
+  display: none;
+}
+
+.goose-wizard__step:not([open]) > .goose-wizard__summary {
+  display: none;
+}
+
+.goose-wizard__step[open] > .goose-wizard__summary {
+  outline: none;
+  cursor: pointer;
+}
+
+.goose-wizard__step[open] > .goose-wizard__summary > .goose-wizard__title {
+  display: block;
+}
+
+.goose-wizard__step[open] > .goose-wizard__summary:focus-visible .goose-wizard__heading {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.goose-wizard__heading {
+  margin: 0 0 0.375rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.goose-wizard__step-label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-wizard__body {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-wizard__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-start: 0.375rem;
+}
+
+.goose-wizard__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-wizard__field {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+textarea.goose-wizard__field {
+  min-block-size: 4rem;
+  field-sizing: content;
+}
+
+.goose-wizard__field:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Shared look of Back, Next and Finish. */
+.goose-wizard__control,
+.goose-wizard__step:not([open]) > .goose-wizard__summary {
+  position: absolute;
+  inset-block-end: 0;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 150ms, color 150ms;
+}
+
+.goose-wizard__control {
+  inset-inline-end: 0;
+  display: inline-flex;
+  padding-inline: 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-wizard__control:hover {
+  background: color-mix(in oklch, var(--primary) 90%, transparent);
+}
+
+.goose-wizard__control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-wizard__control:focus-visible,
+.goose-wizard__step:not([open]) > .goose-wizard__summary:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklch, var(--ring) 50%, transparent);
+}
+
+.goose-wizard__control[data-blocked] {
+  display: none;
+}
+
+/* The step after the open one: "Next". */
+.goose-wizard__step[open] + .goose-wizard__step > .goose-wizard__summary {
+  inset-inline-end: 0;
+  display: inline-flex;
+  padding-inline: 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-wizard__step[open] + .goose-wizard__step > .goose-wizard__summary:hover {
+  background: color-mix(in oklch, var(--primary) 90%, transparent);
+}
+
+.goose-wizard__step[open] + .goose-wizard__step > .goose-wizard__summary > .goose-wizard__next {
+  display: contents;
+}
+
+/* The step before the open one: "Back". */
+.goose-wizard__step:has(+ .goose-wizard__step[open]) > .goose-wizard__summary {
+  inset-inline-start: 0;
+  display: inline-flex;
+}
+
+.goose-wizard__step:has(+ .goose-wizard__step[open]) > .goose-wizard__summary:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-wizard__step:has(+ .goose-wizard__step[open]) > .goose-wizard__summary > .goose-wizard__back {
+  display: contents;
+}
+
+/* Invalid fields: the disabled "Next" stands in for the real one. */
+.goose-wizard__step[open]:has(.goose-wizard__body:invalid) + .goose-wizard__step > .goose-wizard__summary {
+  display: none;
+}
+
+.goose-wizard__step[open]:has(.goose-wizard__body:invalid) .goose-wizard__control[data-blocked] {
+  display: inline-flex;
+}
+
+.goose-wizard__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-wizard__icon:dir(rtl) {
+  scale: -1 1;
+}
+
+@keyframes goose-wizard-slide {
+  from {
+    opacity: 0;
+    translate: 2.5rem 0;
+  }
+}
+
+@keyframes goose-wizard-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.goose-wizard__step[open] :is(.goose-wizard__title, .goose-wizard__content) {
+  animation: goose-wizard-slide 280ms ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-wizard__fill,
+  .goose-wizard__control,
+  .goose-wizard__summary {
+    transition: none;
+  }
+
+  .goose-wizard__step[open] :is(.goose-wizard__title, .goose-wizard__content) {
+    animation: goose-wizard-fade 150ms ease-out both;
+  }
+}

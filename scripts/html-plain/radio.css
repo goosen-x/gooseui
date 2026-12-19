@@ -1,0 +1,77 @@
+/* Radio: the native input is restyled with appearance: none.
+   Checked, the circle fills with the primary color and a dot grows in the middle. */
+.goose-radio-group {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-radio-group__legend {
+  margin-block-end: 0.75rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.goose-radio:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-radio__input {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  border: 0.0625rem solid var(--input);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--background) var(--dot, 0), transparent calc(var(--dot, 0) + 0.03rem)) var(--background);
+  appearance: none;
+  cursor: inherit;
+  transition: border-color 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms cubic-bezier(0.2, 0, 0, 1), --dot 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.goose-radio__input:hover {
+  border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+
+.goose-radio__input:checked {
+  --dot: 0.1875rem;
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.goose-radio__input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-radio__input[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+/* A typed --dot lets the dot radius animate. */
+@property --dot {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-radio__input {
+    transition: none;
+  }
+}

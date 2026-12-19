@@ -1,0 +1,37 @@
+<div class="goose-sheet">
+  <button class="goose-sheet__button goose-sheet__button--outline" type="button" command="show-modal" commandfor="profile-sheet">Open settings</button>
+  <p class="goose-sheet__status" role="status">Alex Morgan · alex@example.com · weekly digest</p>
+
+  <dialog class="goose-sheet__panel" id="profile-sheet" data-side="right" closedby="any" aria-labelledby="profile-sheet-title" aria-describedby="profile-sheet-text">
+    <form class="goose-sheet__form" method="dialog">
+      <header class="goose-sheet__header">
+        <h2 class="goose-sheet__title" id="profile-sheet-title">Profile settings</h2>
+        <p class="goose-sheet__description" id="profile-sheet-text">Update your settings and save your changes.</p>
+      </header>
+
+      <div class="goose-sheet__body">
+        <label class="goose-sheet__field">
+          <span class="goose-sheet__label">Name</span>
+          <input class="goose-sheet__input" name="name" value="Alex Morgan" autocomplete="name" required>
+        </label>
+        <label class="goose-sheet__field">
+          <span class="goose-sheet__label">Email</span>
+          <input class="goose-sheet__input" name="email" type="email" value="alex@example.com" autocomplete="email" required>
+        </label>
+        <label class="goose-sheet__check">
+          <input class="goose-sheet__checkbox" name="digest" type="checkbox" checked>
+          Send me a weekly digest
+        </label>
+      </div>
+
+      <footer class="goose-sheet__footer">
+        <button class="goose-sheet__button goose-sheet__button--primary" type="submit" value="save">Save changes</button>
+        <button class="goose-sheet__button goose-sheet__button--outline" type="button" command="close" commandfor="profile-sheet">Close</button>
+      </footer>
+    </form>
+
+    <button class="goose-sheet__close" type="button" command="close" commandfor="profile-sheet" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </dialog>
+</div>

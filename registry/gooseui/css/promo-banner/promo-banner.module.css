@@ -1,0 +1,264 @@
+/* PromoBanner: a non-modal <dialog open> pinned to a screen corner. Closing
+   is a form method="dialog" button, so it works without JavaScript; the
+   client store only adds persistence and callbacks. The hero is a gradient
+   from --promo-from to --promo-to with background-coloured text; an optional
+   marquee strip runs underneath. */
+.banner {
+  position: fixed;
+  z-index: 50;
+  box-sizing: border-box;
+  inline-size: 22rem;
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  color: inherit;
+  box-shadow: 0 1.5625rem 3.125rem -0.75rem color-mix(in oklab, black 25%, transparent);
+}
+/* physical: position names a screen corner */
+.banner[data-position="bottom-right"] {
+  inset: auto 1rem 1rem auto;
+}
+/* physical: position names a screen corner */
+.banner[data-position="bottom-left"] {
+  inset: auto auto 1rem 1rem;
+}
+/* physical: position names a screen corner */
+.banner[data-position="top-right"] {
+  inset: 1rem 1rem auto auto;
+}
+/* physical: position names a screen corner */
+.banner[data-position="top-left"] {
+  inset: 1rem auto auto 1rem;
+}
+.hero {
+  position: relative;
+  padding: 1.5rem;
+  overflow: hidden;
+  background-image: linear-gradient(to bottom right, var(--promo-from), var(--promo-to));
+}
+.pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.08;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 0.375rem,
+    var(--background) 0.375rem,
+    var(--background) 0.5625rem
+  );
+  pointer-events: none;
+}
+/* physical: close button in the top right corner */
+.closeForm {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  margin: 0;
+}
+.close {
+  display: flex;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 20%, transparent);
+  color: color-mix(in oklab, var(--background) 85%, transparent);
+  cursor: pointer;
+  outline: none;
+  backdrop-filter: blur(0.25rem);
+}
+.close:hover {
+  background: color-mix(in oklab, var(--background) 30%, transparent);
+  color: var(--background);
+}
+.close:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--background);
+}
+.closeIcon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+/* physical: discount chip in the top left corner, opposite the close button */
+.discountWrap {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+}
+.discount {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+}
+.body {
+  position: relative;
+  z-index: 10;
+  margin-block-start: 1rem;
+  color: var(--background);
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  color: color-mix(in oklab, var(--background) 85%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.headline {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.prices {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+.price {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+.originalPrice {
+  color: color-mix(in oklab, var(--background) 80%, transparent);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  text-decoration: line-through;
+}
+.images {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+.thumb {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--background) 10%, transparent);
+}
+.thumbImage {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.cta {
+  display: inline-block;
+  margin-block-start: 1.25rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 999rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: none;
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 20%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+.cta:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--foreground),
+    0 0 0 0.25rem var(--background);
+}
+
+/* Marquee strip */
+.strip {
+  padding-block: 0.5rem;
+  border-block-start: 0.0625rem solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.marquee {
+  display: flex;
+  gap: 1rem;
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  min-inline-size: 100%;
+}
+.phrase {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.star {
+  flex-shrink: 0;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-inline: 0.75rem;
+  fill: var(--primary);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-100% - 1rem));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banner {
+    transition:
+      opacity 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 500ms allow-discrete;
+    transition-delay: var(--promo-delay, 0ms);
+  }
+  .banner:not([open]) {
+    opacity: 0;
+    translate: 0 2rem;
+    scale: 0.95;
+    transition-duration: 300ms;
+    transition-delay: 0ms;
+  }
+  @starting-style {
+    .banner[open] {
+      opacity: 0;
+      translate: 0 2rem;
+      scale: 0.95;
+    }
+  }
+  .close {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .cta {
+    transition: scale 150ms ease;
+  }
+  .cta:hover {
+    scale: 1.02;
+  }
+  .cta:active {
+    scale: 0.98;
+  }
+  .track {
+    animation: marquee var(--duration, 15s) linear infinite;
+  }
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}

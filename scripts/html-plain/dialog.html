@@ -1,0 +1,33 @@
+<div class="goose-dialog">
+  <button class="goose-dialog__button goose-dialog__button--outline" type="button" command="show-modal" commandfor="profile-dialog">Edit profile</button>
+  <p class="goose-dialog__status" role="status">Signed in as Alex Morgan (@alexmorgan)</p>
+
+  <dialog class="goose-dialog__content" id="profile-dialog" closedby="any" aria-labelledby="profile-dialog-title" aria-describedby="profile-dialog-text">
+    <form class="goose-dialog__form" method="dialog">
+      <header class="goose-dialog__header">
+        <h2 class="goose-dialog__title" id="profile-dialog-title">Profile settings</h2>
+        <p class="goose-dialog__description" id="profile-dialog-text">Update your settings and save your changes.</p>
+      </header>
+
+      <div class="goose-dialog__fields">
+        <label class="goose-dialog__field">
+          <span class="goose-dialog__label">Name</span>
+          <input class="goose-dialog__input" name="name" value="Alex Morgan" autocomplete="name" required>
+        </label>
+        <label class="goose-dialog__field">
+          <span class="goose-dialog__label">Username</span>
+          <input class="goose-dialog__input" name="username" value="alexmorgan" autocomplete="username" required pattern="[a-z0-9_]{3,20}" title="3 to 20 lowercase letters, digits or underscores">
+        </label>
+      </div>
+
+      <footer class="goose-dialog__footer">
+        <button class="goose-dialog__button goose-dialog__button--outline" type="button" command="close" commandfor="profile-dialog">Cancel</button>
+        <button class="goose-dialog__button goose-dialog__button--primary" type="submit" value="save">Save changes</button>
+      </footer>
+    </form>
+
+    <button class="goose-dialog__close" type="button" command="close" commandfor="profile-dialog" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </dialog>
+</div>

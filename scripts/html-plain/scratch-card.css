@@ -1,0 +1,326 @@
+/* Scratch Card: a prize under an erasable layer. Without the script the
+   layer is a CSS gradient with a label and the Reveal button still works;
+   the script paints the same colours (custom properties per finish) on a
+   canvas and erases it under the pointer with destination-out. A glint
+   sweeps the foil until the first touch. Reveal is the keyboard path. */
+.goose-scratch-card {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 22rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+/* Finish picker */
+.goose-scratch-card__finishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--muted);
+}
+
+.goose-scratch-card__legend {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-scratch-card__finish {
+  position: relative;
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.goose-scratch-card__finish:has(:checked) {
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 10%, transparent);
+}
+
+.goose-scratch-card__finish:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-scratch-card__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Card */
+.goose-scratch-card__card {
+  --scratch-1: color-mix(in oklab, var(--foreground) 16%, var(--muted));
+  --scratch-2: var(--muted);
+  --scratch-3: color-mix(in oklab, var(--foreground) 8%, var(--muted));
+  --scratch-4: color-mix(in oklab, var(--foreground) 22%, var(--muted));
+  --scratch-text: color-mix(in oklab, var(--muted-foreground) 50%, var(--foreground));
+  --scratch-shine: color-mix(in oklab, var(--background) 55%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-scratch-card__card[data-finish="silver"] {
+  --scratch-1: oklch(0.86 0.005 250);
+  --scratch-2: oklch(0.96 0.004 250);
+  --scratch-3: oklch(0.78 0.008 250);
+  --scratch-4: oklch(0.92 0.005 250);
+  --scratch-text: oklch(0.36 0.01 250);
+  --scratch-shine: oklch(1 0 0 / 0.5);
+}
+
+.goose-scratch-card__card[data-finish="gold"] {
+  --scratch-1: oklch(0.8 0.13 85);
+  --scratch-2: oklch(0.92 0.12 95);
+  --scratch-3: oklch(0.72 0.14 75);
+  --scratch-4: oklch(0.86 0.13 88);
+  --scratch-text: oklch(0.38 0.08 70);
+  --scratch-shine: oklch(1 0.05 95 / 0.55);
+}
+
+.goose-scratch-card__card[data-finish="holographic"] {
+  --scratch-1: oklch(0.85 0.1 340);
+  --scratch-2: oklch(0.88 0.1 200);
+  --scratch-3: oklch(0.9 0.12 120);
+  --scratch-4: oklch(0.84 0.11 290);
+  --scratch-text: oklch(0.38 0.05 290);
+  --scratch-shine: oklch(1 0 0 / 0.55);
+}
+
+/* Prize */
+.goose-scratch-card__content {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+.goose-scratch-card__eyebrow {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.goose-scratch-card__prize {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.goose-scratch-card__code-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.goose-scratch-card__code {
+  padding: 0.25rem 0.625rem;
+  border: 0.0625rem dashed var(--border);
+  border-radius: 0.375rem;
+  background: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.goose-scratch-card__copy,
+.goose-scratch-card__reset {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-scratch-card__copy:hover,
+.goose-scratch-card__reset:hover {
+  background: var(--accent);
+}
+
+.goose-scratch-card__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* Erasable layer */
+.goose-scratch-card__layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--scratch-1), var(--scratch-2) 35%, var(--scratch-3) 65%, var(--scratch-4));
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.goose-scratch-card__card[data-ready] .goose-scratch-card__layer {
+  background: none;
+}
+
+.goose-scratch-card__card[data-state="revealed"] .goose-scratch-card__layer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.goose-scratch-card__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: 1rem;
+  color: var(--scratch-text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.goose-scratch-card__card[data-ready] .goose-scratch-card__label {
+  display: none;
+}
+
+.goose-scratch-card__canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.goose-scratch-card__shimmer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.goose-scratch-card__card[data-touched] .goose-scratch-card__shimmer {
+  opacity: 0;
+}
+
+.goose-scratch-card__shimmer::before {
+  content: "";
+  position: absolute;
+  inset: -10% auto -10% 0;
+  inline-size: 45%;
+  background: linear-gradient(100deg, transparent, var(--scratch-shine), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+
+/* Keyboard path: shows on hover and when focused */
+.goose-scratch-card__reveal {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 1;
+  padding: 0.25rem 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-scratch-card__card:hover .goose-scratch-card__reveal,
+.goose-scratch-card__reveal:focus-visible {
+  opacity: 1;
+}
+
+.goose-scratch-card__card[data-state="revealed"] .goose-scratch-card__reveal {
+  display: none;
+}
+
+.goose-scratch-card__reveal:focus-visible,
+.goose-scratch-card__copy:focus-visible,
+.goose-scratch-card__reset:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Footer */
+.goose-scratch-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.goose-scratch-card__progress {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes goose-scratch-card-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  60%,
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-scratch-card__layer {
+    transition: opacity 500ms ease, visibility 0s linear 0s;
+  }
+
+  .goose-scratch-card__card[data-state="revealed"] .goose-scratch-card__layer {
+    transition: opacity 500ms ease, visibility 0s linear 500ms;
+  }
+
+  .goose-scratch-card__shimmer {
+    transition: opacity 300ms ease;
+  }
+
+  .goose-scratch-card__shimmer::before {
+    animation: goose-scratch-card-shimmer 3.2s ease-in-out infinite;
+  }
+
+  .goose-scratch-card__reveal {
+    transition: opacity 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-scratch-card__shimmer {
+    display: none;
+  }
+}

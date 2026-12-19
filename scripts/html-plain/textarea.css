@@ -1,0 +1,48 @@
+/* Textarea: grows with its content (field-sizing) from a minimum of about three lines. */
+.goose-textarea {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  min-block-size: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  font: inherit;
+  font-size: 1rem;
+  field-sizing: content;
+  resize: vertical;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-textarea:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.goose-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .goose-textarea {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-textarea {
+    transition: none;
+  }
+}

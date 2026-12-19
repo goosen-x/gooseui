@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { DynamicGridGalleryDemo } from "./dynamic-grid-gallery-demo"
@@ -124,17 +124,18 @@ export default async function ComponentPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/dynamic-grid-gallery" />
+          <CodeInstall slug="dynamic-grid-gallery" />
         </div>
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="dynamic-grid-gallery"
+            react={
               'import { DynamicGridGallery } from "@/components/ui/dynamic-grid-gallery"\n\n<DynamicGridGallery\n  aria-label="Travel photographs"\n  items={[\n    { src: "/photos/dunes.jpg", alt: "Sand dunes", title: "Sand dunes" },\n    { src: "/photos/lake.jpg", alt: "Alpine lake", title: "Alpine lake" },\n    { src: "/photos/forest.jpg", alt: "Forest canopy", title: "Forest canopy" },\n    { src: "/photos/mountain.jpg", alt: "Mountain peak", title: "Mountain peak" },\n    { src: "/photos/valley.jpg", alt: "Mountain valley", title: "Mountain valley" },\n    { src: "/photos/ocean.jpg", alt: "Ocean waves", title: "Ocean waves" },\n  ]}\n/>'
             }
-          </CodeBlock>
+          />
         </div>
         <div className="space-y-4">
           <h2 id="examples" className={h2}>

@@ -1,0 +1,76 @@
+<div class="goose-loading-overlay-demo">
+  <section class="goose-loading-overlay-demo__case" aria-label="Loader variants">
+    <fieldset class="goose-loading-overlay-demo__toggle">
+      <legend class="goose-loading-overlay-demo__sr">Loader</legend>
+      <label class="goose-loading-overlay-demo__option"><input class="goose-loading-overlay-demo__radio" type="radio" name="lo-variant" value="spinner" checked>Spinner</label>
+      <label class="goose-loading-overlay-demo__option"><input class="goose-loading-overlay-demo__radio" type="radio" name="lo-variant" value="dots">Dots</label>
+      <label class="goose-loading-overlay-demo__option"><input class="goose-loading-overlay-demo__radio" type="radio" name="lo-variant" value="bars">Bars</label>
+    </fieldset>
+
+    <div class="goose-loading-overlay" data-loading="false" data-done="Profile saved">
+      <div class="goose-loading-overlay__content">
+        <form class="goose-loading-overlay-demo__card" data-lo-form>
+          <h3 class="goose-loading-overlay-demo__title">Profile</h3>
+          <p class="goose-loading-overlay-demo__description">Changes are saved to your account.</p>
+          <label class="goose-loading-overlay-demo__label" for="lo-name">Name</label>
+          <input class="goose-loading-overlay-demo__input" id="lo-name" name="name" value="Alex Morgan" autocomplete="name">
+          <label class="goose-loading-overlay-demo__label" for="lo-email">Email</label>
+          <input class="goose-loading-overlay-demo__input" id="lo-email" name="email" type="email" value="alex@example.com" autocomplete="email">
+          <div class="goose-loading-overlay-demo__footer">
+            <button class="goose-loading-overlay-demo__button" type="submit" data-lo-start>Save</button>
+          </div>
+        </form>
+      </div>
+      <div class="goose-loading-overlay__layer" aria-hidden="true">
+        <div class="goose-loading-overlay__indicator">
+          <span class="goose-loading-overlay__spinner"></span>
+          <span class="goose-loading-overlay__dots"><span class="goose-loading-overlay__dot"></span><span class="goose-loading-overlay__dot"></span><span class="goose-loading-overlay__dot"></span></span>
+          <span class="goose-loading-overlay__bars"><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span></span>
+        </div>
+      </div>
+      <span class="goose-loading-overlay__status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="goose-loading-overlay-demo__case" aria-label="Overlay with a message">
+    <div class="goose-loading-overlay" data-loading="false" data-variant="dots" data-message="Uploading 3 files..." data-done="Files uploaded">
+      <div class="goose-loading-overlay__content">
+        <div class="goose-loading-overlay-demo__card">
+          <h3 class="goose-loading-overlay-demo__title">Attachments</h3>
+          <p class="goose-loading-overlay-demo__description">They are sent together with the report.</p>
+          <ul class="goose-loading-overlay-demo__files">
+            <li class="goose-loading-overlay-demo__file">report-q3.pdf</li>
+            <li class="goose-loading-overlay-demo__file">revenue.xlsx</li>
+            <li class="goose-loading-overlay-demo__file">team-photo.jpg</li>
+          </ul>
+          <div class="goose-loading-overlay-demo__footer">
+            <button class="goose-loading-overlay-demo__button" type="button" data-lo-start>Upload</button>
+          </div>
+        </div>
+      </div>
+      <div class="goose-loading-overlay__layer" aria-hidden="true">
+        <div class="goose-loading-overlay__indicator">
+          <span class="goose-loading-overlay__dots"><span class="goose-loading-overlay__dot"></span><span class="goose-loading-overlay__dot"></span><span class="goose-loading-overlay__dot"></span></span>
+          <p class="goose-loading-overlay__message">Uploading 3 files...</p>
+        </div>
+      </div>
+      <span class="goose-loading-overlay__status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="goose-loading-overlay-demo__case" aria-label="Fullscreen overlay">
+    <div class="goose-loading-overlay goose-loading-overlay--fullscreen" data-loading="false" data-variant="bars" data-message="Uploading 3 files...">
+      <div class="goose-loading-overlay__content goose-loading-overlay-demo__center">
+        <button class="goose-loading-overlay-demo__button goose-loading-overlay-demo__button--outline" type="button" data-lo-start>Show for 2 seconds</button>
+        <p class="goose-loading-overlay-demo__description">The overlay covers the whole window and the page does not scroll until it hides.</p>
+      </div>
+      <div class="goose-loading-overlay__layer" aria-hidden="true">
+        <div class="goose-loading-overlay__indicator">
+          <span class="goose-loading-overlay__bars"><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span><span class="goose-loading-overlay__bar"></span></span>
+          <p class="goose-loading-overlay__message">Uploading 3 files...</p>
+        </div>
+      </div>
+      <span class="goose-loading-overlay__status" role="status"></span>
+    </div>
+  </section>
+</div>

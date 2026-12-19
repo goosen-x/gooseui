@@ -1,0 +1,532 @@
+/* GitHub Star Dialog: a native modal <dialog> (focus trap, Escape, top layer)
+   on a dark aurora stage. Entry and exit run on @starting-style with
+   allow-discrete. Blurred colour blobs drift on keyframes; a dot-grid mask
+   cuts them into lit dots, a second mask with bigger dots only catches the
+   blob cores, and an SVG noise adds grain. The stage is always dark, so its
+   text is white in both themes. */
+.goose-github-star-dialog {
+  display: contents;
+}
+
+/* Trigger */
+.goose-github-star-dialog__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.goose-github-star-dialog__trigger:hover {
+  background: var(--accent);
+}
+
+.goose-github-star-dialog__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-github-star-dialog__trigger-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Dialog box */
+.goose-github-star-dialog__dialog {
+  --stage: color-mix(in oklab, black 92%, var(--info));
+  --aurora-1: var(--primary);
+  --aurora-2: color-mix(in oklab, var(--info) 60%, white);
+  --aurora-3: var(--chart-4);
+  --aurora-4: var(--chart-5);
+  --dot: 0.875rem;
+  --on-stage: white;
+  --on-stage-muted: color-mix(in oklab, white 72%, transparent);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 26rem;
+  block-size: fit-content;
+  max-block-size: calc(100% - 2rem);
+  margin: auto;
+  overflow: hidden;
+  padding: 0;
+  border: 0.0625rem solid color-mix(in oklab, white 10%, transparent);
+  border-radius: 1.5rem;
+  background: var(--stage);
+  color: var(--on-stage);
+  font-size: 0.875rem;
+  box-shadow: 0 1.5rem 3rem color-mix(in oklab, black 35%, transparent);
+  outline: none;
+}
+
+.goose-github-star-dialog__dialog::backdrop {
+  background: color-mix(in oklab, black 45%, transparent);
+  backdrop-filter: blur(0.125rem);
+}
+
+html:has(.goose-github-star-dialog__dialog[open]) {
+  overflow: hidden;
+}
+
+/* Aurora stage */
+.goose-github-star-dialog__stage,
+.goose-github-star-dialog__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.goose-github-star-dialog__layer {
+  overflow: hidden;
+}
+
+.goose-github-star-dialog__layer--grid {
+  background-image: radial-gradient(circle, color-mix(in oklab, white 10%, transparent) 0.0625rem, transparent 0.0875rem);
+  background-size: var(--dot) var(--dot);
+}
+
+.goose-github-star-dialog__layer--glow {
+  opacity: 0.35;
+}
+
+.goose-github-star-dialog__layer--dots {
+  mask-image: radial-gradient(circle, black 0.075rem, transparent 0.1rem);
+  mask-size: var(--dot) var(--dot);
+}
+
+.goose-github-star-dialog__layer--cores {
+  mask-image: radial-gradient(circle, black 0.13rem, transparent 0.1625rem);
+  mask-size: var(--dot) var(--dot);
+}
+
+.goose-github-star-dialog__layer--fade {
+  background: linear-gradient(to bottom, transparent 40%, color-mix(in oklab, var(--stage) 70%, transparent) 66%, var(--stage) 100%);
+}
+
+.goose-github-star-dialog__layer--grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 10rem 10rem;
+  mix-blend-mode: overlay;
+  opacity: 0.1;
+}
+
+.goose-github-star-dialog__blob {
+  position: absolute;
+  border-radius: 999rem;
+  filter: blur(1.75rem);
+}
+
+.goose-github-star-dialog__layer--cores .goose-github-star-dialog__blob {
+  scale: 0.55;
+  filter: blur(1.125rem);
+}
+
+.goose-github-star-dialog__blob--1 {
+  inset-block-start: 8%;
+  inset-inline-start: -10%;
+  inline-size: 75%;
+  block-size: 38%;
+  background: radial-gradient(closest-side, var(--aurora-1) 20%, transparent);
+}
+
+.goose-github-star-dialog__blob--2 {
+  inset-block-start: 12%;
+  inset-inline-end: -15%;
+  inline-size: 75%;
+  block-size: 36%;
+  background: radial-gradient(closest-side, var(--aurora-2) 20%, transparent);
+}
+
+.goose-github-star-dialog__blob--3 {
+  inset-block-start: 30%;
+  inset-inline-start: 0;
+  inline-size: 85%;
+  block-size: 34%;
+  background: radial-gradient(closest-side, var(--aurora-3) 20%, transparent);
+}
+
+.goose-github-star-dialog__blob--4 {
+  inset-block-start: 2%;
+  inset-inline-start: 40%;
+  inline-size: 40%;
+  block-size: 22%;
+  background: radial-gradient(closest-side, var(--aurora-4) 20%, transparent);
+  opacity: 0.7;
+}
+
+/* Content */
+.goose-github-star-dialog__body {
+  position: relative;
+  padding: 3.5rem 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.goose-github-star-dialog__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.goose-github-star-dialog__ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: var(--on-stage-muted);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-github-star-dialog__ghost:hover {
+  background: color-mix(in oklab, white 10%, transparent);
+  color: var(--on-stage);
+}
+
+.goose-github-star-dialog__ghost:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, white 40%, transparent);
+}
+
+.goose-github-star-dialog__close {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.goose-github-star-dialog__number {
+  font-size: 6.5rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-shadow:
+    0 0 2rem color-mix(in oklab, var(--aurora-1) 70%, transparent),
+    0 0 4rem color-mix(in oklab, var(--aurora-2) 35%, transparent);
+}
+
+.goose-github-star-dialog__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid color-mix(in oklab, white 15%, transparent);
+  border-radius: 999rem;
+  background: color-mix(in oklab, white 5%, transparent);
+  color: color-mix(in oklab, white 80%, transparent);
+  font-size: 0.75rem;
+  backdrop-filter: blur(0.25rem);
+}
+
+.goose-github-star-dialog__badge-star,
+.goose-github-star-dialog__cta-star {
+  flex: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  fill: var(--chart-4);
+  stroke: var(--chart-5);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.goose-github-star-dialog__goal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 16rem;
+  margin: 1rem auto 0;
+  color: var(--on-stage-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-github-star-dialog__goal-track {
+  position: relative;
+  flex: 1;
+  block-size: 0.25rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: color-mix(in oklab, white 10%, transparent);
+}
+
+.goose-github-star-dialog__goal-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--progress);
+  border-radius: 999rem;
+  background: linear-gradient(to right, var(--aurora-2), var(--chart-4));
+}
+
+.goose-github-star-dialog__goal-text {
+  white-space: nowrap;
+}
+
+.goose-github-star-dialog__title {
+  margin: 2.5rem 0 0;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.goose-github-star-dialog__description {
+  max-inline-size: 18rem;
+  margin: 0.5rem auto 0;
+  color: var(--on-stage-muted);
+  text-wrap: pretty;
+}
+
+.goose-github-star-dialog__actions {
+  position: relative;
+  margin-block-start: 1.75rem;
+}
+
+.goose-github-star-dialog__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.75rem;
+  background: white;
+  color: black;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0 2rem -0.25rem color-mix(in oklab, var(--aurora-2) 45%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-github-star-dialog__cta:hover {
+  background: color-mix(in oklab, white 90%, transparent);
+}
+
+.goose-github-star-dialog__cta:focus-visible {
+  box-shadow:
+    0 0 2rem -0.25rem color-mix(in oklab, var(--aurora-2) 45%, transparent),
+    0 0 0 0.1875rem color-mix(in oklab, white 50%, transparent);
+}
+
+.goose-github-star-dialog__cta-icon {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: currentColor;
+}
+
+.goose-github-star-dialog__cta-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.goose-github-star-dialog__cta .goose-github-star-dialog__cta-star {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-github-star-dialog__dismiss-form {
+  margin-block-start: 0.5rem;
+}
+
+.goose-github-star-dialog__dismiss {
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Confetti: the script fills the burst with stars that fly out of the button */
+.goose-github-star-dialog__burst {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: 50%;
+  pointer-events: none;
+}
+
+.goose-github-star-dialog__bit {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--size);
+  block-size: var(--size);
+  fill: var(--color);
+  opacity: 0;
+}
+
+/* Motion */
+@keyframes goose-github-star-dialog-drift-1 {
+  to {
+    transform: translate(35%, 25%) rotate(10deg);
+  }
+}
+
+@keyframes goose-github-star-dialog-drift-2 {
+  to {
+    transform: translate(-40%, 30%) rotate(-12deg);
+  }
+}
+
+@keyframes goose-github-star-dialog-drift-3 {
+  to {
+    transform: translate(15%, -45%) rotate(14deg);
+  }
+}
+
+@keyframes goose-github-star-dialog-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-github-star-dialog__dialog {
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      opacity 0.2s ease-out,
+      scale 0.2s ease-out,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .goose-github-star-dialog__dialog[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .goose-github-star-dialog__dialog[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  .goose-github-star-dialog__dialog::backdrop {
+    background: transparent;
+    backdrop-filter: blur(0);
+    transition:
+      background 0.2s,
+      backdrop-filter 0.2s,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .goose-github-star-dialog__dialog[open]::backdrop {
+    background: color-mix(in oklab, black 45%, transparent);
+    backdrop-filter: blur(0.125rem);
+  }
+
+  @starting-style {
+    .goose-github-star-dialog__dialog[open]::backdrop {
+      background: transparent;
+      backdrop-filter: blur(0);
+    }
+  }
+
+  .goose-github-star-dialog__blob {
+    will-change: transform;
+  }
+
+  .goose-github-star-dialog__blob--1 {
+    animation: goose-github-star-dialog-drift-1 16s ease-in-out infinite alternate;
+  }
+
+  .goose-github-star-dialog__blob--2 {
+    animation: goose-github-star-dialog-drift-2 19s ease-in-out infinite alternate;
+  }
+
+  .goose-github-star-dialog__blob--3 {
+    animation: goose-github-star-dialog-drift-3 22s ease-in-out infinite alternate;
+  }
+
+  .goose-github-star-dialog__blob--4 {
+    animation: goose-github-star-dialog-drift-2 25s ease-in-out infinite alternate-reverse;
+  }
+
+  .goose-github-star-dialog__goal-fill {
+    transition: inline-size 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+
+  @starting-style {
+    .goose-github-star-dialog__dialog[open] .goose-github-star-dialog__goal-fill {
+      inline-size: 0;
+    }
+  }
+
+  .goose-github-star-dialog__bit {
+    animation: goose-github-star-dialog-burst 0.9s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+  }
+
+  .goose-github-star-dialog__trigger,
+  .goose-github-star-dialog__ghost,
+  .goose-github-star-dialog__cta {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      scale 0.15s;
+  }
+
+  .goose-github-star-dialog__cta:active {
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-github-star-dialog__bit {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .goose-github-star-dialog__body {
+    padding: 3rem 1.25rem 1.25rem;
+  }
+
+  .goose-github-star-dialog__number {
+    font-size: 5rem;
+  }
+
+  .goose-github-star-dialog__title {
+    margin-block-start: 2rem;
+    font-size: 1.5rem;
+  }
+}

@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -258,14 +258,16 @@ export default async function LoadingOverlayPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/loading-overlay" />
+          <CodeInstall slug="loading-overlay" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { LoadingOverlay } from "@/components/ui/loading-overlay"
+          <UsageCode
+            slug="loading-overlay"
+            react={`import { LoadingOverlay } from "@/components/ui/loading-overlay"
 
 export function ProfileCard({ saving }: { saving: boolean }) {
   return (
@@ -273,7 +275,8 @@ export function ProfileCard({ saving }: { saving: boolean }) {
       <Card>...</Card>
     </LoadingOverlay>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

@@ -1,0 +1,27 @@
+{
+  "slug": "masonry-grid-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/masonry-grid/masonry-grid.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/masonry-grid/masonry-grid.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/masonry-grid/masonry-grid.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/masonry-grid/masonry-grid.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Masonry Grid with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Masonry Grid с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

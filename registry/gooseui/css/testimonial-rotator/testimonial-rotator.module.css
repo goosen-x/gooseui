@@ -1,0 +1,220 @@
+/* TestimonialRotator: avatar radios pick the quote. Without JavaScript the
+   checked radio shows its quote through :has() for the first 12 items; the
+   client island also sets data-current, which covers any count and keeps the
+   right quote visible while the server markup hydrates. */
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  inline-size: 100%;
+}
+.avatars {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.5;
+}
+.avatar:hover {
+  opacity: 0.9;
+  scale: 1.05;
+}
+.avatar:has(.radio:checked) {
+  opacity: 1;
+  scale: 1.1;
+}
+.avatar:has(.radio:focus-visible) {
+  box-shadow:
+    0 0 0 0.25rem var(--background),
+    0 0 0 0.4375rem color-mix(in oklch, var(--ring) 50%, transparent);
+}
+.radio {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  cursor: pointer;
+}
+.face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.tone0 {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .tone0 {
+  background: var(--primary);
+}
+.tone1 {
+  background: color-mix(in oklch, var(--primary) 25%, var(--card));
+  color: var(--foreground);
+}
+.tone2 {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.tone3 {
+  background: var(--foreground);
+  color: var(--background);
+}
+.photo {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* SVG geometry: the ring box overhangs the avatar by 0.375rem on each side
+   and starts at 12 o'clock. */
+.rings {
+  position: absolute;
+  inset: -0.375rem;
+  inline-size: calc(100% + 0.75rem);
+  block-size: calc(100% + 0.75rem);
+  overflow: visible;
+  rotate: -90deg;
+  pointer-events: none;
+}
+.ring {
+  stroke: var(--border);
+  opacity: 0;
+}
+.avatar:has(.radio:checked) .ring {
+  opacity: 1;
+}
+.progress {
+  stroke: var(--primary);
+  stroke-dashoffset: 100;
+}
+.root[data-auto] .avatar:has(.radio:checked) .progress {
+  stroke-dashoffset: 0;
+}
+.stage {
+  position: relative;
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 42rem;
+  min-block-size: 10rem;
+  text-align: center;
+}
+.slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.slide[data-current],
+.root:has(.avatar:nth-child(1) .radio:checked) .slide:nth-child(1),
+.root:has(.avatar:nth-child(2) .radio:checked) .slide:nth-child(2),
+.root:has(.avatar:nth-child(3) .radio:checked) .slide:nth-child(3),
+.root:has(.avatar:nth-child(4) .radio:checked) .slide:nth-child(4),
+.root:has(.avatar:nth-child(5) .radio:checked) .slide:nth-child(5),
+.root:has(.avatar:nth-child(6) .radio:checked) .slide:nth-child(6),
+.root:has(.avatar:nth-child(7) .radio:checked) .slide:nth-child(7),
+.root:has(.avatar:nth-child(8) .radio:checked) .slide:nth-child(8),
+.root:has(.avatar:nth-child(9) .radio:checked) .slide:nth-child(9),
+.root:has(.avatar:nth-child(10) .radio:checked) .slide:nth-child(10),
+.root:has(.avatar:nth-child(11) .radio:checked) .slide:nth-child(11),
+.root:has(.avatar:nth-child(12) .radio:checked) .slide:nth-child(12) {
+  opacity: 1;
+  visibility: visible;
+}
+.quote {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.caption {
+  margin-block-start: 1.25rem;
+}
+.author {
+  display: block;
+  font-weight: 600;
+}
+.role {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+@media (min-width: 48rem) {
+  .avatar {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+  }
+  .quote {
+    font-size: 1.25rem;
+  }
+  .root[data-orientation="horizontal"] {
+    flex-direction: row;
+    gap: 3rem;
+  }
+  .root[data-orientation="horizontal"] .avatars {
+    order: 0;
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(2, auto);
+    gap: 1.25rem;
+  }
+  .root[data-orientation="horizontal"] .stage {
+    flex: 1;
+    text-align: start;
+  }
+}
+
+/* The ring fills over one interval; its animationend advances the rotation.
+   Paused while the pointer is over the block or a radio has keyboard focus. */
+@keyframes fill {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes enter {
+  from {
+    translate: 0 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar {
+    transition: opacity 300ms ease, scale 300ms ease;
+  }
+  .slide {
+    transition: opacity 250ms ease, visibility 250ms allow-discrete;
+  }
+  .slide[data-current] {
+    animation: enter 350ms ease-out;
+  }
+  .root[data-auto] .avatar:has(.radio:checked) .progress {
+    animation: fill var(--tr-interval, 6000ms) linear both;
+  }
+  .root[data-auto]:is(:hover, :has(:focus-visible)) .avatar:has(.radio:checked) .progress {
+    animation-play-state: paused;
+  }
+}

@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -182,7 +182,7 @@ export default async function RatingBreakdownPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/rating-breakdown" />
+          <CodeInstall slug="rating-breakdown" />
           <p className="text-sm text-muted-foreground">{t.installationText}</p>
         </div>
 
@@ -191,11 +191,14 @@ export default async function RatingBreakdownPage({ params }: Props) {
             {t.usage}
           </h2>
           <p className="text-sm text-muted-foreground">{t.usageText}</p>
-          <CodeBlock>{`import { RatingBreakdown } from "@/components/ui/rating-breakdown"
+          <UsageCode
+            slug="rating-breakdown"
+            react={`import { RatingBreakdown } from "@/components/ui/rating-breakdown"
 
 export default function Example() {
   return <RatingBreakdown counts={{ 5: 812, 4: 264, 3: 91, 2: 38, 1: 54 }} />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

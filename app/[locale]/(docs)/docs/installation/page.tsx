@@ -4,23 +4,35 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsSection } from "@/components/docs/docs-section"
+import { HTML_SNIPPETS } from "@/components/docs/html-snippets.generated"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
+import {
+  docsNavigation,
+  filterDraftItems,
+  navTitle,
+} from "@/lib/config/docs-navigation"
 
 type Props = { params: Promise<{ locale: string }> }
 
 const linkClass = "cursor-pointer font-medium underline underline-offset-4"
 
-/** Компоненты с HTML-версией: components/docs/html-snippets.generated.ts (pnpm html:build). */
-const HTML_READY = [
-  { slug: "switch", title: "Switch", js: false },
-  { slug: "details-accordion", title: "Details Accordion", js: false },
-  { slug: "marquee", title: "Marquee", js: false },
-  { slug: "tabs", title: "Tabs", js: true },
-  { slug: "hint", title: "Hint", js: true },
-]
+/**
+ * Компоненты и эффекты с HTML-версией: components/docs/html-snippets.generated.ts
+ * (pnpm html:build из scripts/html-plain). Черновики на проде скрыты, как в навигации.
+ */
+function htmlReady(locale: string) {
+  return filterDraftItems(docsNavigation)
+    .flatMap((section) => section.items)
+    .filter((item) => HTML_SNIPPETS[item.slug]?.docs === item.href)
+    .map((item) => ({
+      href: item.href,
+      title: navTitle(item, locale),
+      js: Boolean(HTML_SNIPPETS[item.slug].js),
+    }))
+}
 
 /** npm-зависимости из registry.json (поле dependencies). Остальным нужны только react и cn. */
 const NPM_DEPS = [
@@ -97,13 +109,15 @@ const en = {
     "After installation the files sit in your project. A component that needs JavaScript comes as two files: a server part and a small *.client.tsx island.",
   html: "Without React: HTML and CSS",
   htmlText:
-    "Some components come as plain markup, with no React and no build step. On the component page, in the Installation section, switch Code to HTML and pick the styles: Tailwind (Tailwind v4 classes plus GooseUI tokens) or CSS (ready-made CSS with tokens and the dark theme). The Copy everything button copies HTML, CSS and, if needed, JS as one Markdown text, ready to paste or to give to an AI.",
-  htmlListText: "These components have an HTML version so far:",
-  htmlNoJs: "works without a script",
-  htmlWithJs: "comes with a short script",
+    'All 135 components also come as standalone HTML and CSS: no React, no Tailwind, no build step. The catalog has 145 standalone HTML examples: 135 components, 8 effects, Label and Textarea. On the component page, in the Installation section, switch Code to HTML. The markup uses readable goose- classes; the CSS is hand-written and already includes the GooseUI color tokens it needs and the dark theme (class="dark" on <html>). A short vanilla script is added only where the browser cannot do the job alone. Copy everything puts HTML, CSS and JS on the clipboard as one Markdown text, ready to paste or to give to an AI; Open in CodePen opens the same code in a new pen.',
+  htmlFormats:
+    "All 135 components ship in three formats: React + Tailwind (shadcn CLI, the default), React + CSS Modules (@gooseui/<name>-css) and standalone HTML + CSS.",
+  htmlListText: "These components and effects have an HTML version:",
+  htmlNoJs: "no script",
+  htmlWithJs: "with a short script",
   htmlMd: "The same code is in the Markdown version of the page, for example",
   htmlModule:
-    "Switch also has a React version on CSS Modules, without Tailwind:",
+    "Every component also has a React version on CSS Modules, without Tailwind. For example, Switch:",
   browsers: "Browser support",
   browsersText:
     "Core behaviour relies on features with Baseline status, widely or newly available in Chrome, Edge, Firefox and Safari. Newer CSS, such as anchor positioning, interestfor or scroll-driven animations, sits behind @supports. In a browser without it the component still works, just plainer: tabs switch without the sliding indicator, the theme changes without the View Transitions animation.",
@@ -156,13 +170,15 @@ const content: Dict<typeof en> = {
       "После установки файлы лежат в вашем проекте. Компонент, которому нужен JavaScript, приходит двумя файлами: серверная часть и маленький остров *.client.tsx.",
     html: "Без React: HTML и CSS",
     htmlText:
-      "Часть компонентов есть в виде обычной разметки, без React и без сборки. На странице компонента в разделе «Установка» переключите «Код» на HTML и выберите стили: Tailwind (классы Tailwind v4 и токены GooseUI) или CSS (готовый CSS с токенами и тёмной темой). Кнопка «Скопировать всё» копирует HTML, CSS и, если нужен, JS одним Markdown-текстом: можно вставить в страницу или отдать ИИ.",
-    htmlListText: "HTML-версия пока есть у этих компонентов:",
-    htmlNoJs: "работает без скрипта",
+      'Все 135 компонентов есть в виде самостоятельных HTML и CSS: без React, Tailwind и сборки. В каталоге 145 независимых HTML-примеров: 135 компонентов, 8 эффектов, Label и Textarea. На странице компонента в разделе «Установка» переключите «Код» на HTML. В разметке понятные классы goose-, CSS написан руками и уже содержит нужные токены цветов GooseUI и тёмную тему (class="dark" на <html>). Короткий скрипт на чистом JS добавлен, только где браузер не справится сам. «Скопировать всё» кладёт HTML, CSS и JS в буфер одним Markdown-текстом: можно вставить в страницу или отдать ИИ. «Открыть в CodePen» открывает тот же код в новом пене.',
+    htmlFormats:
+      "Все 135 компонентов доступны в трёх форматах: React + Tailwind (shadcn CLI, по умолчанию), React + CSS-модули (@gooseui/<name>-css) и самостоятельные HTML + CSS.",
+    htmlListText: "HTML-версия есть у этих компонентов и эффектов:",
+    htmlNoJs: "без скрипта",
     htmlWithJs: "с коротким скриптом",
     htmlMd: "Тот же код лежит в Markdown-версии страницы, например",
     htmlModule:
-      "У Switch есть ещё версия на React и CSS-модулях, без Tailwind:",
+      "У каждого компонента есть и версия на React и CSS-модулях, без Tailwind. Например, Switch:",
     browsers: "Поддержка браузеров",
     browsersText:
       "Основное поведение держится на фичах со статусом Baseline: widely или newly available в Chrome, Edge, Firefox и Safari. Новый CSS вроде anchor positioning, interestfor или scroll-driven animations спрятан за @supports. В браузере без него компонент работает, только проще: вкладки переключаются без бегущего индикатора, тема меняется без анимации View Transitions.",
@@ -294,14 +310,12 @@ codex mcp add gooselabs --url https://gooseui.pro/api/mcp`}</CodeBlock>
 
         <DocsSection id="html-css" title={t.html}>
           <p className="leading-7">{t.htmlText}</p>
+          <p className="leading-7">{t.htmlFormats}</p>
           <p className="leading-7">{t.htmlListText}</p>
-          <ul className="ml-6 list-disc [&>li]:mt-2">
-            {HTML_READY.map((item) => (
-              <li key={item.slug}>
-                <Link
-                  href={`/docs/components/${item.slug}`}
-                  className={linkClass}
-                >
+          <ul className="ml-6 list-disc gap-x-8 sm:columns-2 [&>li]:mt-2 [&>li]:break-inside-avoid">
+            {htmlReady(locale).map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClass}>
                   {item.title}
                 </Link>
                 <span className="text-muted-foreground">

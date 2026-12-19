@@ -1,0 +1,76 @@
+/* Marquee: the children are repeated --marquee-copies times in one track that
+   slides by one copy length and loops. Hover (pauseOnHover) and focus pause it;
+   with JavaScript the brake eases playbackRate instead of stopping at once.
+   With reduced motion the clones go away and one copy wraps in place. */
+.root {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  flex-shrink: 0;
+  inline-size: max-content;
+}
+.root[data-vertical] .track {
+  flex-direction: column;
+  align-self: flex-start;
+  inline-size: 100%;
+  block-size: max-content;
+}
+.copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-inline-end: var(--marquee-gap);
+}
+.root[data-vertical] .copy {
+  flex-direction: column;
+  padding-inline-end: 0;
+  padding-block-end: var(--marquee-gap);
+}
+@keyframes slide-x {
+  to {
+    transform: translate3d(calc(-100% / var(--marquee-copies)), 0, 0);
+  }
+}
+@keyframes slide-y {
+  to {
+    transform: translate3d(0, calc(-100% / var(--marquee-copies)), 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: slide-x var(--marquee-duration) linear infinite;
+    animation-direction: var(--marquee-direction);
+  }
+  .root[data-vertical] .track {
+    animation-name: slide-y;
+  }
+  /* No-JS fallback: pause at once. With JS the brake eases playbackRate */
+  .root[data-pause-on-hover]:not([data-brake]):hover .track,
+  .root:not([data-brake]):focus-within .track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The fade mask comes inline from the fade prop: drop it for the static row */
+  .root {
+    -webkit-mask-image: none !important; /* webkit prefix for older Safari */
+    mask-image: none !important;
+  }
+  .copy[data-clone] {
+    display: none;
+  }
+  .copy {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    inline-size: 100%;
+    padding: 0;
+  }
+  .root:not([data-vertical]) .track {
+    inline-size: 100%;
+  }
+}

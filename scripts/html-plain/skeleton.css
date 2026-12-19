@@ -1,0 +1,85 @@
+/* Skeleton: placeholder blocks while content loads.
+   One highlight sweeps across the whole group, so every block shines in step. */
+.goose-skeleton-group {
+  --skeleton-base: color-mix(in oklab, var(--foreground) 15%, transparent);
+  --skeleton-shine: color-mix(in oklab, var(--background) 80%, transparent);
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  /* A transform makes the group the containing block of the fixed highlight layers. */
+  transform: translate(0);
+}
+
+.dark .goose-skeleton-group {
+  --skeleton-base: color-mix(in oklab, var(--foreground) 13%, transparent);
+  --skeleton-shine: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+/* Read by screen readers only. */
+.goose-skeleton-group__label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-skeleton-group__lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.goose-skeleton {
+  position: relative;
+  inline-size: var(--width, 100%);
+  block-size: 1rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--skeleton-base);
+  clip-path: border-box;
+}
+
+.goose-skeleton[data-shape="circle"] {
+  flex-shrink: 0;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+}
+
+.goose-skeleton::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 40%, var(--skeleton-shine) 50%, transparent 60%) no-repeat 120% 0 / 200% 100%;
+  pointer-events: none;
+  animation: goose-skeleton-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes goose-skeleton-sweep {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -20% 0;
+  }
+}
+
+@keyframes goose-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Reduced motion: no sweep, a slow pulse still says "loading". */
+@media (prefers-reduced-motion: reduce) {
+  .goose-skeleton::before {
+    content: none;
+  }
+
+  .goose-skeleton {
+    animation: goose-skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}

@@ -1,0 +1,58 @@
+<div class="goose-promo-banner-demo">
+  <div class="goose-promo-banner-demo__panel">
+    <fieldset class="goose-promo-banner-demo__group">
+      <legend class="goose-promo-banner-demo__legend">Position</legend>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-position" value="top-left">Top Left</label>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-position" value="top-right">Top Right</label>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-position" value="bottom-left">Bottom Left</label>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-position" value="bottom-right" checked>Bottom Right</label>
+    </fieldset>
+    <fieldset class="goose-promo-banner-demo__group">
+      <legend class="goose-promo-banner-demo__legend">Tint</legend>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-tint" value="theme" checked>Theme tint</label>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-tint" value="deep">Deep tint</label>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-tint" value="neutral">Neutral</label>
+      <label class="goose-promo-banner-demo__option"><input class="goose-promo-banner-demo__radio" type="radio" name="promo-tint" value="solid">Solid</label>
+    </fieldset>
+    <label class="goose-promo-banner-demo__check"><input class="goose-promo-banner-demo__checkbox" type="checkbox" data-promo-remember>Remember dismissal</label>
+    <button class="goose-promo-banner-demo__show" type="button" data-promo-show="promo-banner">Show Promo Banner</button>
+  </div>
+
+  <dialog class="goose-promo-banner" id="promo-banner" open aria-label="Promotional banner">
+    <div class="goose-promo-banner__hero">
+      <span class="goose-promo-banner__pattern" aria-hidden="true"></span>
+      <form class="goose-promo-banner__close-form" method="dialog">
+        <button class="goose-promo-banner__close" type="submit" aria-label="Close banner">
+          <svg class="goose-promo-banner__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+      <span class="goose-promo-banner__discount">-84%</span>
+      <div class="goose-promo-banner__body">
+        <p class="goose-promo-banner__eyebrow">Winter Campaign</p>
+        <h3 class="goose-promo-banner__headline">START THE NEW YEAR WITH A BANG!</h3>
+        <p class="goose-promo-banner__prices">
+          <span class="goose-promo-banner__price">$229</span>
+          <s class="goose-promo-banner__original"><span class="goose-promo-banner__sr">Was </span>$1444</s>
+        </p>
+        <a class="goose-promo-banner__cta" href="#" data-promo-cta>Get Bundle</a>
+      </div>
+    </div>
+    <div class="goose-promo-banner__strip">
+      <p class="goose-promo-banner__sr">3 days left, first 100 only</p>
+      <div class="goose-promo-banner__marquee" aria-hidden="true">
+        <div class="goose-promo-banner__track">
+          <span class="goose-promo-banner__phrase">3 DAYS LEFT</span>
+          <svg class="goose-promo-banner__star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>
+          <span class="goose-promo-banner__phrase">FIRST 100 ONLY</span>
+          <svg class="goose-promo-banner__star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>
+        </div>
+        <div class="goose-promo-banner__track">
+          <span class="goose-promo-banner__phrase">3 DAYS LEFT</span>
+          <svg class="goose-promo-banner__star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>
+          <span class="goose-promo-banner__phrase">FIRST 100 ONLY</span>
+          <svg class="goose-promo-banner__star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>

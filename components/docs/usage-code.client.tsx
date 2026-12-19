@@ -2,12 +2,18 @@
 
 import { CodepenIcon } from "lucide-react"
 import { useLocale } from "next-intl"
+import { useTheme } from "next-themes"
 import { useRef, useSyncExternalStore } from "react"
 import { useCopyToast } from "@/hooks/use-copy-toast"
 import { CopyButton } from "@/registry/gooseui/ui/copy-button"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/gooseui/ui/tabs"
 import { CodeBlock } from "./code-block"
-import type { HtmlSnippet } from "./html-snippet"
+import {
+  codePenPayload,
+  type HtmlSnippet,
+  htmlBundle,
+  type ModuleDraft,
+} from "./html-snippet"
 import { InstallCommand } from "./install-command"
 
 /** Логотипы React и Tailwind — те же, что на лендинге (components/landing/hero.tsx); CSS — новый официальный логотип CSS (Simple Icons 15, CC0). */
@@ -62,40 +68,38 @@ function TailwindIcon() {
 
 const TEXT = {
   en: {
-    html: "Tailwind CSS v4 classes and GooseUI tokens.",
-    css: "Add once to your stylesheet.",
-    js: "Add once per page.",
-    noJs: "Works without a script.",
-    reactCss: "CSS Modules version is in progress.",
+    noJs: "No script needed.",
+    js: "JavaScript: once per page, after the markup.",
     noCli:
       "One click and the HTML, CSS and JS are on your clipboard. Hand them straight to an AI.",
     copyAll: "Copy everything",
     copiedAll: "Copied",
     codepen: "Open in CodePen",
-    codepenHint: "HTML and plain CSS, no Tailwind needed",
-    plain: "Works as is. Tokens and the dark theme are in the CSS.",
+    codepenHint: "Standalone HTML and CSS, no Tailwind or framework",
+    html: 'Standalone HTML and CSS: no Tailwind, no framework, no build step. Tokens and the dark theme (class="dark" on <html>) are in the CSS.',
   },
   ru: {
-    html: "Классы Tailwind CSS v4 и токены GooseUI.",
-    css: "Один раз в общий файл стилей.",
-    js: "Один раз на страницу.",
-    noJs: "Работает без скрипта.",
-    reactCss: "Версию на CSS-модулях делаем.",
+    noJs: "Скрипт не нужен.",
+    js: "JavaScript: один раз на страницу, после разметки.",
     noCli: "Один клик, и HTML, CSS и JS у вас в буфере. Можно сразу отдать ИИ.",
     copyAll: "Скопировать всё",
     copiedAll: "Скопировано",
     codepen: "Открыть в CodePen",
-    codepenHint: "HTML и обычный CSS, Tailwind не нужен",
-    plain: "Работает как есть. Токены и тёмная тема уже в CSS.",
+    codepenHint: "Самостоятельные HTML и CSS, без Tailwind и фреймворков",
+    html: 'Самостоятельные HTML и CSS: без Tailwind, фреймворка и сборки. Токены и тёмная тема (class="dark" на <html>) уже в CSS.',
   },
 }
 
 type Framework = "react" | "html"
+/** Стили React-версии. У HTML формат один: свой CSS. */
 type Styles = "tailwind" | "css"
 type Choice = { framework: Framework; styles: Styles }
 
 // Выбор «Код» и «Стили» общий для «Установки» и «Использования» на странице и запоминается
 // между страницами (localStorage). Хранилище вне React, чтобы два раздела видели одно значение.
+// «Стили» относятся только к React: выбор HTML их не сбрасывает, и после возврата к React
+// вернётся тот же вариант. На странице, где варианта нет, показывается доступный, а сохранённый
+// выбор не меняется.
 const KEY = "gooseui-code-choice"
 const DEFAULT: Choice = { framework: "react", styles: "tailwind" }
 let choice: Choice = DEFAULT
@@ -106,7 +110,10 @@ function load() {
   loaded = true
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null")
-    if (saved?.framework && saved?.styles) choice = saved
+    choice = {
+      framework: saved?.framework === "html" ? "html" : "react",
+      styles: saved?.styles === "css" ? "css" : "tailwind",
+    }
   } catch {}
 }
 function setChoice(next: Partial<Choice>) {
@@ -132,93 +139,84 @@ function useChoice() {
   )
 }
 
+/** Что есть у компонента на этой странице и что из сохранённого выбора к нему применимо. */
+function useFormat(hasHtml: boolean, hasModule: boolean) {
+  const saved = useChoice()
+  const framework: Framework = hasHtml ? saved.framework : "react"
+  const styles: Styles =
+    framework === "react" && hasModule ? saved.styles : "tailwind"
+  return { framework, styles }
+}
+
 /**
- * Переключатели «Код» (React или HTML) и «Стили» (Tailwind или CSS).
- * Раскладка выбрана пользователем 26.11 из трёх: «Код» слева и «Стили» у правого края, подписи
- * мелким текстом над переключателями (отвергнуты: подписи в строке и подпись внутри капсулы).
- * Стоят в «Установке»: от выбора зависит команда, а «Использование» ниже следует за ними.
+ * Переключатели «Код» (React или HTML) и «Стили» React-версии (Tailwind или CSS Modules).
+ * Раскладка выбрана пользователем 26.11: «Код» слева и «Стили» у правого края, подписи
+ * мелким текстом над переключателями. Стоят в «Установке»: от выбора зависит команда,
+ * а «Использование» ниже следует за ними. Переключатель показывается, только если выбирать
+ * есть из чего: у HTML стили одни, у React без CSS-модуля только Tailwind.
  */
-function ChoiceSwitches() {
+function ChoiceSwitches({
+  hasHtml,
+  hasModule,
+}: {
+  hasHtml: boolean
+  hasModule: boolean
+}) {
   const ru = useLocale() === "ru"
-  const { framework, styles } = useChoice()
+  const { framework, styles } = useFormat(hasHtml, hasModule)
   const small = "text-xs font-medium text-muted-foreground"
   return (
     <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-      <div className="space-y-1.5">
-        <div className={small}>{ru ? "Код" : "Code"}</div>
-        <Tabs
-          value={framework}
-          onValueChange={(v) => setChoice({ framework: v as Framework })}
-        >
-          <TabsList aria-label={ru ? "Код" : "Code"}>
-            <TabsTrigger value="react" data-code-tab="react">
-              <ReactIcon />
-              React
-            </TabsTrigger>
-            <TabsTrigger value="html" data-code-tab="html">
-              <HtmlIcon />
-              HTML
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
-      <div className="space-y-1.5">
-        <div className={`${small} sm:text-right`}>
-          {ru ? "Стили" : "Styles"}
+      {hasHtml && (
+        <div className="space-y-1.5">
+          <div className={small}>{ru ? "Код" : "Code"}</div>
+          <Tabs
+            value={framework}
+            onValueChange={(v) => setChoice({ framework: v as Framework })}
+          >
+            <TabsList aria-label={ru ? "Код" : "Code"}>
+              <TabsTrigger value="react" data-code-tab="react">
+                <ReactIcon />
+                React
+              </TabsTrigger>
+              <TabsTrigger value="html" data-code-tab="html">
+                <HtmlIcon />
+                HTML
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
-        <Tabs
-          value={styles}
-          onValueChange={(v) => setChoice({ styles: v as Styles })}
-        >
-          <TabsList aria-label={ru ? "Стили" : "Styles"}>
-            <TabsTrigger value="tailwind" data-code-tab="tailwind">
-              <TailwindIcon />
-              Tailwind
-            </TabsTrigger>
-            <TabsTrigger value="css" data-code-tab="css">
-              <CssIcon />
-              CSS
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      </div>
+      )}
+      {framework === "react" && hasModule && (
+        <div className="space-y-1.5">
+          <div className={`${small} sm:text-right`}>
+            {ru ? "Стили" : "Styles"}
+          </div>
+          <Tabs
+            value={styles}
+            onValueChange={(v) => setChoice({ styles: v as Styles })}
+          >
+            <TabsList aria-label={ru ? "Стили" : "Styles"}>
+              <TabsTrigger value="tailwind" data-code-tab="tailwind">
+                <TailwindIcon />
+                Tailwind
+              </TabsTrigger>
+              <TabsTrigger value="css" data-code-tab="css">
+                <CssIcon />
+                CSS Modules
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </div>
+      )}
     </div>
   )
 }
 
-/** Всё для HTML-версии одним Markdown-текстом: удобно вставить в страницу или отдать ИИ-агенту. */
-function htmlBundle(slug: string, s: HtmlSnippet, styles: Styles) {
-  const tw = styles === "tailwind"
-  const parts = [
-    `# GooseUI ${slug}: HTML + ${tw ? "Tailwind CSS v4" : "CSS"}`,
-    tw
-      ? "Needs Tailwind CSS v4 and the GooseUI color tokens (shadcn CSS variables)."
-      : "Plain HTML and CSS that work as is. The CSS includes the GooseUI color tokens and the dark theme (.dark).",
-    `## HTML\n\n\`\`\`html\n${s.html}\n\`\`\``,
-  ]
-  const css = tw ? s.css : s.plainCss
-  if (css) parts.push(`## CSS (once per site)\n\n\`\`\`css\n${css}\n\`\`\``)
-  if (s.js)
-    parts.push(`## JavaScript (once per page)\n\n\`\`\`js\n${s.js}\n\`\`\``)
-  parts.push(`Docs: https://gooseui.pro${s.docs}`)
-  return parts.join("\n\n")
-}
-
-/** Страница пена как блок примера на сайте: по центру, фон и текст из токенов GooseUI. */
-const PEN_BODY = `body {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 32px 16px;
-  font-family: system-ui, sans-serif;
-  background: var(--background);
-  color: var(--foreground);
-}`
-
 /**
  * «Открыть в CodePen»: штатная предзагрузка CodePen (POST на /pen/define), пен открывается
- * в новой вкладке несохранённым, аккаунт не нужен. Всегда вариант с обычным CSS: он работает
- * без Tailwind и токенов. Тема пена та же, что у сайта в момент клика.
+ * в новой вкладке несохранённым, аккаунт не нужен. Для HTML уходят самостоятельные HTML, CSS
+ * и JS, без React и Tailwind. Тема пена та же, что у сайта в момент клика.
  */
 function CodePenButton({
   slug,
@@ -227,7 +225,7 @@ function CodePenButton({
   hint,
 }: {
   slug: string
-  snippet: HtmlSnippet
+  snippet: HtmlSnippet | ModuleDraft
   label: string
   hint: string
 }) {
@@ -241,15 +239,7 @@ function CodePenButton({
       onSubmit={() => {
         if (!data.current) return
         const dark = document.documentElement.classList.contains("dark")
-        data.current.value = JSON.stringify({
-          title: `GooseUI ${slug}`,
-          description: `https://gooseui.pro${snippet.docs}`,
-          html: snippet.html,
-          css: `${snippet.plainCss}\n\n${PEN_BODY}`,
-          js: snippet.js ?? "",
-          html_classes: dark ? "dark" : "",
-          editors: snippet.js ? "111" : "110",
-        })
+        data.current.value = JSON.stringify(codePenPayload(slug, snippet, dark))
       }}
     >
       <input ref={data} type="hidden" name="data" />
@@ -267,29 +257,34 @@ function CodePenButton({
 }
 
 /**
- * «Установка»: переключатели и команда под выбранный вариант. Без HTML-версии — обычная команда.
- * Сниппет приходит от серверной обёртки (usage-code.tsx), в браузер уходит только сниппет этой страницы.
+ * «Установка»: переключатели и команда под выбранный вариант. Без HTML-версии и CSS-модуля —
+ * обычная команда. Сниппет приходит от серверной обёртки (usage-code.tsx), в браузер уходит
+ * только сниппет этой страницы.
  */
 export function CodeInstallView({
   slug,
   snippet,
+  draft,
 }: {
+  draft?: ModuleDraft
   slug: string
   snippet?: HtmlSnippet
 }) {
   const t = TEXT[useLocale() === "ru" ? "ru" : "en"]
-  const { framework, styles } = useChoice()
+  const hasHtml = Boolean(snippet)
+  const hasModule = Boolean(draft || snippet?.module)
+  const { framework, styles } = useFormat(hasHtml, hasModule)
   const copyToast = useCopyToast()
-  if (!snippet) return <InstallCommand packageName={`@gooseui/${slug}`} />
-  const caption = "text-sm text-muted-foreground"
+  if (!hasHtml && !hasModule)
+    return <InstallCommand packageName={`@gooseui/${slug}`} />
   let pane: React.ReactNode
-  if (framework === "html")
+  if (framework === "html" && snippet)
     pane = (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-muted/30 p-4">
         <div className="flex flex-wrap gap-2">
           <CopyButton
             variant="label"
-            value={htmlBundle(slug, snippet, styles)}
+            value={htmlBundle(slug, snippet)}
             {...copyToast()}
             labels={{ copy: t.copyAll, copied: t.copiedAll }}
           />
@@ -300,22 +295,19 @@ export function CodeInstallView({
             hint={t.codepenHint}
           />
         </div>
-        <p className={`${caption} min-w-0 flex-1 basis-64`}>{t.noCli}</p>
+        <p className="min-w-0 flex-1 basis-64 text-sm text-muted-foreground">
+          {t.noCli}
+        </p>
       </div>
     )
-  else if (styles === "tailwind")
-    pane = <InstallCommand packageName={`@gooseui/${slug}`} />
-  else if (snippet.module)
+  else if (styles === "css" && draft)
+    pane = <ModuleInstall slug={slug} draft={draft} />
+  else if (styles === "css")
     pane = <InstallCommand packageName={`@gooseui/${slug}-css`} />
-  else
-    pane = (
-      <div className="rounded-lg border border-dashed p-4">
-        <p className={caption}>{t.reactCss}</p>
-      </div>
-    )
+  else pane = <InstallCommand packageName={`@gooseui/${slug}`} />
   return (
     <div>
-      <ChoiceSwitches />
+      <ChoiceSwitches hasHtml={hasHtml} hasModule={hasModule} />
       {pane}
     </div>
   )
@@ -323,36 +315,64 @@ export function CodeInstallView({
 
 /**
  * «Использование» под выбор из «Установки».
- * HTML берётся из html-snippets.generated.ts (pnpm html:build); если его нет, показывается только React.
+ * HTML берётся из html-snippets.generated.ts (pnpm html:build); если его нет, только React.
  */
 export function UsageCodeView({
   slug,
   react,
   snippet,
+  draft,
 }: {
+  draft?: ModuleDraft
   slug: string
   react: string
   snippet?: HtmlSnippet
 }) {
   const t = TEXT[useLocale() === "ru" ? "ru" : "en"]
-  const { framework, styles } = useChoice()
-  if (!snippet) return <CodeBlock>{react}</CodeBlock>
+  const { framework, styles } = useFormat(
+    Boolean(snippet),
+    Boolean(draft || snippet?.module),
+  )
   const caption = "text-sm text-muted-foreground"
 
-  const js = snippet.js ? (
-    <>
-      <p className={caption}>{t.js}</p>
-      <CodeBlock>{snippet.js}</CodeBlock>
-    </>
-  ) : (
-    <p className={caption}>{t.noJs}</p>
-  )
-
-  let pane: React.ReactNode
-  if (framework === "react" && styles === "tailwind")
-    pane = <CodeBlock>{react}</CodeBlock>
-  else if (framework === "react" && snippet.module)
-    pane = (
+  if (framework === "html" && snippet)
+    return (
+      <div className="space-y-3" data-usage-format="html">
+        <p className={caption}>{t.html}</p>
+        <CodeBlock language="html" title="HTML">
+          {snippet.html}
+        </CodeBlock>
+        <CodeBlock language="css" title="CSS">
+          {snippet.css}
+        </CodeBlock>
+        {snippet.js ? (
+          <>
+            <p className={caption}>{t.js}</p>
+            <CodeBlock language="js" title="JavaScript">
+              {snippet.js}
+            </CodeBlock>
+          </>
+        ) : (
+          <p className={caption}>{t.noJs}</p>
+        )}
+      </div>
+    )
+  if (styles === "css" && draft)
+    return (
+      <div className="space-y-3">
+        <CodeBlock>{draft.example}</CodeBlock>
+        {draft.files.map((file) => (
+          <details key={file.target} className="min-w-0">
+            <summary className="cursor-pointer wrap-anywhere font-mono text-sm">
+              {file.target}
+            </summary>
+            <CodeBlock className="mt-2">{file.content}</CodeBlock>
+          </details>
+        ))}
+      </div>
+    )
+  if (styles === "css" && snippet?.module)
+    return (
       <div className="space-y-3">
         <CodeBlock>
           {react.replaceAll(
@@ -360,41 +380,66 @@ export function UsageCodeView({
             `@/components/ui/${slug}/${slug}"`,
           )}
         </CodeBlock>
-        <p className={caption}>{`components/ui/${slug}/${slug}.tsx`}</p>
-        <CodeBlock>{snippet.module.tsx}</CodeBlock>
-        <p className={caption}>{`components/ui/${slug}/${slug}.module.css`}</p>
-        <CodeBlock>{snippet.module.css}</CodeBlock>
+        <CodeBlock title={`components/ui/${slug}/${slug}.tsx`}>
+          {snippet.module.tsx}
+        </CodeBlock>
+        <CodeBlock
+          language="css"
+          title={`components/ui/${slug}/${slug}.module.css`}
+        >
+          {snippet.module.css}
+        </CodeBlock>
       </div>
     )
-  else if (framework === "react")
-    pane = (
-      <div className="rounded-lg border border-dashed p-4">
-        <p className={caption}>{t.reactCss}</p>
-      </div>
-    )
-  else if (styles === "css")
-    pane = (
-      <div className="space-y-3">
-        <p className={caption}>{t.plain}</p>
-        <CodeBlock>{snippet.html}</CodeBlock>
-        <CodeBlock>{snippet.plainCss}</CodeBlock>
-        {js}
-      </div>
-    )
-  else
-    pane = (
-      <div className="space-y-3">
-        <p className={caption}>{t.html}</p>
-        <CodeBlock>{snippet.html}</CodeBlock>
-        {snippet.css && (
-          <>
-            <p className={caption}>{t.css}</p>
-            <CodeBlock>{snippet.css}</CodeBlock>
-          </>
-        )}
-        {js}
-      </div>
-    )
+  return <CodeBlock>{react}</CodeBlock>
+}
 
-  return pane
+/**
+ * Установка, превью и CodePen для React + CSS Modules. Опубликованный модуль берёт файлы
+ * из /r и ставится как @gooseui/<slug>-css; черновой (только pnpm dev) — из /r-drafts,
+ * с пометкой «Черновик» и установкой по URL r-drafts (её подставляет InstallCommand).
+ */
+function ModuleInstall({ slug, draft }: { slug: string; draft: ModuleDraft }) {
+  const ru = useLocale() === "ru"
+  const { resolvedTheme } = useTheme()
+  const t = TEXT[ru ? "ru" : "en"]
+  const dir = draft.published ? "r" : "r-drafts"
+  return (
+    <div
+      className="space-y-3"
+      data-css-module={slug}
+      data-module-draft={draft.published ? undefined : slug}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm text-muted-foreground">
+          {draft.published
+            ? "CSS Modules"
+            : `CSS Modules · ${ru ? "Черновик" : "Draft"}`}
+        </span>
+        <CodePenButton
+          slug={slug}
+          snippet={draft}
+          label={t.codepen}
+          hint={
+            ru ? "React и CSS без Tailwind" : "React and CSS without Tailwind"
+          }
+        />
+      </div>
+      <InstallCommand packageName={`@gooseui/${slug}-css`} />
+      <iframe
+        title={`${slug} · CSS Modules`}
+        className="w-full rounded-lg border"
+        style={{
+          height: draft.height
+            ? `${draft.height}rem`
+            : slug === "weekly-hours"
+              ? "34rem"
+              : ["date-picker", "message-scroller"].includes(slug)
+                ? "26rem"
+                : "17rem",
+        }}
+        src={`/${dir}/${slug}-css.preview.html${resolvedTheme === "dark" ? "?dark" : ""}`}
+      />
+    </div>
+  )
 }

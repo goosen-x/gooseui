@@ -1,0 +1,52 @@
+/* Card: a bordered surface; header, content and footer share the inline padding. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+.squircle {
+  border-radius: 1.5rem;
+  corner-shape: squircle;
+}
+.header,
+.content,
+.footer {
+  padding-inline: 1.5rem;
+}
+/* An action next to the title takes the second column of both header rows. */
+.header {
+  display: grid;
+  grid-auto-rows: min-content;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 0.375rem;
+  container: card-header / inline-size;
+}
+.header:has(> .action) {
+  grid-template-columns: 1fr auto;
+}
+.title {
+  font-weight: 600;
+  line-height: 1;
+}
+.description {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.action {
+  grid-column-start: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: end;
+}
+.footer {
+  display: flex;
+  align-items: center;
+}

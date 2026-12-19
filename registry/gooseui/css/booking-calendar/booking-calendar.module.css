@@ -1,0 +1,413 @@
+/* Booking Calendar: months, days and times are native radios. The checked
+   month radio shows its section, the checked day shows the time group that
+   follows it, and the Book button stays dim until a time of that day is
+   picked. A container query moves the times beside the grid. */
+.calendar {
+  position: relative;
+  box-sizing: border-box;
+  container-type: inline-size;
+  inline-size: 100%;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+/* The hidden radios take the pointer of the label they belong to */
+input.srOnly {
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Months */
+.month {
+  display: none;
+}
+.monthRadio:checked + .month {
+  display: block;
+}
+.monthRadio:focus-visible + .month .title {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.1875rem;
+  border-radius: 0.25rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: auto auto repeat(var(--bc-weeks), auto);
+  gap: 0.125rem;
+  align-items: start;
+}
+.head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+.title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  color: var(--muted-foreground);
+  user-select: none;
+}
+.nav svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+label.nav {
+  cursor: pointer;
+}
+label.nav:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.nav[data-disabled] {
+  opacity: 0.4;
+}
+.weekday {
+  grid-row: 2;
+  padding-block-end: 0.25rem;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+/* Days */
+.day,
+.closed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+/* Days without free times stay readable: muted and regular weight against
+   the bold, hoverable open days */
+.closed {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.day {
+  border-radius: 999rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+.day:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.day[data-today],
+.closed[data-today] {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.dayRadio:checked + .day {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  text-decoration: none;
+}
+:global(.dark) .dayRadio:checked + .day {
+  background: var(--primary);
+}
+.dayRadio:focus-visible + .day {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Side heading, times and the empty hint */
+.side {
+  grid-column: 1 / -1;
+  order: 1;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+.sideTitle {
+  font-weight: 500;
+}
+.note {
+  margin-block-start: 0.125rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.times,
+.empty {
+  grid-column: 1 / -1;
+  order: 2;
+  margin-block-start: 0.5rem;
+}
+.times {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.dayRadio:checked + .day + .times {
+  display: flex;
+}
+.empty {
+  margin-block-end: 0;
+  color: var(--muted-foreground);
+}
+.grid:has(.dayRadio:checked) .empty {
+  display: none;
+}
+.time {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+}
+.time:not(:has(:checked)):hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.time:has(:checked) {
+  border-color: color-mix(in oklab, var(--primary) 78%, black);
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .time:has(:checked) {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.time:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.time:has(:focus-visible) {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Footer and Book button */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+.submit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+.error {
+  inline-size: 100%;
+  margin: 0;
+  color: var(--destructive);
+}
+.book {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 500;
+  box-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.05);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+:global(.dark) .book {
+  background: var(--primary);
+}
+.book:hover {
+  background: color-mix(in oklab, var(--primary) 70%, black);
+}
+:global(.dark) .book:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.book:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.book:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* No time picked yet: the button turns muted instead of fading, so its label
+   keeps a readable contrast */
+.calendar:not(:has(.dayRadio:checked + .day + .times input:checked)) .book {
+  background: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  pointer-events: none;
+}
+.bookStates {
+  display: inline-grid;
+  place-items: center;
+}
+.bookState {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.bookState[data-hidden] {
+  opacity: 0;
+}
+.spinner {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@container (min-width: 36rem) {
+  .grid {
+    grid-template-columns: repeat(7, 2.5rem) minmax(0, 1fr);
+  }
+  .head {
+    grid-column: 1 / 8;
+  }
+  .side {
+    grid-column: 8;
+    grid-row: 1 / 3;
+    order: 0;
+    margin: 0;
+    margin-inline-start: 1.5rem;
+    padding: 0;
+    border: 0;
+  }
+  .times,
+  .empty {
+    grid-column: 8;
+    grid-row: 3 / -1;
+    margin: 0;
+    margin-inline-start: 1.5rem;
+    align-content: start;
+  }
+  .book {
+    inline-size: auto;
+  }
+}
+
+@keyframes dayIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slotIn {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes errorIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .day,
+  .nav,
+  .time {
+    transition:
+      background-color 120ms,
+      border-color 120ms,
+      color 120ms;
+  }
+  .dayRadio:checked + .day {
+    animation: dayIn 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .monthRadio:checked + .month .grid {
+    animation: rise 200ms ease;
+  }
+  .monthRadio:checked + .month .title {
+    animation: fadeIn 150ms ease;
+  }
+  .times > div {
+    animation: rise 160ms ease backwards;
+    animation-delay: calc(var(--i) * 30ms);
+  }
+  .time:has(:checked) {
+    animation: slotIn 140ms ease;
+  }
+  .book {
+    transition:
+      opacity 200ms,
+      background-color 200ms;
+  }
+  .bookState {
+    transition: opacity 150ms;
+  }
+  .spinner {
+    animation: spin 700ms linear infinite;
+  }
+  .error {
+    animation: errorIn 180ms ease;
+  }
+}

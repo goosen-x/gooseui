@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { CodeBlockDemo } from "./code-block-demo"
@@ -295,17 +295,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/code-block" />
+          <CodeInstall slug="code-block" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="code-block"
+            react={
               'import { CodeBlock } from "@/components/ui/code-block"\n\n<CodeBlock\n  code={\'const message = "Hello";\\nconsole.log(message);\'}\n  title="hello.ts"\n  language="typescript"\n  lineNumbers\n  highlightedLines={[2]}\n  diffLines={{ 1: "added" }}\n/>'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

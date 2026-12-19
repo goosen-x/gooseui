@@ -1,0 +1,50 @@
+/* Ripple Loader: a 3 × 3 grid. The center cell pulses first, the ring around it follows. */
+.goose-ripple-loader {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.goose-ripple-loader__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  inline-size: 6rem;
+  block-size: 6rem;
+}
+
+.goose-ripple-loader__grid > span {
+  border-radius: 20%;
+  background: currentColor;
+  animation: goose-ripple-cell 1500ms ease-in-out 600ms infinite backwards;
+}
+
+.goose-ripple-loader__grid > span:nth-child(5) {
+  animation-delay: 0ms;
+}
+
+.goose-ripple-loader__label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-ripple-cell {
+  0%, 60%, 100% { opacity: 0.12; transform: scale(0.82); }
+  30% { opacity: 1; transform: scale(1); }
+}
+
+/* Reduced motion: a static gradient from the center out. */
+@media (prefers-reduced-motion: reduce) {
+  .goose-ripple-loader__grid > span {
+    opacity: 0.8;
+    animation: none;
+  }
+
+  .goose-ripple-loader__grid > span:nth-child(5) {
+    opacity: 1;
+  }
+}

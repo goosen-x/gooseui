@@ -1,0 +1,257 @@
+/* OTP Input: one transparent native input stretched over the visual slots, so
+   typing, Backspace, paste of the whole code, SMS autofill (one-time-code) and IME
+   all stay native. The script copies the value into the slots and marks the slot
+   that takes the next digit; CSS shows the focus ring and a blinking caret there
+   only while the input has focus. data-status drives the pending, success and
+   error looks (a single confirm pulse or shake, none with reduced motion). */
+.goose-otp-input {
+  display: grid;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  inline-size: min(100%, 28rem);
+  padding-block: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.goose-otp-input__header,
+.goose-otp-input__content {
+  padding-inline: 1.5rem;
+}
+
+.goose-otp-input__header {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.goose-otp-input__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.goose-otp-input__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-otp-input__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Field: the input lies over the group and takes every click */
+.goose-otp-input__field {
+  position: relative;
+  display: flex;
+}
+
+.goose-otp-input__field:has(:disabled) {
+  opacity: 0.7;
+}
+
+.goose-otp-input__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  opacity: 0;
+  outline: none;
+  cursor: text;
+}
+
+.goose-otp-input__input:focus-visible {
+  outline: none;
+}
+
+.goose-otp-input__input:disabled {
+  cursor: progress;
+}
+
+/* Group and slots */
+.goose-otp-input__group {
+  display: flex;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: color-mix(in oklab, var(--input) 20%, transparent);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+.dark .goose-otp-input__group {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-otp-input__field:hover .goose-otp-input__group {
+  border-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+.goose-otp-input__field[data-status="error"] .goose-otp-input__group {
+  border-color: var(--destructive);
+}
+
+.goose-otp-input__field[data-status="success"] .goose-otp-input__group {
+  border-color: var(--success);
+}
+
+.goose-otp-input__slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-inline-end: 0.0625rem solid var(--input);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-otp-input__slot:first-child {
+  border-start-start-radius: calc(var(--radius) - 0.3125rem);
+  border-end-start-radius: calc(var(--radius) - 0.3125rem);
+}
+
+.goose-otp-input__slot:last-child {
+  border-inline-end: 0;
+  border-start-end-radius: calc(var(--radius) - 0.3125rem);
+  border-end-end-radius: calc(var(--radius) - 0.3125rem);
+}
+
+/* Only the slot that takes the next digit gets the focus ring */
+.goose-otp-input__field:has(.goose-otp-input__input:focus) .goose-otp-input__slot[data-active] {
+  z-index: 1;
+  box-shadow:
+    inset 0 0 0 0.0625rem var(--ring),
+    0 0 0 0.1875rem color-mix(in oklab, var(--ring) 40%, transparent);
+}
+
+.goose-otp-input__field:has(.goose-otp-input__input:focus) .goose-otp-input__slot[data-active]:empty::after {
+  content: "";
+  inline-size: 0.0625rem;
+  block-size: 1.5rem;
+  background: var(--foreground);
+}
+
+.goose-otp-input__field[data-status="success"] .goose-otp-input__slot {
+  color: var(--success);
+}
+
+.goose-otp-input__field[data-status="error"] .goose-otp-input__slot {
+  color: var(--destructive);
+}
+
+/* Message and the reset button */
+.goose-otp-input__message {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.goose-otp-input__field[data-status="success"] + .goose-otp-input__message {
+  color: var(--success);
+}
+
+.goose-otp-input__field[data-status="error"] + .goose-otp-input__message {
+  color: var(--destructive);
+}
+
+.goose-otp-input__again {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-otp-input__again[hidden] {
+  display: none;
+}
+
+.goose-otp-input__again:hover {
+  background: var(--accent);
+}
+
+.goose-otp-input__again:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+@media (min-width: 48rem) {
+  .goose-otp-input__slot {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+@keyframes goose-otp-confirm {
+  50% {
+    scale: 1.02;
+  }
+}
+
+@keyframes goose-otp-shake {
+  17%,
+  50%,
+  83% {
+    translate: -0.25rem 0;
+  }
+
+  33%,
+  67% {
+    translate: 0.25rem 0;
+  }
+}
+
+@keyframes goose-otp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-otp-input__group {
+    transition: border-color 150ms;
+  }
+
+  .goose-otp-input__slot {
+    transition: color 150ms, box-shadow 150ms;
+  }
+
+  .goose-otp-input__field[data-status="success"] .goose-otp-input__group {
+    animation: goose-otp-confirm 300ms ease-out;
+  }
+
+  .goose-otp-input__field[data-status="error"] .goose-otp-input__group {
+    animation: goose-otp-shake 320ms ease-in-out;
+  }
+
+  .goose-otp-input__field:has(.goose-otp-input__input:focus) .goose-otp-input__slot[data-active]:empty::after {
+    animation: goose-otp-blink 1s step-end infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-otp-input__group,
+  .goose-otp-input__slot {
+    transition: none;
+  }
+}

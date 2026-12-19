@@ -1,0 +1,56 @@
+/* Pagination: links built on the Button classes. Previous/Next show their text
+   from 40rem up (or never, with iconOnly); the current page is the outline
+   button with aria-current. */
+.root {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+  margin-inline: auto;
+}
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list .edge {
+  gap: 0.25rem;
+  padding-inline: 0.625rem;
+}
+.edgeLabel {
+  display: none;
+}
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  color: var(--muted-foreground);
+}
+.ellipsisIcon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .list .edge {
+    padding-inline: 0.75rem;
+  }
+  .edgeLabel {
+    display: block;
+  }
+}

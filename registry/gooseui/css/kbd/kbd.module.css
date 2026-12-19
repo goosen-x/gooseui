@@ -1,0 +1,39 @@
+/* Kbd: a keycap with a pressed bottom edge; inverted inside a tooltip. */
+.kbd {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  inline-size: fit-content;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: 0.375rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.3125rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  box-shadow: inset 0 -0.0625rem 0 var(--border);
+  font-family: system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.kbd svg {
+  flex-shrink: 0;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+:global([data-slot="tooltip-content"]) .kbd {
+  border-color: color-mix(in oklab, var(--background) 20%, transparent);
+  background: color-mix(in oklab, var(--background) 20%, transparent);
+  color: var(--background);
+  box-shadow: none;
+}
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}

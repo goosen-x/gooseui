@@ -1,0 +1,19 @@
+<section class="goose-otp-input" aria-labelledby="otp-title">
+  <header class="goose-otp-input__header">
+    <h3 class="goose-otp-input__title" id="otp-title">Enter verification code</h3>
+    <p class="goose-otp-input__description">Enter the code sent to your phone.</p>
+  </header>
+  <div class="goose-otp-input__content">
+    <div class="goose-otp-input__field" data-status="idle">
+      <div class="goose-otp-input__group" aria-hidden="true">
+        <span class="goose-otp-input__slot" data-active=""></span>
+        <span class="goose-otp-input__slot"></span>
+        <span class="goose-otp-input__slot"></span>
+        <span class="goose-otp-input__slot"></span>
+      </div>
+      <input class="goose-otp-input__input" id="otp-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" data-length="4" spellcheck="false" autocapitalize="off" aria-label="Verification code" aria-describedby="otp-message">
+    </div>
+    <p class="goose-otp-input__message" id="otp-message" aria-live="polite">Hint: the code is 1234</p>
+    <button class="goose-otp-input__again" type="button" hidden>Once more</button>
+  </div>
+</section>

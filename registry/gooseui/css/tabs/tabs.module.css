@@ -1,0 +1,205 @@
+/* Tabs: radios in labels. One indicator glides to the active tab through a CSS anchor;
+   without anchor positioning the active tab paints its own pill or line. */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.tabs[data-orientation="vertical"] {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.list {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: fit-content;
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+.list[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.list[data-variant="default"] {
+  --tabs-outer: var(--radius, 0.625rem);
+  --tabs-pad: 0.1875rem;
+  --tabs-inner: max(0rem, calc(var(--tabs-outer) - var(--tabs-pad)));
+  padding: var(--tabs-pad);
+  border-radius: var(--tabs-outer);
+  background: var(--muted);
+}
+.list[data-variant="default"][data-orientation="horizontal"] {
+  block-size: var(--control-height, 2.25rem);
+}
+.list[data-variant="underline"][data-orientation="horizontal"] {
+  justify-content: flex-start;
+  gap: 0.25rem;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+.list[data-variant="underline"][data-orientation="vertical"] {
+  gap: 0.125rem;
+  align-self: flex-start;
+  border-inline-start: 0.0625rem solid var(--border);
+}
+
+.trigger {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  block-size: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 0.0625rem solid transparent;
+  border-radius: var(--tabs-inner, 0.375rem);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.trigger svg {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  pointer-events: none;
+}
+.trigger[data-state="active"] {
+  color: var(--foreground);
+}
+.trigger[data-state="inactive"]:hover {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: var(--foreground);
+}
+.trigger:has(:focus-visible) {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.trigger:has(:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.list[data-orientation="vertical"] > .trigger {
+  flex: none;
+  justify-content: flex-start;
+}
+.list[data-variant="default"][data-orientation="vertical"] > .trigger {
+  block-size: 2rem;
+}
+.list[data-variant="underline"] > .trigger {
+  flex: none;
+  padding-inline: 0.75rem;
+}
+.list[data-variant="underline"][data-orientation="horizontal"] > .trigger {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.list[data-variant="underline"][data-orientation="vertical"] > .trigger {
+  block-size: 2.25rem;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+/* Fallback marks of the active tab, switched off when the indicator can glide. */
+.list[data-variant="default"] > .trigger[data-state="active"] {
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+.list[data-variant="underline"][data-orientation="horizontal"] > .trigger[data-state="active"] {
+  box-shadow: inset 0 -0.125rem 0 0 var(--foreground);
+}
+.list[data-variant="underline"][data-orientation="vertical"] > .trigger[data-state="active"] {
+  box-shadow: inset 0.125rem 0 0 0 var(--foreground);
+}
+/* Visually hidden, still focusable and announced. */
+.input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.indicator {
+  display: none;
+}
+.list[data-variant="default"] > .indicator {
+  border-radius: var(--tabs-inner, 0.375rem);
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+.list[data-variant="underline"] > .indicator {
+  border-radius: 999rem;
+  background: var(--foreground);
+}
+@supports (anchor-name: --tab) {
+  .list {
+    anchor-scope: --tab;
+  }
+  .trigger[data-state="active"] {
+    anchor-name: --tab;
+  }
+  .list[data-variant] > .trigger[data-state="active"] {
+    background: transparent;
+    box-shadow: none;
+  }
+  .list[data-variant] > .trigger[data-state="active"]:has(:focus-visible) {
+    box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  .indicator {
+    position: absolute;
+    display: block;
+    position-anchor: --tab;
+    inset-inline-start: anchor(start, 0rem);
+    inset-block-start: anchor(top, 0rem);
+    inline-size: anchor-size(inline, 0rem);
+    block-size: anchor-size(block, 0rem);
+    pointer-events: none;
+  }
+  .list[data-variant="underline"][data-orientation="horizontal"] > .indicator {
+    inset-block-start: calc(anchor(bottom, 0rem) - 0.0625rem);
+    block-size: 0.125rem;
+  }
+  .list[data-variant="underline"][data-orientation="vertical"] > .indicator {
+    inset-inline-start: calc(anchor(start, 0rem) - 0.0625rem);
+    inline-size: 0.125rem;
+  }
+}
+.content {
+  flex: 1;
+  outline: none;
+}
+.content:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trigger {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .indicator {
+    transition-property: inset-inline-start, inset-block-start, inline-size, block-size;
+    transition-duration: 0.22s;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .content {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out;
+  }
+  @starting-style {
+    .content {
+      opacity: 0;
+      translate: 0 0.375rem;
+    }
+  }
+}

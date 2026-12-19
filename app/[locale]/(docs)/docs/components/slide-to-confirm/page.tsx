@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -252,14 +252,16 @@ export default async function SlideToConfirmPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/slide-to-confirm" />
+          <CodeInstall slug="slide-to-confirm" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
+          <UsageCode
+            slug="slide-to-confirm"
+            react={`import { SlideToConfirm } from "@/components/ui/slide-to-confirm"
 
 export function DeleteAccount() {
   return (
@@ -269,7 +271,8 @@ export function DeleteAccount() {
       onComplete={() => deleteAccount()}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

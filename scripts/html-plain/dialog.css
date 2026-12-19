@@ -1,0 +1,262 @@
+/* Dialog: a native modal <dialog> opened by Invoker Commands (command="show-modal").
+   The browser gives the top layer, ::backdrop, inert page, Escape and focus return;
+   closedby="any" adds the click on the backdrop. The closed dialog is display: none,
+   so opening and closing fade through @starting-style and allow-discrete transitions. */
+.goose-dialog {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 24rem);
+  text-align: center;
+}
+
+.goose-dialog__status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Buttons */
+.goose-dialog__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 1rem;
+  border: 0.0625rem solid transparent;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.goose-dialog__button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-dialog__button--outline {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-dialog__button--outline:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* The light --primary under white text is about 3:1, so the fill is darkened locally. */
+.goose-dialog__button--primary {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.goose-dialog__button--primary:hover {
+  --fill: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+.dark .goose-dialog__button--primary {
+  --fill: var(--primary);
+}
+
+.dark .goose-dialog__button--primary:hover {
+  --fill: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+/* The dialog box */
+.goose-dialog__content {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: none;
+  inline-size: 100%;
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 1.875rem color-mix(in oklab, black 18%, transparent);
+  text-align: start;
+}
+
+.goose-dialog__content[open] {
+  display: block;
+}
+
+.goose-dialog__content::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+}
+
+/* The page behind does not scroll while the modal is open. */
+html:has(.goose-dialog__content[open]) {
+  overflow: hidden;
+}
+
+.goose-dialog__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.goose-dialog__header {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-end: 1.5rem;
+}
+
+.goose-dialog__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.goose-dialog__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+/* Form fields */
+.goose-dialog__fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.goose-dialog__field {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.goose-dialog__label {
+  font-weight: 500;
+  line-height: 1;
+}
+
+.goose-dialog__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-dialog__input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-dialog__input:user-invalid {
+  border-color: var(--destructive);
+}
+
+.goose-dialog__footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+}
+
+/* The close icon in the corner */
+.goose-dialog__close {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.goose-dialog__close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-dialog__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-dialog__close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .goose-dialog__content {
+    max-inline-size: 28rem;
+  }
+
+  .goose-dialog__footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+/* Motion: fade and grow in, the reverse on close. */
+@media (prefers-reduced-motion: no-preference) {
+  .goose-dialog__content {
+    opacity: 0;
+    scale: 0.95;
+    transition: opacity 200ms, scale 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+
+  .goose-dialog__content[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .goose-dialog__content::backdrop {
+    opacity: 0;
+    transition: opacity 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+
+  .goose-dialog__content[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .goose-dialog__content[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+
+    .goose-dialog__content[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-dialog__button,
+  .goose-dialog__input,
+  .goose-dialog__close {
+    transition: none;
+  }
+}

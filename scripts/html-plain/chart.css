@@ -1,0 +1,229 @@
+/* Chart: an SVG line chart with focusable points.
+   Hover or Tab onto a point to see its tooltip; hovering a legend item dims the other series.
+   The hidden table repeats the data for screen readers. */
+.goose-chart {
+  --series-0: var(--chart-1);
+  --series-1: var(--chart-2);
+  inline-size: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.goose-chart__plot {
+  position: relative;
+}
+
+.goose-chart__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.goose-chart__grid {
+  stroke: var(--border);
+}
+
+.goose-chart__grid[data-dashed] {
+  stroke-dasharray: 3 3;
+}
+
+/* Font size in SVG user units: the text scales with the chart. */
+.goose-chart__tick {
+  fill: var(--muted-foreground);
+  font-size: 0.6875rem;
+  text-anchor: middle;
+  dominant-baseline: auto;
+}
+
+.goose-chart__tick[data-axis="y"] {
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.goose-chart__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 200ms;
+}
+
+.goose-chart__dot {
+  fill: var(--background);
+  stroke-width: 2;
+  transition: opacity 200ms;
+}
+
+.goose-chart__line[data-series="0"],
+.goose-chart__dot[data-series="0"] {
+  stroke: var(--series-0);
+}
+
+.goose-chart__line[data-series="1"],
+.goose-chart__dot[data-series="1"] {
+  stroke: var(--series-1);
+}
+
+.goose-chart:has(.goose-chart__legend-item[data-series="0"]:hover) :is(.goose-chart__line, .goose-chart__dot):not([data-series="0"]),
+.goose-chart:has(.goose-chart__legend-item[data-series="1"]:hover) :is(.goose-chart__line, .goose-chart__dot):not([data-series="1"]) {
+  opacity: 0.25;
+}
+
+/* A transparent hit area over each data point. */
+.goose-chart__point {
+  position: absolute;
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  translate: -50% -50%;
+  outline: none;
+}
+
+.goose-chart__point:is(:hover, :focus-visible) {
+  z-index: 1;
+}
+
+.goose-chart__point:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+/* The highlight ring. */
+.goose-chart__point::before {
+  content: "";
+  position: absolute;
+  inset: 0.3125rem;
+  border: 0.125rem solid var(--series);
+  border-radius: 50%;
+  background: var(--background);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 150ms, scale 150ms;
+}
+
+.goose-chart__point:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  scale: 1;
+}
+
+.goose-chart__tip {
+  --from: 0 0.25rem;
+  position: absolute;
+  inset-inline-start: 50%;
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.375rem 0.625rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, var(--foreground) 12%, transparent);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  translate: var(--from);
+  transition: opacity 150ms, translate 150ms, visibility 0s 150ms;
+}
+
+.goose-chart__tip[data-side="top"] {
+  inset-block-end: calc(100% - 0.125rem);
+}
+
+.goose-chart__tip[data-side="bottom"] {
+  --from: 0 -0.25rem;
+  inset-block-start: calc(100% - 0.125rem);
+}
+
+/* Near the right edge the tooltip aligns to the point instead of centering on it. */
+.goose-chart__tip[data-align="end"] {
+  inset-inline: auto 0;
+  transform: none;
+}
+
+.goose-chart__point:is(:hover, :focus-visible) .goose-chart__tip {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.goose-chart__tip-series,
+.goose-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted-foreground);
+}
+
+.goose-chart__tip-series::before,
+.goose-chart__legend-item::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 0.125rem;
+  background: var(--series);
+}
+
+.goose-chart__tip-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-chart__tip-label {
+  color: var(--muted-foreground);
+  font-size: 0.625rem;
+  line-height: 0.75rem;
+}
+
+.goose-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.goose-chart__table {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-chart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-chart__line {
+    stroke-dasharray: 1;
+    animation: goose-chart-draw 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-chart__line,
+  .goose-chart__dot,
+  .goose-chart__point::before,
+  .goose-chart__tip {
+    transition: none;
+  }
+
+  .goose-chart__tip {
+    translate: 0 0;
+  }
+}

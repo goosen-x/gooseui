@@ -1,0 +1,29 @@
+{
+  "slug": "timeline-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/timeline/timeline.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/timeline/timeline.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/timeline/timeline.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/timeline/timeline.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Timeline with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Timeline с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

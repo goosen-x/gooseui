@@ -1,0 +1,29 @@
+{
+  "slug": "signature-pad-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/signature-pad/signature-pad.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/signature-pad/signature-pad.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/signature-pad/signature-pad.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/signature-pad/signature-pad.module.css"
+    }
+  ],
+  "features": [
+    "has"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Signature Pad with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Signature Pad с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "slider-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/slider/slider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/slider/slider.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/slider/slider.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/slider/slider.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sliding-number/sliding-number.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/sliding-number/sliding-number.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Slider with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Slider с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

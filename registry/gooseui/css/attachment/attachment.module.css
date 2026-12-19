@@ -1,0 +1,162 @@
+.root {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-inline-size: 0;
+  padding: 0.75rem;
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.5rem;
+  background: var(--card, var(--background, Canvas));
+  color: var(--card-foreground, var(--foreground, CanvasText));
+  overflow-wrap: anywhere;
+}
+.root[hidden] {
+  display: none;
+}
+.root[data-status="error"] {
+  border-color: var(--destructive, MarkText);
+}
+.media {
+  display: flex;
+  min-block-size: 3rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--muted, color-mix(in srgb, CanvasText 7%, Canvas));
+}
+.media img {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+.media svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.content {
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.description,
+.status {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+}
+.error {
+  margin: 0;
+  color: var(--destructive, MarkText);
+  font-size: 0.875rem;
+}
+.progress {
+  inline-size: 100%;
+  block-size: 0.375rem;
+  accent-color: var(--primary, CanvasText);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.action,
+.root a[download] {
+  box-sizing: border-box;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.action:enabled:hover,
+.root a[download]:hover {
+  background: var(--accent, color-mix(in srgb, CanvasText 10%, Canvas));
+  color: var(--accent-foreground, CanvasText);
+}
+.action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.action:focus-visible,
+.root a:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}
+.group {
+  display: grid;
+  inline-size: 100%;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+    scale: 0.98;
+  }
+}
+@keyframes download {
+  45% {
+    translate: 0 0.2rem;
+  }
+  70% {
+    translate: 0 -0.1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-animated="true"] {
+    animation: enter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 0.2s,
+      translate 0.2s,
+      display 0.2s allow-discrete,
+      border-color 0.2s;
+  }
+  .root[data-animated="true"][hidden] {
+    opacity: 0;
+    translate: 0 -0.375rem;
+    animation: none;
+  }
+  .root[data-animated="true"] .media {
+    transition:
+      rotate 0.25s,
+      scale 0.25s;
+  }
+  .root[data-animated="true"] :is(.action, [download]) {
+    transition:
+      scale 0.18s,
+      background-color 0.18s,
+      color 0.18s;
+  }
+  .root[data-animated="true"] :is(.action:enabled, [download]):active {
+    scale: 0.9;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .root[data-animated="true"]:hover .media {
+      rotate: -4deg;
+      scale: 1.04;
+    }
+    .root[data-animated="true"] [download]:hover svg {
+      animation: download 0.45s ease;
+    }
+  }
+}

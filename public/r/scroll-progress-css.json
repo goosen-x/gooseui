@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-progress-css",
+  "title": "Scroll Progress (CSS Modules)",
+  "description": "Scroll progress bar for the page or any scrolling container, pure CSS scroll-driven animations. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/scroll-progress/scroll-progress.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./scroll-progress.module.css\"\n\nconst cx = (...names: (string | false | null | undefined)[]) =>\n  names.filter(Boolean).join(\" \")\n\ninterface ScrollProgressProps extends React.ComponentProps<\"div\"> {\n  /**\n   * Which scroller to track.\n   * - \"root\": the page (bar is fixed to the viewport edge)\n   * - \"nearest\": the closest scrollable ancestor (bar is sticky inside it)\n   */\n  target?: \"root\" | \"nearest\"\n  /** Bar color, any CSS color. Defaults to the theme primary */\n  color?: string\n  /** Bar thickness in pixels */\n  height?: number\n  /** Edge of the page / container where the bar sticks */\n  position?: \"top\" | \"bottom\"\n  /** Fill the bar with a gradient from a faded to the full color */\n  gradient?: boolean\n  /** Show the percentage next to the bar (pure CSS counter) */\n  showPercent?: boolean\n}\n\n/**\n * Scroll progress bar on CSS scroll-driven animations, no JavaScript.\n * Without `animation-timeline` support the bar stays empty (hidden).\n */\nexport function ScrollProgress({\n  target = \"root\",\n  color,\n  height = 3,\n  position = \"top\",\n  gradient = false,\n  showPercent = false,\n  className,\n  style,\n  ...props\n}: ScrollProgressProps) {\n  const c = color ?? \"var(--primary)\"\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"scroll-progress\"\n      data-target={target}\n      data-position={position}\n      className={cx(styles.root, className)}\n      style={style}\n      {...props}\n    >\n      <div className={styles.rail}>\n        <div\n          className={styles.bar}\n          style={{\n            blockSize: `${height / 16}rem`,\n            background: gradient\n              ? `linear-gradient(to right, color-mix(in oklab, ${c} 25%, transparent), ${c})`\n              : c,\n          }}\n        />\n      </div>\n      {showPercent && <span className={styles.label} />}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-progress/scroll-progress.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scroll-progress/scroll-progress.module.css",
+      "content": "/* ScrollProgress: a bar driven by a scroll() timeline, no JavaScript. The\n   percentage is a CSS counter fed by an animated @property. Without\n   animation-timeline support the bar stays empty and the label is hidden. */\n@property --gsp {\n  syntax: \"<integer>\";\n  inherits: true;\n  initial-value: 0;\n}\n.root {\n  position: sticky;\n  inset-inline: 0;\n  z-index: 10;\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  pointer-events: none;\n}\n.root[data-target=\"root\"] {\n  position: fixed;\n  z-index: 100;\n}\n.root[data-position=\"top\"] {\n  inset-block-start: 0;\n}\n.root[data-position=\"bottom\"] {\n  inset-block-end: 0;\n}\n.rail {\n  flex: 1;\n}\n.bar {\n  border-radius: 999rem;\n  transform: scaleX(0);\n  /* physical: the fill grows from the left like the scroll position reads */\n  transform-origin: left;\n}\n.label {\n  display: none;\n  inline-size: 2.5rem;\n  padding-inline-end: 0.5rem;\n  color: var(--muted-foreground);\n  font-size: 0.75rem;\n  font-variant-numeric: tabular-nums;\n  text-align: end;\n}\n@keyframes grow {\n  to {\n    transform: scaleX(1);\n  }\n}\n@keyframes count {\n  to {\n    --gsp: 100;\n  }\n}\n/* Intentionally not gated by prefers-reduced-motion: the bar follows the\n   user's own scrolling (no time-based motion), as in the public version. */\n@supports (animation-timeline: scroll()) {\n  .root {\n    animation: count linear both;\n  }\n  .bar {\n    animation: grow linear both;\n  }\n  .root[data-target=\"root\"],\n  .root[data-target=\"root\"] .bar {\n    animation-timeline: scroll(root);\n  }\n  .root[data-target=\"nearest\"],\n  .root[data-target=\"nearest\"] .bar {\n    animation-timeline: scroll(nearest);\n  }\n  .label {\n    display: block;\n    counter-reset: gsp var(--gsp);\n  }\n  .label::after {\n    content: counter(gsp) \"%\";\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-progress/scroll-progress.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

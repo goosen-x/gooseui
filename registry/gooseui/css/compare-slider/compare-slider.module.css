@@ -1,0 +1,183 @@
+/* CompareSlider: "after" fills the frame, "before" sits on top clipped at
+   --compare-slider-pos. A transparent native range input covers everything,
+   so pointer, touch and keyboard all go through it; its 1-unit thumb maps the
+   value to the pointer exactly. Positions are physical (SVG geometry style):
+   0% is the left or top edge in any writing direction. */
+@property --compare-slider-pos {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.root {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  user-select: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.root[data-orientation="vertical"] {
+  touch-action: pan-x;
+}
+.root:not([data-ready]) {
+  cursor: default;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--muted);
+}
+.root[data-checkerboard] .layer {
+  background-image: conic-gradient(
+    var(--muted) 25%,
+    var(--background) 0 50%,
+    var(--muted) 0 75%,
+    var(--background) 0
+  );
+  background-size: 1rem 1rem;
+}
+.layer img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* physical: clip from the right (horizontal) or the bottom (vertical) */
+.before {
+  clip-path: inset(0 calc(100% - var(--compare-slider-pos)) 0 0);
+}
+.root[data-orientation="vertical"] .before {
+  clip-path: inset(0 0 calc(100% - var(--compare-slider-pos)) 0);
+}
+.label {
+  position: absolute;
+  z-index: 10;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 10%, transparent);
+  backdrop-filter: blur(0.5rem);
+  pointer-events: none;
+}
+/* physical: labels follow the clipped sides */
+.beforeLabel {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+/* physical edge, see above */
+.afterLabel {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+/* physical edge, see above */
+.root[data-orientation="vertical"] .afterLabel {
+  top: auto;
+  right: auto;
+  bottom: 0.75rem;
+  left: 0.75rem;
+}
+/* physical: divider and handle sit at the clip edge */
+.divider {
+  position: absolute;
+  z-index: 20;
+  inset-block: 0;
+  left: var(--compare-slider-pos);
+  inline-size: 0.125rem;
+  background: var(--background);
+  box-shadow: 0 0 0 0.0625rem color-mix(in oklab, black 15%, transparent);
+  translate: -50% 0;
+  pointer-events: none;
+}
+/* physical edge, see above */
+.root[data-orientation="vertical"] .divider {
+  inset-block: auto;
+  inset-inline: 0;
+  top: var(--compare-slider-pos);
+  left: 0;
+  inline-size: auto;
+  block-size: 0.125rem;
+  translate: 0 -50%;
+}
+/* physical edge, see above */
+.handle {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  left: var(--compare-slider-pos);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.25rem 0.5rem color-mix(in oklab, black 12%, transparent);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+/* physical edge, see above */
+.root[data-orientation="vertical"] .handle {
+  top: var(--compare-slider-pos);
+  left: 50%;
+}
+.root:has(.input:focus-visible) .handle {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklch, var(--ring) 60%, transparent);
+}
+.grip {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.root[data-orientation="vertical"] .grip {
+  rotate: 90deg;
+}
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  opacity: 0;
+  cursor: inherit;
+}
+.root:not([data-ready]) .input {
+  visibility: hidden;
+}
+.root[data-orientation="vertical"] .input {
+  writing-mode: vertical-lr;
+}
+.input::-webkit-slider-thumb {
+  inline-size: 0.0625rem;
+  block-size: 2.25rem;
+  appearance: none;
+}
+.input::-moz-range-thumb {
+  inline-size: 0.0625rem;
+  block-size: 2.25rem;
+  border: 0;
+}
+.root[data-orientation="vertical"] .input::-webkit-slider-thumb {
+  inline-size: 2.25rem;
+  block-size: 0.0625rem;
+}
+.root[data-orientation="vertical"] .input::-moz-range-thumb {
+  inline-size: 2.25rem;
+  block-size: 0.0625rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-controlled]:not([data-instant]):not(:active):not(:focus-within) {
+    transition: --compare-slider-pos 0.16s ease-out;
+  }
+}

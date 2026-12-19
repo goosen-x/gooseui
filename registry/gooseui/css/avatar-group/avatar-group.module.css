@@ -1,0 +1,158 @@
+/* AvatarGroup: an overlapping stack of avatars with a "+N" bubble. The stack
+   fans out on hover and keyboard focus; earlier avatars sit on top. Sizes
+   arrive as --avatar-size / --avatar-font, the overlap as a fraction of the
+   size (--avatar-overlap). Text colours on the muted fills are mixed towards
+   the foreground locally, so initials and "+N" keep 4.5:1 without touching
+   the theme. */
+.avatar {
+  --_size: var(--avatar-size, 2.25rem);
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: 50%;
+  background-color: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 75%, var(--foreground));
+  font-size: var(--avatar-font, 0.75rem);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+.avatar[data-tinted] {
+  --_tint: oklch(0.65 0.15 var(--avatar-hue));
+  background-color: color-mix(in oklch, var(--_tint) 25%, var(--background));
+  color: color-mix(in oklch, var(--_tint) 40%, var(--foreground));
+}
+.placeholder {
+  inline-size: 55%;
+  block-size: 55%;
+}
+.image {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--avatar-src) center / cover no-repeat;
+}
+/* physical: the presence dot sits in the bottom right corner */
+.status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  inline-size: calc(var(--_size) * 0.27);
+  block-size: calc(var(--_size) * 0.27);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.125rem var(--avatar-ring, var(--background));
+}
+.online {
+  background: var(--success);
+}
+.away {
+  background: var(--warning);
+}
+.busy {
+  background: var(--destructive);
+}
+
+.group {
+  --_overlap: calc(var(--avatar-size) * var(--avatar-overlap) * -1);
+  --_spread: calc(var(--avatar-size) * 0.12);
+  --_stagger: 30ms;
+  display: inline-flex;
+  align-items: center;
+}
+.group .avatar,
+.overflow {
+  box-shadow: 0 0 0 0.125rem var(--avatar-ring, var(--background));
+}
+.item {
+  position: relative;
+  z-index: calc(var(--n) - var(--i) + 1);
+  display: flex;
+  margin-inline-start: var(--_overlap);
+}
+.item:first-child {
+  margin-inline-start: 0;
+}
+.group[data-fan-out]:is(:hover, :focus-within) > .item:not(:first-child) {
+  margin-inline-start: var(--_spread);
+}
+.item:is(:hover, :focus-within) {
+  z-index: 100;
+}
+@supports (z-index: sibling-index()) {
+  .item {
+    z-index: calc(sibling-count() - sibling-index() + 1);
+  }
+  .item:is(:hover, :focus-within) {
+    z-index: 100;
+  }
+}
+.overflow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--avatar-size);
+  block-size: var(--avatar-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 75%, var(--foreground));
+  font: inherit;
+  font-size: var(--avatar-font);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.interactive,
+.avatarButton {
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+}
+.interactive:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+.avatarButton {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.interactive:focus-visible,
+.avatarButton:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--avatar-ring, var(--background)),
+    0 0 0 0.3125rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* The stack folds back from the last avatar and fans out from the first. */
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    transition: margin-inline-start 220ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 160ms ease;
+    transition-delay: calc((var(--n) - var(--i)) * var(--_stagger)), 0ms;
+  }
+  .group[data-fan-out]:is(:hover, :focus-within) > .item:not(:first-child) {
+    transition-delay: calc((var(--i) - 1) * var(--_stagger)), 0ms;
+  }
+  .item:is(:hover, :focus-within) {
+    translate: 0 -0.1875rem;
+  }
+  @supports (z-index: sibling-index()) {
+    .item {
+      transition-delay: calc((sibling-count() - sibling-index()) * var(--_stagger)), 0ms;
+    }
+    .group[data-fan-out]:is(:hover, :focus-within) > .item:not(:first-child) {
+      transition-delay: calc((sibling-index() - 1) * var(--_stagger)), 0ms;
+    }
+  }
+  .interactive {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+}

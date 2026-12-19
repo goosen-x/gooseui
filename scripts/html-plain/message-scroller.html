@@ -1,0 +1,35 @@
+<div class="goose-message-scroller-demo">
+  <p class="goose-message-scroller-demo__hint">Scroll up and add a message to see the chat keep your reading position.</p>
+  <div class="goose-message-scroller-demo__actions">
+    <button class="goose-message-scroller__button goose-message-scroller__button--primary" type="button" data-action="add">Add message</button>
+    <button class="goose-message-scroller__button" type="button" data-action="stream">Stream a reply</button>
+    <button class="goose-message-scroller__button" type="button" data-action="older">Load earlier messages</button>
+  </div>
+
+  <div class="goose-message-scroller">
+    <p class="goose-message-scroller__status" role="status">Following new messages</p>
+    <div class="goose-message-scroller__viewport" role="region" aria-label="Conversation history" tabindex="0">
+      <div class="goose-message-scroller__content">
+        <div class="goose-message-scroller__message" data-message-id="message-0">Message 1</div>
+        <div class="goose-message-scroller__message" data-message-id="message-1">Message 2</div>
+        <div class="goose-message-scroller__message" data-message-id="message-2">Message 3</div>
+        <div class="goose-message-scroller__message" data-message-id="message-3">Message 4</div>
+        <div class="goose-message-scroller__message" data-message-id="message-4">Message 5</div>
+        <div class="goose-message-scroller__message" data-message-id="message-5">Message 6</div>
+        <div class="goose-message-scroller__message" data-message-id="message-6">Message 7</div>
+        <div class="goose-message-scroller__message" data-message-id="message-7">Message 8</div>
+        <div class="goose-message-scroller__message" data-message-id="message-8">Message 9</div>
+        <div class="goose-message-scroller__message" data-message-id="message-9">Message 10</div>
+        <div class="goose-message-scroller__message" data-message-id="message-10">Message 11</div>
+        <div class="goose-message-scroller__message" data-message-id="message-11">Message 12</div>
+      </div>
+    </div>
+    <div class="goose-message-scroller__footer">
+      <button class="goose-message-scroller__button goose-message-scroller__jump" type="button" data-action="latest">
+        <svg class="goose-message-scroller__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        Jump to latest
+      </button>
+      <button class="goose-message-scroller__button" type="button" data-action="goto" data-target="message-4">Go to message 5</button>
+    </div>
+  </div>
+</div>

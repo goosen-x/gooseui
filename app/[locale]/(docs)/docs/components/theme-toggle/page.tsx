@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import { ThemeToggleDemo, ThemeToggleTransitionDemo } from "./theme-toggle-demo"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -65,10 +65,12 @@ export default async function Page({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={sections[2][1]}>
-          <InstallCommand packageName="@gooseui/theme-toggle" />
+          <CodeInstall slug="theme-toggle" />
         </DocsSection>
         <DocsSection id="usage" title={sections[3][1]}>
-          <CodeBlock>{`import { useTheme } from "next-themes"
+          <UsageCode
+            slug="theme-toggle"
+            react={`import { useTheme } from "next-themes"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 const { resolvedTheme, setTheme } = useTheme()
@@ -77,7 +79,8 @@ const { resolvedTheme, setTheme } = useTheme()
   theme={resolvedTheme === "dark" ? "dark" : "light"}
   onThemeChange={setTheme}
   transition="circle"
-/>`}</CodeBlock>
+/>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[4][1]}>
           <div className="space-y-6">

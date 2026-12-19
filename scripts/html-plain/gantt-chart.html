@@ -1,0 +1,216 @@
+<div class="goose-gantt-demo">
+  <section class="goose-gantt" aria-label="Scheduled jobs today" style="--gantt-span: 24; --gantt-ticks: 24; --gantt-label: 14.375rem; --gantt-min: 40rem">
+    <div class="goose-gantt__legend">
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--planned"></span>Planned</span>
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--actual"></span>Actual</span>
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--shaded"></span>Night</span>
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--now"></span>Now</span>
+    </div>
+    <div class="goose-gantt__scroller" tabindex="0" role="group" aria-label="Timeline, scrolls sideways">
+      <div class="goose-gantt__canvas">
+        <div class="goose-gantt__underlay" aria-hidden="true">
+          <span class="goose-gantt__hatch" style="--s: 0; --e: 7"></span>
+          <span class="goose-gantt__hatch" style="--s: 23; --e: 24"></span>
+        </div>
+
+        <div class="goose-gantt__row goose-gantt__row--head">
+          <div class="goose-gantt__name">Job</div>
+          <div class="goose-gantt__scale" aria-hidden="true">
+            <span class="goose-gantt__tick goose-gantt__tick--start" style="--at: 0">00:00</span>
+            <span class="goose-gantt__tick" style="--at: 3">03:00</span>
+            <span class="goose-gantt__tick" style="--at: 6">06:00</span>
+            <span class="goose-gantt__tick" style="--at: 9">09:00</span>
+            <span class="goose-gantt__tick" style="--at: 12">12:00</span>
+            <span class="goose-gantt__tick" style="--at: 15">15:00</span>
+            <span class="goose-gantt__tick" style="--at: 18">18:00</span>
+            <span class="goose-gantt__tick goose-gantt__tick--end" style="--at: 24">00:00</span>
+          </div>
+        </div>
+
+        <div class="goose-gantt__row">
+          <div class="goose-gantt__name">
+            <span class="goose-gantt__label">Data export</span>
+            <span class="goose-gantt__badge" data-status="running">Running</span>
+            <span class="goose-gantt__sr">Planned 10:00–16:00, Actual 10:00–14:00</span>
+          </div>
+          <div class="goose-gantt__track" aria-hidden="true">
+            <span class="goose-gantt__planned" title="Planned: 10:00–16:00" style="--s: 10; --e: 16"></span>
+            <span class="goose-gantt__actual" data-status="running" title="Actual: 10:00–14:00" style="--s: 10; --e: 14"></span>
+          </div>
+        </div>
+
+        <details class="goose-gantt__group" open>
+          <summary class="goose-gantt__row goose-gantt__summary">
+            <span class="goose-gantt__name">
+              <svg class="goose-gantt__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <span class="goose-gantt__label">Night jobs</span>
+              <span class="goose-gantt__count">2</span>
+            </span>
+            <span class="goose-gantt__track" aria-hidden="true"><span class="goose-gantt__span" style="--s: 2; --e: 5.5"></span></span>
+          </summary>
+          <div class="goose-gantt__row">
+            <div class="goose-gantt__name goose-gantt__name--nested">
+              <span class="goose-gantt__label">Database backup</span>
+              <span class="goose-gantt__badge" data-status="done">Done</span>
+              <span class="goose-gantt__sr">Planned 02:00–03:00, Actual 02:05–03:20</span>
+            </div>
+            <div class="goose-gantt__track" aria-hidden="true">
+              <span class="goose-gantt__planned" title="Planned: 02:00–03:00" style="--s: 2; --e: 3"></span>
+              <span class="goose-gantt__actual" data-status="done" title="Actual: 02:05–03:20" style="--s: 2.0833; --e: 3.3333"></span>
+            </div>
+          </div>
+          <div class="goose-gantt__row">
+            <div class="goose-gantt__name goose-gantt__name--nested">
+              <span class="goose-gantt__label">Search reindex</span>
+              <span class="goose-gantt__badge" data-status="done">Done</span>
+              <span class="goose-gantt__sr">Planned 04:00–05:30, Actual 04:00–04:50</span>
+            </div>
+            <div class="goose-gantt__track" aria-hidden="true">
+              <span class="goose-gantt__planned" title="Planned: 04:00–05:30" style="--s: 4; --e: 5.5"></span>
+              <span class="goose-gantt__actual" data-status="done" title="Actual: 04:00–04:50" style="--s: 4; --e: 4.8333"></span>
+            </div>
+          </div>
+        </details>
+
+        <details class="goose-gantt__group" open>
+          <summary class="goose-gantt__row goose-gantt__summary">
+            <span class="goose-gantt__name">
+              <svg class="goose-gantt__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <span class="goose-gantt__label">Daytime</span>
+              <span class="goose-gantt__count">2</span>
+            </span>
+            <span class="goose-gantt__track" aria-hidden="true"><span class="goose-gantt__span" style="--s: 8; --e: 13"></span></span>
+          </summary>
+          <div class="goose-gantt__row">
+            <div class="goose-gantt__name goose-gantt__name--nested">
+              <span class="goose-gantt__label">Daily reports</span>
+              <span class="goose-gantt__badge" data-status="delayed">Late</span>
+              <span class="goose-gantt__sr">Planned 08:00–09:00, Actual 08:40–10:10</span>
+            </div>
+            <div class="goose-gantt__track" aria-hidden="true">
+              <span class="goose-gantt__planned" title="Planned: 08:00–09:00" style="--s: 8; --e: 9"></span>
+              <span class="goose-gantt__actual" data-status="delayed" title="Actual: 08:40–10:10" style="--s: 8.6667; --e: 10.1667"></span>
+            </div>
+          </div>
+          <div class="goose-gantt__row">
+            <div class="goose-gantt__name goose-gantt__name--nested">
+              <span class="goose-gantt__label">Catalog sync</span>
+              <span class="goose-gantt__badge" data-status="failed">Failed</span>
+              <span class="goose-gantt__sr">Planned 12:00–13:00, Actual 12:00–12:20</span>
+            </div>
+            <div class="goose-gantt__track" aria-hidden="true">
+              <span class="goose-gantt__planned" title="Planned: 12:00–13:00" style="--s: 12; --e: 13"></span>
+              <span class="goose-gantt__actual" data-status="failed" title="Actual: 12:00–12:20" style="--s: 12; --e: 12.3333"></span>
+            </div>
+          </div>
+        </details>
+
+        <details class="goose-gantt__group" open>
+          <summary class="goose-gantt__row goose-gantt__summary">
+            <span class="goose-gantt__name">
+              <svg class="goose-gantt__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <span class="goose-gantt__label">Evening</span>
+              <span class="goose-gantt__count">2</span>
+            </span>
+            <span class="goose-gantt__track" aria-hidden="true"><span class="goose-gantt__span" style="--s: 18; --e: 21.75"></span></span>
+          </summary>
+          <div class="goose-gantt__row">
+            <div class="goose-gantt__name goose-gantt__name--nested">
+              <span class="goose-gantt__label">Email digest</span>
+              <span class="goose-gantt__badge" data-status="planned">Planned</span>
+              <span class="goose-gantt__sr">Planned 18:00–18:30</span>
+            </div>
+            <div class="goose-gantt__track" aria-hidden="true">
+              <span class="goose-gantt__planned" title="Planned: 18:00–18:30" style="--s: 18; --e: 18.5"></span>
+            </div>
+          </div>
+          <div class="goose-gantt__row">
+            <div class="goose-gantt__name goose-gantt__name--nested">
+              <span class="goose-gantt__label">Cache cleanup</span>
+              <span class="goose-gantt__badge" data-status="planned">Planned</span>
+              <span class="goose-gantt__sr">Planned 21:00–21:45</span>
+            </div>
+            <div class="goose-gantt__track" aria-hidden="true">
+              <span class="goose-gantt__planned" title="Planned: 21:00–21:45" style="--s: 21; --e: 21.75"></span>
+            </div>
+          </div>
+        </details>
+
+        <div class="goose-gantt__now-layer" aria-hidden="true" data-now="auto" data-from="0" hidden>
+          <span class="goose-gantt__now-line"></span>
+          <span class="goose-gantt__now-label"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="goose-gantt" aria-label="Shift plan, 23 November, UTC" style="--gantt-span: 12; --gantt-ticks: 6; --gantt-label: 10.625rem; --gantt-min: 30rem">
+    <div class="goose-gantt__legend">
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--planned"></span>Planned</span>
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--actual"></span>Actual</span>
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--shaded"></span>Break</span>
+      <span class="goose-gantt__legend-item"><span class="goose-gantt__swatch goose-gantt__swatch--now"></span>Now</span>
+    </div>
+    <div class="goose-gantt__scroller" tabindex="0" role="group" aria-label="Timeline, scrolls sideways">
+      <div class="goose-gantt__canvas">
+        <div class="goose-gantt__underlay" aria-hidden="true">
+          <span class="goose-gantt__hatch" style="--s: 4; --e: 5"></span>
+        </div>
+        <div class="goose-gantt__row goose-gantt__row--head">
+          <div class="goose-gantt__name">Station</div>
+          <div class="goose-gantt__scale" aria-hidden="true">
+            <span class="goose-gantt__tick goose-gantt__tick--start" style="--at: 0">08:00</span>
+            <span class="goose-gantt__tick" style="--at: 2">10:00</span>
+            <span class="goose-gantt__tick" style="--at: 4">12:00</span>
+            <span class="goose-gantt__tick" style="--at: 6">14:00</span>
+            <span class="goose-gantt__tick" style="--at: 8">16:00</span>
+            <span class="goose-gantt__tick" style="--at: 10">18:00</span>
+            <span class="goose-gantt__tick goose-gantt__tick--end" style="--at: 12">20:00</span>
+          </div>
+        </div>
+        <div class="goose-gantt__row">
+          <div class="goose-gantt__name">
+            <span class="goose-gantt__label">Assembly</span>
+            <span class="goose-gantt__sr">Planned 08:00–12:00, Actual 08:10–11:50</span>
+          </div>
+          <div class="goose-gantt__track" aria-hidden="true">
+            <span class="goose-gantt__planned" title="Planned: 08:00–12:00" style="--s: 0; --e: 4"></span>
+            <span class="goose-gantt__actual" title="Actual: 08:10–11:50" style="--s: 0.1667; --e: 3.8333"></span>
+          </div>
+        </div>
+        <div class="goose-gantt__row">
+          <div class="goose-gantt__name">
+            <span class="goose-gantt__label">Painting</span>
+            <span class="goose-gantt__sr">Planned 10:00–15:00, Actual 10:30–13:15</span>
+          </div>
+          <div class="goose-gantt__track" aria-hidden="true">
+            <span class="goose-gantt__planned" title="Planned: 10:00–15:00" style="--s: 2; --e: 7"></span>
+            <span class="goose-gantt__actual" title="Actual: 10:30–13:15" style="--s: 2.5; --e: 5.25"></span>
+          </div>
+        </div>
+        <div class="goose-gantt__row">
+          <div class="goose-gantt__name">
+            <span class="goose-gantt__label">Packing</span>
+            <span class="goose-gantt__sr">Planned 14:00–19:00</span>
+          </div>
+          <div class="goose-gantt__track" aria-hidden="true">
+            <span class="goose-gantt__planned" title="Planned: 14:00–19:00" style="--s: 6; --e: 11"></span>
+          </div>
+        </div>
+        <div class="goose-gantt__row">
+          <div class="goose-gantt__name">
+            <span class="goose-gantt__label">Quality check</span>
+            <span class="goose-gantt__sr">Planned 16:00–20:00</span>
+          </div>
+          <div class="goose-gantt__track" aria-hidden="true">
+            <span class="goose-gantt__planned" title="Planned: 16:00–20:00" style="--s: 8; --e: 12"></span>
+          </div>
+        </div>
+        <div class="goose-gantt__now-layer" aria-hidden="true" style="--now: 5.25">
+          <span class="goose-gantt__now-line"></span>
+          <span class="goose-gantt__now-label">13:15</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -269,11 +269,13 @@ export default async function ContextMenuPage({ params }: Props) {
         </DocsSection>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/context-menu" />
+          <CodeInstall slug="context-menu" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="context-menu"
+            react={`import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
@@ -295,7 +297,8 @@ export function FileCard() {
       </ContextMenuContent>
     </ContextMenu>
   )
-}`}</CodeBlock>
+}`}
+          />
         </DocsSection>
 
         <DocsSection id="examples" title={t.examples}>

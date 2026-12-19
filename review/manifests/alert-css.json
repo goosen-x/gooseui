@@ -1,0 +1,30 @@
+{
+  "slug": "alert-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/alert/alert.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/alert/alert.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/alert/alert.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/alert/alert.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Alert with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Alert с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

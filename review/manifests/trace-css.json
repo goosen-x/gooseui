@@ -1,0 +1,33 @@
+{
+  "slug": "trace-css",
+  "verdict": "css-first",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/trace/trace.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/trace/trace.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/trace/trace.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/trace/trace.module.css"
+    }
+  ],
+  "features": [
+    "details",
+    "details-content",
+    "interpolate-size",
+    "transition-behavior",
+    "interactivity"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Trace with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Trace с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

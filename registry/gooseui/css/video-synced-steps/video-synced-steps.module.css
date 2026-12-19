@@ -1,0 +1,170 @@
+/* VideoSyncedSteps: a muted looping video next to (or above) a list of
+   steps. The step whose start time has passed is current; its bar fills with
+   --progress and its description unfolds. Clicking a step seeks the video. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 40rem) {
+  .root[data-layout="side"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+.media {
+  position: relative;
+}
+.video {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  object-fit: cover;
+}
+/* physical: the play button sits in the bottom right corner of the video */
+.toggle {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 10%, transparent);
+  cursor: pointer;
+  outline: none;
+  backdrop-filter: blur(0.5rem);
+}
+.toggle:hover {
+  background: var(--background);
+}
+.toggle:focus-visible,
+.step:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.625rem 0.75rem;
+  overflow: hidden;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.step:hover {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+  color: var(--foreground);
+}
+.step[aria-current="step"] {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+.number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.number[data-done] {
+  color: var(--foreground);
+}
+/* Current number: primary fill darkened locally in the light theme for 4.5:1 */
+.step[aria-current="step"] .number {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .step[aria-current="step"] .number {
+  background: var(--primary);
+}
+.text {
+  flex: 1;
+  min-inline-size: 0;
+}
+.title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+.description {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  opacity: 0;
+}
+.step[aria-current="step"] .description {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.descriptionInner {
+  overflow: hidden;
+}
+/* physical: the bar fills from the left edge, like the video timeline */
+.progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 0.125rem;
+  background: var(--primary);
+  transform-origin: left;
+  scale: 0 1;
+}
+.step[aria-current="step"] .progress {
+  scale: var(--progress, 0) 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step {
+    transition: color 300ms, background-color 300ms, border-color 300ms;
+  }
+  .toggle,
+  .number {
+    transition: background-color 150ms, color 150ms;
+  }
+  .description {
+    transition: grid-template-rows 300ms, opacity 300ms;
+  }
+}

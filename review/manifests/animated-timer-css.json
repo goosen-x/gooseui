@@ -1,0 +1,32 @@
+{
+  "slug": "animated-timer-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/animated-timer/animated-timer.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/animated-timer/animated-timer.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/animated-timer/animated-timer.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/animated-timer/animated-timer.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/animated-timer/animated-timer.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/animated-timer/animated-timer.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Animated Timer with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Animated Timer с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

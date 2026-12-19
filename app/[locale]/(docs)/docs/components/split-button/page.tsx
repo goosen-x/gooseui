@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { SplitButtonDemo } from "./split-button-demo"
@@ -111,17 +111,18 @@ export default async function ComponentPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/split-button" />
+          <CodeInstall slug="split-button" />
         </div>
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="split-button"
+            react={
               '"use client"\n\nimport { SplitButton } from "@/components/ui/split-button"\n\nexport function SaveActions() {\n  return (\n    <SplitButton\n      menuLabel="More save options"\n      onClick={() => saveDocument()}\n      actions={[\n        { id: "draft", label: "Save as draft", onSelect: () => saveDraft() },\n        { id: "copy", label: "Save a copy", onSelect: () => saveCopy() },\n      ]}\n    >\n      Save changes\n    </SplitButton>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </div>
         <div className="space-y-4">
           <h2 id="examples" className={h2}>

@@ -1,0 +1,40 @@
+{
+  "slug": "quantity-slider-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/quantity-slider/quantity-slider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/quantity-slider/quantity-slider.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/quantity-slider/quantity-slider.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/quantity-slider/quantity-slider.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sliding-number/sliding-number.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/sliding-number/sliding-number.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Quantity Slider with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Quantity Slider с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

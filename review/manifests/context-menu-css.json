@@ -1,0 +1,33 @@
+{
+  "slug": "context-menu-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/context-menu/context-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/context-menu/context-menu.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/context-menu/context-menu.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/context-menu/context-menu.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Context Menu with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Context Menu с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

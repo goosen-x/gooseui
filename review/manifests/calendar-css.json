@@ -1,0 +1,44 @@
+{
+  "slug": "calendar-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/calendar/calendar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/calendar/calendar.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/calendar/calendar.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/calendar/calendar.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/calendar/calendar.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/calendar/calendar.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gooseui-internal/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/gooseui-internal/button.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Calendar with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Calendar с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

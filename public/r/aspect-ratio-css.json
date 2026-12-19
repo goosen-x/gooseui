@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio-css",
+  "title": "Aspect Ratio (CSS Modules)",
+  "description": "A box that keeps a fixed width to height ratio using the CSS aspect-ratio property. Server component. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/aspect-ratio/aspect-ratio.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./aspect-ratio.module.css\"\n\n/**\n * Box with a fixed aspect ratio. Server component, no JavaScript: it is the\n * CSS `aspect-ratio` property. Direct <img>, <video>, <iframe>, <picture> and\n * <canvas> children fill the box and are cropped with `object-fit`.\n */\n\nexport type AspectRatioProps = React.ComponentProps<\"div\"> & {\n  /** Width divided by height: 16 / 9, \"16/9\" or \"4 / 3\". Default 1 */\n  ratio?: number | string\n  /** How a direct media child fits the box */\n  fit?: \"cover\" | \"contain\" | \"fill\"\n}\n\nfunction AspectRatio({\n  ratio = 1,\n  fit = \"cover\",\n  className,\n  style,\n  ...props\n}: AspectRatioProps) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      data-fit={fit}\n      className={[styles.box, className].filter(Boolean).join(\" \")}\n      style={{ aspectRatio: String(ratio), ...style }}\n      {...props}\n    />\n  )\n}\n\nexport { AspectRatio }\n",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/aspect-ratio.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/aspect-ratio/aspect-ratio.module.css",
+      "content": "/* AspectRatio: the box keeps its ratio, direct media children fill it. */\n.box {\n  position: relative;\n  inline-size: 100%;\n  overflow: hidden;\n}\n.box > :is(img, video, iframe, canvas, picture),\n.box > picture > img {\n  display: block;\n  inline-size: 100%;\n  block-size: 100%;\n  border: 0;\n}\n.box > :is(img, video),\n.box > picture > img {\n  object-fit: cover;\n}\n.box[data-fit=\"contain\"] > :is(img, video) {\n  object-fit: contain;\n}\n.box[data-fit=\"fill\"] > :is(img, video) {\n  object-fit: fill;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/aspect-ratio/aspect-ratio.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

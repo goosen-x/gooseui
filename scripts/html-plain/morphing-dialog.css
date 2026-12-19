@@ -1,0 +1,233 @@
+/* GooseUI Morphing Dialog: a trigger card that grows into a modal <dialog> through a view
+   transition (the shared name is set by the script for the duration of the morph). Without
+   view transitions, or with reduced motion, the dialog fades and scales in. Invoker commands
+   (command / commandfor) and closedby="any" make it work without the script. */
+.goose-morphing-dialog-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5rem;
+  inline-size: min(100%, 44rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-morphing-dialog__trigger {
+  display: block;
+  box-sizing: border-box;
+  padding: 1rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  font: inherit;
+  text-align: start;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 6%, transparent);
+  cursor: pointer;
+}
+
+.goose-morphing-dialog__trigger:hover {
+  box-shadow: 0 0.5rem 1rem -0.25rem color-mix(in oklab, black 14%, transparent);
+}
+
+.goose-morphing-dialog__trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-morphing-dialog__trigger[data-expanded] {
+  visibility: hidden;
+}
+
+.goose-morphing-dialog__trigger--media {
+  inline-size: min(100%, 20rem);
+}
+
+.goose-morphing-dialog__trigger--media .goose-morphing-dialog__text {
+  display: block;
+  margin-block-start: 0.75rem;
+}
+
+.goose-morphing-dialog__trigger--row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  inline-size: min(100%, 24rem);
+}
+
+.goose-morphing-dialog__image {
+  display: block;
+  object-fit: cover;
+  background: var(--muted);
+}
+
+.goose-morphing-dialog__image--card {
+  inline-size: 100%;
+  block-size: 10rem;
+  border-radius: 0.5rem;
+}
+
+.goose-morphing-dialog__image--hero {
+  inline-size: 100%;
+  block-size: clamp(10rem, 40vw, 16rem);
+  border-radius: 0.5rem;
+}
+
+.goose-morphing-dialog__avatar {
+  flex-shrink: 0;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+}
+
+.goose-morphing-dialog__avatar--large {
+  inline-size: 6rem;
+  block-size: 6rem;
+}
+
+.goose-morphing-dialog__title {
+  display: block;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+
+.goose-morphing-dialog__title--large {
+  font-size: 1.25rem;
+}
+
+.goose-morphing-dialog__subtitle {
+  display: block;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* The dialog */
+.goose-morphing-dialog {
+  box-sizing: border-box;
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 36rem;
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.goose-morphing-dialog::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+  backdrop-filter: blur(0.25rem);
+}
+
+html:has(.goose-morphing-dialog[open]) {
+  overflow: hidden;
+}
+
+.goose-morphing-dialog__content {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1.5rem 3rem -0.75rem color-mix(in oklab, black 25%, transparent);
+}
+
+.goose-morphing-dialog__content > .goose-morphing-dialog__text {
+  margin-block-start: 1rem;
+}
+
+.goose-morphing-dialog__profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-inline-end: 2rem;
+}
+
+.goose-morphing-dialog__description {
+  margin: 1rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.goose-morphing-dialog__close {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--foreground);
+  cursor: pointer;
+  backdrop-filter: blur(0.25rem);
+}
+
+.goose-morphing-dialog__close:hover {
+  background: var(--background);
+}
+
+.goose-morphing-dialog__close:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-morphing-dialog__close-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-morphing-dialog__trigger {
+    transition: box-shadow 0.2s ease;
+  }
+
+  .goose-morphing-dialog {
+    transition:
+      opacity 0.2s ease-out,
+      scale 0.2s ease-out,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .goose-morphing-dialog:not([open]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  @starting-style {
+    .goose-morphing-dialog[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  /* The view transition animates the morph itself */
+  .goose-morphing-dialog[data-vt] {
+    transition: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .goose-morphing-dialog__close {
+    transition: background-color 0.15s ease;
+  }
+}

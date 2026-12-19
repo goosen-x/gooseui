@@ -1,0 +1,30 @@
+{
+  "slug": "silhouette-reveal-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/silhouette-reveal/silhouette-reveal.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/silhouette-reveal/silhouette-reveal.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/silhouette-reveal/silhouette-reveal.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/silhouette-reveal/silhouette-reveal.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "nesting"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Silhouette Reveal with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Silhouette Reveal с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

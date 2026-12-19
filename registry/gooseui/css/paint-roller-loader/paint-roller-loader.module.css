@@ -1,0 +1,155 @@
+/* PaintRollerLoader: a roller paints a strip, lifts the paint and rolls back.
+   All geometry is in em, so the font-size set from the size prop scales it.
+   Colours: --paint-roller-color, --paint-roller-frame, --paint-roller-track. */
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.roller {
+  --pr-paint: var(--paint-roller-color, var(--primary));
+  --pr-frame: var(--paint-roller-frame, var(--foreground));
+  --pr-track: var(--paint-roller-track, var(--muted));
+  position: relative;
+  inline-size: 12.4em;
+  block-size: 7.6em;
+}
+/* SVG geometry: a drawing laid out from its top-left corner, never mirrored */
+.strip {
+  position: absolute;
+  left: 0.7em;
+  top: 0.9em;
+  inline-size: 11em;
+  block-size: 3em;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: var(--pr-track);
+}
+.paint {
+  position: absolute;
+  inset: 0;
+  background: var(--pr-paint);
+  transform: scaleX(0.6);
+  transform-origin: left center; /* SVG geometry */
+}
+.tool {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1.4em;
+  block-size: 7.6em;
+  transform: translateX(6.6em);
+}
+.bob {
+  position: absolute;
+  inset: 0;
+}
+.drum {
+  position: absolute;
+  inset-block-start: 0.5em;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: 1.4em;
+  block-size: 3.8em;
+  border: 0.18em solid var(--pr-frame);
+  border-radius: 0.4em;
+  background: linear-gradient(
+    to right,
+    var(--pr-paint) 0 62%,
+    color-mix(in oklab, var(--pr-paint), black 22%) 62%
+  );
+}
+/* SVG geometry: highlight on the drum */
+.drum::before {
+  content: "";
+  position: absolute;
+  left: 0.18em;
+  top: 0.3em;
+  inline-size: 0.22em;
+  block-size: 1.8em;
+  border-radius: 1em;
+  background: color-mix(in oklab, white 65%, transparent);
+}
+/* SVG geometry: handle */
+.arm {
+  position: absolute;
+  left: 0.59em;
+  top: 4.2em;
+  inline-size: 0.22em;
+  block-size: 1.4em;
+  background: var(--pr-frame);
+}
+/* SVG geometry: grip */
+.grip {
+  position: absolute;
+  left: 0.3em;
+  top: 5.5em;
+  inline-size: 0.8em;
+  block-size: 2.05em;
+  border-radius: 0.35em;
+  background: var(--pr-frame);
+}
+.label {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes paint {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65%,
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  95% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+@keyframes move {
+  0% {
+    transform: translateX(0);
+  }
+  65%,
+  80% {
+    transform: translateX(11em);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-0.08em) rotate(-2deg);
+  }
+  to {
+    transform: translateY(0.08em) rotate(2deg);
+  }
+}
+/* Reduced motion keeps the still frame above: roller halfway, strip 60% painted */
+@media (prefers-reduced-motion: no-preference) {
+  .paint {
+    animation: paint var(--pr-duration) ease-in-out infinite;
+  }
+  .tool {
+    animation: move var(--pr-duration) ease-in-out infinite;
+  }
+  .bob {
+    animation: bob calc(var(--pr-duration) / 4) ease-in-out infinite alternate;
+  }
+}

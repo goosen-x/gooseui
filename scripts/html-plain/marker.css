@@ -1,0 +1,136 @@
+/* GooseUI Marker: a quiet line inside a feed — a date, a system event, an "unread" divider.
+   Three looks: plain text, a bordered notice, and a separator with rules on both sides
+   (pseudo-elements). No live region by default; add role="status" when it announces news. */
+.goose-marker-demo {
+  display: grid;
+  gap: 1.25rem;
+  box-sizing: border-box;
+  inline-size: min(100%, 28rem);
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-marker-demo__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.goose-marker-demo__avatar {
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--muted);
+  object-fit: cover;
+}
+
+.goose-marker-demo__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.goose-marker-demo__meta {
+  margin: 0 0 0.25rem;
+}
+
+.goose-marker-demo__author {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-marker-demo__time {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-marker-demo__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* The marker */
+.goose-marker {
+  --marker-rule: var(--border);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.goose-marker--border {
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+}
+
+.goose-marker--separator::before,
+.goose-marker--separator::after {
+  content: "";
+  flex: 1 0 1rem;
+  block-size: 0.0625rem;
+  background: var(--marker-rule);
+}
+
+/* Accent text stays at 4.5:1: the light theme uses a darker primary */
+.goose-marker--accent {
+  --marker-rule: color-mix(in oklab, var(--primary) 25%, transparent);
+
+  color: color-mix(in oklab, var(--primary) 72%, black);
+  font-weight: 500;
+}
+
+.dark .goose-marker--accent {
+  color: var(--primary);
+}
+
+.goose-marker__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.goose-marker__svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.goose-marker__content {
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.goose-marker__link {
+  border-radius: 0.125rem;
+  color: var(--foreground);
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.goose-marker__link:hover {
+  text-decoration-thickness: 0.125rem;
+}
+
+.goose-marker__link:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-marker__link {
+    transition: text-decoration-thickness 0.15s ease;
+  }
+}

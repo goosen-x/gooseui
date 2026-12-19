@@ -1,0 +1,17 @@
+<div class="goose-video-dialog">
+  <button class="goose-video-dialog__trigger" type="button" commandfor="video-dialog-waves" command="show-modal" aria-haspopup="dialog" aria-label="Play the video: Ocean waves">
+    <img class="goose-video-dialog__poster" src="https://gooseui.pro/demo/video-dialog/waves.webp" alt="" width="960" height="540">
+    <span class="goose-video-dialog__shade"></span>
+    <span class="goose-video-dialog__play">
+      <svg class="goose-video-dialog__play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"></path></svg>
+    </span>
+    <span class="goose-video-dialog__caption">Ocean waves</span>
+  </button>
+
+  <dialog class="goose-video-dialog__dialog" id="video-dialog-waves" aria-label="Ocean waves" closedby="any">
+    <video class="goose-video-dialog__video" src="https://gooseui.pro/demo/video-dialog/waves.mp4" poster="https://gooseui.pro/demo/video-dialog/waves.webp" controls playsinline preload="none"></video>
+    <button class="goose-video-dialog__close" type="button" commandfor="video-dialog-waves" command="close" aria-label="Close video">
+      <svg class="goose-video-dialog__close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    </button>
+  </dialog>
+</div>

@@ -1,0 +1,32 @@
+{
+  "slug": "github-star-dialog-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/github-star-dialog/github-star-dialog.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/github-star-dialog/github-star-dialog.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/github-star-dialog/github-star-dialog.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/github-star-dialog/github-star-dialog.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install GitHub Star Dialog with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "GitHub Star Dialog с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

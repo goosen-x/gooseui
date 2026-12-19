@@ -1,0 +1,65 @@
+/* Label: the caption above a field. Clicking it focuses the field. */
+.goose-label-field {
+  display: grid;
+  gap: 0.5rem;
+  max-inline-size: 24rem;
+}
+
+.goose-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.goose-label:has(+ .goose-input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-input::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .goose-input {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-input {
+    transition: none;
+  }
+}

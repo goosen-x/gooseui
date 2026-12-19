@@ -1,0 +1,221 @@
+/* Video Synced Steps: a muted looping video next to (or above) a list of
+   steps. The step whose start time has passed is current (aria-current); its
+   bar scales with --progress and its description unfolds through a
+   0fr -> 1fr grid row. Clicking a step seeks the video. */
+.goose-video-synced-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  inline-size: min(100%, 52rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 40rem) {
+  .goose-video-synced-steps[data-layout="side"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+/* Video */
+.goose-video-synced-steps__media {
+  position: relative;
+}
+
+.goose-video-synced-steps__video {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  object-fit: cover;
+}
+
+.goose-video-synced-steps__toggle {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 10%, transparent);
+  backdrop-filter: blur(0.5rem);
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-video-synced-steps__toggle:hover {
+  background: var(--background);
+}
+
+.goose-video-synced-steps__toggle:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* An inset outline of its own: independent of the current step's border and
+   shadow, and not cut off by the list or by the step's overflow: hidden. */
+.goose-video-synced-steps__step:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+.goose-video-synced-steps__icon {
+  grid-area: 1 / 1;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: currentColor;
+}
+
+.goose-video-synced-steps__icon--pause,
+.goose-video-synced-steps__toggle[data-playing] .goose-video-synced-steps__icon--play {
+  visibility: hidden;
+}
+
+.goose-video-synced-steps__toggle[data-playing] .goose-video-synced-steps__icon--pause {
+  visibility: visible;
+}
+
+/* Steps */
+.goose-video-synced-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-video-synced-steps__item {
+  display: block;
+}
+
+.goose-video-synced-steps__step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.625rem 0.75rem;
+  overflow: hidden;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-video-synced-steps__step:hover {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+  color: var(--foreground);
+}
+
+.goose-video-synced-steps__step[aria-current="step"] {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+
+.goose-video-synced-steps__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The primary fill is darkened in the light theme for 4.5:1 contrast */
+.goose-video-synced-steps__step[aria-current="step"] .goose-video-synced-steps__number {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-video-synced-steps__step[aria-current="step"] .goose-video-synced-steps__number {
+  background: var(--primary);
+}
+
+.goose-video-synced-steps__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.goose-video-synced-steps__title {
+  display: block;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+.goose-video-synced-steps__description {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  opacity: 0;
+}
+
+.goose-video-synced-steps__step[aria-current="step"] .goose-video-synced-steps__description {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.goose-video-synced-steps__description-inner {
+  overflow: hidden;
+}
+
+/* The bar fills from the start edge, like the video timeline */
+.goose-video-synced-steps__progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 0.125rem;
+  background: var(--primary);
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+
+.goose-video-synced-steps__step[aria-current="step"] .goose-video-synced-steps__progress {
+  scale: var(--progress, 0) 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-video-synced-steps__step {
+    transition: color 300ms, background-color 300ms, border-color 300ms;
+  }
+
+  .goose-video-synced-steps__toggle,
+  .goose-video-synced-steps__number {
+    transition: background-color 150ms, color 150ms;
+  }
+
+  .goose-video-synced-steps__description {
+    transition: grid-template-rows 300ms, opacity 300ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-video-synced-steps__description {
+    transition: none;
+  }
+}

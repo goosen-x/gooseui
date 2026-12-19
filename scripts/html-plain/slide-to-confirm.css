@@ -1,0 +1,201 @@
+/* Slide to Confirm: a native <input type="range"> lies invisibly over the
+   track, so dragging, touch and the arrow keys come from the browser and
+   assistive tech sees a real slider. The script mirrors its value into
+   --progress (the fill grows with the thumb), confirms on release past the
+   end and springs back otherwise. data-status: idle, loading, done. */
+.goose-slide-to-confirm {
+  --thumb-size: 3.5rem;
+  --inset: 0.25rem;
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  position: relative;
+  box-sizing: border-box;
+  inline-size: min(100%, 18rem);
+  block-size: 4rem;
+  overflow: hidden;
+  border-radius: 1.375rem;
+  background: color-mix(in oklab, var(--primary) 10%, var(--background));
+  box-shadow: inset 0 0 0 0.0625rem color-mix(in oklab, var(--primary) 20%, transparent);
+  font-size: 0.875rem;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dark .goose-slide-to-confirm {
+  --fill: var(--primary);
+}
+
+.goose-slide-to-confirm__label,
+.goose-slide-to-confirm__done {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+
+.goose-slide-to-confirm__label {
+  padding-inline: 3.75rem 0.5rem;
+  color: var(--foreground);
+  opacity: calc(1 - var(--progress) * 1.6);
+}
+
+.goose-slide-to-confirm__done {
+  z-index: 1;
+  padding-inline: 0.5rem 3.75rem;
+  color: var(--primary-foreground);
+  opacity: 0;
+}
+
+.goose-slide-to-confirm[data-status="done"] .goose-slide-to-confirm__done {
+  opacity: 1;
+}
+
+/* Fill: grows from the thumb's width to the whole track */
+.goose-slide-to-confirm__fill {
+  position: absolute;
+  inset-block: var(--inset);
+  inset-inline-start: var(--inset);
+  display: flex;
+  justify-content: flex-end;
+  inline-size: calc(var(--thumb-size) + (100% - var(--thumb-size) - 2 * var(--inset)) * var(--progress));
+  border-radius: 1.125rem;
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.goose-slide-to-confirm__thumb {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--thumb-size);
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.goose-slide-to-confirm__arrow,
+.goose-slide-to-confirm__check,
+.goose-slide-to-confirm__spinner {
+  grid-area: 1 / 1;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.goose-slide-to-confirm__arrow,
+.goose-slide-to-confirm__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.goose-slide-to-confirm__arrow:dir(rtl) {
+  scale: -1 1;
+}
+
+.goose-slide-to-confirm__spinner,
+.goose-slide-to-confirm__check {
+  display: none;
+}
+
+.goose-slide-to-confirm__spinner {
+  box-sizing: border-box;
+  border: 0.125rem solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+}
+
+.goose-slide-to-confirm[data-status="loading"] .goose-slide-to-confirm__arrow,
+.goose-slide-to-confirm[data-status="done"] .goose-slide-to-confirm__arrow {
+  display: none;
+}
+
+.goose-slide-to-confirm[data-status="loading"] .goose-slide-to-confirm__spinner,
+.goose-slide-to-confirm[data-status="done"] .goose-slide-to-confirm__check {
+  display: block;
+}
+
+/* The invisible range covers the track; only its thumb area takes the drag */
+.goose-slide-to-confirm__range {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0 var(--inset);
+  box-sizing: border-box;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.goose-slide-to-confirm__range::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: var(--thumb-size);
+  block-size: 3.5rem;
+  cursor: grab;
+}
+
+.goose-slide-to-confirm__range::-moz-range-thumb {
+  inline-size: var(--thumb-size);
+  block-size: 3.5rem;
+  border: 0;
+  cursor: grab;
+}
+
+.goose-slide-to-confirm__range:disabled {
+  cursor: default;
+}
+
+.goose-slide-to-confirm:has(.goose-slide-to-confirm__range:focus-visible) .goose-slide-to-confirm__thumb {
+  outline: 0.125rem solid var(--primary-foreground);
+  outline-offset: -0.375rem;
+}
+
+.goose-slide-to-confirm:has(.goose-slide-to-confirm__range:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-slide-to-confirm__sr-only {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-slide-to-confirm-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-slide-to-confirm[data-spring] .goose-slide-to-confirm__fill {
+    transition: inline-size 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+
+  .goose-slide-to-confirm__done {
+    transition: opacity 0.15s ease-out;
+  }
+
+  .goose-slide-to-confirm__spinner {
+    animation: goose-slide-to-confirm-spin 0.7s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-slide-to-confirm__spinner {
+    border-block-start-color: currentColor;
+    opacity: 0.7;
+  }
+}

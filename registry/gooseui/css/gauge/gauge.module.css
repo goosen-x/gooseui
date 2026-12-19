@@ -1,0 +1,116 @@
+/* Gauge: a meter drawn as a half-circle arc or a horizontal bar. The fill
+   share (--gauge-fill, 0..100) comes from props; the arc is a dash offset on a
+   pathLength of 100, the bar a sliding knob. Both grow in on first render. */
+.arc,
+.bar {
+  --gauge-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  inline-size: 100%;
+}
+.arc {
+  container-type: inline-size;
+  max-inline-size: 15rem;
+}
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.value {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+/* The threshold colour, pulled towards the text colour so the label stays
+   readable on the page background in both themes */
+.level {
+  color: color-mix(in oklab, var(--gauge-level) 75%, var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.dial {
+  position: relative;
+}
+.svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+}
+.fill {
+  stroke-dashoffset: calc(100 - var(--gauge-fill));
+}
+.readout {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.arcValue {
+  font-size: clamp(1rem, 17cqw, 2.5rem);
+}
+.barHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.barValue {
+  font-size: 1.5rem;
+}
+.track {
+  position: relative;
+}
+.scale {
+  position: absolute;
+  inset: 0;
+  border-radius: 999rem;
+}
+/* physical: the knob follows the left-to-right scale gradient */
+.marker {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--gauge-fill) * 1% - var(--gauge-knob) / 2);
+  inline-size: var(--gauge-knob);
+  block-size: var(--gauge-knob);
+  box-sizing: border-box;
+  border: 0.125rem solid var(--background);
+  border-radius: 50%;
+  background: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 10%, transparent);
+  translate: 0 -50%;
+}
+.range {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.arcRange {
+  margin-block-start: 0.25rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition:
+      stroke-dashoffset var(--gauge-duration) var(--gauge-ease),
+      stroke 0.3s;
+  }
+  .marker {
+    transition: left var(--gauge-duration) var(--gauge-ease);
+  }
+  .level {
+    transition: color 0.3s;
+  }
+  @starting-style {
+    .fill {
+      stroke-dashoffset: 100;
+    }
+    /* physical, as above */
+    .marker {
+      left: calc(var(--gauge-knob) / -2);
+    }
+  }
+}

@@ -1,0 +1,98 @@
+/* Pagination: page links. The current page is outlined (aria-current="page").
+   Previous / Next show their text from 40rem up, only the arrow below that. */
+.goose-pagination {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.goose-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-pagination__link,
+.goose-pagination__ellipsis {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-inline-size: 2rem;
+  block-size: 2.25rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-pagination__link {
+  padding-inline: 0.5rem;
+  border: 0.0625rem solid transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+.goose-pagination__link:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-pagination__link[aria-current="page"] {
+  border-color: var(--border);
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+}
+
+/* After the current page, so focus also shows on it. */
+.goose-pagination__link:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-pagination__link svg {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-pagination__label {
+  display: none;
+}
+
+.goose-pagination__ellipsis {
+  color: var(--muted-foreground);
+}
+
+/* Phones: nine items fit in one row. Wider screens get roomier, labelled controls. */
+@media (min-width: 40rem) {
+  .goose-pagination__list {
+    gap: 0.25rem;
+  }
+
+  .goose-pagination__link,
+  .goose-pagination__ellipsis {
+    min-inline-size: 2.25rem;
+  }
+
+  .goose-pagination__link[data-direction] {
+    padding-inline: 0.625rem;
+  }
+
+  .goose-pagination__label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-pagination__link {
+    transition: none;
+  }
+}

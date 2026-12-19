@@ -1,0 +1,198 @@
+/* ImageViewer: the image is centred in the viewport; pan, rotation and
+   zoom come from an inline transform. The cursor
+   follows data-cursor: zoom-in when the image fits, grab when it can pan. */
+.root {
+  position: relative;
+  inline-size: 100%;
+  block-size: 24rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--muted) 40%, transparent);
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+  cursor: zoom-in;
+}
+.viewport[data-cursor="grab"] {
+  cursor: grab;
+}
+.viewport[data-cursor="grabbing"] {
+  cursor: grabbing;
+}
+.viewport:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--ring);
+}
+.image {
+  /* physical: the geometric centre of the viewport; auto margins cannot
+     centre an image larger than its box */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-inline-size: none;
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+.image[data-ready] {
+  opacity: 1;
+}
+.error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1.5rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.875rem;
+  text-align: center;
+}
+.toolbar {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 1.5rem);
+  margin-inline: auto;
+  overflow-x: auto;
+  padding: 0.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+  backdrop-filter: blur(0.5rem);
+}
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  cursor: pointer;
+}
+.button svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+.button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.zoom {
+  min-inline-size: 3rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.divider {
+  inline-size: 0.0625rem;
+  block-size: 1.25rem;
+  margin-inline: 0.25rem;
+  background: var(--border);
+}
+
+/* Full-screen dialog */
+.dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: 100dvw;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in oklab, var(--background) 95%, transparent);
+  color: var(--foreground);
+  backdrop-filter: blur(0.25rem);
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog::backdrop {
+  background: transparent;
+}
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+.title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.root.embedded {
+  flex: 1;
+  block-size: auto;
+  min-block-size: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image[data-smooth] {
+    transition: transform 0.2s ease-out;
+  }
+  .button {
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+  .dialog {
+    transition: opacity 0.2s ease-out;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+    }
+  }
+}

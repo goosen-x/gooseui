@@ -1,0 +1,34 @@
+{
+  "slug": "hover-card-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/hover-card/hover-card.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/hover-card/hover-card.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/hover-card/hover-card.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/hover-card/hover-card.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Hover Card with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Hover Card с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

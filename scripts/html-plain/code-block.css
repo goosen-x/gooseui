@@ -1,0 +1,394 @@
+/* GooseUI Code Block: pre-highlighted markup (tokens are spans with data-t, the way a server
+   highlighter would emit them), so it reads without JS. Line numbers and diff markers live in
+   their own columns with user-select: none, so a manual selection copies only code; the copy
+   button rebuilds the source from the text cells and skips removed lines. Code always runs
+   left to right, so the scroller, fades and arrows are laid out in ltr. Token colours are
+   darkened in light and lightened in .dark to keep 4.5:1 on the block background. */
+.goose-code-block-demo {
+  display: grid;
+  gap: 1.5rem;
+  inline-size: min(100%, 36rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-code-block {
+  --tok-keyword: oklch(0.47 0.2 300);
+  --tok-string: oklch(0.47 0.12 150);
+  --tok-function: oklch(0.48 0.15 255);
+  --tok-component: oklch(0.5 0.15 40);
+  --tok-attr: oklch(0.47 0.13 200);
+  --tok-punct: color-mix(in oklab, var(--foreground) 70%, var(--background));
+  /* Comments, line numbers and diff marks also sit on tinted highlighted / added lines, so
+     they are pulled towards the foreground to keep 4.5:1 there too (light and dark). */
+  --tok-comment: color-mix(in oklab, var(--muted-foreground) 65%, var(--foreground));
+  --tok-muted: color-mix(in oklab, var(--muted-foreground) 70%, var(--foreground));
+
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--muted) 30%, var(--background));
+  color: var(--foreground);
+}
+
+.dark .goose-code-block {
+  --tok-keyword: oklch(0.78 0.14 300);
+  --tok-string: oklch(0.8 0.13 150);
+  --tok-function: oklch(0.78 0.12 255);
+  --tok-component: oklch(0.8 0.12 60);
+  --tok-attr: oklch(0.8 0.1 200);
+}
+
+.goose-code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-block-end: 0.0625rem solid var(--border);
+  background: color-mix(in oklab, var(--muted) 40%, var(--background));
+}
+
+.goose-code-block__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  font: 500 0.75rem/1.5 ui-monospace, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-code-block__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-code-block__footer {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+  color: var(--tok-muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* Copy button with the copy → tick morph */
+.goose-code-block__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  box-sizing: border-box;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--tok-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.goose-code-block__copy--label {
+  padding: 0.25rem 0.625rem;
+  border: 0.0625rem solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-code-block__copy:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-code-block__copy[data-copied] {
+  color: var(--foreground);
+}
+
+.goose-code-block__copy-text {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.goose-code-block__copy-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  overflow: visible;
+}
+
+.goose-code-block__back,
+.goose-code-block__pop {
+  transform-box: view-box;
+}
+
+.goose-code-block__copy[data-copied] .goose-code-block__back {
+  translate: 25% 25%;
+  opacity: 0;
+}
+
+.goose-code-block__front {
+  stroke-width: 2;
+  stroke-dasharray: 52.57 999;
+  stroke-dashoffset: 0;
+}
+
+.goose-code-block__copy[data-copied] .goose-code-block__front {
+  stroke-width: 1.3333;
+  stroke-dasharray: 15.42 999;
+  stroke-dashoffset: -56.94;
+}
+
+.goose-code-block__pop {
+  transform-origin: 68.96% 62.5%;
+}
+
+.goose-code-block__copy[data-copied] .goose-code-block__pop {
+  transform: translate(-18.96%, -14.58%) scale(1.5);
+}
+
+.goose-code-block__copy:focus-visible,
+.goose-code-block__pre:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Scroll area */
+.goose-code-block__scroll {
+  position: relative;
+  min-inline-size: 0;
+  direction: ltr;
+}
+
+.goose-code-block__pre {
+  margin: 0;
+  max-block-size: 25rem;
+  padding-block: 1rem;
+  overflow: auto;
+  font: 0.875rem/1.625 ui-monospace, monospace;
+  white-space: pre;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-foreground) transparent;
+}
+
+.goose-code-block__pre:focus-visible {
+  outline-offset: -0.125rem;
+}
+
+.goose-code-block__code {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  font: inherit;
+}
+
+.goose-code-block__pre--wrap {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.goose-code-block__pre--wrap .goose-code-block__code {
+  inline-size: 100%;
+}
+
+.goose-code-block__line {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 1.5rem;
+  padding-inline: 1rem;
+  border-inline-start: 0.125rem solid transparent;
+}
+
+.goose-code-block__line[data-highlighted],
+.goose-code-block__line[data-diff="added"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.goose-code-block__line[data-diff="removed"] {
+  border-color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+}
+
+.goose-code-block__number,
+.goose-code-block__diff {
+  flex: none;
+  color: var(--tok-muted);
+  user-select: none;
+}
+
+.goose-code-block__number {
+  min-inline-size: 2ch;
+  padding-inline-end: 1rem;
+  text-align: end;
+}
+
+.goose-code-block__diff {
+  inline-size: 1.25rem;
+}
+
+.goose-code-block__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.goose-code-block__sr,
+.goose-code-block__live {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Tokens */
+[data-t="k"] {
+  color: var(--tok-keyword);
+}
+
+[data-t="s"] {
+  color: var(--tok-string);
+}
+
+[data-t="f"] {
+  color: var(--tok-function);
+}
+
+[data-t="c"] {
+  color: var(--tok-component);
+}
+
+[data-t="a"] {
+  color: var(--tok-attr);
+}
+
+[data-t="p"] {
+  color: var(--tok-punct);
+}
+
+[data-t="m"] {
+  color: var(--tok-comment);
+  font-style: italic;
+}
+
+/* Overflow fades and arrows, shown per side by the script */
+.goose-code-block__fade,
+.goose-code-block__arrow {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.goose-code-block__fade {
+  inset-block: 0;
+  inline-size: 3rem;
+}
+
+.goose-code-block__fade--left {
+  inset-inline-start: 0;
+  background: linear-gradient(to right, var(--background), transparent);
+}
+
+.goose-code-block__fade--right {
+  inset-inline-end: 0;
+  background: linear-gradient(to left, var(--background), transparent);
+}
+
+.goose-code-block__arrow {
+  inset-block-start: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.125rem 0.375rem oklch(0 0 0 / 0.12);
+  translate: 0 -50%;
+  cursor: pointer;
+}
+
+.goose-code-block__arrow--left {
+  inset-inline-start: 0.5rem;
+}
+
+.goose-code-block__arrow--right {
+  inset-inline-end: 0.5rem;
+}
+
+.goose-code-block__arrow-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-code-block__scroll[data-more-left] :is(.goose-code-block__fade--left, .goose-code-block__arrow--left),
+.goose-code-block__scroll[data-more-right] :is(.goose-code-block__fade--right, .goose-code-block__arrow--right) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.goose-code-block__scroll[data-more-left] .goose-code-block__arrow--left,
+.goose-code-block__scroll[data-more-right] .goose-code-block__arrow--right {
+  pointer-events: auto;
+}
+
+@media (pointer: coarse) {
+  .goose-code-block__arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-code-block__copy {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .goose-code-block__back {
+    transition:
+      translate 0.13s cubic-bezier(0.65, 0, 0.35, 1) 0.165s,
+      opacity 0s linear 0.165s;
+  }
+
+  .goose-code-block__copy[data-copied] .goose-code-block__back {
+    transition:
+      translate 0.115s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0s linear 0.115s;
+  }
+
+  .goose-code-block__front {
+    transition:
+      stroke-dasharray 0.21s ease-out,
+      stroke-dashoffset 0.21s ease-out,
+      stroke-width 0.17s ease-out;
+  }
+
+  .goose-code-block__pop {
+    transition: transform 0.17s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .goose-code-block__copy[data-copied] .goose-code-block__pop {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+  }
+
+  .goose-code-block__fade,
+  .goose-code-block__arrow {
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+}

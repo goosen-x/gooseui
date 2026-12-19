@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { AnimatedTimer } from "@/registry/gooseui/ui/animated-timer"
@@ -120,7 +120,7 @@ export default async function AnimatedTimerPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/animated-timer" />
+          <CodeInstall slug="animated-timer" />
         </div>
 
         <div className="space-y-4">
@@ -130,11 +130,14 @@ export default async function AnimatedTimerPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { AnimatedTimer } from "@/components/ui/animated-timer"
+          <UsageCode
+            slug="animated-timer"
+            react={`import { AnimatedTimer } from "@/components/ui/animated-timer"
 
 export default function Page() {
   return <AnimatedTimer />
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

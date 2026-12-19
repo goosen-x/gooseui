@@ -1,0 +1,47 @@
+<div class="goose-morphing-dialog-demo">
+  <button class="goose-morphing-dialog__trigger goose-morphing-dialog__trigger--media" type="button" aria-haspopup="dialog" command="show-modal" commandfor="md-alps">
+    <img class="goose-morphing-dialog__image goose-morphing-dialog__image--card" src="https://gooseui.pro/demo/story-player/peaks.webp" alt="" width="400" height="300">
+    <span class="goose-morphing-dialog__text">
+      <span class="goose-morphing-dialog__title">Swiss Alps</span>
+      <span class="goose-morphing-dialog__subtitle">Explore the majestic mountains</span>
+    </span>
+  </button>
+
+  <dialog class="goose-morphing-dialog" id="md-alps" closedby="any" aria-labelledby="md-alps-title">
+    <div class="goose-morphing-dialog__content">
+      <button class="goose-morphing-dialog__close" type="button" command="close" commandfor="md-alps" aria-label="Close">
+        <svg class="goose-morphing-dialog__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <img class="goose-morphing-dialog__image goose-morphing-dialog__image--hero" src="https://gooseui.pro/demo/story-player/peaks.webp" alt="Mountain landscape" width="800" height="400">
+      <div class="goose-morphing-dialog__text">
+        <h2 class="goose-morphing-dialog__title goose-morphing-dialog__title--large" id="md-alps-title">Swiss Alps</h2>
+        <p class="goose-morphing-dialog__subtitle">Explore the majestic mountains</p>
+      </div>
+      <p class="goose-morphing-dialog__description">The Swiss Alps are a mountain range in Switzerland, forming a portion of the Alps. They are located in the Swiss Plateau and the Jura Mountains region. The highest peak is the Dufourspitze at 4,634 meters. The Alps are a popular destination for skiing, hiking, and mountaineering.</p>
+    </div>
+  </dialog>
+
+  <button class="goose-morphing-dialog__trigger goose-morphing-dialog__trigger--row" type="button" aria-haspopup="dialog" command="show-modal" commandfor="md-profile">
+    <img class="goose-morphing-dialog__image goose-morphing-dialog__avatar" src="https://gooseui.pro/demo/avatars/john-doe.webp" alt="" width="64" height="64">
+    <span class="goose-morphing-dialog__text">
+      <span class="goose-morphing-dialog__title">John Doe</span>
+      <span class="goose-morphing-dialog__subtitle">Software Engineer</span>
+    </span>
+  </button>
+
+  <dialog class="goose-morphing-dialog" id="md-profile" closedby="any" aria-labelledby="md-profile-title">
+    <div class="goose-morphing-dialog__content">
+      <button class="goose-morphing-dialog__close" type="button" command="close" commandfor="md-profile" aria-label="Close">
+        <svg class="goose-morphing-dialog__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="goose-morphing-dialog__profile">
+        <img class="goose-morphing-dialog__image goose-morphing-dialog__avatar goose-morphing-dialog__avatar--large" src="https://gooseui.pro/demo/avatars/john-doe.webp" alt="Profile" width="96" height="96">
+        <div class="goose-morphing-dialog__text">
+          <h2 class="goose-morphing-dialog__title goose-morphing-dialog__title--large" id="md-profile-title">John Doe</h2>
+          <p class="goose-morphing-dialog__subtitle">Software Engineer at Acme Inc.</p>
+        </div>
+      </div>
+      <p class="goose-morphing-dialog__description">John is a passionate software engineer with over 10 years of experience in building web applications. He specializes in React, TypeScript, and Node.js. When not coding, he enjoys hiking and photography.</p>
+    </div>
+  </dialog>
+</div>

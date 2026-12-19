@@ -1,0 +1,378 @@
+/* GooseUI Date Picker: a trigger button opens a calendar in a native popover (light dismiss,
+   Esc, top layer), placed under the trigger with anchor positioning and flipped when there is
+   no room; without anchor support the popover is centred. Without JS the native date inputs
+   stay visible and submit the same names. Day states come from data attributes set by the
+   script: data-today, data-endpoint, data-range on the cell, data-preview while a range is
+   being picked. Selected days use a darkened primary in light so the numbers keep 4.5:1. */
+.goose-date-picker-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  inline-size: min(100%, 40rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-date-picker-demo__card {
+  display: grid;
+  flex: 1 1 16rem;
+  align-content: start;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.goose-date-picker-demo__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-date-picker-demo__note {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-date-picker-demo__code,
+.goose-date-picker-demo__output {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-date-picker-demo__code {
+  color: var(--foreground);
+}
+
+.goose-date-picker-demo__submit {
+  justify-self: start;
+  min-block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-date-picker-demo__submit:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-date-picker-demo__status {
+  min-block-size: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* Picker */
+.goose-date-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.goose-date-picker__native {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.goose-date-picker:not([data-ready]) .goose-date-picker__trigger,
+.goose-date-picker:not([data-ready]) .goose-date-picker__clear {
+  display: none;
+}
+
+.goose-date-picker__trigger,
+.goose-date-picker__clear,
+.goose-date-picker__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.goose-date-picker__trigger {
+  flex: 1;
+  justify-content: start;
+  min-inline-size: 0;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  background: var(--background);
+  color: var(--foreground);
+  text-align: start;
+  anchor-name: var(--dp-anchor, --goose-dp);
+}
+
+.goose-date-picker__trigger[data-placeholder] {
+  color: var(--muted-foreground);
+}
+
+.goose-date-picker__trigger:hover,
+.goose-date-picker__nav:hover:enabled,
+.goose-date-picker__clear:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-date-picker__clear {
+  flex: none;
+  inline-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+.goose-date-picker__clear[hidden] {
+  display: none;
+}
+
+.goose-date-picker__icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-date-picker__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-date-picker__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-date-picker__trigger:focus-visible,
+.goose-date-picker__clear:focus-visible,
+.goose-date-picker__nav:focus-visible,
+.goose-date-picker__day:focus-visible,
+.goose-date-picker__native:focus-visible,
+.goose-date-picker-demo__submit:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Popover panel */
+.goose-date-picker__panel {
+  inline-size: min(17.5rem, calc(100dvw - 2rem));
+  margin: auto;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--popover, var(--background));
+  color: var(--popover-foreground, var(--foreground));
+  box-shadow: 0 0.75rem 2rem oklch(0 0 0 / 0.16);
+  font-size: 0.875rem;
+}
+
+@supports (anchor-name: --a) {
+  .goose-date-picker__panel {
+    position-anchor: var(--dp-anchor, --goose-dp);
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    inset: auto;
+    margin: 0.375rem 0;
+  }
+}
+
+.goose-date-picker__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+
+.goose-date-picker__nav {
+  inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  background: transparent;
+  color: inherit;
+}
+
+.goose-date-picker__nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.goose-date-picker__month {
+  font-weight: 500;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.goose-date-picker__grid {
+  inline-size: 100%;
+  border-spacing: 0 0.25rem;
+  border-collapse: separate;
+  table-layout: fixed;
+}
+
+.goose-date-picker__weekdays {
+  vertical-align: middle;
+}
+
+.goose-date-picker__weekday {
+  block-size: 2rem;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.goose-date-picker__cell {
+  padding: 0;
+  text-align: center;
+}
+
+.goose-date-picker__cell[data-range] {
+  background: var(--accent);
+}
+
+.goose-date-picker__cell[data-start] {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+
+.goose-date-picker__cell[data-end] {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+
+.goose-date-picker__day {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.dark .goose-date-picker__day {
+  --fill: var(--primary);
+}
+
+.goose-date-picker__day:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-date-picker__day[data-today]:not([data-endpoint]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 600;
+}
+
+.goose-date-picker__day[data-preview] {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+  box-shadow: inset 0 0 0 0.0625rem var(--border);
+}
+
+.goose-date-picker__day[data-endpoint],
+.goose-date-picker__day[data-endpoint]:hover {
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+
+.goose-date-picker__day[aria-disabled="true"] {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.goose-date-picker__day[aria-disabled="true"]:hover {
+  background: transparent;
+}
+
+.goose-date-picker__error {
+  margin: 0;
+  color: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
+  font-size: 0.8125rem;
+}
+
+.goose-date-picker__error:not(:empty) {
+  margin-block-start: 0.5rem;
+}
+
+@keyframes goose-date-picker-enter {
+  from {
+    opacity: 0;
+    translate: var(--dp-offset, 0.5rem) 0;
+  }
+}
+
+@keyframes goose-date-picker-select {
+  from {
+    scale: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-date-picker__panel {
+    transition:
+      opacity 0.15s ease-out,
+      translate 0.15s ease-out,
+      overlay 0.15s allow-discrete,
+      display 0.15s allow-discrete;
+  }
+
+  .goose-date-picker__panel:not(:popover-open) {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+
+  @starting-style {
+    .goose-date-picker__panel:popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  .goose-date-picker__days[data-dir] {
+    animation: goose-date-picker-enter 0.2s ease-out;
+  }
+
+  .goose-date-picker__days[data-dir="prev"] {
+    --dp-offset: -0.5rem;
+  }
+
+  .goose-date-picker__day[data-pop] {
+    animation: goose-date-picker-select 0.18s ease-out;
+  }
+}

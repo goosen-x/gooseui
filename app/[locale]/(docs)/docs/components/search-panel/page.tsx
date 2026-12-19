@@ -6,7 +6,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPreview } from "@/components/docs/docs-preview"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import { type Dict, pick } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -268,11 +268,13 @@ export default async function SearchPanelPage({ params }: Props) {
         </DocsPreview>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/search-panel" />
+          <CodeInstall slug="search-panel" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="search-panel"
+            react={`import {
   SearchPanel,
   SearchPanelResults,
   SearchPanelSuggestions,
@@ -302,7 +304,8 @@ export default function MySearch() {
       />
     </SearchPanel>
   )
-}`}</CodeBlock>
+}`}
+          />
         </DocsSection>
 
         <DocsSection id="variants" title={t.variants}>

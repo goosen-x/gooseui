@@ -1,0 +1,27 @@
+{
+  "slug": "slide-to-confirm-css",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/slide-to-confirm/slide-to-confirm.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/slide-to-confirm/slide-to-confirm.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/slide-to-confirm/slide-to-confirm.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/slide-to-confirm/slide-to-confirm.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Slide to Confirm with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Slide to Confirm с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,13 @@
+/* Form: a column of fields with a row of actions; validation is native. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  inline-size: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}

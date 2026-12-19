@@ -1,0 +1,37 @@
+{
+  "slug": "fade-scroller-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-horizontal-wheel"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/fade-scroller/fade-scroller.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/fade-scroller/fade-scroller.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/fade-scroller/fade-scroller.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/fade-scroller/fade-scroller.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/fade-scroller/fade-scroller.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/fade-scroller/fade-scroller.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Fade Scroller with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Fade Scroller с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

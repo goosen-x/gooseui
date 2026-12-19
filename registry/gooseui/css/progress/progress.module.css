@@ -1,0 +1,45 @@
+/* Progress: the indicator slides in from the start; indeterminate runs a stripe. */
+.track {
+  position: relative;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+.indicator {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: transform 0.3s;
+}
+:global([dir="rtl"]) .indicator {
+  scale: -1 1;
+}
+.track[data-state="indeterminate"] .indicator {
+  inline-size: 40%;
+  animation: progress-slide 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+  .track[data-state="indeterminate"] .indicator {
+    inline-size: 100%;
+    animation: progress-pulse 2s ease-in-out infinite;
+  }
+}
+@keyframes progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes progress-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

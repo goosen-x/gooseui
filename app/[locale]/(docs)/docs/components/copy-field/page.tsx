@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -173,14 +173,16 @@ export default async function CopyFieldPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/copy-field" />
+          <CodeInstall slug="copy-field" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { CopyField } from "@/components/ui/copy-field"
+          <UsageCode
+            slug="copy-field"
+            react={`import { CopyField } from "@/components/ui/copy-field"
 
 export function CustomerCard() {
   return (
@@ -189,7 +191,8 @@ export function CustomerCard() {
       <CopyField label="Order" value="ORD-2048-7731" mono labelClassName="w-20" />
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

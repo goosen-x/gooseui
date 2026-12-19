@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-css",
+  "title": "Radio (CSS Modules)",
+  "description": "A native radio input for selecting one option in a group. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/radio/radio.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./radio.module.css\"\n\nexport type RadioProps = React.ComponentProps<\"input\">\n\n/**\n * A native radio input that works without JavaScript.\n * The circle is drawn with SVG: CSS boxes with border-radius get pixel-snapped\n * separately on each axis under page zoom and turn into ovals, vectors do not.\n */\nexport function Radio({ className, ...props }: RadioProps) {\n  return (\n    <span\n      data-slot=\"radio\"\n      className={[styles.root, className].filter(Boolean).join(\" \")}\n    >\n      <input {...props} type=\"radio\" className={styles.input} />\n      <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" className={styles.icon}>\n        <circle className={styles.ring} cx=\"8\" cy=\"8\" r=\"7.5\" strokeWidth=\"1\" />\n        <circle className={styles.dot} cx=\"8\" cy=\"8\" r=\"0\" />\n      </svg>\n    </span>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/radio/radio.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/radio/radio.module.css",
+      "content": "/* Radio: the native input takes the clicks, the SVG on top of it draws the state. */\n.root {\n  position: relative;\n  display: inline-grid;\n  flex-shrink: 0;\n  place-items: center;\n  inline-size: 1rem;\n  block-size: 1rem;\n}\n.input,\n.icon {\n  grid-area: 1 / 1;\n  inline-size: 100%;\n  block-size: 100%;\n}\n.input {\n  margin: 0;\n  border-radius: 50%;\n  background: transparent;\n  appearance: none;\n  cursor: pointer;\n  outline: none;\n}\n.input:focus-visible {\n  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);\n}\n.input:disabled {\n  cursor: not-allowed;\n}\n.icon {\n  overflow: visible;\n  pointer-events: none;\n}\n.ring {\n  fill: var(--background);\n  stroke: var(--input);\n}\n.dot {\n  fill: var(--background);\n}\n.ring,\n.dot {\n  transition:\n    fill 0.2s cubic-bezier(0.2, 0, 0, 1),\n    stroke 0.2s cubic-bezier(0.2, 0, 0, 1),\n    r 0.2s cubic-bezier(0.2, 0, 0, 1);\n}\n.input:hover + .icon .ring {\n  stroke: color-mix(in oklab, var(--foreground) 40%, transparent);\n}\n.input:checked + .icon .ring {\n  fill: var(--primary);\n  stroke: var(--primary);\n}\n.input:checked + .icon .dot {\n  r: 3;\n}\n.input[aria-invalid=\"true\"] + .icon .ring {\n  stroke: var(--destructive);\n}\n.input:disabled + .icon {\n  opacity: 0.5;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ring,\n  .dot {\n    transition: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/radio/radio.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import { OtpExample, OtpInputDemo } from "./otp-input-demo"
 
 const DEMO_CODE = "1234"
@@ -162,7 +162,7 @@ export default async function OtpInputPage({
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/otp-input" />
+          <CodeInstall slug="otp-input" />
         </section>
         <section className="space-y-4">
           <h2
@@ -171,7 +171,10 @@ export default async function OtpInputPage({
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/components/ui/otp-input"\n\n${examples[0].code}`}</CodeBlock>
+          <UsageCode
+            slug="otp-input"
+            react={`import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@/components/ui/otp-input"\n\n${examples[0].code}`}
+          />
         </section>
         <section className="space-y-4">
           <h2

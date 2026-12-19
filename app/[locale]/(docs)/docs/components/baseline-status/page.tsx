@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { BaselineStatus } from "@/registry/gooseui/ui/baseline-status"
@@ -192,7 +192,7 @@ export default async function BaselineStatusPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/baseline-status" />
+          <CodeInstall slug="baseline-status" />
         </div>
 
         <div className="space-y-4">
@@ -202,13 +202,16 @@ export default async function BaselineStatusPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { BaselineStatus } from "@/components/ui/baseline-status"
+          <UsageCode
+            slug="baseline-status"
+            react={`import { BaselineStatus } from "@/components/ui/baseline-status"
 
 // With static data
 <BaselineStatus status="widely" year={2022} />
 
 // With feature ID (fetches from API)
-<BaselineStatus featureId="scroll-snap" />`}</CodeBlock>
+<BaselineStatus featureId="scroll-snap" />`}
+          />
         </div>
 
         <div className="space-y-4">

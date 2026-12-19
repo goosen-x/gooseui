@@ -1,0 +1,30 @@
+{
+  "slug": "collapsible-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/collapsible/collapsible.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/collapsible.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/collapsible/collapsible.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/collapsible.module.css"
+    }
+  ],
+  "features": [
+    "transition-behavior",
+    "starting-style"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Collapsible with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Collapsible с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

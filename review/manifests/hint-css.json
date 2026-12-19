@@ -1,0 +1,33 @@
+{
+  "slug": "hint-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/hint/hint.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/hint/hint.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/hint/hint.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/hint/hint.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Hint with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Hint с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

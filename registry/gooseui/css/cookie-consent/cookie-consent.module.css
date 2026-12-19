@@ -1,0 +1,338 @@
+/* CookieConsent: a non-modal <dialog open> with <form method="dialog">, so
+   every button closes it without JavaScript. Entry and exit are transitions
+   on [open] with @starting-style. "bar" spans the bottom edge, "card" sits
+   in a corner; opening the settings <details> hides the main buttons. */
+.root {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.root[data-position="absolute"] {
+  position: absolute;
+}
+.root[data-variant="card"] {
+  inset-block-end: 1rem;
+  inset-inline: auto 1rem;
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 24rem;
+  padding: 0;
+}
+.root[data-variant="card"][data-side="left"] {
+  inset-inline: 1rem auto;
+}
+.panel {
+  position: relative;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.625rem 1.5rem color-mix(in oklab, black 12%, transparent);
+}
+.icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.close {
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  outline: none;
+}
+.close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.badge {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: color-mix(in oklab, var(--primary) 78%, black);
+}
+:global(.dark) .badge {
+  color: var(--primary);
+}
+.root[data-variant="card"] .badge {
+  display: flex;
+}
+.badgeIcon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline-end: 2rem;
+}
+.title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.description {
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.root[data-variant="card"] .actions {
+  padding-block-start: 0.25rem;
+}
+@media (min-width: 40rem) {
+  .root[data-variant="bar"] {
+    padding: 1rem;
+  }
+  .root[data-variant="bar"] .panel {
+    padding: 1.25rem;
+  }
+  .root[data-variant="bar"] .row {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+  .root[data-variant="bar"] .badge {
+    display: flex;
+  }
+  .root[data-variant="bar"] .actions {
+    flex-shrink: 0;
+    padding-inline-end: 2rem;
+  }
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid transparent;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+.button[data-variant="primary"] {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+.button[data-variant="primary"]:hover {
+  background: color-mix(in oklab, var(--primary) 68%, black);
+}
+:global(.dark) .button[data-variant="primary"] {
+  background: var(--primary);
+}
+:global(.dark) .button[data-variant="primary"]:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.button[data-variant="outline"] {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+.button[data-variant="ghost"] {
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+.button:is([data-variant="outline"], [data-variant="ghost"]):hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.button:focus-visible,
+.close:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Settings */
+.settings > summary {
+  list-style: none;
+}
+.settings > summary::-webkit-details-marker {
+  display: none;
+}
+.settings[open] {
+  flex-basis: 100%;
+}
+.settings[open] > summary {
+  display: none;
+}
+.root:has(.settings[open]) .actions > .button {
+  display: none;
+}
+.root:has(.settings[open]) .row {
+  flex-direction: column;
+  align-items: stretch;
+}
+.root:has(.settings[open]) .actions {
+  padding-inline-end: 0;
+}
+.settingsBody {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+.categories {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settingsActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block-start: 0.25rem;
+}
+.category {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.categoryText {
+  min-inline-size: 0;
+}
+.categoryLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.category:has(:disabled) .categoryLabel {
+  cursor: default;
+}
+.categoryDescription {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* Switch: a transparent checkbox over a drawn track */
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-block-start: 0.125rem;
+}
+.switchInput {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switchInput:disabled {
+  cursor: not-allowed;
+}
+.track {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  border: 0.0625rem solid transparent;
+  border-radius: 999rem;
+  background: var(--input);
+}
+:global(.dark) .track {
+  background: var(--muted);
+}
+.switchInput:checked + .track {
+  background: var(--primary);
+}
+.switchInput:focus-visible + .track {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.switchInput:disabled + .track {
+  opacity: 0.6;
+}
+.thumb {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 15%, transparent);
+  pointer-events: none;
+}
+.switchInput:checked + .track .thumb {
+  translate: 1rem 0;
+}
+:dir(rtl) .switchInput:checked + .track .thumb {
+  translate: -1rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root {
+    transition:
+      opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 0.3s allow-discrete;
+    transition-delay: var(--cc-delay, 0s);
+  }
+  .root:not([open]) {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition-delay: 0s;
+    transition-duration: 0.2s;
+  }
+  @starting-style {
+    .root[open] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  .button,
+  .close,
+  .track {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .thumb {
+    transition: translate 0.15s;
+  }
+}

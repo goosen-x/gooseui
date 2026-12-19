@@ -1,0 +1,45 @@
+<div class="goose-trace" role="group" aria-label="Agent steps">
+  <details class="goose-trace__item" data-status="success">
+    <summary class="goose-trace__trigger">
+      <span class="goose-trace__indicator" aria-hidden="true"><span class="goose-trace__dot"></span><span class="goose-trace__spinner"></span></span>
+      <span class="goose-trace__label">
+        <span class="goose-trace__title">Read file</span>
+        <span class="goose-trace__description">Success · 42 lines</span>
+      </span>
+      <svg class="goose-trace__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </summary>
+    <div class="goose-trace__content">
+      <pre class="goose-trace__code">{
+  "file": "design.json",
+  "lines": 42
+}</pre>
+    </div>
+  </details>
+
+  <details class="goose-trace__item" data-status="error" open>
+    <summary class="goose-trace__trigger">
+      <span class="goose-trace__indicator" aria-hidden="true"><span class="goose-trace__dot"></span><span class="goose-trace__spinner"></span></span>
+      <span class="goose-trace__label">
+        <span class="goose-trace__title">Fetch source</span>
+        <span class="goose-trace__description" aria-live="polite">Error · request timed out</span>
+      </span>
+      <svg class="goose-trace__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </summary>
+    <div class="goose-trace__content">
+      <p class="goose-trace__result">The server did not respond within 30 seconds.</p>
+      <button class="goose-trace__retry" type="button">Retry request</button>
+    </div>
+  </details>
+
+  <details class="goose-trace__item" data-status="pending">
+    <summary class="goose-trace__trigger">
+      <span class="goose-trace__indicator" aria-hidden="true"><span class="goose-trace__dot"></span><span class="goose-trace__spinner"></span></span>
+      <span class="goose-trace__label">
+        <span class="goose-trace__title">Prepare report</span>
+        <span class="goose-trace__description">Pending sources</span>
+      </span>
+      <svg class="goose-trace__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </summary>
+    <div class="goose-trace__content">Starts when all sources are available.</div>
+  </details>
+</div>

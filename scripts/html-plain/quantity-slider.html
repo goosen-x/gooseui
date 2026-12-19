@@ -1,0 +1,35 @@
+<div class="goose-quantity-slider" data-unit-price="12">
+  <div class="goose-quantity-slider__header">
+    <div class="goose-quantity-slider__field">
+      <label class="goose-quantity-slider__label" for="quantity-seats">Seats</label>
+      <div class="goose-quantity-slider__stepper">
+        <button class="goose-quantity-slider__step" type="button" aria-label="Decrease" aria-controls="quantity-seats" data-delta="-1">
+          <svg class="goose-quantity-slider__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="goose-quantity-slider__box">
+          <input class="goose-quantity-slider__number" id="quantity-seats" name="seats" type="number" inputmode="numeric" min="1" max="50" step="1" value="8">
+        </span>
+        <button class="goose-quantity-slider__step" type="button" aria-label="Increase" aria-controls="quantity-seats" data-delta="1">
+          <svg class="goose-quantity-slider__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="goose-quantity-slider__total">
+      <span class="goose-quantity-slider__total-label" id="quantity-total-label">Total</span>
+      <output class="goose-quantity-slider__total-value" for="quantity-seats" aria-labelledby="quantity-total-label" aria-live="polite">$96</output>
+    </div>
+  </div>
+
+  <div class="goose-quantity-slider__track">
+    <input class="goose-quantity-slider__range" type="range" min="1" max="50" step="1" value="8" aria-label="Seats" aria-valuetext="8 seats">
+    <div class="goose-quantity-slider__ticks">
+      <button class="goose-quantity-slider__tick" type="button" tabindex="-1" style="--pos: 0" data-value="1">1</button>
+      <button class="goose-quantity-slider__tick" type="button" tabindex="-1" style="--pos: 24.49" data-value="13">13</button>
+      <button class="goose-quantity-slider__tick" type="button" tabindex="-1" style="--pos: 51.02" data-value="26">26</button>
+      <button class="goose-quantity-slider__tick" type="button" tabindex="-1" style="--pos: 75.51" data-value="38">38</button>
+      <button class="goose-quantity-slider__tick" type="button" tabindex="-1" style="--pos: 100" data-value="50">50</button>
+    </div>
+  </div>
+
+  <p class="goose-quantity-slider__note">$12 per seat a month</p>
+</div>

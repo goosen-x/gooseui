@@ -1,0 +1,16 @@
+<div class="goose-tag-input">
+  <label class="goose-tag-input__label" for="skills-input">Skills</label>
+  <div class="goose-tag-input__field">
+    <div class="goose-tag-input__control">
+      <ul class="goose-tag-input__tags" aria-label="Selected skills">
+        <li class="goose-tag-input__tag"><span class="goose-tag-input__tag-text">React</span><button class="goose-tag-input__remove" type="button" aria-label="Remove React"><svg class="goose-tag-input__remove-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></li>
+        <li class="goose-tag-input__tag"><span class="goose-tag-input__tag-text">TypeScript</span><button class="goose-tag-input__remove" type="button" aria-label="Remove TypeScript"><svg class="goose-tag-input__remove-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></li>
+      </ul>
+      <input class="goose-tag-input__input" id="skills-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="skills-listbox" aria-describedby="skills-hint" placeholder="Add a skill" autocomplete="off" enterkeyhint="done">
+    </div>
+    <ul class="goose-tag-input__suggestions" id="skills-listbox" role="listbox" aria-label="Skills" hidden data-options="TypeScript|React|Next.js|Node.js|PostgreSQL|GraphQL|Web Components|Figma|Docker|Kubernetes|Rust|Go|Python|Accessibility|Testing Library|Playwright"></ul>
+  </div>
+  <p class="goose-tag-input__hint" id="skills-hint">Type to filter, or press ArrowDown to see all. Enter picks the highlighted option, Backspace removes the last skill.</p>
+  <input class="goose-tag-input__value" type="hidden" name="skills" value="React,TypeScript">
+  <p class="goose-tag-input__status" role="status" aria-live="polite"></p>
+</div>

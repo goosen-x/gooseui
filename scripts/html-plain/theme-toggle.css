@@ -1,0 +1,226 @@
+/* Theme Toggle: a ghost icon button that toggles class="dark" on <html>, the
+   switch the GooseUI tokens listen to. The sun and the moon sit in one box and
+   follow .dark through CSS, so the first paint is right. The radio group picks
+   how the theme changes: the script runs the switch inside a View Transition
+   and these ::view-transition rules animate it (the circle and the diamond
+   grow from the click point, passed in as custom properties). */
+.goose-theme-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  inline-size: min(100%, 36rem);
+}
+
+/* Transition picker: a toggle group of radios */
+.goose-theme-toggle__transitions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.125rem;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--muted);
+}
+
+.goose-theme-toggle__legend {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-theme-toggle__option {
+  display: inline-flex;
+  align-items: center;
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.goose-theme-toggle__option:hover {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+/* Light theme: --primary is darkened so the white label keeps 4.5:1 */
+.goose-theme-toggle__option:has(:checked) {
+  background: color-mix(in oklab, var(--primary) 78%, var(--foreground));
+  color: var(--primary-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.dark .goose-theme-toggle__option:has(:checked) {
+  background: var(--primary);
+}
+
+.goose-theme-toggle__option:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-theme-toggle__radio {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+/* The toggle button */
+.goose-theme-toggle__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-theme-toggle__button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-theme-toggle__button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-theme-toggle__icons {
+  position: relative;
+  display: block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.goose-theme-toggle__icon {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* The hidden icon is turned a quarter and shrunk to nothing */
+.goose-theme-toggle__icon--moon {
+  rotate: -90deg;
+  scale: 0;
+  opacity: 0;
+}
+
+.dark .goose-theme-toggle__icon--sun {
+  rotate: 90deg;
+  scale: 0;
+  opacity: 0;
+}
+
+.dark .goose-theme-toggle__icon--moon {
+  rotate: 0deg;
+  scale: 1;
+  opacity: 1;
+}
+
+/* View Transition looks; data-goose-theme-transition is set on <html> by the script */
+/* :where() keeps this reset weaker than the per-look rules below */
+:root:where([data-goose-theme-transition]:not([data-goose-theme-transition="fade"]))::view-transition-old(root),
+:root:where([data-goose-theme-transition]:not([data-goose-theme-transition="fade"]))::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-goose-theme-transition="fade"]::view-transition-old(root),
+:root[data-goose-theme-transition="fade"]::view-transition-new(root) {
+  animation-duration: 700ms;
+}
+
+:root[data-goose-theme-transition="scale"]::view-transition-new(root) {
+  animation: goose-theme-toggle-scale 700ms ease-in-out both;
+}
+
+:root[data-goose-theme-transition="slide"]::view-transition-new(root) {
+  animation: goose-theme-toggle-slide 700ms ease-in-out both;
+}
+
+:root[data-goose-theme-transition="wipe"]::view-transition-new(root) {
+  animation: goose-theme-toggle-wipe 700ms ease-in-out both;
+}
+
+:root[data-goose-theme-transition="blur"]::view-transition-old(root) {
+  z-index: 1;
+  animation: goose-theme-toggle-blur 700ms ease-in-out both;
+}
+
+:root[data-goose-theme-transition="circle"]::view-transition-new(root) {
+  animation: goose-theme-toggle-circle 700ms ease-in-out both;
+}
+
+:root[data-goose-theme-transition="diamond"]::view-transition-new(root) {
+  animation: goose-theme-toggle-diamond 700ms ease-in-out both;
+}
+
+@keyframes goose-theme-toggle-scale {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes goose-theme-toggle-slide {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes goose-theme-toggle-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes goose-theme-toggle-blur {
+  from { opacity: 1; filter: blur(0); }
+  to { opacity: 0; filter: blur(1.5rem); }
+}
+
+@keyframes goose-theme-toggle-circle {
+  from { clip-path: circle(0 at var(--goose-tt-x) var(--goose-tt-y)); }
+  to { clip-path: circle(var(--goose-tt-r) at var(--goose-tt-x) var(--goose-tt-y)); }
+}
+
+@keyframes goose-theme-toggle-diamond {
+  from {
+    clip-path: polygon(var(--goose-tt-x) var(--goose-tt-y), var(--goose-tt-x) var(--goose-tt-y), var(--goose-tt-x) var(--goose-tt-y), var(--goose-tt-x) var(--goose-tt-y));
+  }
+  to {
+    clip-path: polygon(var(--goose-tt-x) calc(var(--goose-tt-y) - var(--goose-tt-r)), calc(var(--goose-tt-x) + var(--goose-tt-r)) var(--goose-tt-y), var(--goose-tt-x) calc(var(--goose-tt-y) + var(--goose-tt-r)), calc(var(--goose-tt-x) - var(--goose-tt-r)) var(--goose-tt-y));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-theme-toggle__option,
+  .goose-theme-toggle__button {
+    transition: background-color 150ms, color 150ms;
+  }
+
+  .goose-theme-toggle__icon {
+    transition: rotate 300ms ease, scale 300ms ease, opacity 300ms ease;
+  }
+}
+
+/* The script skips the View Transition here; icons swap at once */
+@media (prefers-reduced-motion: reduce) {
+  .goose-theme-toggle__icon {
+    transition: none;
+  }
+}

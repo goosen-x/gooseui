@@ -1,10 +1,9 @@
 import { setRequestLocale } from "next-intl/server"
 import { BrowserSupport } from "@/components/docs/browser-support"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { MessageScrollerDemo } from "./message-scroller-demo"
@@ -103,17 +102,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/message-scroller" />
+          <CodeInstall slug="message-scroller" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="message-scroller"
+            react={
               '"use client"\nimport { MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerJump } from "@/components/ui/message-scroller"\n\nexport function Transcript() {\n  return (\n    <MessageScroller>\n      <MessageScrollerViewport aria-label="Conversation" className="h-80">\n        <MessageScrollerContent>\n          <article data-message-id="first">Hello!</article>\n          <article data-message-id="second">How can I help?</article>\n        </MessageScrollerContent>\n      </MessageScrollerViewport>\n      <MessageScrollerJump>Jump to latest</MessageScrollerJump>\n    </MessageScroller>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

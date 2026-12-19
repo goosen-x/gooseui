@@ -1,0 +1,97 @@
+/* Popover: native popover="auto" content placed with CSS anchor positioning.
+   data-side / data-align come from props; offsets arrive as custom properties. */
+.action {
+  cursor: pointer;
+}
+.content {
+  --_from: 0 -0.25rem;
+  z-index: 50;
+  box-sizing: border-box;
+  inline-size: 18rem;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, black 12%, transparent);
+  outline: none;
+}
+.content[data-side="top"] {
+  --_from: 0 0.25rem;
+}
+/* physical: the side prop names a screen edge */
+.content[data-side="left"] {
+  --_from: 0.25rem 0;
+}
+.content[data-side="right"] {
+  --_from: -0.25rem 0;
+}
+.content:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+@supports (anchor-name: --a) {
+  .content {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    position-anchor: var(--popover-anchor);
+    position-area: var(--popover-area);
+    max-inline-size: calc(100vw - 1rem);
+  }
+  .content:is([data-side="top"], [data-side="bottom"]) {
+    margin-block: var(--popover-offset);
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+  .content:is([data-side="left"], [data-side="right"]) {
+    margin-inline: var(--popover-offset);
+    position-try-fallbacks:
+      flip-inline,
+      flip-block,
+      flip-block flip-inline;
+  }
+  .content:is([data-side="top"], [data-side="bottom"])[data-align="start"] {
+    justify-self: start;
+    margin-inline-start: var(--popover-align-offset);
+  }
+  .content:is([data-side="top"], [data-side="bottom"])[data-align="end"] {
+    justify-self: end;
+    margin-inline-end: var(--popover-align-offset);
+  }
+  .content:is([data-side="left"], [data-side="right"])[data-align="start"] {
+    align-self: start;
+    margin-block-start: var(--popover-align-offset);
+  }
+  .content:is([data-side="left"], [data-side="right"])[data-align="end"] {
+    align-self: end;
+    margin-block-end: var(--popover-align-offset);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    opacity: 0;
+    scale: 0.96;
+    translate: var(--_from);
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      translate 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+  .content:popover-open {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .content:popover-open {
+      opacity: 0;
+      scale: 0.96;
+      translate: var(--_from);
+    }
+  }
+}

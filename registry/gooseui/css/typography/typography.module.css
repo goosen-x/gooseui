@@ -1,0 +1,96 @@
+/* Typography: one class per text style. Margins are reset so layout decides spacing. */
+.h1,
+.h2,
+.h3,
+.h4 {
+  margin: 0;
+  scroll-margin-block-start: 5rem;
+  letter-spacing: -0.025em;
+}
+.h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 2.5rem;
+}
+@media (min-width: 64rem) {
+  .h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+.h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 2.25rem;
+}
+.h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+}
+.h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+.p {
+  margin: 0;
+  line-height: 1.75rem;
+}
+.lead,
+.large,
+.small,
+.muted {
+  margin: 0;
+}
+.lead {
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.large {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+.small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.muted {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.blockquote {
+  margin: 1.5rem 0 0;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 0.125rem solid var(--border);
+  font-style: italic;
+}
+.code {
+  position: relative;
+  padding: 0.2rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.highlight {
+  padding-inline: 0.25rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--warning) 30%, var(--background)),
+    color-mix(in oklab, var(--warning) 45%, var(--background)),
+    color-mix(in oklab, var(--warning) 30%, var(--background))
+  );
+}
+.removePMargin:not(:first-child) {
+  margin-block-start: 0;
+}
+.withPMargin:not(:first-child) {
+  margin-block-start: 1.5rem;
+}

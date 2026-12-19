@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -190,7 +190,7 @@ export default async function PromoBannerPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/promo-banner" />
+          <CodeInstall slug="promo-banner" />
           <p className="text-sm text-muted-foreground">{t.marqueeNote}</p>
         </div>
 
@@ -201,7 +201,9 @@ export default async function PromoBannerPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { PromoBanner } from "@/components/ui/promo-banner"
+          <UsageCode
+            slug="promo-banner"
+            react={`import { PromoBanner } from "@/components/ui/promo-banner"
 
 export default function Page() {
   return (
@@ -216,7 +218,8 @@ export default function Page() {
       storageKey="promo-winter"
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

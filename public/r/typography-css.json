@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography-css",
+  "title": "Typography (CSS Modules)",
+  "description": "Consistent text styling with semantic variants and gradient effects. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/typography/typography.tsx",
+      "content": "import * as React from \"react\"\nimport styles from \"./typography.module.css\"\n\ntype Variant =\n  | \"h1\"\n  | \"h2\"\n  | \"h3\"\n  | \"h4\"\n  | \"p\"\n  | \"lead\"\n  | \"large\"\n  | \"small\"\n  | \"muted\"\n  | \"blockquote\"\n  | \"code\"\n  | \"highlight\"\ntype Affects = \"default\" | \"removePMargin\" | \"withPMargin\"\n\n/* classes: h1 h2 h3 h4 p lead large small muted blockquote code highlight removePMargin withPMargin */\n/** Class names of a text style, for elements rendered elsewhere. */\nfunction typographyVariants({\n  variant,\n  affects,\n  className,\n}: {\n  variant?: Variant | null\n  affects?: Affects | null\n  className?: string\n} = {}) {\n  return [\n    styles[variant ?? \"p\"],\n    affects && affects !== \"default\" && styles[affects],\n    className,\n  ]\n    .filter(Boolean)\n    .join(\" \")\n}\n\ntype TypographyElement =\n  | \"h1\"\n  | \"h2\"\n  | \"h3\"\n  | \"h4\"\n  | \"p\"\n  | \"span\"\n  | \"blockquote\"\n  | \"code\"\n\nconst variantElementMap: Record<Variant, TypographyElement> = {\n  h1: \"h1\",\n  h2: \"h2\",\n  h3: \"h3\",\n  h4: \"h4\",\n  p: \"p\",\n  lead: \"p\",\n  large: \"p\",\n  small: \"p\",\n  muted: \"p\",\n  blockquote: \"blockquote\",\n  code: \"code\",\n  highlight: \"span\",\n}\n\ninterface TypographyProps extends React.HTMLAttributes<HTMLElement> {\n  variant?: Variant | null\n  affects?: Affects | null\n  as?: TypographyElement\n}\n\nfunction Typography({\n  className,\n  variant,\n  affects,\n  as,\n  children,\n  ...props\n}: TypographyProps) {\n  const Comp = as || variantElementMap[variant || \"p\"] || \"p\"\n  return React.createElement(\n    Comp,\n    {\n      \"data-slot\": \"typography\",\n      className: typographyVariants({ variant, affects, className }),\n      ...props,\n    },\n    children,\n  )\n}\n\nexport { Typography, typographyVariants }\n",
+      "type": "registry:ui",
+      "target": "components/ui/typography/typography.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/typography/typography.module.css",
+      "content": "/* Typography: one class per text style. Margins are reset so layout decides spacing. */\n.h1,\n.h2,\n.h3,\n.h4 {\n  margin: 0;\n  scroll-margin-block-start: 5rem;\n  letter-spacing: -0.025em;\n}\n.h1 {\n  font-size: 2.25rem;\n  font-weight: 800;\n  line-height: 2.5rem;\n}\n@media (min-width: 64rem) {\n  .h1 {\n    font-size: 3rem;\n    line-height: 1;\n  }\n}\n.h2 {\n  font-size: 1.875rem;\n  font-weight: 600;\n  line-height: 2.25rem;\n}\n.h3 {\n  font-size: 1.5rem;\n  font-weight: 600;\n  line-height: 2rem;\n}\n.h4 {\n  font-size: 1.25rem;\n  font-weight: 600;\n  line-height: 1.75rem;\n}\n.p {\n  margin: 0;\n  line-height: 1.75rem;\n}\n.lead,\n.large,\n.small,\n.muted {\n  margin: 0;\n}\n.lead {\n  color: var(--muted-foreground);\n  font-size: 1.25rem;\n  line-height: 1.75rem;\n}\n.large {\n  font-size: 1.125rem;\n  font-weight: 600;\n  line-height: 1.75rem;\n}\n.small {\n  font-size: 0.875rem;\n  font-weight: 500;\n  line-height: 1;\n}\n.muted {\n  color: var(--muted-foreground);\n  font-size: 0.875rem;\n  line-height: 1.25rem;\n}\n.blockquote {\n  margin: 1.5rem 0 0;\n  padding-inline-start: 1.5rem;\n  border-inline-start: 0.125rem solid var(--border);\n  font-style: italic;\n}\n.code {\n  position: relative;\n  padding: 0.2rem 0.3rem;\n  border-radius: 0.25rem;\n  background: var(--muted);\n  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n  font-size: 0.875rem;\n  font-weight: 600;\n}\n.highlight {\n  padding-inline: 0.25rem;\n  border-radius: 0.25rem;\n  background: linear-gradient(\n    to right,\n    color-mix(in oklab, var(--warning) 30%, var(--background)),\n    color-mix(in oklab, var(--warning) 45%, var(--background)),\n    color-mix(in oklab, var(--warning) 30%, var(--background))\n  );\n}\n.removePMargin:not(:first-child) {\n  margin-block-start: 0;\n}\n.withPMargin:not(:first-child) {\n  margin-block-start: 1.5rem;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/typography/typography.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

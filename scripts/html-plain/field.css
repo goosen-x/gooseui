@@ -1,0 +1,98 @@
+/* Field: label, control, hint and error message in one column. */
+.goose-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.goose-field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Required fields get an asterisk without extra markup. */
+.goose-field:has(:required) .goose-field__label::after {
+  content: " *";
+  color: var(--destructive);
+}
+
+.goose-field__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+/* The error appears only after the user has interacted with the field (:user-invalid). */
+.goose-field__error {
+  display: none;
+  margin: 0;
+  color: var(--destructive);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-field:has(:user-invalid) .goose-field__label {
+  color: var(--destructive);
+}
+
+.goose-field:has(:user-invalid) .goose-field__error {
+  display: block;
+}
+
+.goose-field .goose-input:user-invalid {
+  border-color: var(--destructive);
+}
+
+.goose-field .goose-input:user-invalid:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.goose-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-input::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.goose-input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .goose-input {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-input {
+    transition: none;
+  }
+}

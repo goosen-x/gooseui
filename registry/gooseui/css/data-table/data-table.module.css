@@ -1,0 +1,539 @@
+/* Data Table: a real <table> rendered on the server. The client controller
+   moves rows for sorting and flips data attributes for search, paging and
+   horizontal overflow; everything visual is here. Cells carry an opaque
+   background from --dt-row-bg, so sticky cells cover what scrolls under them
+   and zebra, hover and selection reach the pinned cells too. */
+.root {
+  --dt-bg: var(--card);
+  --dt-head-bg: color-mix(in oklab, var(--muted) 40%, var(--card));
+  --dt-line: color-mix(in oklab, var(--border) 60%, transparent);
+  --dt-select-w: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Toolbar and search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.search {
+  inline-size: 100%;
+  max-inline-size: 20rem;
+}
+.searchGroup {
+  block-size: 2rem;
+}
+.searchIcon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.searchAddon {
+  padding-inline-end: 0;
+}
+.searchInput {
+  padding-inline-start: 0.5rem;
+  font-size: 1rem;
+}
+@media (min-width: 48rem) {
+  .searchInput {
+    font-size: 0.875rem;
+  }
+}
+.root:not(:has(input[data-row-select]:checked)) [data-selection-only] {
+  display: none;
+}
+
+/* Frame and scroll area */
+.frame {
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.viewport {
+  position: relative;
+}
+.scroll {
+  position: relative;
+  overflow: auto;
+  outline: none;
+  /* A page-level scrollbar-color is inherited and makes Chrome ignore
+     ::-webkit-scrollbar, so reset it on the scroll area */
+  scrollbar-color: auto;
+  scrollbar-width: auto;
+}
+.scroll:focus-visible {
+  box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+/* A thin scrollbar that stays visible (macOS hides overlay ones) */
+.scroll::-webkit-scrollbar {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+}
+.scroll::-webkit-scrollbar-track,
+.scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.scroll::-webkit-scrollbar-thumb {
+  border: 0.125rem solid transparent;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent)
+    padding-box;
+}
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 70%, transparent)
+    padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent)
+      transparent;
+  }
+}
+
+/* Table */
+.table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  caption-side: bottom;
+  font-size: 0.875rem;
+}
+.caption {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.table th,
+.table td {
+  box-shadow: inset 0 -0.0625rem 0 var(--dt-line);
+}
+.table tbody tr:last-child > * {
+  box-shadow: none;
+}
+.head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  block-size: 2.5rem;
+  padding-inline: 0.75rem;
+  background: var(--dt-head-bg);
+  box-shadow: inset 0 -0.0625rem 0 var(--border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: start;
+  color: var(--muted-foreground);
+}
+.table thead .head {
+  box-shadow: inset 0 -0.0625rem 0 var(--border);
+}
+.head[data-sortable] {
+  padding-inline: 0.5rem;
+}
+.selectHead {
+  inline-size: var(--dt-select-w);
+  min-inline-size: var(--dt-select-w);
+  padding: 0.5rem 0.75rem;
+}
+.cell {
+  padding: 0.75rem;
+  white-space: nowrap;
+  text-align: start;
+}
+.selectCell {
+  padding: 0.75rem;
+}
+.check {
+  vertical-align: middle;
+}
+:is(.head, .cell)[data-align="center"] {
+  text-align: center;
+}
+:is(.head, .cell)[data-align="end"] {
+  text-align: end;
+}
+.cell[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+.cell[data-first] {
+  font-weight: 500;
+}
+.message {
+  padding: 3rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* Sorting */
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  block-size: 1.75rem;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+.sortButton[data-align="end"] {
+  flex-direction: row-reverse;
+}
+.sortButton:hover {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  color: var(--foreground);
+}
+.sortButton:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.sortIcon {
+  display: none;
+  flex-shrink: 0;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+.sortIcon[data-sort-icon="none"] {
+  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+[aria-sort="none"] .sortIcon[data-sort-icon="none"],
+[aria-sort="ascending"] .sortIcon[data-sort-icon="ascending"],
+[aria-sort="descending"] .sortIcon[data-sort-icon="descending"] {
+  display: block;
+}
+:is([aria-sort="ascending"], [aria-sort="descending"]) .sortButton {
+  color: var(--foreground);
+}
+
+/* Rows: search and paging hide them, zebra skips the hidden ones */
+.row {
+  --dt-row-bg: var(--dt-bg);
+}
+.row > :is(td, th) {
+  background: var(--dt-row-bg);
+}
+.row[data-filtered-out],
+.root[data-dt-ready] .row[data-page-hidden] {
+  display: none;
+}
+@media (scripting: enabled) {
+  .row[data-page-hidden] {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .pagination,
+  .search,
+  .selectAll {
+    display: none;
+  }
+  .sortButton {
+    pointer-events: none;
+  }
+}
+/* Zebra has zero specificity so hover and selection always win */
+:where(.table[data-striped] .row:nth-child(even)) {
+  --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
+}
+@supports selector(:nth-child(1 of a)) {
+  :where(.root[data-dt-ready] .table[data-striped] .row:nth-child(even)) {
+    --dt-row-bg: var(--dt-bg);
+  }
+  :where(
+      .root[data-dt-ready]
+        .table[data-striped]
+        .row:nth-child(even of .row:not([data-filtered-out], [data-page-hidden]))
+    ) {
+    --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
+  }
+  .root[data-dt-ready]
+    .table
+    tbody
+    tr:nth-last-child(1 of :not([hidden], [data-filtered-out], [data-page-hidden]))
+    > * {
+    box-shadow: none;
+  }
+}
+.row:hover {
+  --dt-row-bg: color-mix(in oklab, var(--muted) 40%, var(--dt-bg));
+}
+.row:has(input[data-row-select]:checked) {
+  --dt-row-bg: var(--muted);
+}
+.row:has(input[data-row-select]:checked):hover {
+  --dt-row-bg: color-mix(in oklab, var(--foreground) 4%, var(--muted));
+}
+
+/* Skeleton */
+.skeleton {
+  display: block;
+  block-size: 1rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+}
+.skeleton[data-box] {
+  inline-size: 1rem;
+  border-radius: 22%;
+}
+.skeleton[data-align="end"] {
+  margin-inline-start: auto;
+}
+.skeleton[data-align="center"] {
+  margin-inline: auto;
+}
+
+/* Pinned columns. The controller writes the pinned widths and scrollbar
+   sizes as --dt-pin-left, --dt-pin-right, --dt-hbar and --dt-vbar. */
+.table [data-pin] {
+  position: sticky;
+  z-index: 1;
+}
+.table thead [data-pin] {
+  z-index: 3;
+}
+.table [data-pin="select"] {
+  inset-inline-start: 0;
+}
+.table [data-pin="first"] {
+  inset-inline-start: var(--dt-pin-offset, 0rem);
+}
+.table [data-pin="last"] {
+  inset-inline-end: 0;
+  border-inline-start: 0.0625rem solid var(--border);
+}
+.table [data-pin-edge] {
+  border-inline-end: 0.0625rem solid var(--border);
+}
+/* Shadow on the pinned last column while columns hide under it */
+.table [data-pin="last"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -0.625rem;
+  inline-size: 0.625rem;
+  pointer-events: none;
+  /* physical: the shade darkens toward the pinned column on the right */
+  background: linear-gradient(
+    to left,
+    color-mix(in oklab, var(--foreground) 9%, transparent),
+    transparent
+  );
+  opacity: 0;
+}
+.root[data-dt-overflow]:not([data-at-end]) [data-pin="last"]::before {
+  opacity: 1;
+}
+
+/* Edge fades and scroll arrows: hidden until the controller finds the table
+   wider than its box; each side shows while there is more to scroll to */
+.fade,
+.arrow {
+  position: absolute;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.fade {
+  inset-block: 0 var(--dt-hbar, 0rem);
+  inline-size: 3.5rem;
+}
+.fade[data-side="start"] {
+  inset-inline-start: var(--dt-pin-left, 0rem);
+  /* physical: fades from the left edge inward */
+  background: linear-gradient(to right, var(--dt-bg), transparent);
+}
+.fade[data-side="end"] {
+  inset-inline-end: calc(var(--dt-pin-right, 0rem) + var(--dt-vbar, 0rem));
+  /* physical: fades from the right edge inward */
+  background: linear-gradient(to left, var(--dt-bg), transparent);
+}
+.arrow[data-slot] {
+  inset-block-start: calc((100% - var(--dt-hbar, 0rem)) / 2);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  box-shadow: 0 0.25rem 0.375rem -0.0625rem rgb(0 0 0 / 0.1);
+  backdrop-filter: blur(0.25rem);
+  translate: 0 -50%;
+}
+.arrow[data-side="start"] {
+  inset-inline-start: calc(var(--dt-pin-left, 0rem) + 0.5rem);
+}
+.arrow[data-side="end"] {
+  inset-inline-end: calc(
+    var(--dt-pin-right, 0rem) + var(--dt-vbar, 0rem) + 0.5rem
+  );
+}
+.root[data-dt-overflow]:not([data-at-start]) :is(.fade, .arrow)[data-side="start"],
+.root[data-dt-overflow]:not([data-at-end]) :is(.fade, .arrow)[data-side="end"] {
+  opacity: 1;
+  visibility: visible;
+}
+.root[data-dt-overflow]:not([data-at-start]) .arrow[data-side="start"],
+.root[data-dt-overflow]:not([data-at-end]) .arrow[data-side="end"] {
+  pointer-events: auto;
+}
+@media (pointer: coarse) {
+  .arrow[data-slot] {
+    display: none;
+  }
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+.pageSize {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pageSizeWrapper {
+  inline-size: auto;
+}
+.pageSizeSelect {
+  min-inline-size: 4rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.range {
+  font-variant-numeric: tabular-nums;
+}
+.pageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.05);
+  cursor: pointer;
+  outline: none;
+}
+.pageButton svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.pageButton:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.pageButton:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.pageButton:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+:global(.dark) .pageButton {
+  border-color: var(--input);
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+:global(.dark) .pageButton:hover {
+  background: color-mix(in oklab, var(--input) 50%, transparent);
+}
+
+@keyframes pinShadow {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+/* The pinned first column shadow fades in over the first 1.5rem of
+   horizontal scroll; without scroll timelines the border marks the edge */
+@supports (animation-timeline: scroll()) {
+  .table [data-pin-edge] {
+    border-inline-end-color: transparent;
+  }
+  .table [data-pin-edge]::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -0.625rem;
+    inline-size: 0.625rem;
+    pointer-events: none;
+    /* physical: the shade falls from the pinned column to the right */
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 9%, transparent),
+      transparent
+    );
+    opacity: 0;
+    animation: pinShadow linear both;
+    animation-timeline: scroll(nearest inline);
+    animation-range: 0 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row > :is(td, th) {
+    transition: background-color 150ms;
+  }
+  .fade,
+  .arrow {
+    transition:
+      opacity 200ms,
+      visibility 0s 200ms;
+  }
+  .root[data-dt-overflow]:not([data-at-start]) :is(.fade, .arrow)[data-side="start"],
+  .root[data-dt-overflow]:not([data-at-end]) :is(.fade, .arrow)[data-side="end"] {
+    transition:
+      opacity 200ms,
+      visibility 0s;
+  }
+  .table [data-pin="last"]::before {
+    transition: opacity 200ms;
+  }
+  .sortButton,
+  .pageButton {
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .skeleton {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}

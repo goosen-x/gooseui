@@ -1,0 +1,85 @@
+/* AdaptiveGrid: a card with an image turns into two columns once the card itself is wide enough. */
+/* Columns come from minCardWidth: as many as fit, never wider than the grid. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--min-card-width, 17.5rem), 100%), 1fr)
+  );
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+  container: card / inline-size;
+}
+.card:has(img) {
+  display: grid;
+}
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--muted);
+}
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.title {
+  margin: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.text {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+@container card (min-width: 24rem) {
+  .card:has(img) {
+    grid-template-columns: 8.75rem 1fr;
+  }
+  .media {
+    aspect-ratio: auto;
+    block-size: 100%;
+  }
+  .body {
+    padding: 1.25rem;
+  }
+  .title {
+    font-size: 1.125rem;
+  }
+}
+@container card (min-width: 28rem) {
+  .card:has(img) {
+    grid-template-columns: 12.5rem 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    transition: transform 0.3s;
+  }
+  .card:hover .image {
+    transform: scale(1.05);
+  }
+}

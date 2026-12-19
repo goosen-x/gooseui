@@ -1,0 +1,421 @@
+/* GooseUI Loading Overlay: a layer over a block or the whole viewport, driven by one
+   data-loading attribute. The layer stays in the DOM and fades with opacity + visibility (so it
+   has an exit), waits --loading-overlay-delay before showing (short loads do not flash) and is
+   aria-hidden; a separate role="status" announces the load. The script makes the content inert
+   and aria-busy. Fullscreen pins the layer and locks page scroll with :root:has(). The loader
+   variant in the first demo is picked by radios through :has(). */
+.goose-loading-overlay-demo {
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 24rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-loading-overlay-demo__case {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.goose-loading-overlay-demo__toggle {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-loading-overlay-demo__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-loading-overlay-demo__option + .goose-loading-overlay-demo__option {
+  margin-inline-start: -0.0625rem;
+}
+
+.goose-loading-overlay-demo__option:first-of-type {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+
+.goose-loading-overlay-demo__option:last-of-type {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+
+.goose-loading-overlay-demo__option:hover {
+  background: var(--muted);
+}
+
+.goose-loading-overlay-demo__option:has(:checked) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-loading-overlay-demo__option:has(:focus-visible) {
+  z-index: 1;
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-loading-overlay-demo__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-loading-overlay-demo__sr,
+.goose-loading-overlay__status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-loading-overlay-demo__card {
+  display: grid;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-loading-overlay-demo__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.goose-loading-overlay-demo__description {
+  margin: 0 0 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-loading-overlay-demo__label {
+  margin-block-start: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-loading-overlay-demo__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.goose-loading-overlay-demo__input:focus-visible {
+  border-color: var(--ring);
+  outline: 0.1875rem solid color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-loading-overlay-demo__files {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.goose-loading-overlay-demo__file {
+  overflow: hidden;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-loading-overlay-demo__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 0.75rem;
+}
+
+.goose-loading-overlay-demo__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.goose-loading-overlay-demo__button {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  min-block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.375rem;
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .goose-loading-overlay-demo__button {
+  --fill: var(--primary);
+}
+
+.goose-loading-overlay-demo__button:hover:enabled {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-loading-overlay-demo__button--outline,
+.goose-loading-overlay-demo__button--outline:hover:enabled {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-loading-overlay-demo__button--outline:hover:enabled {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-loading-overlay-demo__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-loading-overlay-demo__button:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* The overlay */
+.goose-loading-overlay {
+  --loading-overlay-delay: 0.2s;
+
+  position: relative;
+  inline-size: 100%;
+  border-radius: 0.75rem;
+}
+
+.goose-loading-overlay--fullscreen {
+  position: static;
+}
+
+.goose-loading-overlay__content {
+  border-radius: inherit;
+}
+
+.goose-loading-overlay__layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--background) 65%, transparent);
+  color: var(--primary);
+  visibility: hidden;
+  opacity: 0;
+  backdrop-filter: blur(0.5rem);
+  transition:
+    opacity 0.2s ease-out,
+    visibility 0s linear 0.2s;
+}
+
+.goose-loading-overlay--fullscreen > .goose-loading-overlay__layer {
+  position: fixed;
+  z-index: 50;
+  border-radius: 0;
+}
+
+:root:has(.goose-loading-overlay--fullscreen[data-loading="true"]) {
+  overflow: hidden;
+}
+
+.goose-loading-overlay[data-loading="true"] > .goose-loading-overlay__layer {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: var(--loading-overlay-delay);
+}
+
+.goose-loading-overlay__indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.goose-loading-overlay__message {
+  max-inline-size: min(100%, 20rem);
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.goose-loading-overlay__dots,
+.goose-loading-overlay__bars {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.goose-loading-overlay__bars {
+  gap: 0.25rem;
+  block-size: 2rem;
+}
+
+.goose-loading-overlay__dot,
+.goose-loading-overlay__bar {
+  border-radius: 999rem;
+  background: currentColor;
+}
+
+.goose-loading-overlay__dot {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+}
+
+.goose-loading-overlay__bar {
+  inline-size: 0.25rem;
+  block-size: 100%;
+}
+
+.goose-loading-overlay__spinner {
+  box-sizing: border-box;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0.1875rem solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+
+/* Variant picker in the first demo */
+.goose-loading-overlay-demo__case:has([value="spinner"]:checked) :is(.goose-loading-overlay__dots, .goose-loading-overlay__bars),
+.goose-loading-overlay-demo__case:has([value="dots"]:checked) :is(.goose-loading-overlay__spinner, .goose-loading-overlay__bars),
+.goose-loading-overlay-demo__case:has([value="bars"]:checked) :is(.goose-loading-overlay__spinner, .goose-loading-overlay__dots) {
+  display: none;
+}
+
+@keyframes goose-loading-overlay-bounce {
+  0%,
+  80%,
+  100% {
+    translate: 0 0;
+    opacity: 0.45;
+  }
+
+  40% {
+    translate: 0 -0.5rem;
+    opacity: 1;
+  }
+}
+
+@keyframes goose-loading-overlay-stretch {
+  0%,
+  100% {
+    scale: 1 0.35;
+  }
+
+  50% {
+    scale: 1;
+  }
+}
+
+@keyframes goose-loading-overlay-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-loading-overlay__indicator {
+    scale: 0.92;
+    transition: scale 0.2s ease-out;
+  }
+
+  .goose-loading-overlay[data-loading="true"] > .goose-loading-overlay__layer > .goose-loading-overlay__indicator {
+    scale: 1;
+    transition-delay: var(--loading-overlay-delay);
+  }
+
+  .goose-loading-overlay__dot {
+    animation: goose-loading-overlay-bounce 1.2s ease-in-out infinite;
+  }
+
+  .goose-loading-overlay__dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .goose-loading-overlay__dot:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  .goose-loading-overlay__bar {
+    animation: goose-loading-overlay-stretch 1s ease-in-out infinite;
+  }
+
+  .goose-loading-overlay__bar:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .goose-loading-overlay__bar:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .goose-loading-overlay__bar:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+
+  .goose-loading-overlay__bar:nth-child(5) {
+    animation-delay: 0.4s;
+  }
+
+  .goose-loading-overlay__spinner {
+    animation: goose-loading-overlay-spin 1s linear infinite;
+  }
+
+  .goose-loading-overlay[data-loading="false"] > .goose-loading-overlay__layer :is(.goose-loading-overlay__dot, .goose-loading-overlay__bar, .goose-loading-overlay__spinner) {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-loading-overlay__layer {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}

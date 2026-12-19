@@ -1,0 +1,37 @@
+{
+  "slug": "empty-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/empty/empty.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/empty/empty.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/empty/animated-icon.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/empty/animated-icon.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/empty/animated-icon.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/empty/animated-icon.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/empty/empty.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/empty/empty.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Empty with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Empty с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

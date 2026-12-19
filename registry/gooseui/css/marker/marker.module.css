@@ -1,0 +1,42 @@
+.root {
+  box-sizing: border-box;
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.root[data-variant="border"] {
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+}
+.root[data-variant="separator"]::before,
+.root[data-variant="separator"]::after {
+  content: "";
+  flex: 1 0 1rem;
+  block-size: 0.0625rem;
+  background: var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.icon svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+.content {
+  min-inline-size: 0;
+  text-align: center;
+}
+.content a {
+  cursor: pointer;
+  color: inherit;
+}

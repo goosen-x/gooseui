@@ -1,0 +1,335 @@
+/* Sidebar: no JavaScript. Two checkboxes inside SidebarTrigger hold the
+   state: one collapses the sidebar on wide containers, the other opens it as
+   an off-canvas panel on narrow ones. The wrapper reads them with :has() and
+   is the container its rules query, so a framed demo behaves like a page of
+   the same width. Groups are <details>. */
+.wrapper {
+  --sidebar-width: 16rem;
+  --sidebar-width-icon: 3rem;
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  min-block-size: 0;
+  container: gooseui-sidebar / inline-size;
+}
+.sidebar {
+  flex-shrink: 0;
+  inline-size: var(--sidebar-width);
+  overflow: hidden;
+  border-inline-end: 0.0625rem solid var(--sidebar-border, var(--border));
+  background: var(--sidebar, var(--background));
+  color: var(--sidebar-foreground, var(--foreground));
+}
+.sidebar[data-side="right"] {
+  order: 1;
+  border-inline-end: 0;
+  border-inline-start: 0.0625rem solid var(--sidebar-border, var(--border));
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--sidebar-width);
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.backdrop {
+  display: none;
+  background: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+
+/* Trigger: a label around a transparent checkbox */
+.trigger {
+  position: relative;
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.trigger[data-for="collapse"] {
+  display: inline-flex;
+}
+.trigger svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.trigger:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.trigger:has(:focus-visible) {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.toggle {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Parts */
+.inset {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: auto;
+  background: var(--background);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-block-size: 0;
+  overflow: hidden auto;
+}
+.separator {
+  inline-size: auto;
+  margin: 0 0.5rem;
+  border: 0;
+  border-block-start: 0.0625rem solid var(--sidebar-border, var(--border));
+}
+.group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  padding: 0.5rem;
+}
+.groupLabel {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  block-size: 2rem;
+  padding-inline: 0.5rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  color: color-mix(in oklab, var(--sidebar-foreground, var(--foreground)) 75%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  list-style: none;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+.groupLabel::-webkit-details-marker {
+  display: none;
+}
+.groupLabel::marker {
+  content: "";
+}
+.groupLabel:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--sidebar-ring, var(--ring));
+}
+.groupLabelText {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chevron {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+:dir(rtl) .chevron {
+  scale: -1 1;
+}
+.group[open] > .groupLabel > .chevron {
+  rotate: 90deg;
+}
+.groupContent {
+  inline-size: 100%;
+  font-size: 0.875rem;
+}
+.menu,
+.menuSub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu {
+  inline-size: 100%;
+}
+.menuSub {
+  margin-inline: 0.875rem;
+  padding: 0.125rem 0.625rem;
+  border-inline-start: 0.0625rem solid var(--sidebar-border, var(--border));
+}
+.menuItem {
+  position: relative;
+}
+.menuButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2rem;
+  overflow: hidden;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.menuButton svg {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.menuButton:is(:hover, [data-active]) {
+  background: var(--sidebar-accent, var(--accent));
+  color: var(--sidebar-accent-foreground, var(--accent-foreground));
+}
+.menuButton[data-active] {
+  font-weight: 500;
+}
+.menuButton:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem var(--sidebar-ring, var(--ring));
+}
+.menuLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.badge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.5rem;
+  padding-inline: 0.375rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--sidebar-accent, var(--accent));
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  translate: 0 -50%;
+}
+
+/* Wide container: the collapse checkbox hides the sidebar or shrinks it to icons */
+@container gooseui-sidebar (min-width: 40rem) {
+  .wrapper:has([data-sidebar-toggle="collapse"]:checked) .sidebar[data-collapsible="offcanvas"] {
+    inline-size: 0;
+    border-width: 0;
+    visibility: hidden;
+  }
+  .wrapper:has([data-sidebar-toggle="collapse"]:checked) .sidebar[data-collapsible="icon"],
+  .wrapper:has([data-sidebar-toggle="collapse"]:checked) .sidebar[data-collapsible="icon"] .panel {
+    inline-size: var(--sidebar-width-icon);
+  }
+  .wrapper:has([data-sidebar-toggle="collapse"]:checked)
+    .sidebar[data-collapsible="icon"]
+    :is(.menuLabel, .chevron, .groupLabel, .menuSub, .badge) {
+    display: none;
+  }
+  .wrapper:has([data-sidebar-toggle="collapse"]:checked) .sidebar[data-collapsible="icon"] .menuButton {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .wrapper:has([data-sidebar-toggle="collapse"]:checked) .sidebar[data-collapsible="icon"] .group::details-content {
+    content-visibility: visible;
+  }
+}
+/* Narrow container: an off-canvas panel opened by the other checkbox */
+@container gooseui-sidebar (max-width: 39.99rem) {
+  .wrapper {
+    overflow: hidden;
+  }
+  .trigger[data-for="collapse"] {
+    display: none;
+  }
+  .trigger[data-for="open"] {
+    display: inline-flex;
+  }
+  .sidebar {
+    position: absolute;
+    inset-block: 0;
+    z-index: 40;
+    inline-size: min(var(--sidebar-width), 85%);
+    visibility: hidden;
+  }
+  .sidebar[data-side="left"] {
+    inset-inline-start: 0;
+    translate: -100% 0;
+  }
+  .sidebar[data-side="right"] {
+    inset-inline-end: 0;
+    translate: 100% 0;
+  }
+  :dir(rtl) .sidebar[data-side="left"] {
+    translate: 100% 0;
+  }
+  :dir(rtl) .sidebar[data-side="right"] {
+    translate: -100% 0;
+  }
+  .sidebar .panel {
+    inline-size: 100%;
+  }
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+  }
+  .wrapper:has([data-sidebar-toggle="open"]:checked) .sidebar {
+    translate: 0 0;
+    visibility: visible;
+  }
+  .wrapper:has([data-sidebar-toggle="open"]:checked) .backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar {
+    transition:
+      inline-size 0.2s ease,
+      translate 0.2s ease,
+      visibility 0.2s;
+  }
+  .chevron {
+    transition: rotate 0.15s;
+  }
+  .backdrop {
+    transition: opacity 0.2s;
+  }
+  .trigger,
+  .menuButton {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

@@ -1,0 +1,137 @@
+/* Range Slider: two native range inputs stacked on one rail, so each thumb keeps
+   the built-in keyboard (arrows, Home/End, PageUp/PageDown) and form value. The
+   inputs ignore the pointer: a press anywhere on the rail moves the nearest thumb
+   (a few lines of script map the x position to a value). Each thumb paints the rail
+   to its right with a wide border-image: the low thumb in primary, the high thumb
+   (on top) in muted, so the primary band stays between them. The script only keeps
+   the thumbs from crossing, writes the summary and handles that pointer drag. */
+.goose-range-slider {
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 24rem);
+}
+
+.goose-range-slider__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.goose-range-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.goose-range-slider__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-range-slider__summary {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Control: the rail and both inputs share one box; it takes the pointer */
+.goose-range-slider__control {
+  --thumb: 1.125rem;
+  position: relative;
+  block-size: 1.75rem;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.goose-range-slider__control[data-dragging] {
+  cursor: grabbing;
+}
+
+.goose-range-slider__rail {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 0.375rem;
+  border-radius: 999rem;
+  background: var(--muted);
+  translate: 0 -50%;
+}
+
+.goose-range-slider__input {
+  --band: var(--primary);
+  --halo: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 15%, transparent);
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  overflow: hidden;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+  outline: none;
+}
+
+.goose-range-slider__input + .goose-range-slider__input {
+  --band: var(--muted);
+}
+
+.goose-range-slider__input:focus-visible {
+  --halo: 0 0 0 0.25rem color-mix(in oklab, var(--ring) 45%, transparent);
+}
+
+.goose-range-slider__input::-webkit-slider-runnable-track {
+  block-size: 100%;
+  background: none;
+}
+
+.goose-range-slider__input::-moz-range-track {
+  background: none;
+}
+
+/* Thumbs */
+.goose-range-slider__input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  margin-block-start: 0.3125rem;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--background);
+  box-shadow: inset 0 0 0 0.125rem var(--primary), var(--halo);
+  border-image: linear-gradient(90deg, transparent 50%, var(--band) 0) 0 1 / 0.375rem 100vw / 0 100vw;
+}
+
+.goose-range-slider__input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--background);
+  box-shadow: inset 0 0 0 0.125rem var(--primary), var(--halo);
+  border-image: linear-gradient(90deg, transparent 50%, var(--band) 0) 0 1 / 0.375rem 100vw / 0 100vw;
+}
+
+/* Scale: the limits under the rail */
+.goose-range-slider__scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-range-slider__input::-webkit-slider-thumb {
+    transition: box-shadow 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-range-slider__input::-webkit-slider-thumb {
+    transition: none;
+  }
+}

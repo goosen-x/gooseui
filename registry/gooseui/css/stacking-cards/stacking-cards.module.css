@@ -1,0 +1,48 @@
+/* StackingCards: sticky cards that pile up while the page scrolls. Each card's
+   sticky offset and z-index come from its index. The animated variant also
+   shrinks and fades the card as it leaves, on a view() timeline. */
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.animated {
+  padding-block-end: 50vh;
+}
+.card {
+  position: sticky;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow:
+    0 -0.75rem 2rem -0.75rem color-mix(in oklab, black 18%, transparent),
+    0 0.75rem 2rem -0.75rem color-mix(in oklab, black 20%, transparent);
+}
+:global(.dark) .card {
+  border-color: color-mix(in oklab, var(--foreground) 15%, transparent);
+  background: color-mix(in oklab, var(--card), var(--foreground) 6%);
+  box-shadow:
+    0 -0.625rem 1.75rem -0.5rem color-mix(in oklab, black 80%, transparent),
+    0 0 0 0.0625rem color-mix(in oklab, white 4%, transparent);
+}
+.wrapper {
+  position: sticky;
+}
+@keyframes stack-scale {
+  to {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wrapper {
+      animation: stack-scale linear both;
+      animation-timeline: view();
+      animation-range: exit -6.25rem exit 6.25rem;
+    }
+  }
+}

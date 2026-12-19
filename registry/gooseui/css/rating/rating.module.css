@@ -1,0 +1,341 @@
+/* Rating: native radio inputs, one per star. Fill, hover preview and the flash
+   on selection are CSS only. .off is the empty outline, .on the filled shape
+   above it; a star is lit when its cell or a later cell holds the checked
+   input. One keyframes name per score: switching 3 → 4 renames the animation
+   on every lit star, which restarts the flash without JavaScript. The names
+   are set per score (not through a custom property) so CSS Modules can scope
+   them. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.25rem;
+  color: var(--primary);
+}
+.root[data-disabled] {
+  opacity: 0.5;
+}
+.root:has(.clear:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.sm {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.md {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.lg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.svg {
+  overflow: visible;
+}
+.cell {
+  position: relative;
+  display: inline-flex;
+}
+.star {
+  display: inline-flex;
+  padding: 0.125rem;
+  border-radius: 0.25rem;
+  color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+  cursor: pointer;
+}
+.root[data-disabled] .star {
+  cursor: not-allowed;
+}
+.star .srOnly,
+.clear {
+  cursor: pointer;
+}
+.root[data-disabled] .star .srOnly {
+  cursor: not-allowed;
+}
+.star:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+.on,
+.ring {
+  color: var(--primary);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.on {
+  opacity: 0;
+}
+.ring {
+  display: none;
+}
+/* :where keeps specificity low, so the hover preview below can override it */
+.root :where(.cell:has(:checked), .cell:has(~ .cell :checked)) .on {
+  opacity: 1;
+}
+.root :where(.cell:has(:checked), .cell:has(~ .cell :checked)) .off {
+  opacity: 0;
+}
+.unset {
+  position: absolute;
+  inset: 0;
+  display: none;
+  cursor: pointer;
+}
+.cell:has(:checked) .unset {
+  display: block;
+}
+@media (hover: hover) {
+  .root:not([data-disabled]):hover .on {
+    opacity: 0;
+  }
+  .root:not([data-disabled]):hover .off {
+    opacity: 1;
+  }
+  .root:not([data-disabled]):hover .cell:is(:hover, :has(~ .cell:hover)) .on {
+    opacity: 0.8;
+  }
+  .root:not([data-disabled]):hover .cell:is(:hover, :has(~ .cell:hover)) .off {
+    opacity: 0;
+  }
+}
+/* Read-only: an outline row with a clipped filled copy for fractions */
+.readOnly {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--primary);
+}
+.slot {
+  position: relative;
+  display: inline-block;
+}
+.empty {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+}
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+.full {
+  display: block;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes pop-1 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-2 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-3 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-4 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-5 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-6 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-7 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-8 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-9 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes pop-10 {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.35;
+  }
+  65% {
+    scale: 0.9;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.root:has(input[value="1"]:checked) {
+}
+@keyframes ring {
+  0% {
+    scale: 0.4;
+    opacity: 0.7;
+    stroke-width: 0.3125rem;
+  }
+  100% {
+    scale: 1.7;
+    opacity: 0;
+    stroke-width: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .on,
+  .off {
+    transition: opacity 0.15s;
+  }
+  .fill {
+    transition: inline-size 0.5s ease-out;
+  }
+  .root :where(.cell:has(:checked:user-valid), .cell:has(~ .cell :checked:user-valid)) .on {
+    animation-duration: 0.45s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+    animation-delay: calc(var(--gr-i) * 60ms);
+  }
+  .root:has(input[value="1"]:checked) .on {
+    animation-name: pop-1;
+  }
+  .root:has(input[value="2"]:checked) .on {
+    animation-name: pop-2;
+  }
+  .root:has(input[value="3"]:checked) .on {
+    animation-name: pop-3;
+  }
+  .root:has(input[value="4"]:checked) .on {
+    animation-name: pop-4;
+  }
+  .root:has(input[value="5"]:checked) .on {
+    animation-name: pop-5;
+  }
+  .root:has(input[value="6"]:checked) .on {
+    animation-name: pop-6;
+  }
+  .root:has(input[value="7"]:checked) .on {
+    animation-name: pop-7;
+  }
+  .root:has(input[value="8"]:checked) .on {
+    animation-name: pop-8;
+  }
+  .root:has(input[value="9"]:checked) .on {
+    animation-name: pop-9;
+  }
+  .root:has(input[value="10"]:checked) .on {
+    animation-name: pop-10;
+  }
+  .cell:has(:checked:user-valid) .ring {
+    display: block;
+    animation: ring 0.7s ease-out both;
+    animation-delay: calc(var(--gr-i) * 60ms);
+  }
+}

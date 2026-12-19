@@ -1,0 +1,567 @@
+/* CornerBadge: a badge for a card corner with concave notches on both sides,
+   or (variant photo) a corner cut out of the card with a CSS mask and an image
+   set into the cut. Numbers from the props arrive as unitless custom
+   properties in CSS pixels (as in the public API) and are converted with
+   0.0625rem per unit. The card needs position: relative; the photo variant
+   must be a direct child of the card. */
+
+/* Badge variant */
+.badge {
+  --_s: calc(var(--cb-size, 48) * 0.0625rem);
+  --_n: calc(var(--cb-notch, 19) * 0.0625rem);
+  --_ir: calc(var(--cb-radius, 19) * 0.0625rem);
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_s);
+  block-size: var(--_s);
+  color: var(--corner-badge-fg, var(--cb-fg));
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+/* All three pieces share one background canvas, so gradients run through the
+   badge and both notches without a visible joint. */
+.badge,
+.notch {
+  background: var(--corner-badge-bg, var(--cb-bg));
+  background-size: calc(var(--_s) + var(--_n)) calc(var(--_s) + var(--_n));
+  background-position: var(--cb-x) var(--cb-y);
+  background-repeat: no-repeat;
+}
+.notch {
+  position: absolute;
+  inline-size: var(--_n);
+  block-size: var(--_n);
+  pointer-events: none;
+}
+/* Primary and destructive fills are darkened locally in the light theme so
+   the label keeps 4.5:1; the dark theme uses the tokens as they are. */
+.badge[data-color="primary"] {
+  --cb-bg: color-mix(in oklab, var(--primary) 78%, black);
+  --cb-fg: var(--primary-foreground);
+}
+.badge[data-color="secondary"] {
+  --cb-bg: var(--secondary);
+  --cb-fg: var(--secondary-foreground);
+}
+.badge[data-color="muted"] {
+  --cb-bg: var(--muted);
+  --cb-fg: var(--foreground);
+}
+.badge[data-color="foreground"] {
+  --cb-bg: var(--foreground);
+  --cb-fg: var(--background);
+}
+.badge[data-color="destructive"] {
+  --cb-bg: color-mix(in oklab, var(--destructive) 85%, black);
+  --cb-fg: var(--primary-foreground);
+}
+.badge[data-color="background"] {
+  --cb-bg: var(--background);
+  --cb-fg: var(--foreground);
+}
+:global(.dark) .badge[data-color="primary"] {
+  --cb-bg: var(--primary);
+}
+:global(.dark) .badge[data-color="destructive"] {
+  --cb-bg: var(--destructive);
+}
+
+.badge[data-corner="tl"],
+.photo[data-corner="tl"] {
+  /* physical: the corner prop names a screen corner of the card */
+  top: 0;
+  left: 0;
+}
+.badge[data-corner="tl"] {
+  /* physical: outer corner follows the card, inner corner is the notch radius */
+  border-top-left-radius: inherit;
+  border-bottom-right-radius: var(--_ir);
+  --cb-x: 0rem;
+  --cb-y: 0rem;
+}
+.badge[data-corner="tl"] > .notchX {
+  /* physical: notch along the horizontal card edge, next to the badge */
+  top: 0;
+  left: 100%;
+  mask-image: radial-gradient(circle at bottom right, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: calc(var(--_s) * -1);
+  --cb-y: 0rem;
+}
+.badge[data-corner="tl"] > .notchY {
+  /* physical: notch along the vertical card edge, beside the badge */
+  left: 0;
+  top: 100%;
+  mask-image: radial-gradient(circle at bottom right, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: 0rem;
+  --cb-y: calc(var(--_s) * -1);
+}
+.badge[data-corner="tr"],
+.photo[data-corner="tr"] {
+  /* physical: the corner prop names a screen corner of the card */
+  top: 0;
+  right: 0;
+}
+.badge[data-corner="tr"] {
+  /* physical: outer corner follows the card, inner corner is the notch radius */
+  border-top-right-radius: inherit;
+  border-bottom-left-radius: var(--_ir);
+  --cb-x: calc(var(--_n) * -1);
+  --cb-y: 0rem;
+}
+.badge[data-corner="tr"] > .notchX {
+  /* physical: notch along the horizontal card edge, next to the badge */
+  top: 0;
+  right: 100%;
+  mask-image: radial-gradient(circle at bottom left, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: 0rem;
+  --cb-y: 0rem;
+}
+.badge[data-corner="tr"] > .notchY {
+  /* physical: notch along the vertical card edge, beside the badge */
+  right: 0;
+  top: 100%;
+  mask-image: radial-gradient(circle at bottom left, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: calc(var(--_s) * -1);
+  --cb-y: calc(var(--_s) * -1);
+}
+.badge[data-corner="bl"],
+.photo[data-corner="bl"] {
+  /* physical: the corner prop names a screen corner of the card */
+  bottom: 0;
+  left: 0;
+}
+.badge[data-corner="bl"] {
+  /* physical: outer corner follows the card, inner corner is the notch radius */
+  border-bottom-left-radius: inherit;
+  border-top-right-radius: var(--_ir);
+  --cb-x: 0rem;
+  --cb-y: calc(var(--_n) * -1);
+}
+.badge[data-corner="bl"] > .notchX {
+  /* physical: notch along the horizontal card edge, next to the badge */
+  bottom: 0;
+  left: 100%;
+  mask-image: radial-gradient(circle at top right, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: calc(var(--_s) * -1);
+  --cb-y: calc(var(--_s) * -1);
+}
+.badge[data-corner="bl"] > .notchY {
+  /* physical: notch along the vertical card edge, beside the badge */
+  left: 0;
+  bottom: 100%;
+  mask-image: radial-gradient(circle at top right, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: 0rem;
+  --cb-y: 0rem;
+}
+.badge[data-corner="br"],
+.photo[data-corner="br"] {
+  /* physical: the corner prop names a screen corner of the card */
+  bottom: 0;
+  right: 0;
+}
+.badge[data-corner="br"] {
+  /* physical: outer corner follows the card, inner corner is the notch radius */
+  border-bottom-right-radius: inherit;
+  border-top-left-radius: var(--_ir);
+  --cb-x: calc(var(--_n) * -1);
+  --cb-y: calc(var(--_n) * -1);
+}
+.badge[data-corner="br"] > .notchX {
+  /* physical: notch along the horizontal card edge, next to the badge */
+  bottom: 0;
+  right: 100%;
+  mask-image: radial-gradient(circle at top left, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: 0rem;
+  --cb-y: calc(var(--_s) * -1);
+}
+.badge[data-corner="br"] > .notchY {
+  /* physical: notch along the vertical card edge, beside the badge */
+  right: 0;
+  bottom: 100%;
+  mask-image: radial-gradient(circle at top left, transparent calc(var(--_n) - 0.03125rem), black var(--_n));
+  --cb-x: calc(var(--_s) * -1);
+  --cb-y: 0rem;
+}
+
+/* Photo variant */
+.photo {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(var(--corner-photo-size, var(--cbp-size, 48)) * 0.0625rem);
+  block-size: calc(var(--corner-photo-size, var(--cbp-size, 48)) * 0.0625rem);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.photo[data-shape="rounded"] .frame {
+  border-radius: calc(var(--corner-photo-radius, var(--cbp-radius, 12)) * 0.0625rem);
+}
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The card is cut by a mask: solid fill minus the corner cut, plus the photo
+   window put back. The cut is concentric with the photo (radius + gap), and
+   fillets tangent to the cut and the card edge round off the joins. The mask
+   bleeds 48 units past the card so its box-shadow survives. */
+*:has(> .photo[data-corner="tl"][data-shape="circle"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: calc(var(--_p) / 2);
+  --_f: var(--corner-photo-fillet, var(--cbp-fillet, 16));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    radial-gradient(circle at left calc((var(--_r)) * 0.0625rem) top calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    radial-gradient(circle at left calc((var(--_r) + 48) * 0.0625rem) top calc((var(--_r) + 48) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_xf)) * 0.0625rem) top calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_f)) * 0.0625rem) top calc((var(--_xf)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_r) + var(--_rc) + 48) * 0.0625rem) calc((var(--_r) + var(--_rc) + 48) * 0.0625rem),
+    calc((var(--_xf)) * 0.0625rem) calc((var(--_ty)) * 0.0625rem),
+    calc((var(--_ty)) * 0.0625rem) calc((var(--_xf)) * 0.0625rem);
+  mask-position:
+    left calc((0) * 0.0625rem) top calc((0) * 0.0625rem),
+    -3rem -3rem,
+    left calc((-48) * 0.0625rem) top calc((-48) * 0.0625rem),
+    left calc((0) * 0.0625rem) top calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) top calc((0) * 0.0625rem);
+  mask-composite: add, subtract, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="tl"][data-shape="rounded"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: var(--corner-photo-radius, var(--cbp-radius, 12));
+  --_f: min(var(--corner-photo-fillet, var(--cbp-fillet, 16)), calc(var(--_p) - var(--_r)));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at left calc((var(--_r)) * 0.0625rem) top calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at left calc((0) * 0.0625rem) top calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_r)) * 0.0625rem) top calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at left calc((0) * 0.0625rem) top calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at left calc((0) * 0.0625rem) top calc((0) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_f)) * 0.0625rem) top calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_f)) * 0.0625rem) top calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p) - 2 * var(--_r)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p) - 2 * var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_p) + var(--_g) + 48) * 0.0625rem) calc((var(--_p) - var(--_r) + 48) * 0.0625rem),
+    calc((var(--_p) - var(--_r) + 48) * 0.0625rem) calc((var(--_p) + var(--_g) + 48) * 0.0625rem),
+    calc((var(--_rc)) * 0.0625rem) calc((var(--_rc)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem);
+  mask-position:
+    left calc((var(--_r)) * 0.0625rem) top calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) top calc((var(--_r)) * 0.0625rem),
+    left calc((0) * 0.0625rem) top calc((0) * 0.0625rem),
+    left calc((var(--_p) - var(--_r)) * 0.0625rem) top calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) top calc((var(--_p) - var(--_r)) * 0.0625rem),
+    left calc((var(--_p) - var(--_r)) * 0.0625rem) top calc((var(--_p) - var(--_r)) * 0.0625rem),
+    -3rem -3rem,
+    left calc((-48) * 0.0625rem) top calc((-48) * 0.0625rem),
+    left calc((-48) * 0.0625rem) top calc((-48) * 0.0625rem),
+    left calc((var(--_p) - var(--_r)) * 0.0625rem) top calc((var(--_p) - var(--_r)) * 0.0625rem),
+    left calc((var(--_p) + var(--_g)) * 0.0625rem) top calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) top calc((var(--_p) + var(--_g)) * 0.0625rem);
+  mask-composite: add, add, add, add, add, add, subtract, add, add, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="tr"][data-shape="circle"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: calc(var(--_p) / 2);
+  --_f: var(--corner-photo-fillet, var(--cbp-fillet, 16));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    radial-gradient(circle at right calc((var(--_r)) * 0.0625rem) top calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    radial-gradient(circle at right calc((var(--_r) + 48) * 0.0625rem) top calc((var(--_r) + 48) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_xf)) * 0.0625rem) top calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_f)) * 0.0625rem) top calc((var(--_xf)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_r) + var(--_rc) + 48) * 0.0625rem) calc((var(--_r) + var(--_rc) + 48) * 0.0625rem),
+    calc((var(--_xf)) * 0.0625rem) calc((var(--_ty)) * 0.0625rem),
+    calc((var(--_ty)) * 0.0625rem) calc((var(--_xf)) * 0.0625rem);
+  mask-position:
+    right calc((0) * 0.0625rem) top calc((0) * 0.0625rem),
+    -3rem -3rem,
+    right calc((-48) * 0.0625rem) top calc((-48) * 0.0625rem),
+    right calc((0) * 0.0625rem) top calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) top calc((0) * 0.0625rem);
+  mask-composite: add, subtract, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="tr"][data-shape="rounded"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: var(--corner-photo-radius, var(--cbp-radius, 12));
+  --_f: min(var(--corner-photo-fillet, var(--cbp-fillet, 16)), calc(var(--_p) - var(--_r)));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at right calc((var(--_r)) * 0.0625rem) top calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at right calc((0) * 0.0625rem) top calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_r)) * 0.0625rem) top calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at right calc((0) * 0.0625rem) top calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at right calc((0) * 0.0625rem) top calc((0) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_f)) * 0.0625rem) top calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_f)) * 0.0625rem) top calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p) - 2 * var(--_r)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p) - 2 * var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_p) + var(--_g) + 48) * 0.0625rem) calc((var(--_p) - var(--_r) + 48) * 0.0625rem),
+    calc((var(--_p) - var(--_r) + 48) * 0.0625rem) calc((var(--_p) + var(--_g) + 48) * 0.0625rem),
+    calc((var(--_rc)) * 0.0625rem) calc((var(--_rc)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem);
+  mask-position:
+    right calc((var(--_r)) * 0.0625rem) top calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) top calc((var(--_r)) * 0.0625rem),
+    right calc((0) * 0.0625rem) top calc((0) * 0.0625rem),
+    right calc((var(--_p) - var(--_r)) * 0.0625rem) top calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) top calc((var(--_p) - var(--_r)) * 0.0625rem),
+    right calc((var(--_p) - var(--_r)) * 0.0625rem) top calc((var(--_p) - var(--_r)) * 0.0625rem),
+    -3rem -3rem,
+    right calc((-48) * 0.0625rem) top calc((-48) * 0.0625rem),
+    right calc((-48) * 0.0625rem) top calc((-48) * 0.0625rem),
+    right calc((var(--_p) - var(--_r)) * 0.0625rem) top calc((var(--_p) - var(--_r)) * 0.0625rem),
+    right calc((var(--_p) + var(--_g)) * 0.0625rem) top calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) top calc((var(--_p) + var(--_g)) * 0.0625rem);
+  mask-composite: add, add, add, add, add, add, subtract, add, add, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="bl"][data-shape="circle"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: calc(var(--_p) / 2);
+  --_f: var(--corner-photo-fillet, var(--cbp-fillet, 16));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    radial-gradient(circle at left calc((var(--_r)) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    radial-gradient(circle at left calc((var(--_r) + 48) * 0.0625rem) bottom calc((var(--_r) + 48) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_xf)) * 0.0625rem) bottom calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_f)) * 0.0625rem) bottom calc((var(--_xf)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_r) + var(--_rc) + 48) * 0.0625rem) calc((var(--_r) + var(--_rc) + 48) * 0.0625rem),
+    calc((var(--_xf)) * 0.0625rem) calc((var(--_ty)) * 0.0625rem),
+    calc((var(--_ty)) * 0.0625rem) calc((var(--_xf)) * 0.0625rem);
+  mask-position:
+    left calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    -3rem -3rem,
+    left calc((-48) * 0.0625rem) bottom calc((-48) * 0.0625rem),
+    left calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem);
+  mask-composite: add, subtract, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="bl"][data-shape="rounded"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: var(--corner-photo-radius, var(--cbp-radius, 12));
+  --_f: min(var(--corner-photo-fillet, var(--cbp-fillet, 16)), calc(var(--_p) - var(--_r)));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at left calc((var(--_r)) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at left calc((0) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_r)) * 0.0625rem) bottom calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at left calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at left calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_f)) * 0.0625rem) bottom calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at left calc((var(--_f)) * 0.0625rem) bottom calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p) - 2 * var(--_r)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p) - 2 * var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_p) + var(--_g) + 48) * 0.0625rem) calc((var(--_p) - var(--_r) + 48) * 0.0625rem),
+    calc((var(--_p) - var(--_r) + 48) * 0.0625rem) calc((var(--_p) + var(--_g) + 48) * 0.0625rem),
+    calc((var(--_rc)) * 0.0625rem) calc((var(--_rc)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem);
+  mask-position:
+    left calc((var(--_r)) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem),
+    left calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    left calc((var(--_p) - var(--_r)) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) bottom calc((var(--_p) - var(--_r)) * 0.0625rem),
+    left calc((var(--_p) - var(--_r)) * 0.0625rem) bottom calc((var(--_p) - var(--_r)) * 0.0625rem),
+    -3rem -3rem,
+    left calc((-48) * 0.0625rem) bottom calc((-48) * 0.0625rem),
+    left calc((-48) * 0.0625rem) bottom calc((-48) * 0.0625rem),
+    left calc((var(--_p) - var(--_r)) * 0.0625rem) bottom calc((var(--_p) - var(--_r)) * 0.0625rem),
+    left calc((var(--_p) + var(--_g)) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    left calc((0) * 0.0625rem) bottom calc((var(--_p) + var(--_g)) * 0.0625rem);
+  mask-composite: add, add, add, add, add, add, subtract, add, add, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="br"][data-shape="circle"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: calc(var(--_p) / 2);
+  --_f: var(--corner-photo-fillet, var(--cbp-fillet, 16));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    radial-gradient(circle at right calc((var(--_r)) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    radial-gradient(circle at right calc((var(--_r) + 48) * 0.0625rem) bottom calc((var(--_r) + 48) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_xf)) * 0.0625rem) bottom calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_f)) * 0.0625rem) bottom calc((var(--_xf)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_r) + var(--_rc) + 48) * 0.0625rem) calc((var(--_r) + var(--_rc) + 48) * 0.0625rem),
+    calc((var(--_xf)) * 0.0625rem) calc((var(--_ty)) * 0.0625rem),
+    calc((var(--_ty)) * 0.0625rem) calc((var(--_xf)) * 0.0625rem);
+  mask-position:
+    right calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    -3rem -3rem,
+    right calc((-48) * 0.0625rem) bottom calc((-48) * 0.0625rem),
+    right calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem);
+  mask-composite: add, subtract, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}
+*:has(> .photo[data-corner="br"][data-shape="rounded"]) {
+  /* physical: the cut follows the card corner named by the corner prop */
+  --_p: var(--corner-photo-size, var(--cbp-size, 48));
+  --_g: var(--corner-photo-gap, var(--cbp-gap, 4));
+  --_r: var(--corner-photo-radius, var(--cbp-radius, 12));
+  --_f: min(var(--corner-photo-fillet, var(--cbp-fillet, 16)), calc(var(--_p) - var(--_r)));
+  --_rc: calc(var(--_r) + var(--_g));
+  --_xf: calc(var(--_r) + sqrt(pow(var(--_rc) + var(--_f), 2) - pow(var(--_r) - var(--_f), 2)));
+  --_ty: calc(var(--_r) - var(--_rc) * (var(--_r) - var(--_f)) / (var(--_rc) + var(--_f)));
+  mask-image:
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at right calc((var(--_r)) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at right calc((0) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_r)) * 0.0625rem) bottom calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    radial-gradient(circle at right calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem), black calc(calc((var(--_r)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_r)) * 0.0625rem)),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    linear-gradient(black, black),
+    radial-gradient(circle at right calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem), black calc(calc((var(--_rc)) * 0.0625rem) - 0.03125rem), transparent calc((var(--_rc)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_f)) * 0.0625rem) bottom calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem)),
+    radial-gradient(circle at right calc((var(--_f)) * 0.0625rem) bottom calc((var(--_f)) * 0.0625rem), transparent calc(calc((var(--_f)) * 0.0625rem) - 0.03125rem), black calc((var(--_f)) * 0.0625rem));
+  mask-size:
+    calc((var(--_p) - 2 * var(--_r)) * 0.0625rem) calc((var(--_p)) * 0.0625rem),
+    calc((var(--_p)) * 0.0625rem) calc((var(--_p) - 2 * var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc((var(--_r)) * 0.0625rem) calc((var(--_r)) * 0.0625rem),
+    calc(100% + 6rem) calc(100% + 6rem),
+    calc((var(--_p) + var(--_g) + 48) * 0.0625rem) calc((var(--_p) - var(--_r) + 48) * 0.0625rem),
+    calc((var(--_p) - var(--_r) + 48) * 0.0625rem) calc((var(--_p) + var(--_g) + 48) * 0.0625rem),
+    calc((var(--_rc)) * 0.0625rem) calc((var(--_rc)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem),
+    calc((var(--_f)) * 0.0625rem) calc((var(--_f)) * 0.0625rem);
+  mask-position:
+    right calc((var(--_r)) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) bottom calc((var(--_r)) * 0.0625rem),
+    right calc((0) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    right calc((var(--_p) - var(--_r)) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) bottom calc((var(--_p) - var(--_r)) * 0.0625rem),
+    right calc((var(--_p) - var(--_r)) * 0.0625rem) bottom calc((var(--_p) - var(--_r)) * 0.0625rem),
+    -3rem -3rem,
+    right calc((-48) * 0.0625rem) bottom calc((-48) * 0.0625rem),
+    right calc((-48) * 0.0625rem) bottom calc((-48) * 0.0625rem),
+    right calc((var(--_p) - var(--_r)) * 0.0625rem) bottom calc((var(--_p) - var(--_r)) * 0.0625rem),
+    right calc((var(--_p) + var(--_g)) * 0.0625rem) bottom calc((0) * 0.0625rem),
+    right calc((0) * 0.0625rem) bottom calc((var(--_p) + var(--_g)) * 0.0625rem);
+  mask-composite: add, add, add, add, add, add, subtract, add, add, add, add, add;
+  mask-repeat: no-repeat;
+  mask-origin: border-box;
+  mask-clip: no-clip;
+}

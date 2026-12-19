@@ -1,0 +1,81 @@
+/* Gauge: a half-circle meter. --value (0–100) sets how much of the arc is filled;
+   the arc fills in on first render. The number scales with the gauge width. */
+.goose-gauge {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 15rem;
+  container-type: inline-size;
+}
+
+.goose-gauge__arc {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.goose-gauge__track,
+.goose-gauge__fill {
+  fill: none;
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.goose-gauge__track {
+  stroke: color-mix(in oklch, var(--muted-foreground) 18%, transparent);
+}
+
+.goose-gauge__fill {
+  stroke: url(#goose-gauge-gradient);
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: calc(100 - var(--value));
+  transition: stroke-dashoffset 700ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@starting-style {
+  .goose-gauge__fill {
+    stroke-dashoffset: 100;
+  }
+}
+
+.goose-gauge__stop[data-at="low"] {
+  stop-color: var(--destructive);
+}
+
+.goose-gauge__stop[data-at="mid"] {
+  stop-color: color-mix(in oklch, var(--destructive), var(--primary));
+}
+
+.goose-gauge__stop[data-at="high"] {
+  stop-color: var(--primary);
+}
+
+.goose-gauge__readout {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.goose-gauge__value {
+  color: var(--foreground);
+  font-size: clamp(1rem, 17cqi, 2.5rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.goose-gauge__label {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-gauge__fill {
+    transition: none;
+  }
+}

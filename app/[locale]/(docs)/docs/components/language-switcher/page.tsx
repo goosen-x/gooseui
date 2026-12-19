@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { LanguageSwitcherDemo, LanguageSwitcherLinksDemo } from "./demo"
@@ -134,12 +134,14 @@ export default async function Page({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/language-switcher" />
+          <CodeInstall slug="language-switcher" />
         </DocsSection>
         <DocsSection id="usage" title={t.usage}>
           <h3 className="mb-2 text-lg font-medium">{t.usageNext}</h3>
           <p className="mb-3 text-muted-foreground">{t.usageNextText}</p>
-          <CodeBlock>{`"use client"
+          <UsageCode
+            slug="language-switcher"
+            react={`"use client"
 
 import { useLocale } from "next-intl"
 import { getPathname, usePathname, useRouter } from "@/i18n/navigation"
@@ -164,7 +166,8 @@ export function SiteLanguageSwitcher() {
       onValueChange={(code) => router.replace(pathname, { locale: code })}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
           <h3 className="mb-2 mt-6 text-lg font-medium">{t.usageLinks}</h3>
           <p className="mb-3 text-muted-foreground">{t.usageLinksText}</p>
           <div className={box}>

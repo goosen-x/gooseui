@@ -1,0 +1,34 @@
+{
+  "slug": "toc-scrollspy-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-scroll-spy"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/toc-scrollspy/toc-scrollspy.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toc-scrollspy/toc-scrollspy.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/toc-scrollspy/toc-scrollspy.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toc-scrollspy/toc-scrollspy.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/toc-scrollspy/toc-scrollspy.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/toc-scrollspy/toc-scrollspy.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Table of Contents with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Table of Contents с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

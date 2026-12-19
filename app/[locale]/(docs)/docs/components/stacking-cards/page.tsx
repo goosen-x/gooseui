@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPreview } from "@/components/docs/docs-preview"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { StackingCardsDemo } from "./demo"
@@ -123,7 +123,7 @@ export default async function StackingCardsPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/stacking-cards" />
+          <CodeInstall slug="stacking-cards" />
         </div>
 
         {/* 6. Usage */}
@@ -134,7 +134,9 @@ export default async function StackingCardsPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { StackingCardsContainer, StackingCard } from "@/components/effects/stacking-cards"
+          <UsageCode
+            slug="stacking-cards"
+            react={`import { StackingCardsContainer, StackingCard } from "@/components/effects/stacking-cards"
 
 // The card only sticks and stacks, its look is up to you
 <StackingCardsContainer stickyTop={24} stackOffset={14} endSpace={26}>
@@ -158,7 +160,8 @@ import { StackingCardsAnimated, StackingCardsStyles } from "@/components/effects
 <StackingCardsAnimated>
   <div className="p-6 rounded-xl border bg-card">Card 1</div>
   <div className="p-6 rounded-xl border bg-card">Card 2</div>
-</StackingCardsAnimated>`}</CodeBlock>
+</StackingCardsAnimated>`}
+          />
         </div>
 
         {/* 7. CSS Feature */}

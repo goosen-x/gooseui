@@ -1,0 +1,29 @@
+{
+  "slug": "dynamic-grid-gallery-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/dynamic-grid-gallery/dynamic-grid-gallery.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dynamic-grid-gallery/dynamic-grid-gallery.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/dynamic-grid-gallery/dynamic-grid-gallery.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/dynamic-grid-gallery/dynamic-grid-gallery.module.css"
+    }
+  ],
+  "features": [
+    "has"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Dynamic Grid Gallery with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Dynamic Grid Gallery с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,23 @@
+/* AspectRatio: the box keeps its ratio, direct media children fill it. */
+.box {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+}
+.box > :is(img, video, iframe, canvas, picture),
+.box > picture > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+.box > :is(img, video),
+.box > picture > img {
+  object-fit: cover;
+}
+.box[data-fit="contain"] > :is(img, video) {
+  object-fit: contain;
+}
+.box[data-fit="fill"] > :is(img, video) {
+  object-fit: fill;
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "copy-field-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-copy-to-clipboard"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/copy-field/copy-field.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/copy-field/copy-field.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/copy-field/copy-field.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/copy-field/copy-field.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/copy-button/copy-button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/copy-button/copy-button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/copy-button/copy-button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/copy-button/copy-button.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Copy Field with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Copy Field с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

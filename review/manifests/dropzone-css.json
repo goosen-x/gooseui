@@ -1,0 +1,32 @@
+{
+  "slug": "dropzone-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-file-drop"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/dropzone/dropzone.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dropzone/dropzone.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/dropzone/dropzone.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/dropzone/dropzone.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Dropzone with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Dropzone с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

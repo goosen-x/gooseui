@@ -1,0 +1,27 @@
+{
+  "slug": "separator-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/separator/separator.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/separator/separator.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/separator/separator.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/separator/separator.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Separator with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Separator с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

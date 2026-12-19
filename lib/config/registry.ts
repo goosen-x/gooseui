@@ -27,7 +27,156 @@ export interface RegistryItem {
   type: RegistryItemType
   /** Optional custom registry filename (defaults to {slug}.json) */
   registryFile?: string
+  /**
+   * Slug of the item this one is another format of: React + CSS Modules
+   * (@gooseui/{slug}-css) of a Tailwind component. A variant has no docs page
+   * or navigation entry of its own; it lives on the page of that component.
+   */
+  variantOf?: string
 }
+
+/**
+ * React + CSS Modules versions published in registry.json as {slug}-css:
+ * [component slug, display name]. Switch is listed too: its module was published
+ * first and keeps its own docs form (snippet.module).
+ */
+const CSS_MODULE_VARIANTS: [slug: string, name: string][] = [
+  ["switch", "Switch"],
+  ["empty", "Empty"],
+  ["slide-to-confirm", "Slide to Confirm"],
+  ["loading-overlay", "Loading Overlay"],
+  ["date-picker", "Date Picker"],
+  ["hover-card", "Hover Card"],
+  ["attachment", "Attachment"],
+  ["bubble", "Bubble"],
+  ["message", "Message"],
+  ["marker", "Marker"],
+  ["trace", "Trace"],
+  ["message-scroller", "Message Scroller"],
+  ["questionnaire", "Questionnaire"],
+  ["code-block", "Code Block"],
+  ["split-button", "Split Button"],
+  ["weekly-hours", "Weekly Hours"],
+  ["dynamic-grid-gallery", "Dynamic Grid Gallery"],
+  ["button", "Button"],
+  ["badge", "Badge"],
+  ["card", "Card"],
+  ["input", "Input"],
+  ["separator", "Separator"],
+  ["kbd", "Kbd"],
+  ["spinner", "Spinner"],
+  ["aspect-ratio", "Aspect Ratio"],
+  ["alert", "Alert"],
+  ["typography", "Typography"],
+  ["checkbox", "Checkbox"],
+  ["radio", "Radio"],
+  ["toggle", "Toggle"],
+  ["toggle-group", "Toggle Group"],
+  ["progress", "Progress"],
+  ["avatar", "Avatar"],
+  ["skeleton", "Skeleton"],
+  ["table", "Table"],
+  ["button-group", "Button Group"],
+  ["item", "Item"],
+  ["field", "Field"],
+  ["form", "Form"],
+  ["input-group", "Input Group"],
+  ["breadcrumb", "Breadcrumb"],
+  ["collapsible", "Collapsible"],
+  ["scroll-container", "Scroll Container"],
+  ["tabs", "Tabs"],
+  ["adaptive-grid", "Adaptive Grid"],
+  ["masonry-grid", "Masonry Grid"],
+  ["tooltip", "Tooltip"],
+  ["hint", "Hint"],
+  ["dropdown-menu", "Dropdown Menu"],
+  ["dialog", "Dialog"],
+  ["sheet", "Sheet"],
+  ["popover", "Popover"],
+  ["alert-dialog", "Alert Dialog"],
+  ["drawer", "Drawer"],
+  ["hover-scroll-screenshot", "Hover Scroll Screenshot"],
+  ["step-progress", "Step Progress"],
+  ["scroll-progress", "Scroll Progress"],
+  ["relative-time", "Relative Time"],
+  ["sliding-number", "Sliding Number"],
+  ["paint-roller-loader", "Paint Roller Loader"],
+  ["ripple-loader", "Ripple Loader"],
+  ["copy-button", "Copy Button"],
+  ["copy-field", "Copy Field"],
+  ["animated-timer", "Animated Timer"],
+  ["digital-clock", "Digital Clock"],
+  ["stacking-cards", "Stacking Cards"],
+  ["silhouette-reveal", "Silhouette Reveal"],
+  ["range-slider", "Range Slider"],
+  ["language-switcher", "Language Switcher"],
+  ["progress-ring", "Progress Ring"],
+  ["rating", "Rating"],
+  ["rating-breakdown", "Rating Breakdown"],
+  ["marquee", "Marquee"],
+  ["theme-toggle", "Theme Toggle"],
+  ["details-accordion", "Details Accordion"],
+  ["pagination", "Pagination"],
+  ["compare-slider", "Compare Slider"],
+  ["slider", "Slider"],
+  ["burger-button", "Burger Button"],
+  ["scroll-spy", "ScrollSpy"],
+  ["fade-scroller", "Fade Scroller"],
+  ["otp-input", "OTP Input"],
+  ["install-command", "Install Command"],
+  ["gauge", "Gauge"],
+  ["stat-counter", "Stat Counter"],
+  ["floating-label-input", "Floating Label Input"],
+  ["select", "Select"],
+  ["resizable", "Resizable"],
+  ["video-dialog", "Video Dialog"],
+  ["notification-prompt", "Notification Prompt"],
+  ["toc-scrollspy", "Table of Contents"],
+  ["responsive-hint", "Responsive Hint"],
+  ["testimonial-rotator", "Testimonial Rotator"],
+  ["add-to-calendar", "Add to Calendar"],
+  ["option-picker", "Option Picker"],
+  ["timeline", "Timeline"],
+  ["corner-badge", "Corner Badge"],
+  ["scroll-to-top", "Scroll To Top"],
+  ["share-buttons", "Share Buttons"],
+  ["baseline-status", "Baseline Status"],
+  ["avatar-group", "Avatar Group"],
+  ["promo-banner", "Promo Banner"],
+  ["signature-pad", "Signature Pad"],
+  ["scratch-card", "Scratch Card"],
+  ["toast", "Toast"],
+  ["device-frame", "Device Frame"],
+  ["morphing-dialog", "Morphing Dialog"],
+  ["searchbar", "Searchbar"],
+  ["tag-input", "Tag Input"],
+  ["rotary-dial", "Rotary Dial"],
+  ["video-synced-steps", "Video Synced Steps"],
+  ["radar-chart", "Radar Chart"],
+  ["quantity-slider", "Quantity Slider"],
+  ["activity-heatmap", "Activity Heatmap"],
+  ["calendar", "Calendar"],
+  ["menubar", "Menubar"],
+  ["context-menu", "Context Menu"],
+  ["image-viewer", "Image Viewer"],
+  ["chart", "Chart"],
+  ["combobox", "Combobox"],
+  ["cookie-consent", "Cookie Consent"],
+  ["step-wizard", "Step Wizard"],
+  ["dropzone", "Dropzone"],
+  ["sidebar", "Sidebar"],
+  ["phone-input", "Phone Input"],
+  ["prompt-input", "Prompt Input"],
+  ["video-hover-preview", "Video Hover Preview"],
+  ["carousel", "Carousel"],
+  ["github-star-dialog", "GitHub Star Dialog"],
+  ["booking-calendar", "Booking Calendar"],
+  ["gantt-chart", "Gantt Chart"],
+  ["story-player", "Story Player"],
+  ["theme-customizer", "Theme Customizer"],
+  ["data-table", "Data Table"],
+  ["search-panel", "Search Panel"],
+]
 
 /**
  * All registered components and effects
@@ -244,7 +393,24 @@ export const REGISTRY_ITEMS: RegistryItem[] = [
   { slug: "use-near-viewport", name: "useNearViewport", type: "hook" },
   { slug: "use-scroll-threshold", name: "useScrollThreshold", type: "hook" },
   { slug: "use-sound-effects", name: "useSoundEffects", type: "hook" },
+
+  // React + CSS Modules (@gooseui/{slug}-css): on the page of their component
+  ...CSS_MODULE_VARIANTS.map(
+    ([slug, name]): RegistryItem => ({
+      slug: `${slug}-css`,
+      name: `${name} (CSS Modules)`,
+      type: "component",
+      variantOf: slug,
+    }),
+  ),
 ]
+
+/**
+ * Registry item of the React + CSS Modules version of a component, if published
+ */
+export function getCssModuleVariant(slug: string): RegistryItem | undefined {
+  return REGISTRY_ITEMS.find((i) => i.variantOf === slug)
+}
 
 /**
  * Get registry URL for a component/effect by slug
@@ -265,10 +431,11 @@ export function getRegistryItem(slug: string): RegistryItem | undefined {
 }
 
 /**
- * Get all items by type
+ * Get all items by type. Format variants (CSS Modules) are not separate
+ * components, so they are left out.
  */
 export function getRegistryItemsByType(type: RegistryItemType): RegistryItem[] {
-  return REGISTRY_ITEMS.filter((i) => i.type === type)
+  return REGISTRY_ITEMS.filter((i) => i.type === type && !i.variantOf)
 }
 
 /**

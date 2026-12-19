@@ -1,0 +1,67 @@
+<div class="goose-dropzone-demo">
+  <form class="goose-dropzone-demo__form" data-dropzone-form>
+    <div class="goose-dropzone" data-accept="image/*" data-max-size="2097152" data-max-files="4">
+      <label class="goose-dropzone__surface goose-dropzone__surface--zone">
+        <input class="goose-dropzone__input" type="file" name="images" accept="image/*" multiple aria-describedby="dz-hint">
+        <span class="goose-dropzone__badge" aria-hidden="true">
+          <svg class="goose-dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        </span>
+        <span class="goose-dropzone__title" data-idle="Drop files here or click to browse" data-dragging="Release to add files">Drop files here or click to browse</span>
+        <span class="goose-dropzone__hint" id="dz-hint">Images · Up to 2 MB · 4 files max</span>
+      </label>
+      <ul class="goose-dropzone__errors" role="alert"></ul>
+      <ul class="goose-dropzone__list" aria-label="Selected files"></ul>
+    </div>
+    <div class="goose-dropzone-demo__actions">
+      <button class="goose-dropzone-demo__button goose-dropzone-demo__button--ghost" type="button" data-dropzone-sample>Add a sample image</button>
+      <button class="goose-dropzone-demo__button" type="submit">Upload</button>
+    </div>
+    <output class="goose-dropzone-demo__output" role="status"></output>
+  </form>
+
+  <div class="goose-dropzone-demo__slots">
+    <div class="goose-dropzone goose-dropzone--slot" data-accept="image/png,image/jpeg,image/webp" data-max-size="5242880" data-max-files="1">
+      <div class="goose-dropzone__frame">
+        <label class="goose-dropzone__surface goose-dropzone__surface--slot">
+          <input class="goose-dropzone__input" type="file" name="front" accept="image/png,image/jpeg,image/webp" aria-label="Front side">
+          <img class="goose-dropzone__slot-image" alt="" hidden>
+          <span class="goose-dropzone__empty">
+            <span class="goose-dropzone__badge" aria-hidden="true">
+              <svg class="goose-dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            </span>
+            <span class="goose-dropzone__title">Add image</span>
+            <span class="goose-dropzone__hint">Up to 5 MB</span>
+          </span>
+          <span class="goose-dropzone__replace" aria-hidden="true">Replace</span>
+        </label>
+        <button class="goose-dropzone__slot-remove" type="button" aria-label="Remove front side image" hidden>
+          <svg class="goose-dropzone__icon goose-dropzone__icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="goose-dropzone__caption">Front side</p>
+      <ul class="goose-dropzone__errors" role="alert"></ul>
+    </div>
+
+    <div class="goose-dropzone goose-dropzone--slot" data-accept="image/png,image/jpeg,image/webp" data-max-size="5242880" data-max-files="1">
+      <div class="goose-dropzone__frame">
+        <label class="goose-dropzone__surface goose-dropzone__surface--slot">
+          <input class="goose-dropzone__input" type="file" name="back" accept="image/png,image/jpeg,image/webp" aria-label="Back side">
+          <img class="goose-dropzone__slot-image" alt="" hidden>
+          <span class="goose-dropzone__empty">
+            <span class="goose-dropzone__badge" aria-hidden="true">
+              <svg class="goose-dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            </span>
+            <span class="goose-dropzone__title">Add image</span>
+            <span class="goose-dropzone__hint">Up to 5 MB</span>
+          </span>
+          <span class="goose-dropzone__replace" aria-hidden="true">Replace</span>
+        </label>
+        <button class="goose-dropzone__slot-remove" type="button" aria-label="Remove back side image" hidden>
+          <svg class="goose-dropzone__icon goose-dropzone__icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="goose-dropzone__caption">Back side</p>
+      <ul class="goose-dropzone__errors" role="alert"></ul>
+    </div>
+  </div>
+</div>

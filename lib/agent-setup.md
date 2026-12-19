@@ -9,7 +9,7 @@ Read `package.json` and the config files, then pick the case that fits:
 - **Next.js** (app or pages router) or **Vite + React**, with React 19: go on. React 18 is not enough: components rely on `<style precedence>` and `ref` as a prop.
 - **An empty folder**: do not create anything yet. Ask your person whether to start a Vite app (`npm create vite@latest . -- --template react-ts`, then `npm install`). Go on only after they say yes.
 - **Tailwind CSS v3** (a `tailwind.config.js` and `@tailwind base;` in the CSS): stop and ask your person whether to move to Tailwind v4 first. GooseUI components are written for v4.
-- **No React** (plain HTML, Vue, Svelte, Astro without React): stop and tell your person that GooseUI is for React here. Do not install anything.
+- **No React** (plain HTML, Vue, Svelte, Astro without React): stop and tell your person that this setup is for React. Do not install anything. Many components and effects also have a standalone HTML + CSS version (no Tailwind, no framework): it is in the `## HTML + CSS (standalone)` section of the component's Markdown page, for example https://gooseui.pro/docs/components/switch.md.
 
 Two paths are used below. SRC is where the source lives: `src/` for Vite and for Next with a `src` folder, the project root for Next without one. CSS is the main style sheet: `src/index.css` for Vite, `app/globals.css` or `src/app/globals.css` for Next.
 

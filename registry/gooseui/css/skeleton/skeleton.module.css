@@ -1,0 +1,170 @@
+/* Skeleton: a tint of the text colour, so it reads on any surface. */
+.skeleton,
+.group {
+  --skeleton-base: color-mix(in oklab, var(--foreground) 15%, transparent);
+  --skeleton-shine: color-mix(in oklab, var(--background) 80%, transparent);
+}
+:global(.dark) :is(.skeleton, .group) {
+  --skeleton-base: color-mix(in oklab, var(--foreground) 13%, transparent);
+  --skeleton-shine: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.skeleton {
+  position: relative;
+  background-color: var(--skeleton-base);
+}
+
+/* Shapes */
+.rect {
+  border-radius: 0.375rem;
+}
+.text {
+  inline-size: 100%;
+  block-size: 1rem;
+  border-radius: 0.125rem;
+}
+.circle {
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+}
+
+/* Shimmer and wave: a highlight layer clipped to the block's rounded box.
+   The block's own data-variant wins, otherwise the group's. */
+.skeleton:is([data-variant="shimmer"], [data-variant="wave"]),
+.group:is([data-variant="shimmer"], [data-variant="wave"])
+  .skeleton:not([data-variant]) {
+  clip-path: border-box;
+}
+.skeleton:is([data-variant="shimmer"], [data-variant="wave"])::before,
+.group:is([data-variant="shimmer"], [data-variant="wave"])
+  .skeleton:not([data-variant])::before {
+  content: "";
+  position: var(--skeleton-layer, absolute);
+  inset: 0;
+  pointer-events: none;
+}
+.skeleton[data-variant="shimmer"]::before,
+.group[data-variant="shimmer"] .skeleton:not([data-variant])::before {
+  background: linear-gradient(
+      100deg,
+      transparent 40%,
+      var(--skeleton-shine) 50%,
+      transparent 60%
+    )
+    no-repeat 120% 0 / 200% 100%;
+}
+.skeleton[data-variant="wave"]::before,
+.group[data-variant="wave"] .skeleton:not([data-variant])::before {
+  background: linear-gradient(
+      180deg,
+      transparent 40%,
+      var(--skeleton-shine) 50%,
+      transparent 60%
+    )
+    no-repeat 0 120% / 100% 200%;
+}
+
+/* Inside a group the layer covers the whole group, so one sweep crosses every block. */
+.group {
+  --skeleton-layer: fixed;
+  position: relative;
+  transform: translate(0);
+}
+.label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Swapping in real content: children keep their size while loading, then fade in. */
+.content {
+  display: contents;
+}
+.skeleton[data-loading="false"] {
+  background-color: transparent;
+}
+.skeleton[data-loading="true"] {
+  color: transparent;
+  text-shadow: none;
+  user-select: none;
+}
+.skeleton[data-loading="true"] > .content {
+  visibility: hidden;
+}
+.skeleton[data-loading="true"] > .content > * {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton:not([data-loading="false"]):not([data-variant]),
+  .skeleton[data-variant="pulse"]:not([data-loading="false"]) {
+    animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .group:is([data-variant="shimmer"], [data-variant="wave"])
+    .skeleton:not([data-variant]) {
+    animation: none;
+  }
+  .skeleton[data-variant="shimmer"]::before,
+  .group[data-variant="shimmer"] .skeleton:not([data-variant])::before {
+    animation: skeleton-sweep-x 1.8s ease-in-out infinite;
+  }
+  .skeleton[data-variant="wave"]::before,
+  .group[data-variant="wave"] .skeleton:not([data-variant])::before {
+    animation: skeleton-sweep-y 2.4s ease-in-out infinite;
+  }
+  .skeleton[data-loading] {
+    transition:
+      background-color 0.3s ease-out,
+      color 0.3s ease-out;
+  }
+  .content > * {
+    transition: opacity 0.3s ease-out;
+  }
+  .reveal {
+    transition:
+      opacity 0.4s ease-out,
+      translate 0.4s ease-out;
+  }
+  @starting-style {
+    .reveal {
+      opacity: 0;
+      translate: 0 0.375rem;
+    }
+  }
+}
+/* Reduced motion: still blocks, no highlight layer. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::before {
+    content: none;
+  }
+}
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes skeleton-sweep-x {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+@keyframes skeleton-sweep-y {
+  from {
+    background-position: 0 120%;
+  }
+  to {
+    background-position: 0 -20%;
+  }
+}

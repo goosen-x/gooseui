@@ -1,0 +1,32 @@
+{
+  "slug": "bubble-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/bubble/bubble.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/bubble/bubble.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/bubble/bubble.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/bubble/bubble.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/bubble/bubble.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/bubble/bubble.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Bubble with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Bubble с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

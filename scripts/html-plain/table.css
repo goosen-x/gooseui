@@ -1,0 +1,187 @@
+/* Table: scrolls sideways when it does not fit. Edge fades follow the scroll position
+   (scroll timeline) and, where supported, native ::scroll-button arrows appear on desktop. */
+.goose-table {
+  position: relative;
+  timeline-scope: --goose-table;
+}
+
+.goose-table__scroller {
+  position: relative;
+  inline-size: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+}
+
+.goose-table__scroller:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Keep the scrollbar visible on macOS where it auto-hides. */
+.goose-table__scroller::-webkit-scrollbar {
+  block-size: 0.625rem;
+}
+
+.goose-table__scroller::-webkit-scrollbar-thumb {
+  border: 0.125rem solid transparent;
+  border-radius: 999rem;
+  background: color-mix(in oklch, var(--muted-foreground) 45%, transparent) padding-box;
+}
+
+.goose-table__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  caption-side: bottom;
+  font-size: 0.875rem;
+}
+
+.goose-table__caption {
+  margin-block-start: 1rem;
+  color: var(--muted-foreground);
+}
+
+.goose-table__row {
+  border-block-end: 0.0625rem solid var(--border);
+  transition: background-color 150ms;
+}
+
+tbody .goose-table__row:last-child {
+  border-block-end: 0;
+}
+
+.goose-table__row:hover {
+  background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+.goose-table__head,
+.goose-table__cell {
+  padding: 0.5rem;
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.goose-table__head {
+  block-size: 2.5rem;
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.goose-table__head:first-child {
+  inline-size: 6rem;
+}
+
+:is(.goose-table__head, .goose-table__cell)[data-align="end"] {
+  text-align: end;
+}
+
+.goose-table__cell[data-emphasis] {
+  font-weight: 500;
+}
+
+@supports (animation-timeline: scroll()) {
+  .goose-table__scroller {
+    scroll-timeline: --goose-table inline;
+  }
+
+  .goose-table::before,
+  .goose-table::after {
+    content: "";
+    position: absolute;
+    inset-block: 0 0.625rem;
+    z-index: 1;
+    inline-size: 2.5rem;
+    opacity: 0;
+    pointer-events: none;
+    animation: linear both;
+    animation-timeline: --goose-table;
+  }
+
+  .goose-table::before {
+    inset-inline-start: 0;
+    background: linear-gradient(to right, var(--background), transparent);
+    animation-name: goose-table-fade-start;
+  }
+
+  .goose-table::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--background), transparent);
+    animation-name: goose-table-fade-end;
+  }
+}
+
+@keyframes goose-table-fade-start {
+  0% { opacity: 0; }
+  4%, 100% { opacity: 1; }
+}
+
+@keyframes goose-table-fade-end {
+  0%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@supports selector(::scroll-button(*)) {
+  .goose-table__scroller::scroll-button(*) {
+    position: absolute;
+    inset-block-start: calc(50% - 0.3125rem);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border: 0.0625rem solid var(--border);
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 8%, transparent);
+    font-size: 1.25rem;
+    line-height: 1;
+    translate: 0 -50%;
+    cursor: pointer;
+    transition: background-color 150ms, opacity 150ms;
+  }
+
+  .goose-table__scroller::scroll-button(*):hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .goose-table__scroller::scroll-button(*):focus-visible {
+    outline: 0.125rem solid var(--ring);
+    outline-offset: 0.125rem;
+  }
+
+  .goose-table__scroller::scroll-button(*):disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .goose-table__scroller::scroll-button(left) {
+    content: "\2039" / attr(data-scroll-left-label);
+    inset-inline-start: 0.5rem;
+  }
+
+  .goose-table__scroller::scroll-button(right) {
+    content: "\203A" / attr(data-scroll-right-label);
+    inset-inline-end: 0.5rem;
+  }
+
+  @media (hover: none) {
+    .goose-table__scroller::scroll-button(*) {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-table__scroller {
+    scroll-behavior: auto;
+  }
+
+  .goose-table__row,
+  .goose-table__scroller::scroll-button(*) {
+    transition: none;
+  }
+}

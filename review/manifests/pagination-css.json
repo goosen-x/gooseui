@@ -1,0 +1,44 @@
+{
+  "slug": "pagination-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/pagination/pagination.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/pagination/pagination.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/pagination/pagination.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/pagination/pagination.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Pagination with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Pagination с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

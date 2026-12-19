@@ -1,10 +1,9 @@
 import { setRequestLocale } from "next-intl/server"
 import { BrowserSupport } from "@/components/docs/browser-support"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { TraceDemo } from "./trace-demo"
@@ -117,17 +116,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/trace" />
+          <CodeInstall slug="trace" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="trace"
+            react={
               'import { Trace, TraceItem, TraceTrigger, TraceTitle, TraceDescription, TraceContent } from "@/components/ui/trace"\n\nexport function Example() {\n  return (\n    <Trace>\n      <TraceItem status="error" open>\n        <TraceTrigger>\n          <TraceTitle>Fetch source</TraceTitle>\n          <TraceDescription>Error · request timed out</TraceDescription>\n        </TraceTrigger>\n        <TraceContent>The server did not respond within 30 seconds.</TraceContent>\n      </TraceItem>\n    </Trace>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

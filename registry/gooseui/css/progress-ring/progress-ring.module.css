@@ -1,0 +1,55 @@
+/* ProgressRing: an SVG ring rotated to start at 12 o'clock. The indicator
+   length is a dash offset; indeterminate mode spins a quarter arc. Sizes and
+   colours come from props (inline). */
+.root {
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+}
+.svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.track {
+  stroke: var(--muted);
+}
+.center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+.percent {
+  display: inline-flex;
+  align-items: center;
+}
+.percent .number {
+  font-weight: 600;
+}
+@keyframes spin {
+  to {
+    rotate: 270deg;
+  }
+}
+/* The spinner keeps turning with reduced motion, just slower: it is the only
+   sign that work is in progress */
+.svg[data-indeterminate] {
+  animation: spin 3s linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svg[data-indeterminate] {
+    animation-duration: 1s;
+  }
+  .indicator {
+    transition:
+      stroke-dashoffset 0.5s ease-out,
+      stroke 0.5s ease-out;
+  }
+}

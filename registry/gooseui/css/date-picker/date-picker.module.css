@@ -1,0 +1,138 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: 0.25rem;
+}
+.root .trigger {
+  flex: 1;
+  justify-content: start;
+  padding-inline: 0.75rem;
+  font-weight: 400;
+  text-align: start;
+}
+.root .trigger[data-placeholder] {
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+}
+.icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: none;
+}
+.label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.panel {
+  inline-size: min(17rem, calc(100dvw - 2rem));
+}
+.calendar {
+  inline-size: 100%;
+  font-size: 0.875rem;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+.toolbar .nav {
+  inline-size: 2rem;
+  min-block-size: 2rem;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.month {
+  font-weight: 500;
+  text-transform: capitalize;
+  text-align: center;
+}
+.grid {
+  table-layout: fixed;
+  inline-size: 100%;
+  border-spacing: 0 0.25rem;
+  border-collapse: separate;
+  color: inherit;
+}
+.weekday {
+  block-size: 2rem;
+  padding: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+}
+.cell {
+  padding: 0;
+  text-align: center;
+}
+.cell[data-range] {
+  background: var(--accent, color-mix(in srgb, CanvasText 10%, Canvas));
+}
+.cell[data-start] {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+.cell[data-end] {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+.cell .day {
+  inline-size: 100%;
+  padding: 0;
+  min-block-size: 2.25rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.day[data-today]:not([data-selected]) {
+  background: var(--accent, color-mix(in srgb, CanvasText 10%, Canvas));
+  color: var(--accent-foreground, CanvasText);
+}
+.cell .day[data-endpoint],
+.cell .day[data-endpoint]:enabled:hover {
+  background: var(--primary, CanvasText);
+  color: var(--primary-foreground, Canvas);
+}
+.day[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.error {
+  margin: 0.5rem;
+  color: var(--destructive, MarkText);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: var(--offset) 0;
+  }
+}
+@keyframes selectDay {
+  from {
+    scale: 0.85;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid tbody[data-dir] {
+    animation: enter 0.2s ease-out;
+    --offset: 0.5rem;
+  }
+  .grid tbody[data-dir="prev"] {
+    --offset: -0.5rem;
+  }
+  .cell .day[data-endpoint] {
+    animation: selectDay 0.18s ease-out;
+  }
+}

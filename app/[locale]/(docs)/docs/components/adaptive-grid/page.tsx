@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { AdaptiveCard, AdaptiveGrid } from "@/registry/gooseui/ui/adaptive-grid"
@@ -276,11 +276,13 @@ export default async function AdaptiveGridPage({ params }: Props) {
         </div>
 
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/adaptive-grid" />
+          <CodeInstall slug="adaptive-grid" />
         </DocsSection>
 
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import { AdaptiveGrid, AdaptiveCard } from "@/components/ui/adaptive-grid"
+          <UsageCode
+            slug="adaptive-grid"
+            react={`import { AdaptiveGrid, AdaptiveCard } from "@/components/ui/adaptive-grid"
 
 <AdaptiveGrid>
   <AdaptiveCard title="Card with image" image="/image.jpg">
@@ -289,7 +291,8 @@ export default async function AdaptiveGridPage({ params }: Props) {
   <AdaptiveCard title="Card without image">
     This card has no image, so layout adjusts automatically.
   </AdaptiveCard>
-</AdaptiveGrid>`}</CodeBlock>
+</AdaptiveGrid>`}
+          />
         </DocsSection>
 
         <DocsSection id="css-feature" title={t.cssFeature}>

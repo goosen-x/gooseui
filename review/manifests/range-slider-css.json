@@ -1,0 +1,29 @@
+{
+  "slug": "range-slider-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/range-slider/range-slider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/range-slider/range-slider.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/range-slider/range-slider.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/range-slider/range-slider.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Range Slider with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Range Slider с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

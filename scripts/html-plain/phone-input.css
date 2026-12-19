@@ -1,0 +1,166 @@
+/* Phone Input: a native <select> of countries laid transparently over the flag and
+   dial code at the start of a tel input, so the picker is the platform's own list
+   (searchable by typing, fully accessible) while the field shows only the flag and
+   the code. The script formats the national number by the country mask, keeps the
+   caret in place, reads whole pasted numbers and reports the E.164 value. */
+.goose-phone-input {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: min(100%, 20rem);
+}
+
+.goose-phone-input__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Field: one bordered box holding the country button and the number */
+.goose-phone-input__field {
+  display: flex;
+  align-items: stretch;
+  block-size: 2.25rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.dark .goose-phone-input__field {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-phone-input__field:has(.goose-phone-input__input:focus-visible) {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-phone-input__field:has([aria-invalid="true"]) {
+  border-color: var(--destructive);
+}
+
+.goose-phone-input__field:has([aria-invalid="true"]:focus-visible) {
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+/* Country: flag, code and chevron; the select covers them and takes the click */
+.goose-phone-input__country {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 0.75rem 0.5rem;
+  border-inline-end: 0.0625rem solid var(--input);
+  border-start-start-radius: calc(var(--radius) - 0.1875rem);
+  border-end-start-radius: calc(var(--radius) - 0.1875rem);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.goose-phone-input__country:hover {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+.goose-phone-input__country:has(.goose-phone-input__select:focus-visible) {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 0.125rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+
+.goose-phone-input__field:has([aria-invalid="true"]) .goose-phone-input__country {
+  border-inline-end-color: var(--destructive);
+}
+
+.goose-phone-input__flag {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.goose-phone-input__dial {
+  min-inline-size: 2.5ch;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-phone-input__chevron {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.goose-phone-input__select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  /* 1rem keeps iOS from zooming in when the picker opens */
+  font-size: 1rem;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-phone-input__select:focus-visible {
+  outline: none;
+}
+
+/* Number */
+.goose-phone-input__input {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline: 0.625rem 0.75rem;
+  border: 0;
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.goose-phone-input__input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-phone-input__input:focus-visible {
+  outline: none;
+}
+
+/* The E.164 value for the form */
+.goose-phone-input__value {
+  display: none;
+}
+
+/* Hint turns into the error message when the number is incomplete */
+.goose-phone-input__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-phone-input:has([aria-invalid="true"]) .goose-phone-input__hint {
+  color: var(--destructive);
+}
+
+.goose-phone-input__sent {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-phone-input__output {
+  color: var(--foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-phone-input__field,
+  .goose-phone-input__country {
+    transition: none;
+  }
+}

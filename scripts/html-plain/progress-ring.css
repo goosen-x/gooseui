@@ -1,0 +1,88 @@
+/* Progress Ring: a circular progress bar. pathLength="100" lets --value (0–100) drive the arc directly.
+   The number in the middle rolls like Sliding Number. */
+.goose-progress-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 7.5rem;
+  block-size: 7.5rem;
+}
+
+.goose-progress-ring__svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  rotate: -90deg;
+}
+
+.goose-progress-ring__track,
+.goose-progress-ring__indicator {
+  fill: none;
+  stroke-width: 10;
+}
+
+.goose-progress-ring__track {
+  stroke: var(--muted);
+}
+
+.goose-progress-ring__indicator {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--value));
+  transition: stroke-dashoffset 500ms ease-out;
+}
+
+.goose-progress-ring__value {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-progress-ring__indicator {
+    transition: none;
+  }
+}
+
+.goose-sliding-number__digits {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A window one digit tall. */
+.goose-sliding-number__digit {
+  position: relative;
+  display: inline-block;
+  inline-size: 0.65em;
+  block-size: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+/* The reel of 0–9 moves up by --d digits with a little overshoot. */
+.goose-sliding-number__reel {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: 0 calc(var(--d) * -1em);
+  transition: translate 600ms linear(0, 0.2 6%, 0.55 13%, 0.85 21%, 1.03 30%, 1.07 37%, 1.05 45%, 1.01 56%, 0.995 70%, 1);
+}
+
+.goose-sliding-number__reel > span {
+  block-size: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-sliding-number__reel {
+    transition: none;
+  }
+}

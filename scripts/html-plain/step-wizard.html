@@ -1,0 +1,43 @@
+<form action="#survey" method="post">
+  <div class="goose-wizard" style="--total: 2">
+    <div class="goose-wizard__progress" aria-hidden="true">
+      <div class="goose-wizard__track">
+        <div class="goose-wizard__fill"></div>
+      </div>
+      <span class="goose-wizard__counter"></span>
+    </div>
+    <details class="goose-wizard__step" name="survey-wizard" open>
+      <summary class="goose-wizard__summary">
+        <span class="goose-wizard__title">
+          <h2 class="goose-wizard__heading">How should we call you?</h2>
+          <span class="goose-wizard__step-label">Step 1 of 2</span>
+        </span>
+        <span class="goose-wizard__next">Next <svg class="goose-wizard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        <span class="goose-wizard__back"><svg class="goose-wizard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Back</span>
+      </summary>
+      <fieldset class="goose-wizard__body">
+        <div class="goose-wizard__content">
+          <input class="goose-wizard__field" name="name" required minlength="2" aria-label="Your name">
+        </div>
+        <button class="goose-wizard__control" data-blocked type="button" disabled>Next <svg class="goose-wizard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </fieldset>
+    </details>
+    <details class="goose-wizard__step" name="survey-wizard">
+      <summary class="goose-wizard__summary">
+        <span class="goose-wizard__title">
+          <h2 class="goose-wizard__heading">Anything else?</h2>
+          <span class="goose-wizard__step-label">Step 2 of 2</span>
+        </span>
+        <span class="goose-wizard__next">Next <svg class="goose-wizard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        <span class="goose-wizard__back"><svg class="goose-wizard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg> Back</span>
+      </summary>
+      <fieldset class="goose-wizard__body">
+        <div class="goose-wizard__content">
+          <p class="goose-wizard__hint">Optional</p>
+          <textarea class="goose-wizard__field" name="note" aria-label="Note"></textarea>
+        </div>
+        <button class="goose-wizard__control" type="submit">Finish <svg class="goose-wizard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+      </fieldset>
+    </details>
+  </div>
+</form>

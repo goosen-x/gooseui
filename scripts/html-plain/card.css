@@ -1,0 +1,50 @@
+/* Card: header, content and footer share one inline padding. */
+.goose-card {
+  --card-padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: var(--card-padding);
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.goose-card__header,
+.goose-card__content,
+.goose-card__footer {
+  padding-inline: var(--card-padding);
+}
+
+.goose-card__header {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.goose-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.goose-card__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-card__content > :where(p) {
+  margin: 0;
+}
+
+.goose-card__footer {
+  display: flex;
+  align-items: center;
+}
+
+.goose-card__footer > :where(p) {
+  margin: 0;
+}

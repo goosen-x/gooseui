@@ -1,0 +1,595 @@
+/* OptionPicker: one native radio group in five looks (segment, rows, tiles,
+   slider, bars). CSS cannot count, so the index of the checked option is
+   listed as rules up to 24 options; it drives the segment highlight, the
+   slider fill and the slider caption. */
+.root {
+  /* Muted text sits on tinted fills (muted, accent, primary 5%), where the
+     theme's muted-foreground drops just under 4.5:1. A local mix keeps it
+     readable without touching the theme. */
+  --op-muted: color-mix(in oklab, var(--muted-foreground) 82%, var(--foreground));
+  inline-size: 100%;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  cursor: pointer;
+}
+/* Shared option states: pointer, keyboard ring, disabled */
+.option {
+  cursor: pointer;
+  user-select: none;
+}
+.option:has(:focus-visible) {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.option:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.option svg {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.icon {
+  display: inline-flex;
+  color: var(--op-muted);
+}
+.description {
+  color: var(--op-muted);
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.root:has([data-i="0"] :checked) {
+  --op-i: 0;
+}
+.root:has([data-i="0"] :checked) .caption > [data-c="0"] {
+  display: block;
+}
+.root:has([data-i="0"] :checked) .tick[data-t="0"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="1"] :checked) {
+  --op-i: 1;
+}
+.root:has([data-i="1"] :checked) .caption > [data-c="1"] {
+  display: block;
+}
+.root:has([data-i="1"] :checked) .tick[data-t="1"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="2"] :checked) {
+  --op-i: 2;
+}
+.root:has([data-i="2"] :checked) .caption > [data-c="2"] {
+  display: block;
+}
+.root:has([data-i="2"] :checked) .tick[data-t="2"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="3"] :checked) {
+  --op-i: 3;
+}
+.root:has([data-i="3"] :checked) .caption > [data-c="3"] {
+  display: block;
+}
+.root:has([data-i="3"] :checked) .tick[data-t="3"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="4"] :checked) {
+  --op-i: 4;
+}
+.root:has([data-i="4"] :checked) .caption > [data-c="4"] {
+  display: block;
+}
+.root:has([data-i="4"] :checked) .tick[data-t="4"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="5"] :checked) {
+  --op-i: 5;
+}
+.root:has([data-i="5"] :checked) .caption > [data-c="5"] {
+  display: block;
+}
+.root:has([data-i="5"] :checked) .tick[data-t="5"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="6"] :checked) {
+  --op-i: 6;
+}
+.root:has([data-i="6"] :checked) .caption > [data-c="6"] {
+  display: block;
+}
+.root:has([data-i="6"] :checked) .tick[data-t="6"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="7"] :checked) {
+  --op-i: 7;
+}
+.root:has([data-i="7"] :checked) .caption > [data-c="7"] {
+  display: block;
+}
+.root:has([data-i="7"] :checked) .tick[data-t="7"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="8"] :checked) {
+  --op-i: 8;
+}
+.root:has([data-i="8"] :checked) .caption > [data-c="8"] {
+  display: block;
+}
+.root:has([data-i="8"] :checked) .tick[data-t="8"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="9"] :checked) {
+  --op-i: 9;
+}
+.root:has([data-i="9"] :checked) .caption > [data-c="9"] {
+  display: block;
+}
+.root:has([data-i="9"] :checked) .tick[data-t="9"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="10"] :checked) {
+  --op-i: 10;
+}
+.root:has([data-i="10"] :checked) .caption > [data-c="10"] {
+  display: block;
+}
+.root:has([data-i="10"] :checked) .tick[data-t="10"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="11"] :checked) {
+  --op-i: 11;
+}
+.root:has([data-i="11"] :checked) .caption > [data-c="11"] {
+  display: block;
+}
+.root:has([data-i="11"] :checked) .tick[data-t="11"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="12"] :checked) {
+  --op-i: 12;
+}
+.root:has([data-i="12"] :checked) .caption > [data-c="12"] {
+  display: block;
+}
+.root:has([data-i="12"] :checked) .tick[data-t="12"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="13"] :checked) {
+  --op-i: 13;
+}
+.root:has([data-i="13"] :checked) .caption > [data-c="13"] {
+  display: block;
+}
+.root:has([data-i="13"] :checked) .tick[data-t="13"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="14"] :checked) {
+  --op-i: 14;
+}
+.root:has([data-i="14"] :checked) .caption > [data-c="14"] {
+  display: block;
+}
+.root:has([data-i="14"] :checked) .tick[data-t="14"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="15"] :checked) {
+  --op-i: 15;
+}
+.root:has([data-i="15"] :checked) .caption > [data-c="15"] {
+  display: block;
+}
+.root:has([data-i="15"] :checked) .tick[data-t="15"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="16"] :checked) {
+  --op-i: 16;
+}
+.root:has([data-i="16"] :checked) .caption > [data-c="16"] {
+  display: block;
+}
+.root:has([data-i="16"] :checked) .tick[data-t="16"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="17"] :checked) {
+  --op-i: 17;
+}
+.root:has([data-i="17"] :checked) .caption > [data-c="17"] {
+  display: block;
+}
+.root:has([data-i="17"] :checked) .tick[data-t="17"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="18"] :checked) {
+  --op-i: 18;
+}
+.root:has([data-i="18"] :checked) .caption > [data-c="18"] {
+  display: block;
+}
+.root:has([data-i="18"] :checked) .tick[data-t="18"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="19"] :checked) {
+  --op-i: 19;
+}
+.root:has([data-i="19"] :checked) .caption > [data-c="19"] {
+  display: block;
+}
+.root:has([data-i="19"] :checked) .tick[data-t="19"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="20"] :checked) {
+  --op-i: 20;
+}
+.root:has([data-i="20"] :checked) .caption > [data-c="20"] {
+  display: block;
+}
+.root:has([data-i="20"] :checked) .tick[data-t="20"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="21"] :checked) {
+  --op-i: 21;
+}
+.root:has([data-i="21"] :checked) .caption > [data-c="21"] {
+  display: block;
+}
+.root:has([data-i="21"] :checked) .tick[data-t="21"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="22"] :checked) {
+  --op-i: 22;
+}
+.root:has([data-i="22"] :checked) .caption > [data-c="22"] {
+  display: block;
+}
+.root:has([data-i="22"] :checked) .tick[data-t="22"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.root:has([data-i="23"] :checked) {
+  --op-i: 23;
+}
+.root:has([data-i="23"] :checked) .caption > [data-c="23"] {
+  display: block;
+}
+.root:has([data-i="23"] :checked) .tick[data-t="23"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* Segment */
+.segment {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--muted);
+}
+/* physical: the pill slides along the grid from its left edge */
+.pill {
+  position: absolute;
+  inset-block: 0.25rem;
+  left: 0.25rem;
+  inline-size: calc((100% - 0.5rem - (var(--op-n) - 1) * 0.25rem) / var(--op-n));
+  translate: calc(var(--op-i, 0) * (100% + 0.25rem)) 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 8%, transparent);
+  opacity: 0;
+}
+.root:has(:checked) .pill {
+  opacity: 1;
+}
+.segmentOption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--op-muted);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.segmentOption:hover,
+.segmentOption:has(:checked) {
+  color: var(--foreground);
+}
+.segmentOption:has(:checked) {
+  font-weight: 500;
+}
+
+/* Rows */
+.rows {
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  text-align: start;
+}
+.row + .row {
+  border-block-start: 0.0625rem solid var(--border);
+}
+.row:hover {
+  background: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+.row:has(:checked) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.row:has(:focus-visible) {
+  box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.rowLabel {
+  flex: 1;
+}
+.row:has(:checked) .rowLabel {
+  font-weight: 500;
+}
+
+/* Tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  text-align: start;
+}
+.tile svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.tile:hover {
+  border-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+.tile:has(:checked) {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 5%, var(--card));
+  box-shadow: 0 0 0 0.0625rem var(--primary);
+}
+.tile:has(:checked:focus-visible) {
+  box-shadow:
+    0 0 0 0.0625rem var(--primary),
+    0 0 0 0.25rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+/* physical: the check sits in the top right corner of the tile */
+.tile .check {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  opacity: 0;
+}
+.tile:has(:checked) .check {
+  opacity: 1;
+}
+.tileIcon {
+  margin-block-end: 0.25rem;
+}
+.tileLabel {
+  padding-inline-end: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Slider */
+.caption {
+  margin-block-end: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+.caption > span {
+  display: none;
+}
+.root:not(:has(:checked)) .caption > [data-c="empty"] {
+  display: block;
+}
+.empty {
+  color: var(--op-muted);
+}
+.track {
+  position: relative;
+  block-size: 2rem;
+  margin-inline: 0.5rem;
+}
+.rail,
+.fill {
+  position: absolute;
+  inset-block-start: 50%;
+  block-size: 0.375rem;
+  translate: 0 -50%;
+  border-radius: 999rem;
+}
+.rail {
+  inset-inline: 0;
+  background: var(--muted);
+}
+.fill {
+  inset-inline-start: 0;
+  inline-size: calc(var(--op-i, 0) / var(--op-last) * 100%);
+  background: var(--primary);
+  opacity: 0;
+}
+.root:has(:checked) .fill {
+  opacity: 1;
+}
+.stop {
+  position: absolute;
+  inset-block-start: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.dot {
+  box-sizing: border-box;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border: 0.125rem solid color-mix(in oklab, var(--foreground) 30%, transparent);
+  border-radius: 50%;
+  background: var(--background);
+}
+.stop:has(~ .stop :checked) .dot {
+  border-color: var(--primary);
+}
+.stop:has(:checked) .dot {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-color: var(--primary);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 15%, transparent);
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.25rem;
+  color: var(--op-muted);
+  font-size: 0.75rem;
+}
+.tick {
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+.tick:first-child {
+  text-align: start;
+}
+.tick:last-child {
+  text-align: end;
+}
+.tick:hover {
+  color: var(--foreground);
+}
+
+/* Bars */
+.bars {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  text-align: start;
+}
+.barBox {
+  display: flex;
+  align-items: flex-end;
+  block-size: 4rem;
+}
+.bar {
+  inline-size: 100%;
+  border-radius: 0.375rem;
+  background: var(--muted);
+}
+.col:hover .bar {
+  background: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+.col:is(:has(:checked), :has(~ .col :checked)) .bar {
+  background: var(--primary);
+}
+.colLabel {
+  color: var(--op-muted);
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+.col:has(:checked) .colLabel {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.colDescription {
+  color: var(--op-muted);
+  font-size: 0.6875rem;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill {
+    transition: translate 250ms cubic-bezier(0.3, 0.7, 0.4, 1), opacity 150ms;
+  }
+  .segmentOption,
+  .row {
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+  .tile {
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .tile .check {
+    transition: opacity 150ms ease;
+  }
+  .fill {
+    transition: inline-size 200ms, opacity 150ms;
+  }
+  .dot {
+    transition: inline-size 200ms, block-size 200ms, border-color 200ms;
+  }
+  .bar {
+    transition: background-color 300ms;
+  }
+}

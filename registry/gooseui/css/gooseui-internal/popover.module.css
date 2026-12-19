@@ -1,0 +1,81 @@
+.trigger {
+  cursor: pointer;
+}
+.panel {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 50;
+  max-inline-size: calc(100dvw - 1rem);
+  max-block-size: calc(100dvh - 1rem);
+  padding: 0.5rem;
+  overflow: auto;
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.5rem;
+  background: var(--popover, var(--background, Canvas));
+  color: var(--popover-foreground, var(--foreground, CanvasText));
+  box-shadow: 0 0.25rem 1rem color-mix(in srgb, CanvasText 12%, transparent);
+}
+.panel:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}
+@supports (anchor-name: --a) and (position-area: bottom) {
+  .panel {
+    inset: auto;
+    margin: 0;
+    position-anchor: var(--popover-anchor);
+    position-area: var(--popover-area);
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+  .panel:is([data-side="top"], [data-side="bottom"]) {
+    margin-block: var(--popover-offset);
+  }
+  .panel:is([data-side="left"], [data-side="right"]) {
+    margin-inline: var(--popover-offset);
+    position-try-fallbacks:
+      flip-inline,
+      flip-block,
+      flip-block flip-inline;
+  }
+  .panel:is([data-side="top"], [data-side="bottom"])[data-align="start"] {
+    justify-self: start;
+    margin-inline-start: var(--popover-align-offset);
+  }
+  .panel:is([data-side="top"], [data-side="bottom"])[data-align="end"] {
+    justify-self: end;
+    margin-inline-end: var(--popover-align-offset);
+  }
+  .panel:is([data-side="left"], [data-side="right"])[data-align="start"] {
+    align-self: start;
+    margin-block-start: var(--popover-align-offset);
+  }
+  .panel:is([data-side="left"], [data-side="right"])[data-align="end"] {
+    align-self: end;
+    margin-block-end: var(--popover-align-offset);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+  .panel:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    .panel:popover-open {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}

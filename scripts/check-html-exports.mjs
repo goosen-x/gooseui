@@ -1,0 +1,689 @@
+// The single HTML format (standalone HTML + CSS + optional vanilla JS) end to end, without posting any Pens:
+// - every export as the docs submit it to CodePen, in two themes and two widths;
+// - the snippet shape, "Copy everything" and the llms Markdown carry only that format, no Tailwind;
+// - the docs format switcher (React / HTML, Tailwind / CSS Modules for React) in a real browser;
+// - the published Switch CSS Module.
+//   CHROME_CHANNEL=chrome (default) or CHROME_PATH=/path/to/chrome, ONLY=slug,slug
+//   OLD_SNIPPETS=path/to/old html-snippets.generated.ts + COMPARE_DIR=dir: compare with earlier exports
+import assert from "node:assert/strict"
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import path from "node:path"
+
+const require = createRequire(import.meta.url)
+const { chromium } = require("playwright-core")
+const { codePenPayload, htmlBundle } = require("../components/docs/html-snippet.ts")
+const { HTML_SNIPPETS } = require("../components/docs/html-snippets.generated.ts")
+const { lintPlain, plainSource, themeTokens } = require("./plain-css.ts")
+const { pageMarkdown } = require("../lib/llms.ts")
+const { docsNavigation } = require("../lib/config/docs-navigation.ts")
+const { build } = createRequire(require.resolve("tsx/package.json"))("esbuild")
+let axe = null
+try { axe = require.resolve("axe-core/axe.min.js") } catch {}
+
+const MODES = [
+  { name: "dark 375", width: 375, dark: true, motion: "reduce" },
+  { name: "light 1100", width: 1100, dark: false, motion: "no-preference" },
+]
+const settle = (page, mode) => page.waitForTimeout(mode.motion === "reduce" ? 50 : 700)
+
+/** The page CodePen builds: html_classes on <html>, CSS in <head>, JS after the markup. */
+const penDocument = (pen) =>
+  `<!doctype html><html class="${pen.html_classes}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${pen.css}</style></head><body>${pen.html}<script>${pen.js}</script></body></html>`
+
+async function open(page, slug, snippet, mode) {
+  const pen = codePenPayload(slug, snippet, mode.dark)
+  await page.goto("about:blank")
+  await page.setViewportSize({ width: mode.width, height: 800 })
+  await page.emulateMedia({ colorScheme: mode.dark ? "dark" : "light", reducedMotion: mode.motion })
+  await page.mouse.move(0, 0)
+  await page.setContent(penDocument(pen), { waitUntil: "domcontentloaded" })
+  return pen
+}
+
+/** Visible means a box, not hidden, and no transparent ancestor. */
+const visibleFn = `(el) => {
+  if (!el) return false
+  const box = el.getBoundingClientRect()
+  if (box.width < 1 || box.height < 1) return false
+  if (getComputedStyle(el).visibility !== "visible") return false
+  for (let n = el; n instanceof Element; n = n.parentElement) if (Number(getComputedStyle(n).opacity) === 0) return false
+  return true
+}`
+const isVisible = (page, selector) => page.evaluate(([s, fn]) => (0, eval)(fn)(document.querySelector(s)), [selector, visibleFn])
+
+/** Fields a snippet may have: one HTML format, plus the published CSS Module for React. */
+const SNIPPET_KEYS = new Set(["html", "css", "js", "docs", "module"])
+const TAILWIND_CSS = /--tw-|@(apply|tailwind|utility|theme|config|layer|custom-variant)\b/
+
+/** The exported files are exactly the hand-written sources, plus the theme tokens they read. */
+function sourceProblems(slug, snippet) {
+  const problems = []
+  const extra = Object.keys(snippet).filter((key) => !SNIPPET_KEYS.has(key))
+  if (extra.length) problems.push(`unexpected snippet fields: ${extra.join(", ")}`)
+  const source = plainSource(slug)
+  if (snippet.html !== source.html) problems.push("html differs from scripts/html-plain")
+  if (snippet.js !== source.js) problems.push("js differs from scripts/html-plain")
+  if (!snippet.css.endsWith(`\n\n${source.css}`)) problems.push("css does not end with scripts/html-plain css")
+  const tokens = snippet.css.slice(0, -source.css.length - 2)
+  if (!/^\/\* GooseUI theme tokens[^]*\n:root \{[^]*\n\.dark \{[^]*\}$/.test(tokens)) problems.push("css prefix is not just the theme tokens")
+  if (themeTokens(readFileSync("app/globals.css", "utf8"), `var(--background) var(--foreground)\n${source.css}\n${source.html}\n${source.js ?? ""}`) !== tokens)
+    problems.push("theme tokens out of date")
+  if (TAILWIND_CSS.test(snippet.css)) problems.push("Tailwind in the export css")
+  if (/<script\b|<link\b|esm\.sh|unpkg\.com|jsdelivr|cdn\.tailwindcss/i.test(snippet.html + (snippet.js ?? "")))
+    problems.push("external script or stylesheet in the export")
+  if (/\bimport\s*[{*(\s"']|\brequire\(|\bReact\b/.test(snippet.js ?? "")) problems.push("framework or module import in the script")
+  return problems
+}
+
+/** "Copy everything" hands over the same three files, nothing about Tailwind. */
+function bundleProblems(slug, snippet) {
+  const problems = []
+  const bundle = htmlBundle(slug, snippet)
+  for (const [lang, code] of [["html", snippet.html], ["css", snippet.css], ["js", snippet.js]])
+    if (code && !bundle.includes("```" + lang + "\n" + code + "\n```")) problems.push(`copy bundle lacks ${lang}`)
+  if (!snippet.js && /```js/.test(bundle)) problems.push("copy bundle has a script section without a script")
+  if (/tailwind/i.test(bundle.replaceAll("no Tailwind", ""))) problems.push("copy bundle mentions Tailwind")
+  if (!bundle.endsWith(`Docs: https://gooseui.pro${snippet.docs}`)) problems.push("copy bundle lacks the docs link")
+  return problems
+}
+
+/**
+ * The Markdown page (/docs/<kind>/<slug>.md, llms-full.txt) of every export has exactly the HTML
+ * section. The generator already checks that the docs page exists; a page missing from the
+ * navigation is not listed in llms.txt, so it is reported (outOfNav) and checked by its route.
+ */
+const outOfNav = []
+function markdownProblems(slug, snippet) {
+  const problems = []
+  const [, kind] = snippet.docs.match(/^\/docs\/(components|effects)\//) ?? []
+  if (!kind) return [`docs route ${snippet.docs} is neither a component nor an effect`]
+  let item = docsNavigation.find((s) => s.slug === kind)?.items.find((i) => i.slug === slug && i.href === snippet.docs)
+  if (!item) {
+    outOfNav.push(slug)
+    item = { slug, href: snippet.docs, title: slug }
+  }
+  const md = pageMarkdown(kind, item)
+  const html = md.slice(md.indexOf("\n## HTML"))
+  if (!md.includes("\n## HTML")) return ["llms Markdown has no HTML section"]
+  if ((md.match(/\n## HTML/g) ?? []).length !== 1) problems.push("llms Markdown has more than one HTML section")
+  for (const [lang, code] of [["html", snippet.html], ["css", snippet.css], ["js", snippet.js]])
+    if (code && !html.includes("```" + lang + "\n" + code + "\n```")) problems.push(`llms Markdown lacks ${lang}`)
+  if (/tailwind/i.test(html.replaceAll("No Tailwind", ""))) problems.push("llms HTML section mentions Tailwind")
+  return problems
+}
+
+function payloadProblems(slug, snippet, pen, dark) {
+  const problems = []
+  if (pen.html !== snippet.html) problems.push("payload html is not the export markup")
+  if (!pen.css.startsWith(snippet.css)) problems.push("payload css is not the export css")
+  if (pen.js !== (snippet.js ?? "")) problems.push("payload js is not the export script")
+  if (pen.html_classes !== (dark ? "dark" : "")) problems.push("html_classes " + pen.html_classes)
+  if (pen.editors !== (pen.js ? "111" : "110")) problems.push("editors " + pen.editors)
+  if (!pen.description.endsWith(snippet.docs)) problems.push("description lacks docs link")
+  for (const [, cls] of pen.html.matchAll(/\bclass="([^"]*)"/g))
+    for (const name of cls.split(/\s+/).filter(Boolean)) if (!name.startsWith("goose-")) problems.push("non-goose class " + name)
+  if (/--tw-|@(apply|tailwind|utility|theme|config|layer)\b|\\[:[/]/.test(pen.css)) problems.push("Tailwind output in css")
+  if (/sparkles/i.test(pen.html + pen.js)) problems.push("Sparkles icon")
+  const usesTokens = /var\(--(background|foreground|primary|border|muted|card|ring|input|accent|chart|destructive|popover|secondary)/.test(pen.css)
+  if (usesTokens && !/^\.dark\s*\{/m.test(pen.css)) problems.push("uses theme tokens but has no .dark block")
+  return problems
+}
+
+async function genericProblems(page) {
+  return page.evaluate((fn) => {
+    const visible = (0, eval)(fn)
+    const problems = []
+    if (![...document.body.querySelectorAll("*")].some((el) => el.localName !== "script" && visible(el))) problems.push("empty preview")
+    if (document.documentElement.scrollWidth > innerWidth) problems.push(`horizontal overflow ${document.documentElement.scrollWidth}px`)
+    for (const el of document.querySelectorAll("button:enabled, a[href], input[type=checkbox]:enabled, input[type=radio]:enabled, summary, [role=button], select:enabled")) {
+      const style = getComputedStyle(el)
+      if (el.getAttribute("aria-disabled") === "true" || style.pointerEvents === "none") continue
+      const target = el.localName === "input" ? (el.closest("label") ?? el) : el
+      if (visible(target) && getComputedStyle(target).cursor !== "pointer") problems.push(`${el.localName}.${el.className} cursor ${getComputedStyle(target).cursor}`)
+    }
+    return problems
+  }, visibleFn)
+}
+
+/** Every tabbable control must change pixels when it gets keyboard focus. */
+async function focusProblems(page) {
+  const problems = []
+  const count = await page.evaluate(() => document.querySelectorAll("a[href], button:enabled, input:enabled, textarea:enabled, select:enabled, summary, [tabindex]:not([tabindex='-1'])").length)
+  await page.evaluate(() => document.activeElement?.blur())
+  for (let i = 0; i < Math.min(count, 8); i++) {
+    await page.keyboard.press("Tab")
+    const info = await page.evaluate((fn) => {
+      const visible = (0, eval)(fn)
+      const el = document.activeElement
+      if (!el || el === document.body) return null
+      const target = visible(el) && el.getBoundingClientRect().width > 4 ? el : (el.closest("label, summary") ?? el.parentElement)
+      const r = target.getBoundingClientRect()
+      const x = Math.max(0, r.left - 8), y = Math.max(0, r.top - 8)
+      return {
+        name: `${el.localName}.${el.className}${el.getAttribute("aria-label") ? `[${el.getAttribute("aria-label")}]` : ""}`,
+        focusVisible: el.matches(":focus-visible"),
+        clip: { x, y, width: Math.min(innerWidth, r.right + 8) - x, height: Math.min(innerHeight, r.bottom + 8) - y },
+      }
+    }, visibleFn)
+    if (!info) break
+    if (!info.focusVisible) { problems.push(`${info.name} not :focus-visible after Tab`); continue }
+    if (info.clip.width < 1 || info.clip.height < 1) continue
+    const focused = await page.screenshot({ clip: info.clip, animations: "disabled" })
+    await page.evaluate(() => {
+      const el = document.activeElement
+      el.dataset.gooseTest = "1"
+      el.blur()
+    })
+    const blurred = await page.screenshot({ clip: info.clip, animations: "disabled" })
+    if (focused.equals(blurred)) problems.push(`${info.name} has no visible focus`)
+    // Resume the tab order from the element we just checked.
+    await page.evaluate(() => {
+      const el = document.querySelector("[data-goose-test]")
+      delete el.dataset.gooseTest
+      el.focus({ preventScroll: true, focusVisible: true })
+    })
+  }
+  return problems
+}
+
+/** Per-component behaviour: what a visitor of the pen does. */
+const INTERACTIONS = {
+  async switch(page) {
+    const input = page.locator(".goose-switch__input")
+    const thumb = () => page.locator(".goose-switch__thumb").evaluate((el) => el.getBoundingClientRect().left)
+    const before = await thumb()
+    await page.locator(".goose-switch-field__label").click()
+    assert.equal(await input.isChecked(), false, "label toggles the switch")
+    await page.waitForTimeout(400)
+    assert.notEqual(await thumb(), before, "thumb moves")
+  },
+  async "details-accordion"(page, mode) {
+    const items = page.locator(".goose-accordion__item")
+    await page.locator(".goose-accordion__trigger").first().click()
+    await settle(page, mode)
+    assert(await items.first().evaluate((el) => el.open), "first item opens")
+    assert(await isVisible(page, ".goose-accordion__item[open] .goose-accordion__content"), "content shows")
+    await page.locator(".goose-accordion__trigger").nth(1).click()
+    assert.equal(await items.first().evaluate((el) => el.open), false, "exclusive accordion closes the first item")
+  },
+  async tabs(page, mode) {
+    assert(await isVisible(page, '[data-value="profile"]'))
+    assert.equal(await isVisible(page, '[data-value="password"]'), false)
+    await page.getByText("Password", { exact: true }).click()
+    await settle(page, mode)
+    assert(await isVisible(page, '[data-value="password"]'), "password panel shows")
+    assert.equal(await isVisible(page, '[data-value="profile"]'), false, "profile panel hides")
+    await page.keyboard.press("ArrowLeft")
+    await settle(page, mode)
+    assert(await isVisible(page, '[data-value="profile"]'), "arrow keys switch tabs")
+  },
+  async "option-picker"(page) {
+    await page.getByText("Starter").click()
+    assert(await page.locator('input[value="starter"]').isChecked())
+  },
+  async checkbox(page) {
+    const before = await page.locator(".goose-checkbox").screenshot({ animations: "disabled" })
+    await page.getByText("Accept terms").click()
+    assert(await page.locator(".goose-checkbox__input").isChecked())
+    await page.waitForTimeout(700)
+    assert(!before.equals(await page.locator(".goose-checkbox").screenshot({ animations: "disabled" })), "check mark draws")
+  },
+  async radio(page) {
+    await page.getByText("Pro").click()
+    assert(await page.locator('input[value="pro"]').isChecked())
+  },
+  async "burger-button"(page, mode) {
+    await page.locator(".goose-burger").click()
+    await settle(page, mode)
+    assert(await page.locator(".goose-burger-menu").evaluate((el) => el.matches(":popover-open")), "menu opens")
+    assert(await isVisible(page, ".goose-burger-menu__link"), "links show")
+    await page.keyboard.press("Escape")
+    assert.equal(await page.locator(".goose-burger-menu").evaluate((el) => el.matches(":popover-open")), false, "Escape closes")
+  },
+  async "add-to-calendar"(page, mode) {
+    await page.locator(".goose-calendar-button__trigger").click()
+    await settle(page, mode)
+    const box = await page.locator(".goose-calendar-button__menu").evaluate((el) => ({ open: el.matches(":popover-open"), ...el.getBoundingClientRect().toJSON() }))
+    assert(box.open && box.width > 0, "menu opens")
+    assert(box.left >= 0 && box.right <= mode.width, "menu stays in the viewport")
+  },
+  async "responsive-hint"(page, mode) {
+    if (mode.width >= 768) {
+      await page.locator(".goose-responsive-hint__trigger").hover()
+      await settle(page, mode)
+      assert(await isVisible(page, ".goose-responsive-hint__tip"), "tooltip on hover")
+    } else {
+      await page.locator(".goose-responsive-hint__trigger").click()
+      await settle(page, mode)
+      assert(await page.locator(".goose-responsive-hint__sheet").evaluate((el) => el.matches(":popover-open")), "sheet opens on tap")
+    }
+  },
+  async hint(page) {
+    // The bubble waits --delay (500ms) before it shows, also with reduced motion.
+    const wait = () => page.waitForTimeout(900)
+    assert.equal(await isVisible(page, ".goose-hint__bubble"), false)
+    await page.locator(".goose-hint__trigger").hover()
+    await wait()
+    assert(await isVisible(page, ".goose-hint__bubble"), "bubble on hover")
+    await page.keyboard.press("Escape")
+    await wait()
+    assert.equal(await isVisible(page, ".goose-hint__bubble"), false, "Escape hides")
+    await page.mouse.move(0, 0)
+    await wait()
+    const state = await page.locator(".goose-hint").evaluate((el) => el.hasAttribute("data-dismissed"))
+    assert.equal(state, false, "leaving resets Escape")
+    await page.locator(".goose-hint__trigger").hover()
+    await wait()
+    assert(await isVisible(page, ".goose-hint__bubble"), "bubble returns after leaving")
+  },
+  async "step-wizard"(page, mode) {
+    assert(await isVisible(page, ".goose-wizard__control[data-blocked]"), "Next is blocked while the name is empty")
+    await page.locator('input[name="name"]').fill("Alex")
+    await settle(page, mode)
+    assert.equal(await isVisible(page, ".goose-wizard__control[data-blocked]"), false, "valid name unblocks Next")
+    await page.locator(".goose-wizard__step").nth(1).locator(".goose-wizard__summary").click()
+    await settle(page, mode)
+    assert(await page.locator(".goose-wizard__step").nth(1).evaluate((el) => el.open), "second step opens")
+    assert(await isVisible(page, 'textarea[name="note"]'))
+  },
+  async sidebar(page, mode) {
+    if (mode.width >= 768) {
+      const width = () => page.locator(".goose-sidebar").evaluate((el) => el.getBoundingClientRect().width)
+      const before = await width()
+      await page.locator('[data-toggle="collapse"]').check({ force: true })
+      await settle(page, mode)
+      assert((await width()) < before, "sidebar collapses")
+    } else {
+      assert.equal(await isVisible(page, ".goose-sidebar__link"), false, "mobile sidebar starts hidden")
+      await page.locator('[data-toggle="open"]').check({ force: true })
+      await settle(page, mode)
+      assert(await page.locator(".goose-sidebar__link").first().evaluate((el) => { const r = el.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth }), "mobile sidebar opens")
+    }
+  },
+  async form(page, mode) {
+    assert.equal(await isVisible(page, ".goose-field__error"), false, "no error before input")
+    await page.locator("#email").fill("nope")
+    await page.locator("#email").blur()
+    await settle(page, mode)
+    assert(await isVisible(page, ".goose-field__error"), "error after invalid input")
+  },
+  async "floating-label-input"(page, mode) {
+    const top = () => page.locator(".goose-floating-field__label").first().evaluate((el) => el.getBoundingClientRect().top)
+    const before = await top()
+    await page.locator("#email").fill("a@b.co")
+    await page.locator("#email").blur()
+    await settle(page, mode)
+    assert((await top()) < before, "label floats up")
+  },
+  async chart(page, mode) {
+    assert.equal(await isVisible(page, ".goose-chart__tip"), false)
+    await page.locator(".goose-chart__point").first().focus()
+    await settle(page, mode)
+    assert(await isVisible(page, ".goose-chart__point:focus .goose-chart__tip"), "tooltip on focus")
+  },
+  async "radar-chart"(page, mode) {
+    // Regression: the series colours come from --chart-1/--chart-2 set inline in the
+    // markup; without those tokens in the CSS the grid rendered with no data.
+    const paints = await page.$$eval(".goose-radar__series", (all) =>
+      all.map((el) => {
+        const shape = el.querySelector("polygon, path") ?? el
+        const s = getComputedStyle(shape)
+        return { fill: s.fill, stroke: s.stroke, series: getComputedStyle(el).getPropertyValue("--series").trim() }
+      }),
+    )
+    assert.equal(paints.length, 2, "two series")
+    for (const p of paints) {
+      assert(p.series && !p.series.startsWith("var("), `series colour resolved: ${JSON.stringify(p)}`)
+      assert(p.stroke !== "none" && !/rgba\(0, 0, 0, 0\)/.test(p.stroke), `series stroke painted: ${JSON.stringify(p)}`)
+    }
+    assert.notEqual(paints[0].stroke, paints[1].stroke, "series differ in colour")
+    await page.locator(".goose-radar__point").first().focus()
+    await settle(page, mode)
+    assert(await isVisible(page, ".goose-radar__point:focus .goose-radar__tip"), "tooltip on focus")
+  },
+  async "silhouette-reveal"(page, mode) {
+    const status = '.goose-silhouette__status[data-state="shown"]'
+    assert.equal(await isVisible(page, status), false)
+    await page.locator(".goose-silhouette").click()
+    await settle(page, mode)
+    assert(await isVisible(page, status), "click reveals")
+  },
+  async "testimonial-rotator"(page) {
+    await page.locator(".goose-testimonials__person").nth(1).click()
+    assert(await page.locator('.goose-testimonials__input[value="1"]').isChecked(), "picking a person")
+  },
+}
+
+async function checkExports(page) {
+  const failures = []
+  let errors = []
+  page.on("pageerror", (e) => errors.push(e.message))
+  const only = process.env.ONLY?.split(",")
+  for (const [slug, snippet] of Object.entries(HTML_SNIPPETS)) {
+    if (only && !only.includes(slug)) continue
+    const lint = [...lintPlain(slug, plainSource(slug)), ...sourceProblems(slug, snippet), ...bundleProblems(slug, snippet), ...markdownProblems(slug, snippet)]
+    if (lint.length) failures.push({ slug, issues: lint })
+    for (const mode of MODES) {
+      errors = []
+      const pen = await open(page, slug, snippet, mode)
+      const issues = payloadProblems(slug, snippet, pen, mode.dark)
+      await settle(page, mode)
+      issues.push(...(await genericProblems(page)))
+      if (mode.motion === "reduce") issues.push(...(await focusProblems(page)))
+      if (axe) {
+        await page.addScriptTag({ path: axe })
+        // Full audit in the light theme, colour contrast in both themes. Exports pick
+        // accessible pairs locally (e.g. a darkened --primary fill under white text),
+        // so a contrast violation is a failure, not a warning.
+        const rules = mode.dark ? { runOnly: ["color-contrast"] } : { rules: { region: { enabled: false }, "landmark-one-main": { enabled: false }, "page-has-heading-one": { enabled: false } } }
+        const violations = await page.evaluate(async (options) => (await window.axe.run(document.body, options)).violations.map((v) => `axe ${v.id}: ${v.nodes.map((n) => n.target.join(" ") + (n.any[0]?.data?.fgColor ? ` (${n.any[0].data.fgColor} on ${n.any[0].data.bgColor}, ${n.any[0].data.contrastRatio})` : "")).slice(0, 3).join(", ")}`), rules)
+        issues.push(...violations)
+      }
+      if (INTERACTIONS[slug]) {
+        await open(page, slug, snippet, mode)
+        await settle(page, mode)
+        try { await INTERACTIONS[slug](page, mode) } catch (e) { issues.push("interaction: " + e.message.split("\n")[0]) }
+      }
+      issues.push(...errors.map((e) => "page error: " + e))
+      if (issues.length) failures.push({ slug, mode: mode.name, issues })
+    }
+  }
+  for (const f of failures) console.error(JSON.stringify(f))
+  assert.equal(failures.length, 0, `${failures.length} export checks failed`)
+  if (outOfNav.length) console.warn(`Not in docs navigation, so not listed in llms.txt (checked by route): ${outOfNav.join(", ")}`)
+  console.log(`HTML exports checked: ${only?.length ?? Object.keys(HTML_SNIPPETS).length} × ${MODES.map((m) => m.name).join(", ")}; interactions: ${Object.keys(INTERACTIONS).length}; axe: ${axe ? "yes" : "not installed"}`)
+}
+
+/**
+ * Earlier exports next to the current ones: sizes and screenshots. Reads the current format
+ * and the earlier ones (Tailwind compiled to plainCss, or a nested plain version).
+ */
+async function compareWithOld(page) {
+  if (!process.env.OLD_SNIPPETS) return
+  const { HTML_SNIPPETS: OLD } = require(path.resolve(process.env.OLD_SNIPPETS))
+  const dir = process.env.COMPARE_DIR
+  if (dir) mkdirSync(dir, { recursive: true })
+  const rows = []
+  const contentBox = () => page.evaluate(() => {
+    const boxes = [...document.body.children].filter((el) => el.localName !== "script").map((el) => el.getBoundingClientRect())
+    const left = Math.min(...boxes.map((b) => b.left)), right = Math.max(...boxes.map((b) => b.right))
+    const top = Math.min(...boxes.map((b) => b.top)), bottom = Math.max(...boxes.map((b) => b.bottom))
+    return { width: Math.round(right - left), height: Math.round(bottom - top) }
+  })
+  for (const [slug, snippet] of Object.entries(HTML_SNIPPETS)) {
+    const old = OLD[slug]
+    if (!old) continue
+    const row = { slug }
+    for (const mode of MODES) {
+      await open(page, slug, snippet, { ...mode, motion: "reduce" })
+      await page.waitForTimeout(100)
+      const now = await contentBox()
+      if (dir) await page.screenshot({ path: `${dir}/${slug}.${mode.dark ? "dark" : "light"}.new.png`, fullPage: true, animations: "disabled" })
+      const oldPen = codePenPayload(slug, snippet, mode.dark)
+      const was = old.plain ?? old
+      oldPen.html = was.html
+      oldPen.css = `${old.plainCss ?? was.css}\n\n${oldPen.css.slice(snippet.css.length)}`
+      oldPen.js = was.js ?? ""
+      await page.setContent(penDocument(oldPen), { waitUntil: "domcontentloaded" })
+      await page.waitForTimeout(100)
+      const before = await contentBox()
+      if (dir) await page.screenshot({ path: `${dir}/${slug}.${mode.dark ? "dark" : "light"}.old.png`, fullPage: true, animations: "disabled" })
+      row[mode.name] = { now, was: before }
+    }
+    rows.push(row)
+  }
+  const off = rows.filter((r) => MODES.some((m) => { const { now, was } = r[m.name]; return Math.abs(now.width - was.width) > was.width * 0.25 || Math.abs(now.height - was.height) > was.height * 0.25 }))
+  if (dir) writeFileSync(`${dir}/compare.json`, JSON.stringify(rows, null, 1))
+  console.log(`Compared with earlier exports: ${rows.length}; size differs by more than 25%: ${off.map((r) => r.slug).join(", ") || "none"}`)
+}
+
+/**
+ * The docs format switcher in a real browser (Next is not needed): the client component that
+ * renders Installation and Usage, bundled with esbuild and served from a fake https origin so
+ * that localStorage and the clipboard work. Pages are reloaded to check the remembered choice.
+ */
+async function checkDocsSwitcher(browser) {
+  const ORIGIN = "https://docs.gooseui.test"
+  const bundle = await build({
+    stdin: {
+      contents: `import { NextIntlClientProvider } from "next-intl"
+import { createRoot } from "react-dom/client"
+import { CodeInstallView, UsageCodeView } from "./components/docs/usage-code.client"
+const c = window.__CASE__
+createRoot(document.querySelector("main")).render(
+  <NextIntlClientProvider locale={c.locale} messages={{}} timeZone="UTC">
+    <section data-test="install"><CodeInstallView slug={c.slug} snippet={c.snippet} draft={c.draft} /></section>
+    <section data-test="usage"><UsageCodeView slug={c.slug} react={c.react} snippet={c.snippet} draft={c.draft} /></section>
+  </NextIntlClientProvider>,
+)`,
+      resolveDir: process.cwd(),
+      loader: "tsx",
+    },
+    jsx: "automatic",
+    format: "esm",
+    define: { "process.env.NODE_ENV": '"production"' },
+    bundle: true,
+    write: false,
+    outdir: "test",
+    logLevel: "error",
+  })
+  const app = bundle.outputFiles.find((f) => f.path.endsWith(".js")).text
+  const scripted = Object.keys(HTML_SNIPPETS).find((slug) => HTML_SNIPPETS[slug].js && !HTML_SNIPPETS[slug].module)
+  const react = (slug) => `import { Thing } from "@/components/ui/${slug}"\n\nexport function Example() {\n  return <Thing />\n}`
+  const draft = {
+    html: '<main id="example"></main>',
+    plainCss: "main { color: CanvasText; }",
+    docs: "/docs/components/demo",
+    example: "<DemoExample />",
+    files: [{ target: "components/ui/demo/demo.tsx", content: "export function Demo() {}" }],
+  }
+  const cases = {
+    switch: { locale: "en", slug: "switch", snippet: HTML_SNIPPETS.switch, react: react("switch") },
+    "switch-ru": { locale: "ru", slug: "switch", snippet: HTML_SNIPPETS.switch, react: react("switch") },
+    scripted: { locale: "en", slug: scripted, snippet: HTML_SNIPPETS[scripted], react: react(scripted) },
+    draft: { locale: "en", slug: "demo", draft, react: react("demo") },
+    published: { locale: "ru", slug: "demo", draft: { ...draft, published: true }, react: react("demo") },
+    plain: { locale: "en", slug: "plain", react: react("plain") },
+  }
+  assert(HTML_SNIPPETS.switch.module, "Switch keeps its published CSS Module")
+  assert(scripted, "an export with a script and without a CSS Module")
+
+  const context = await browser.newContext()
+  try {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN })
+    let pen = null
+    await context.route("**/*", (route) => route.abort())
+    await context.route(`${ORIGIN}/**`, (route) => {
+      const url = new URL(route.request().url())
+      if (url.pathname === "/app.js") return route.fulfill({ contentType: "text/javascript", body: app })
+      const c = cases[url.searchParams.get("case")]
+      if (!c) return route.fulfill({ status: 404, body: "" })
+      const data = JSON.stringify(c).replaceAll("<", "\\u003c")
+      return route.fulfill({ contentType: "text/html", body: `<!doctype html><meta charset="utf-8"><script>window.__CASE__ = ${data}</script><main></main><script type="module" src="/app.js"></script>` })
+    })
+    await context.route("https://codepen.io/**", (route) => {
+      pen = JSON.parse(new URLSearchParams(route.request().postData()).get("data"))
+      return route.fulfill({ contentType: "text/html", body: "pen" })
+    })
+    const page = await context.newPage()
+    const errors = []
+    page.on("pageerror", (e) => errors.push(e.message))
+    const visit = async (name) => {
+      await page.goto(`${ORIGIN}/?case=${name}`)
+      await page.locator("[data-test=usage] [data-slot=code-block], [data-test=install] [data-slot]").first().waitFor()
+      await page.waitForTimeout(50)
+    }
+    const tabs = () => page.$$eval("[data-code-tab]", (all) => all.map((el) => el.dataset.codeTab + (el.checked ? "*" : "")).join(" "))
+    const pick = (tab) => page.locator(`label:has(> [data-code-tab="${tab}"])`).click()
+    const text = (section) => page.locator(`[data-test=${section}]`).innerText()
+    const titles = () => page.$$eval("[data-test=usage] [data-code-title]", (all) => all.map((el) => el.textContent))
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("gooseui-code-choice") ?? "null"))
+    const noDeadUi = async (where) => {
+      const dashed = await page.locator("main .border-dashed").count()
+      assert.equal(dashed, 0, `${where}: no empty placeholder panels`)
+      const disabled = await page.locator("main button:disabled, main input:disabled").count()
+      assert.equal(disabled, 0, `${where}: no disabled controls`)
+    }
+
+    // A fresh visitor: React + Tailwind, both switches because Switch has HTML and a CSS Module.
+    await visit("switch")
+    await page.evaluate(() => localStorage.clear())
+    await visit("switch")
+    assert.equal(await tabs(), "react* html tailwind* css", "Switch: React + Tailwind by default")
+    assert.equal(await page.locator("[data-test=usage]").innerText().then((t) => t.includes('@/components/ui/switch"')), true, "React usage")
+    await noDeadUi("switch react")
+
+    // React + CSS Modules: the published module, its files and its install command.
+    await pick("css")
+    assert.equal(await tabs(), "react* html tailwind css*")
+    assert.deepEqual(await titles(), ["components/ui/switch/switch.tsx", "components/ui/switch/switch.module.css"], "CSS Module files")
+    assert((await text("install")).includes("@gooseui/switch-css"), "CSS Module install command")
+    assert((await text("usage")).includes('@/components/ui/switch/switch"'), "usage imports the module folder")
+
+    // HTML: one format, no Styles switch, standalone HTML and CSS, nothing about Tailwind.
+    await pick("html")
+    assert.equal(await tabs(), "react html*", "HTML has no Styles switch")
+    assert.deepEqual(await saved(), { framework: "html", styles: "css" }, "choice saved, React styles kept")
+    assert.deepEqual(await titles(), ["HTML", "CSS"], "HTML usage blocks")
+    for (const section of ["install", "usage"])
+      assert.doesNotMatch((await text(section)).replace(/(no|без) Tailwind/gi, ""), /tailwind/i, `${section}: no Tailwind option for HTML`)
+    assert((await text("usage")).includes("No script needed."), "no script note")
+    assert((await page.locator("[data-test=usage] [data-slot=code-block]").first().innerText()).includes("goose-switch"), "readable HTML in the block")
+    await noDeadUi("switch html")
+
+    // Copy everything = htmlBundle; CodePen = the standalone payload, no React or Tailwind.
+    await page.getByRole("button", { name: "Copy everything" }).click()
+    await page.waitForTimeout(100)
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), htmlBundle("switch", HTML_SNIPPETS.switch), "copied bundle")
+    const popup = context.waitForEvent("page")
+    await page.getByRole("button", { name: "Open in CodePen" }).click()
+    await (await popup).close()
+    assert.deepEqual(pen, codePenPayload("switch", HTML_SNIPPETS.switch, false), "CodePen payload")
+    assert.doesNotMatch(`${pen.html}\n${pen.js}\n${pen.css}`, /react|tailwind|esm\.sh|<script\b|@import/i, "CodePen without frameworks")
+
+    // Another page with a script and no CSS Module: HTML is remembered; React shows no Styles switch.
+    await visit("scripted")
+    assert.equal(await tabs(), "react html*", `${scripted}: HTML remembered`)
+    assert.deepEqual(await titles(), ["HTML", "CSS", "JavaScript"], `${scripted}: script block`)
+    await pick("react")
+    assert.equal(await tabs(), "react* html", `${scripted}: no CSS Modules option without a module`)
+    assert.equal(await page.locator("[data-test=usage] [data-slot=code-block]").count(), 1, "React usage only")
+    assert.deepEqual(await saved(), { framework: "react", styles: "css" }, "React styles survive a page without a module")
+    await noDeadUi(scripted)
+
+    // Back on Switch: CSS Modules come back.
+    await visit("switch")
+    assert.equal(await tabs(), "react* html tailwind css*", "Switch: remembered CSS Modules")
+
+    // A draft CSS Module without HTML: only the Styles switch, the draft preview and its files.
+    await visit("draft")
+    assert.equal(await tabs(), "tailwind css*", "draft: Styles only")
+    assert.equal(await page.locator("[data-module-draft=demo] iframe").count(), 1, "draft preview")
+    assert.equal(await page.locator("[data-test=usage] summary").innerText(), "components/ui/demo/demo.tsx")
+    assert.equal(await page.locator("[data-module-draft=demo] iframe").getAttribute("src"), "/r-drafts/demo-css.preview.html", "draft preview from r-drafts")
+    assert.match(await text("install"), /Draft/, "draft marker")
+    await pick("tailwind")
+    assert((await text("install")).includes("@gooseui/demo"), "draft: Tailwind install")
+
+    // A published CSS Module with a preview: the same tab without the draft marker,
+    // installed from the public namespace, preview from /r.
+    await visit("published")
+    await pick("css")
+    assert.equal(await tabs(), "tailwind css*", "published: Styles only")
+    assert.equal(await page.locator("[data-module-draft]").count(), 0, "published: no draft marker attribute")
+    assert.equal(await page.locator("[data-css-module=demo] iframe").getAttribute("src"), "/r/demo-css.preview.html", "published preview from /r")
+    assert.doesNotMatch(await text("install"), /Draft|Черновик|r-drafts/, "published: no draft label or URL")
+    assert((await text("install")).includes("@gooseui/demo-css"), "published: CSS Modules install")
+    assert.equal(await page.locator("[data-test=usage] summary").innerText(), "components/ui/demo/demo.tsx", "published: source files")
+    await pick("tailwind")
+
+    // Nothing to choose: just the install command.
+    await visit("plain")
+    assert.equal(await tabs(), "", "no switches without HTML or a CSS Module")
+    assert((await text("install")).includes("@gooseui/plain"))
+
+    // Russian texts, a stale or broken saved choice falls back to the defaults.
+    await page.evaluate(() => localStorage.setItem("gooseui-code-choice", JSON.stringify({ framework: "html", styles: "tailwind" })))
+    await visit("switch-ru")
+    assert.equal(await tabs(), "react html*")
+    assert((await text("install")).includes("Скопировать всё"), "ru copy button")
+    assert((await text("usage")).includes("Скрипт не нужен."), "ru no script note")
+    await page.evaluate(() => localStorage.setItem("gooseui-code-choice", '{"framework":"vue","styles":"sass"}'))
+    await visit("switch")
+    assert.equal(await tabs(), "react* html tailwind* css", "unknown saved values fall back to React + Tailwind")
+
+    assert.deepEqual(errors, [], "no page errors")
+    console.log(`Docs switcher checked: React / HTML, Tailwind / CSS Modules, memory, copy, CodePen (${scripted} for the script case)`)
+  } finally {
+    await context.close()
+  }
+}
+
+async function checkSwitch(page) {
+  // Bundle the shipped module so the test uses real CSS Modules class names.
+  const bundle = await build({
+    stdin: {
+      contents: `import { createRoot } from "react-dom/client"
+import { Switch } from "./registry/gooseui/css/switch/switch"
+createRoot(document.querySelector("main")).render(
+  <>
+    {["sm", "default", "lg"].map(size => <Switch key={size} size={size} aria-label={size} />)}
+    <Switch disabled aria-label="disabled" />
+  </>
+)`,
+      resolveDir: process.cwd(),
+      loader: "tsx",
+    },
+    jsx: "automatic",
+    define: { "process.env.NODE_ENV": '"production"' },
+    bundle: true,
+    write: false,
+    outdir: "test",
+  })
+  const file = (ext) => bundle.outputFiles.find((f) => f.path.endsWith(ext)).text
+  const css = readFileSync("registry/gooseui/css/switch/switch.module.css", "utf8")
+  assert.equal(HTML_SNIPPETS.switch.module.css.trim(), css.trim(), "Switch docs out of date")
+  assert.doesNotMatch(css, /\dpx\b|@(apply|tailwind|utility|theme|config)\b/)
+  await page.goto("about:blank")
+  await page.setViewportSize({ width: 800, height: 600 })
+  await page.setContent(`<!doctype html><style>${file(".css")}</style><main></main>`)
+  await page.addScriptTag({ content: file(".js") })
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const disabled = page.getByRole("switch", { name: "disabled" })
+  assert.equal(await disabled.evaluate((el) => getComputedStyle(el).cursor), "not-allowed")
+  const first = page.getByRole("switch", { name: "sm", exact: true })
+  await page.keyboard.press("Tab")
+  assert(await first.evaluate((el) => el.matches(":focus-visible")))
+  await page.keyboard.press("Space")
+  assert(await first.isChecked())
+  for (const rootSize of [16, 20]) {
+    await page.evaluate((n) => { document.documentElement.style.fontSize = n / 16 * 100 + "%" }, rootSize)
+    for (const [size, height] of [["sm", 1.125], ["default", 1.5], ["lg", 2]]) {
+      const input = page.getByRole("switch", { name: size, exact: true })
+      assert.equal(await input.evaluate((el) => getComputedStyle(el).cursor), "pointer")
+      for (const checked of [false, true]) {
+        await input.setChecked(checked)
+        const box = await input.evaluate((node) => {
+          const [track, thumb] = [...node.parentElement.querySelectorAll("rect")].map((el) => el.getBoundingClientRect())
+          return { height: track.height, gap: node.checked ? track.right - thumb.right : thumb.left - track.left }
+        })
+        assert(Math.abs(box.height - rootSize * height) < 0.1, size + " scale")
+        assert(Math.abs(box.gap - box.height / 12) < 0.1, size + " thumb alignment")
+      }
+    }
+  }
+  console.log("Switch CSS Module checked at three sizes and two root font sizes")
+}
+
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: process.env.CHROME_CHANNEL || "chrome" })
+try {
+  const page = await browser.newPage()
+  await page.route("**/*", (route) => route.abort())
+  await checkExports(page)
+  await compareWithOld(page)
+  await checkSwitch(page)
+  await checkDocsSwitcher(browser)
+} finally {
+  await browser.close()
+}

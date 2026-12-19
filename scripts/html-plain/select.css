@@ -1,0 +1,350 @@
+/* Select: a native <select>. Where customizable select is supported
+   (appearance: base-select) the button and the picker are styled, options
+   hold an icon and a description and the chosen one shows in
+   <selectedcontent>; elsewhere it stays a plain native select with a chevron
+   drawn over it and "label · description" as the option text. The form,
+   required validation and keyboard come from the browser. */
+.goose-select {
+  display: grid;
+  gap: 1rem;
+  inline-size: min(100%, 20rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-select__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.goose-select__label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-select__wrapper {
+  position: relative;
+  display: flex;
+}
+
+/* Closed control */
+.goose-select__control {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.5rem;
+  padding-inline: 0.75rem 2.25rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+
+.dark .goose-select__control {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-select__control:enabled:hover {
+  background: var(--accent);
+}
+
+.goose-select__control:focus-visible {
+  border-color: var(--ring);
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.4375rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-select__control:has(> .goose-select__option--placeholder:checked) {
+  color: var(--muted-foreground);
+}
+
+.goose-select__control:user-invalid {
+  border-color: var(--destructive);
+}
+
+.goose-select__control option,
+.goose-select__control optgroup {
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.goose-select__chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.75rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+/* Option parts */
+.goose-select__option-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.goose-select__option-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.goose-select__option-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.goose-select__option-description {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.goose-select__button,
+.goose-select__selected,
+.goose-select__group,
+.goose-select__option,
+.goose-select__sep {
+  font: inherit;
+}
+
+/* Customizable select */
+@supports (appearance: base-select) {
+  .goose-select__control,
+  .goose-select__control::picker(select) {
+    appearance: base-select;
+  }
+
+  .goose-select__control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline-end: 0.625rem;
+  }
+
+  .goose-select__wrapper > .goose-select__chevron,
+  .goose-select__sep {
+    display: none;
+  }
+
+  .goose-select__button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+    cursor: inherit;
+  }
+
+  .goose-select__selected {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .goose-select__selected .goose-select__option-description {
+    display: none;
+  }
+
+  .goose-select__control::picker-icon {
+    content: "";
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-inline-start: auto;
+    background: currentColor;
+    opacity: 0.5;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .goose-select__control:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .goose-select__control::picker(select) {
+    box-sizing: border-box;
+    min-inline-size: anchor-size(width);
+    max-block-size: min(20rem, 60dvh);
+    margin-block: 0.25rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+    border: 0.0625rem solid var(--border);
+    border-radius: var(--radius);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow:
+      0 0.625rem 1.875rem -0.625rem color-mix(in oklab, black 25%, transparent),
+      0 0.125rem 0.375rem -0.125rem color-mix(in oklab, black 10%, transparent);
+    position-try-fallbacks: flip-block;
+  }
+
+  .goose-select__control option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: calc(var(--radius) - 0.125rem);
+    background: transparent;
+    color: var(--popover-foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .goose-select__control option:is(:hover, :focus-visible):not(:disabled) {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .goose-select__control option:focus-visible {
+    box-shadow: inset 0 0 0 0.125rem color-mix(in oklab, var(--ring) 60%, transparent);
+  }
+
+  .goose-select__control option:disabled {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+  }
+
+  .goose-select__control option:checked {
+    font-weight: 500;
+  }
+
+  .goose-select__control option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--primary);
+  }
+
+  .goose-select__control .goose-select__option--placeholder {
+    display: none;
+  }
+
+  .goose-select__control optgroup {
+    padding-block-start: 0.375rem;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .goose-select__control optgroup + optgroup {
+    margin-block-start: 0.25rem;
+    border-block-start: 0.0625rem solid var(--border);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .goose-select__control::picker(select) {
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition:
+        opacity 0.15s,
+        translate 0.15s,
+        display 0.15s allow-discrete,
+        overlay 0.15s allow-discrete;
+    }
+
+    .goose-select__control:open::picker(select) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .goose-select__control:open::picker(select) {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+    }
+  }
+}
+
+/* Actions */
+.goose-select__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.goose-select__submit,
+.goose-select__reset {
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Primary fill darkened in the light theme for 4.5:1 */
+.goose-select__submit {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-select__submit {
+  --fill: var(--primary);
+}
+
+.goose-select__submit:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-select__reset:hover {
+  background: var(--accent);
+}
+
+.goose-select__submit:focus-visible,
+.goose-select__reset:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-select__output {
+  min-block-size: 1.25rem;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-select__control {
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+}

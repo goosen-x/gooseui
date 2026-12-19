@@ -1,0 +1,61 @@
+/* HoverScrollScreenshot: the frame is a size container, so 100cqh is its height
+   and 100% in translate is the image height. A transition takes its timing from
+   the state it goes to: the way in uses --hss-in, the way back --hss-out. */
+.frame {
+  --hss-easing: cubic-bezier(0.45, 0, 0.15, 1);
+  --hss-easing-out: cubic-bezier(0.3, 0, 0.1, 1);
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  cursor: pointer;
+  outline: none;
+}
+.frame:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.frame[data-variant="bounce"] {
+  --hss-easing: linear(0, 0.3 25%, 0.75 52%, 1.03 76%, 1.04 84%, 1.012 94%, 1);
+}
+.track {
+  position: relative;
+  transform-origin: top;
+}
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  pointer-events: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    transition:
+      translate var(--hss-out) var(--hss-easing-out),
+      scale var(--hss-out) var(--hss-easing-out);
+  }
+  .frame[data-variant="zoom"] .track {
+    scale: 1.12;
+  }
+  .frame:focus .track {
+    translate: 0 calc(100cqh - 100%);
+    scale: 1;
+    transition:
+      translate var(--hss-in) var(--hss-easing),
+      scale var(--hss-in) var(--hss-easing);
+  }
+  @media (hover: hover) {
+    .frame:hover .track {
+      translate: 0 calc(100cqh - 100%);
+      scale: 1;
+      transition:
+        translate var(--hss-in) var(--hss-easing),
+        scale var(--hss-in) var(--hss-easing);
+    }
+  }
+}

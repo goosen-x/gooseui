@@ -1,0 +1,96 @@
+/* StatCounter: counts up in pure CSS. A registered integer --gsc-n animates
+   from --gsc-from to --gsc-to; every digit slot derives its own digit from it
+   with integer rounding and prints it through a counter. Leading slots grow
+   from 0 to 1em as the number reaches them, so the width follows the count.
+   Without the needed features, or with reduced motion, the final value shows. */
+@property --gsc-n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --gsc-q {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --gsc-q10 {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --gsc-d {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes count {
+  from {
+    --gsc-n: var(--gsc-from);
+  }
+  to {
+    --gsc-n: var(--gsc-to);
+  }
+}
+.root {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.final,
+.anim {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.anim {
+  display: none;
+}
+.slot {
+  --gsc-q: calc(var(--gsc-n) / var(--gsc-p) - 0.5);
+  font-size: calc(min(var(--gsc-q), 1) * 1em);
+}
+.slot[data-fixed] {
+  font-size: inherit;
+}
+.digit {
+  --gsc-q10: calc(var(--gsc-q) / 10 - 0.5);
+  --gsc-d: calc(var(--gsc-q) - var(--gsc-q10) * 10);
+  counter-reset: gsc var(--gsc-d);
+}
+.digit::before {
+  content: counter(gsc);
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@supports (transition-behavior: allow-discrete) {
+  @media (prefers-reduced-motion: no-preference) {
+    .root[data-animated][data-trigger="mount"] {
+      --gsc-n: var(--gsc-to);
+      animation: count var(--gsc-duration, 2.5s) cubic-bezier(0.4, 0.2, 0.2, 1) both;
+    }
+    .root[data-animated][data-trigger="mount"] .final {
+      visibility: hidden;
+    }
+    .root[data-animated][data-trigger="mount"] .anim {
+      display: block;
+    }
+    @supports (animation-timeline: view()) {
+      .root[data-animated][data-trigger="scroll"] {
+        --gsc-n: var(--gsc-to);
+        animation: count 1s linear both;
+        animation-timeline: view();
+        animation-range: var(--gsc-range, entry 0% cover 65%);
+      }
+      .root[data-animated][data-trigger="scroll"] .final {
+        visibility: hidden;
+      }
+      .root[data-animated][data-trigger="scroll"] .anim {
+        display: block;
+      }
+    }
+  }
+}

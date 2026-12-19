@@ -1,0 +1,99 @@
+/* Resizable: flex panels whose flex-grow values are the sizes. Handles are
+   focusable separators; the client island handles drag and arrow keys. The
+   hit area of a handle is wider than its 1-unit line (::after). Selectors use
+   direct children so a nested group keeps its own direction. */
+.group {
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.group[data-direction="vertical"] {
+  flex-direction: column;
+}
+.group[data-resizing] {
+  cursor: col-resize;
+  user-select: none;
+}
+.group[data-resizing][data-direction="vertical"] {
+  cursor: row-resize;
+}
+.group[data-resizing] > .panel {
+  pointer-events: none;
+}
+.panel {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+.handle {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  touch-action: none;
+  outline: none;
+}
+.handle:hover {
+  background: color-mix(in oklab, var(--ring) 60%, transparent);
+}
+.handle:focus-visible,
+.handle[data-dragging] {
+  background: var(--ring);
+}
+/* A 1-unit line alone is too thin to notice: widen it with a ring on focus */
+.handle:focus-visible {
+  box-shadow: 0 0 0 0.125rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.group > .handle {
+  inline-size: 0.0625rem;
+  cursor: col-resize;
+}
+.group > .handle::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 0.5rem;
+  translate: -50% 0;
+}
+/* rtl: the hit area is centred on the line in either direction */
+.group:dir(rtl) > .handle::after {
+  translate: 50% 0;
+}
+.group[data-direction="vertical"] > .handle {
+  inline-size: auto;
+  block-size: 0.0625rem;
+  cursor: row-resize;
+}
+.group[data-direction="vertical"] > .handle::after {
+  inset-block: 50% auto;
+  inset-inline: 0;
+  inline-size: auto;
+  block-size: 0.5rem;
+  translate: 0 -50%;
+}
+.grip {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 0.75rem;
+  block-size: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.125rem;
+  background: var(--border);
+}
+.group[data-direction="vertical"] > .handle > .grip {
+  rotate: 90deg;
+}
+.gripIcon {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .handle {
+    transition: background-color 0.15s;
+  }
+}

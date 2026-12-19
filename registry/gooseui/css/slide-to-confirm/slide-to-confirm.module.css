@@ -1,0 +1,118 @@
+.root {
+  --thumb-size: 3.5rem;
+  --inset: 0.25rem;
+  position: relative;
+  box-sizing: border-box;
+  block-size: 4rem;
+  inline-size: 18rem;
+  max-inline-size: 100%;
+  user-select: none;
+  overflow: hidden;
+  border-radius: 1.375rem;
+  padding: var(--inset);
+  background: color-mix(in srgb, var(--primary, CanvasText) 10%, transparent);
+  box-shadow: inset 0 0 0 0.0625rem
+    color-mix(in srgb, var(--primary, CanvasText) 10%, transparent);
+  -webkit-tap-highlight-color: transparent;
+}
+.label,
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.label {
+  padding-inline: 3.75rem 0.5rem;
+  color: var(--foreground, CanvasText);
+}
+.root[data-disabled] .label {
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+}
+.slider {
+  position: absolute;
+  inset-inline-start: var(--inset);
+  inset-block: var(--inset);
+  display: flex;
+  justify-content: flex-end;
+  inline-size: calc(
+    var(--thumb-size) + (100% - var(--thumb-size) - 2 * var(--inset)) *
+      var(--progress, 0)
+  );
+  border-radius: 1.125rem;
+  background: var(--primary, CanvasText);
+  color: var(--primary-foreground, Canvas);
+}
+.root[data-disabled] .slider {
+  opacity: 0.45;
+}
+.status {
+  padding-inline: 0.5rem 3.75rem;
+  opacity: 0;
+}
+.root[data-status="done"] .status {
+  opacity: 1;
+}
+.thumb {
+  box-sizing: border-box;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  position: relative;
+  inline-size: var(--thumb-size);
+  block-size: 100%;
+  flex: none;
+  touch-action: none;
+  border-radius: inherit;
+}
+.thumb:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}
+.thumb:disabled {
+  cursor: not-allowed;
+}
+.root:not([data-status="idle"]) .thumb:enabled {
+  cursor: default;
+}
+.arrow,
+.spinner {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.root[data-status="loading"] .arrow {
+  visibility: hidden;
+}
+.spinner {
+  box-sizing: border-box;
+  position: absolute;
+  border: 0.125rem solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: 50%;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status {
+    transition: opacity 0.15s ease-out;
+  }
+  .spinner {
+    animation: spin 0.7s linear infinite;
+  }
+}

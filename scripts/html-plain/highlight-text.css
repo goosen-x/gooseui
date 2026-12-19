@@ -1,0 +1,13 @@
+/* Highlight Text: <mark> with a soft tint. Each line of a wrapped mark gets its own rounded corners. */
+.goose-highlight-text {
+  margin: 0;
+}
+
+.goose-highlight-text__mark {
+  padding-inline: 0.1em;
+  border-radius: 0.2em;
+  background: color-mix(in oklab, var(--primary) 25%, transparent);
+  color: var(--foreground);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

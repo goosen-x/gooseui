@@ -1,0 +1,58 @@
+/* TocScrollspy: an "On this page" outline. Links are muted until the client
+   island marks the section in view with aria-current="location". Nested
+   levels indent through an inline padding set per depth. */
+.nav[data-sticky] {
+  position: sticky;
+  inset-block-start: 1rem;
+  align-self: start;
+}
+.heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+.body {
+  padding-block: 0.25rem;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nested {
+  margin-block-start: 0.5rem;
+}
+.link {
+  display: block;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  line-height: 1.375;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.link:hover,
+.link[aria-current="location"] {
+  color: var(--foreground);
+}
+.link[aria-current="location"] {
+  font-weight: 500;
+}
+.link:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+.footer {
+  margin-block-start: 2rem;
+  padding-block-start: 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    transition: color 150ms ease;
+  }
+}

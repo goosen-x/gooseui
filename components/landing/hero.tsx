@@ -26,7 +26,7 @@ const en = {
   badge: "Listed in the shadcn/ui registry directory",
   title: "Build Modern Interfaces Faster",
   description:
-    "Components and effects for React and plain HTML, styled with Tailwind or CSS. The code goes into your project, and one button hands it to your AI.",
+    "Components and effects for React with Tailwind or CSS Modules, and standalone HTML + CSS. The code goes into your project, and one button hands it to your AI.",
   getStarted: "Get Started",
   components: "Components",
   counterIncremented: "Counter incremented",
@@ -50,7 +50,7 @@ const content: Dict<typeof en> = {
     badge: "В официальном каталоге реестров shadcn/ui",
     title: "Собирайте интерфейсы быстрее",
     description:
-      "Компоненты и эффекты для React и обычного HTML, на Tailwind или CSS. Код остаётся в вашем проекте, а одной кнопкой его можно отдать ИИ.",
+      "Компоненты и эффекты для React на Tailwind или CSS-модулях и самостоятельные HTML + CSS. Код остаётся в вашем проекте, а одной кнопкой его можно отдать ИИ.",
     getStarted: "Начать",
     components: "Компоненты",
     counterIncremented: "Счётчик увеличен",

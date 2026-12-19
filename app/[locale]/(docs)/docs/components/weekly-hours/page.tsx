@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { WeeklyHoursDemo } from "./weekly-hours-demo"
@@ -112,17 +112,18 @@ export default async function ComponentPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/weekly-hours" />
+          <CodeInstall slug="weekly-hours" />
         </div>
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="weekly-hours"
+            react={
               'import { WeeklyHours } from "@/components/ui/weekly-hours"\n\nexport function BusinessHours() {\n  return (\n    <form>\n      <WeeklyHours name="hours" />\n      {/* Submit using your form action or handler. */}\n    </form>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </div>
         <div className="space-y-4">
           <h2 id="examples" className={h2}>

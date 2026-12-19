@@ -1,0 +1,30 @@
+{
+  "slug": "searchbar-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/searchbar/searchbar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/searchbar/searchbar.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/searchbar/searchbar.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/searchbar/searchbar.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Searchbar with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Searchbar с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

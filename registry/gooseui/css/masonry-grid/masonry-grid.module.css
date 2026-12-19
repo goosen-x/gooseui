@@ -1,0 +1,31 @@
+/* MasonryGrid: multi-column everywhere; Grid Lanes where the browser has it.
+   The tolerance property was renamed during spec work, so both spellings are set. */
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: var(--masonry-min);
+  column-gap: var(--masonry-gap);
+}
+.grid > * {
+  break-inside: avoid;
+  margin-block-end: var(--masonry-gap);
+}
+.item {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+@supports (display: grid-lanes) {
+  .grid:not([data-mode="columns"]) {
+    display: grid-lanes;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--masonry-min), 100%), 1fr));
+    gap: var(--masonry-gap);
+    columns: auto;
+    flow-tolerance: var(--masonry-tolerance, 1em);
+    fit-tolerance: var(--masonry-tolerance, 1em);
+  }
+  .grid:not([data-mode="columns"]) > * {
+    margin-block-end: 0;
+  }
+}

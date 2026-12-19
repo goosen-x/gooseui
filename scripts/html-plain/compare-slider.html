@@ -1,0 +1,139 @@
+<div class="goose-compare-slider-demo">
+  <div class="goose-compare-slider" data-orientation="horizontal" style="--compare-slider-pos: 50%">
+    <div class="goose-compare-slider__layer">
+      <svg class="goose-compare-slider-demo__landscape" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="goose-cs-sky-1" x1="0" y1="0" x2="0" y2="1"><stop class="goose-compare-slider-demo__sky-top" offset="0"/><stop class="goose-compare-slider-demo__sky-bottom" offset="1"/></linearGradient></defs>
+        <rect width="800" height="450" fill="url(#goose-cs-sky-1)"/>
+        <circle class="goose-compare-slider-demo__sun" cx="590" cy="150" r="58"/>
+        <path class="goose-compare-slider-demo__far" d="M0 300 L150 170 L260 260 L390 130 L540 280 L660 190 L800 290 L800 450 L0 450 Z"/>
+        <path class="goose-compare-slider-demo__near" d="M0 360 C 140 300 260 380 400 330 S 650 290 800 340 L800 450 L0 450 Z"/>
+        <path class="goose-compare-slider-demo__ground" d="M0 410 C 200 380 380 430 560 400 S 760 390 800 400 L800 450 L0 450 Z"/>
+      </svg>
+    </div>
+    <div class="goose-compare-slider__layer goose-compare-slider__layer--before">
+      <svg class="goose-compare-slider-demo__landscape goose-compare-slider-demo__landscape--muted" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="goose-cs-sky-2" x1="0" y1="0" x2="0" y2="1"><stop class="goose-compare-slider-demo__sky-top" offset="0"/><stop class="goose-compare-slider-demo__sky-bottom" offset="1"/></linearGradient></defs>
+        <rect width="800" height="450" fill="url(#goose-cs-sky-2)"/>
+        <circle class="goose-compare-slider-demo__sun" cx="590" cy="150" r="58"/>
+        <path class="goose-compare-slider-demo__far" d="M0 300 L150 170 L260 260 L390 130 L540 280 L660 190 L800 290 L800 450 L0 450 Z"/>
+        <path class="goose-compare-slider-demo__near" d="M0 360 C 140 300 260 380 400 330 S 650 290 800 340 L800 450 L0 450 Z"/>
+        <path class="goose-compare-slider-demo__ground" d="M0 410 C 200 380 380 430 560 400 S 760 390 800 400 L800 450 L0 450 Z"/>
+      </svg>
+    </div>
+    <span class="goose-compare-slider__label goose-compare-slider__label--before">Before</span>
+    <span class="goose-compare-slider__label goose-compare-slider__label--after">After</span>
+    <div class="goose-compare-slider__divider" aria-hidden="true"></div>
+    <div class="goose-compare-slider__handle" aria-hidden="true">
+      <svg class="goose-compare-slider__grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>
+    </div>
+    <input class="goose-compare-slider__input" type="range" min="0" max="100" step="any" value="50" data-step="5" aria-label="Comparison divider, before on the left" aria-valuetext="50 percent">
+  </div>
+
+  <div class="goose-compare-slider-demo__row">
+    <div class="goose-compare-slider goose-compare-slider--checkerboard goose-compare-slider--photo" data-orientation="horizontal" style="--compare-slider-pos: 60%">
+      <div class="goose-compare-slider__layer">
+        <svg class="goose-compare-slider-demo__sticker" viewBox="0 0 400 300" aria-hidden="true">
+          <ellipse class="goose-compare-slider-demo__shadow" cx="200" cy="232" rx="78" ry="12"/>
+          <rect class="goose-compare-slider-demo__body" x="140" y="80" width="120" height="150" rx="22"/>
+          <rect class="goose-compare-slider-demo__face" x="158" y="100" width="84" height="56" rx="10"/>
+          <circle class="goose-compare-slider-demo__face" cx="184" cy="190" r="12"/>
+          <circle class="goose-compare-slider-demo__face" cx="216" cy="190" r="12"/>
+          <rect class="goose-compare-slider-demo__cap" x="186" y="54" width="28" height="30" rx="8"/>
+        </svg>
+      </div>
+      <div class="goose-compare-slider__layer goose-compare-slider__layer--before">
+        <svg class="goose-compare-slider-demo__sticker" viewBox="0 0 400 300" aria-hidden="true">
+          <rect class="goose-compare-slider-demo__wall" width="400" height="300"/>
+          <rect class="goose-compare-slider-demo__floor" y="210" width="400" height="90"/>
+          <circle class="goose-compare-slider-demo__lamp" cx="70" cy="60" r="90"/>
+          <ellipse class="goose-compare-slider-demo__shadow" cx="200" cy="232" rx="78" ry="12"/>
+          <rect class="goose-compare-slider-demo__body" x="140" y="80" width="120" height="150" rx="22"/>
+          <rect class="goose-compare-slider-demo__face" x="158" y="100" width="84" height="56" rx="10"/>
+          <circle class="goose-compare-slider-demo__face" cx="184" cy="190" r="12"/>
+          <circle class="goose-compare-slider-demo__face" cx="216" cy="190" r="12"/>
+          <rect class="goose-compare-slider-demo__cap" x="186" y="54" width="28" height="30" rx="8"/>
+        </svg>
+      </div>
+      <span class="goose-compare-slider__label goose-compare-slider__label--before">Original</span>
+      <span class="goose-compare-slider__label goose-compare-slider__label--after">Cutout</span>
+      <div class="goose-compare-slider__divider" aria-hidden="true"></div>
+      <div class="goose-compare-slider__handle" aria-hidden="true">
+        <svg class="goose-compare-slider__grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>
+      </div>
+      <input class="goose-compare-slider__input" type="range" min="0" max="100" step="any" value="60" data-step="5" aria-label="Comparison divider, original on the left" aria-valuetext="60 percent">
+    </div>
+
+    <div class="goose-compare-slider goose-compare-slider--portrait" data-orientation="vertical" style="--compare-slider-pos: 50%">
+      <div class="goose-compare-slider__layer">
+        <div class="goose-compare-slider-demo__card">
+          <p class="goose-compare-slider-demo__plan">Team plan</p>
+          <p class="goose-compare-slider-demo__price">$24 <span class="goose-compare-slider-demo__per">per month</span></p>
+          <ul class="goose-compare-slider-demo__features">
+            <li class="goose-compare-slider-demo__feature">Unlimited projects</li>
+            <li class="goose-compare-slider-demo__feature">Shared workspaces</li>
+            <li class="goose-compare-slider-demo__feature">Priority support</li>
+          </ul>
+          <span class="goose-compare-slider-demo__cta">Start trial</span>
+        </div>
+      </div>
+      <div class="goose-compare-slider__layer goose-compare-slider__layer--before">
+        <div class="goose-compare-slider-demo__card goose-compare-slider-demo__card--old">
+          <p class="goose-compare-slider-demo__plan">Team plan</p>
+          <p class="goose-compare-slider-demo__price">$24</p>
+          <p class="goose-compare-slider-demo__per">per month</p>
+          <ul class="goose-compare-slider-demo__features">
+            <li class="goose-compare-slider-demo__feature">Unlimited projects</li>
+            <li class="goose-compare-slider-demo__feature">Shared workspaces</li>
+            <li class="goose-compare-slider-demo__feature">Priority support</li>
+          </ul>
+          <span class="goose-compare-slider-demo__cta">Start trial</span>
+        </div>
+      </div>
+      <span class="goose-compare-slider__label goose-compare-slider__label--before">Old layout</span>
+      <span class="goose-compare-slider__label goose-compare-slider__label--after">New layout</span>
+      <div class="goose-compare-slider__divider" aria-hidden="true"></div>
+      <div class="goose-compare-slider__handle" aria-hidden="true">
+        <svg class="goose-compare-slider__grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>
+      </div>
+      <input class="goose-compare-slider__input" type="range" min="0" max="100" step="any" value="50" data-step="5" aria-label="Comparison divider, old layout on top" aria-orientation="vertical" aria-valuetext="50 percent">
+    </div>
+  </div>
+
+  <div class="goose-compare-slider-demo__controlled">
+    <div class="goose-compare-slider" id="goose-cs-controlled" data-orientation="horizontal" style="--compare-slider-pos: 30%">
+      <div class="goose-compare-slider__layer">
+        <svg class="goose-compare-slider-demo__landscape" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="goose-cs-sky-3" x1="0" y1="0" x2="0" y2="1"><stop class="goose-compare-slider-demo__sky-top" offset="0"/><stop class="goose-compare-slider-demo__sky-bottom" offset="1"/></linearGradient></defs>
+          <rect width="800" height="450" fill="url(#goose-cs-sky-3)"/>
+          <circle class="goose-compare-slider-demo__sun" cx="590" cy="150" r="58"/>
+          <path class="goose-compare-slider-demo__far" d="M0 300 L150 170 L260 260 L390 130 L540 280 L660 190 L800 290 L800 450 L0 450 Z"/>
+          <path class="goose-compare-slider-demo__near" d="M0 360 C 140 300 260 380 400 330 S 650 290 800 340 L800 450 L0 450 Z"/>
+          <path class="goose-compare-slider-demo__ground" d="M0 410 C 200 380 380 430 560 400 S 760 390 800 400 L800 450 L0 450 Z"/>
+        </svg>
+      </div>
+      <div class="goose-compare-slider__layer goose-compare-slider__layer--before">
+        <svg class="goose-compare-slider-demo__landscape goose-compare-slider-demo__landscape--muted" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="goose-cs-sky-4" x1="0" y1="0" x2="0" y2="1"><stop class="goose-compare-slider-demo__sky-top" offset="0"/><stop class="goose-compare-slider-demo__sky-bottom" offset="1"/></linearGradient></defs>
+          <rect width="800" height="450" fill="url(#goose-cs-sky-4)"/>
+          <circle class="goose-compare-slider-demo__sun" cx="590" cy="150" r="58"/>
+          <path class="goose-compare-slider-demo__far" d="M0 300 L150 170 L260 260 L390 130 L540 280 L660 190 L800 290 L800 450 L0 450 Z"/>
+          <path class="goose-compare-slider-demo__near" d="M0 360 C 140 300 260 380 400 330 S 650 290 800 340 L800 450 L0 450 Z"/>
+          <path class="goose-compare-slider-demo__ground" d="M0 410 C 200 380 380 430 560 400 S 760 390 800 400 L800 450 L0 450 Z"/>
+        </svg>
+      </div>
+      <div class="goose-compare-slider__divider" aria-hidden="true"></div>
+      <div class="goose-compare-slider__handle" aria-hidden="true">
+        <svg class="goose-compare-slider__grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>
+      </div>
+      <input class="goose-compare-slider__input" type="range" min="0" max="100" step="any" value="30" data-step="5" aria-label="Comparison divider" aria-valuetext="30 percent">
+    </div>
+    <div class="goose-compare-slider-demo__controls" data-for="goose-cs-controlled">
+      <span class="goose-compare-slider-demo__position">Position: <output class="goose-compare-slider-demo__value">30%</output></span>
+      <button class="goose-compare-slider-demo__preset" type="button" data-value="0" aria-pressed="false">0</button>
+      <button class="goose-compare-slider-demo__preset" type="button" data-value="25" aria-pressed="false">25</button>
+      <button class="goose-compare-slider-demo__preset" type="button" data-value="50" aria-pressed="false">50</button>
+      <button class="goose-compare-slider-demo__preset" type="button" data-value="75" aria-pressed="false">75</button>
+      <button class="goose-compare-slider-demo__preset" type="button" data-value="100" aria-pressed="false">100</button>
+    </div>
+  </div>
+</div>

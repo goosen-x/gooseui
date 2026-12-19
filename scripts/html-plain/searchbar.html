@@ -1,0 +1,19 @@
+<div class="goose-searchbar">
+  <div class="goose-searchbar__field" role="search">
+    <span class="goose-searchbar__icon" aria-hidden="true">
+      <svg class="goose-searchbar__glass" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span class="goose-searchbar__spinner"></span>
+    </span>
+    <input class="goose-searchbar__input" type="search" role="combobox" aria-label="Search a city" aria-autocomplete="list" aria-expanded="false" aria-controls="searchbar-popup" placeholder="Search a city…" autocomplete="off" spellcheck="false">
+    <div class="goose-searchbar__popup" id="searchbar-popup" data-state="closed">
+      <ul class="goose-searchbar__list" id="searchbar-list" role="listbox" aria-label="Cities"></ul>
+      <p class="goose-searchbar__message" aria-hidden="true"></p>
+    </div>
+  </div>
+  <label class="goose-searchbar__fail">
+    <input class="goose-searchbar__checkbox" type="checkbox">
+    Simulate a network error
+  </label>
+  <p class="goose-searchbar__selected" aria-live="polite">Selected: <strong class="goose-searchbar__value">nothing yet</strong></p>
+  <p class="goose-searchbar__sr-only" role="status" aria-live="polite"></p>
+</div>

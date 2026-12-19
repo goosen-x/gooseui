@@ -1,0 +1,31 @@
+{
+  "slug": "scroll-spy-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-scroll-spy"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/scroll-spy/scroll-spy.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-spy/scroll-spy.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scroll-spy/scroll-spy.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-spy/scroll-spy.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install ScrollSpy with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "ScrollSpy с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,322 @@
+/* Story Player: a 9:16 card with segmented progress, tap zones and hold to
+   pause. The active segment's fill is a CSS animation timed by
+   --story-duration and is the timer itself: the script listens for its
+   animationend and only flips data attributes (data-pos on slides,
+   data-state on segments, data-running on the root). The photo drift and
+   the slide fade are motion only and stop with reduced motion; the player
+   then starts paused. Text sits on dark scrims, so it is white in both
+   themes. */
+.goose-story-player {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 9 / 16;
+  inline-size: min(100%, 21.25rem);
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--muted);
+  color: white;
+  font-size: 0.875rem;
+  user-select: none;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+
+.goose-story-player:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+
+.goose-story-player__sr-only {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Slides */
+.goose-story-player__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.goose-story-player__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.goose-story-player__slide[data-pos="active"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Bottom scrim darkens the photo under the caption */
+.goose-story-player__slide::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 10rem;
+  background: linear-gradient(to top, color-mix(in oklab, black 60%, transparent), transparent);
+  pointer-events: none;
+}
+
+.goose-story-player__media {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.goose-story-player__caption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 4rem 1rem 1.25rem;
+  text-shadow: 0 0.0625rem 0.375rem color-mix(in oklab, black 55%, transparent);
+}
+
+.goose-story-player__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.goose-story-player__subtitle {
+  color: color-mix(in oklab, white 90%, transparent);
+  line-height: 1.375;
+  text-wrap: pretty;
+}
+
+.goose-story-player__scrim {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  block-size: 7rem;
+  background: linear-gradient(to bottom, color-mix(in oklab, black 55%, transparent), transparent);
+  pointer-events: none;
+}
+
+/* Tap zones: the first third goes back, the rest goes forward */
+.goose-story-player__zone {
+  position: absolute;
+  inset-block: 0;
+  z-index: 10;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.goose-story-player__zone--prev {
+  inset-inline-start: 0;
+  inline-size: 33.333%;
+}
+
+.goose-story-player__zone--next {
+  inset-inline-end: 0;
+  inline-size: 66.667%;
+}
+
+.goose-story-player__zone:focus-visible {
+  outline: 0.1875rem solid color-mix(in oklab, var(--ring) 70%, transparent);
+  outline-offset: -0.1875rem;
+}
+
+/* Header: progress and author */
+.goose-story-player__chrome {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  text-shadow: 0 0.0625rem 0.25rem color-mix(in oklab, black 50%, transparent);
+  pointer-events: none;
+}
+
+.goose-story-player__segments {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-story-player__segment {
+  flex: 1;
+  block-size: 0.1875rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: color-mix(in oklab, white 35%, transparent);
+}
+
+.goose-story-player__fill {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 999rem;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.goose-story-player__fill:dir(rtl) {
+  transform-origin: 100% 50%;
+}
+
+.goose-story-player__segment[data-state="done"] .goose-story-player__fill {
+  transform: scaleX(1);
+}
+
+/* The timer: runs even with reduced motion, but the player starts paused there */
+.goose-story-player__segment[data-state="active"] .goose-story-player__fill {
+  animation: goose-story-player-fill var(--story-duration) linear forwards paused;
+}
+
+.goose-story-player[data-running="true"] .goose-story-player__segment[data-state="active"] .goose-story-player__fill {
+  animation-play-state: running;
+}
+
+.goose-story-player__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-story-player__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--primary) 70%, black);
+  box-shadow: 0 0 0 0.0625rem color-mix(in oklab, white 60%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.goose-story-player__author {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-story-player__meta {
+  flex: none;
+  color: color-mix(in oklab, white 85%, transparent);
+  font-size: 0.75rem;
+}
+
+.goose-story-player__toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.goose-story-player__toggle:hover {
+  background: color-mix(in oklab, white 20%, transparent);
+}
+
+.goose-story-player__toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, white 70%, transparent);
+}
+
+.goose-story-player__icon {
+  grid-area: 1 / 1;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: currentColor;
+}
+
+.goose-story-player[data-running="false"] .goose-story-player__icon--pause,
+.goose-story-player[data-running="true"] .goose-story-player__icon--play {
+  visibility: hidden;
+}
+
+@keyframes goose-story-player-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes goose-story-player-drift-a {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12) translate(-2%, -1.5%);
+  }
+}
+
+@keyframes goose-story-player-drift-b {
+  from {
+    transform: scale(1.12) translate(2%, 1%);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-story-player__slide {
+    transition: opacity 450ms ease, visibility 0s linear 450ms;
+  }
+
+  .goose-story-player__slide[data-pos="active"] {
+    transition-delay: 0s;
+  }
+
+  .goose-story-player__media--image {
+    animation: goose-story-player-drift-a var(--story-duration) linear both paused;
+  }
+
+  .goose-story-player__slide[data-drift="b"] .goose-story-player__media--image {
+    animation-name: goose-story-player-drift-b;
+  }
+
+  .goose-story-player[data-running="true"] .goose-story-player__slide[data-pos="active"] .goose-story-player__media--image {
+    animation-play-state: running;
+  }
+
+  .goose-story-player__toggle {
+    transition: background-color 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-story-player__slide {
+    transition: none;
+  }
+}

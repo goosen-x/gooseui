@@ -1,0 +1,293 @@
+/* GooseUI Rating: native radios, one per star. Fill, hover preview, the pop on selection and
+   "click the selected star again to clear" are CSS only: a star is lit when its cell or a later
+   cell holds the checked input; the checked cell gets a label pointing at a hidden "No rating"
+   radio, so a second click on it clears the group. Read-only ratings are one masked strip whose
+   gradient stops at --rating-value. */
+.goose-rating-demo {
+  --rating-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 1.8l3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z'/%3E%3C/svg%3E");
+  --rating-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 1c.9 6.4 4.6 10.1 11 11-6.4.9-10.1 4.6-11 11-.9-6.4-4.6-10.1-11-11 6.4-.9 10.1-4.6 11-11z'/%3E%3C/svg%3E");
+  --rating-empty: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+
+  display: grid;
+  gap: 1rem;
+  inline-size: min(100%, 26rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-rating-demo__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-rating-demo__title {
+  align-self: stretch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.goose-rating-demo__status,
+.goose-rating-demo__hint,
+.goose-rating-demo__muted {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-rating-demo__hint {
+  font-size: 0.75rem;
+}
+
+.goose-rating-demo__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-rating-demo__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.goose-rating-demo__value {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.goose-rating-demo__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  inline-size: min(100%, 20rem);
+}
+
+.goose-rating-demo__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.goose-rating-demo__label {
+  font-size: 0.875rem;
+}
+
+.goose-rating-demo__submit {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  min-block-size: 2.5rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .goose-rating-demo__submit {
+  --fill: var(--primary);
+}
+
+.goose-rating-demo__submit:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-rating-demo__submit:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-rating-demo__output {
+  min-block-size: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Interactive rating */
+.goose-rating {
+  --rating-icon: 1.5rem;
+  --rating-hit: 2rem;
+  --rating-shape: var(--rating-star);
+  --rating-lit: var(--primary);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+}
+
+.goose-rating[data-size="sm"] {
+  --rating-icon: 1rem;
+  --rating-hit: 1.5rem;
+}
+
+.goose-rating[data-size="lg"] {
+  --rating-icon: 2rem;
+  --rating-hit: 2.75rem;
+}
+
+.goose-rating[data-shape="sparkle"] {
+  --rating-shape: var(--rating-sparkle);
+}
+
+.goose-rating--mono {
+  --rating-lit: var(--foreground);
+}
+
+.goose-rating:has(.goose-rating__clear:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-rating__cell {
+  position: relative;
+  display: inline-flex;
+}
+
+.goose-rating__star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--rating-hit);
+  block-size: var(--rating-hit);
+  border-radius: 0.375rem;
+  color: var(--rating-empty);
+  cursor: pointer;
+}
+
+.goose-rating__star::before {
+  content: "";
+  inline-size: var(--rating-icon);
+  block-size: var(--rating-icon);
+  background: currentColor;
+  mask: var(--rating-shape) center / contain no-repeat;
+}
+
+.goose-rating__star:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.0625rem;
+}
+
+/* :where keeps specificity low, so the hover preview below can override it */
+.goose-rating :where(.goose-rating__cell:has(:checked), .goose-rating__cell:has(~ .goose-rating__cell :checked)) .goose-rating__star {
+  color: var(--rating-lit);
+}
+
+@media (hover: hover) {
+  .goose-rating:hover .goose-rating__star {
+    color: var(--rating-empty);
+  }
+
+  .goose-rating:hover .goose-rating__cell:is(:hover, :has(~ .goose-rating__cell:hover)) .goose-rating__star {
+    color: color-mix(in oklab, var(--rating-lit) 80%, transparent);
+  }
+}
+
+.goose-rating__input,
+.goose-rating__clear {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-rating__clear {
+  pointer-events: none;
+}
+
+/* The checked cell's overlay label targets the "No rating" radio: a second click clears */
+.goose-rating__unset {
+  position: absolute;
+  inset: 0;
+  display: none;
+  cursor: pointer;
+}
+
+.goose-rating__cell:has(:checked) .goose-rating__unset {
+  display: block;
+}
+
+/* Read-only strip */
+.goose-rating-static {
+  --rating-max: 5;
+  --rating-size: 1.25rem;
+  --rating-shape: var(--rating-star);
+  --rating-fill: calc(var(--rating-value) / var(--rating-max) * 100%);
+
+  display: inline-block;
+  inline-size: calc(var(--rating-max) * var(--rating-size));
+  block-size: var(--rating-size);
+  background: linear-gradient(to right, var(--primary) var(--rating-fill), var(--rating-empty) var(--rating-fill));
+  mask: var(--rating-shape) 0 0 / var(--rating-size) var(--rating-size) repeat-x;
+}
+
+.goose-rating-static:dir(rtl) {
+  background: linear-gradient(to left, var(--primary) var(--rating-fill), var(--rating-empty) var(--rating-fill));
+}
+
+.goose-rating-static[data-shape="sparkle"] {
+  --rating-shape: var(--rating-sparkle);
+}
+
+.goose-rating__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-rating-pop {
+  0% {
+    scale: 1;
+  }
+
+  35% {
+    scale: 1.35;
+  }
+
+  65% {
+    scale: 0.9;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-rating__star {
+    transition: color 0.15s ease;
+  }
+
+  .goose-rating__cell:has(:checked:user-valid) .goose-rating__star::before {
+    animation: goose-rating-pop 0.45s ease-out;
+  }
+}

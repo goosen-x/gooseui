@@ -1,0 +1,80 @@
+<div class="goose-notification-prompt-demo">
+  <section class="goose-notification-prompt-demo__case" aria-label="Ask for permission">
+    <div class="goose-notification-prompt-demo__stage">
+      <aside class="goose-notification-prompt" data-open="true" data-mode="ask" aria-labelledby="np-ask-title">
+        <div class="goose-notification-prompt__badge" aria-hidden="true">
+          <svg class="goose-notification-prompt__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+        </div>
+        <div class="goose-notification-prompt__body">
+          <div class="goose-notification-prompt__text">
+            <p class="goose-notification-prompt__title" id="np-ask-title">Turn on notifications</p>
+            <p class="goose-notification-prompt__description">We will tell you when something needs your attention.</p>
+          </div>
+          <div class="goose-notification-prompt__actions">
+            <button class="goose-notification-prompt__button goose-notification-prompt__button--primary" type="button" data-np="enable">Allow</button>
+            <button class="goose-notification-prompt__button" type="button" data-np="dismiss">Not now</button>
+          </div>
+        </div>
+        <button class="goose-notification-prompt__close" type="button" aria-label="Close" data-np="dismiss">
+          <svg class="goose-notification-prompt__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </aside>
+    </div>
+    <button class="goose-notification-prompt-demo__replay" type="button" data-np="replay">
+      <svg class="goose-notification-prompt-demo__replay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Show again
+    </button>
+    <p class="goose-notification-prompt-demo__permission">Browser permission: <code class="goose-notification-prompt-demo__code" data-np-permission>default</code></p>
+  </section>
+
+  <section class="goose-notification-prompt-demo__case" aria-label="Blocked permission hint">
+    <div class="goose-notification-prompt-demo__stage">
+      <aside class="goose-notification-prompt" data-open="true" data-mode="denied" aria-labelledby="np-denied-title">
+        <div class="goose-notification-prompt__badge goose-notification-prompt__badge--denied" aria-hidden="true">
+          <svg class="goose-notification-prompt__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></svg>
+        </div>
+        <div class="goose-notification-prompt__body">
+          <div class="goose-notification-prompt__text">
+            <p class="goose-notification-prompt__title" id="np-denied-title">Notifications are blocked</p>
+            <p class="goose-notification-prompt__description">Allow them in your browser's site settings, then reload the page.</p>
+          </div>
+          <div class="goose-notification-prompt__actions">
+            <button class="goose-notification-prompt__button" type="button" data-np="dismiss">Got it</button>
+          </div>
+        </div>
+        <button class="goose-notification-prompt__close" type="button" aria-label="Close" data-np="dismiss">
+          <svg class="goose-notification-prompt__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </aside>
+    </div>
+    <button class="goose-notification-prompt-demo__replay" type="button" data-np="replay">
+      <svg class="goose-notification-prompt-demo__replay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Show again
+    </button>
+  </section>
+
+  <section class="goose-notification-prompt-demo__case" aria-label="Compact prompt">
+    <div class="goose-notification-prompt-demo__stage goose-notification-prompt-demo__stage--compact">
+      <aside class="goose-notification-prompt goose-notification-prompt--compact" data-open="true" data-mode="ask" aria-labelledby="np-compact-title">
+        <div class="goose-notification-prompt__badge" aria-hidden="true">
+          <svg class="goose-notification-prompt__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+        </div>
+        <div class="goose-notification-prompt__body">
+          <div class="goose-notification-prompt__text">
+            <p class="goose-notification-prompt__title" id="np-compact-title">Get notified about replies</p>
+          </div>
+          <div class="goose-notification-prompt__actions">
+            <button class="goose-notification-prompt__button goose-notification-prompt__button--primary" type="button" data-np="enable">Allow</button>
+            <button class="goose-notification-prompt__button" type="button" data-np="dismiss">Not now</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <button class="goose-notification-prompt-demo__replay" type="button" data-np="replay">
+      <svg class="goose-notification-prompt-demo__replay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Show again
+    </button>
+  </section>
+
+  <p class="goose-notification-prompt-demo__status" role="status"></p>
+</div>

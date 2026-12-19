@@ -1,0 +1,29 @@
+{
+  "slug": "kbd-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/kbd/kbd.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/kbd/kbd.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/kbd/kbd.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/kbd/kbd.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Kbd with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Kbd с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,313 @@
+/* GooseUI Animated Timer: each digit is a vertical 0-9 strip in a clipped slot. The script only
+   writes the current digit to data-v; the strip slides to it and that digit grows to full size
+   while its neighbours stay small and faint. A gradient frame from the primary colour wraps a
+   card-coloured face, so both themes work. Sizes step up with the width of the demo (container
+   queries), the small variant stays compact. The <time> text is the screen-reader value and
+   the no-script fallback. */
+.goose-animated-timer-demo {
+  --soft-text: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 2rem;
+  inline-size: min(100%, 60rem);
+  color: var(--foreground);
+  font-family: inherit;
+  container: goose-animated-timer-demo / inline-size;
+}
+
+.goose-animated-timer-demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem 3rem;
+  max-inline-size: 100%;
+}
+
+.goose-animated-timer-demo__case {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.goose-animated-timer-demo__caption {
+  color: var(--soft-text);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.goose-animated-timer-demo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* The buttons do nothing without the script, so they wait for it */
+.goose-animated-timer-demo__case:not(:has(.goose-animated-timer[data-ready])) .goose-animated-timer-demo__actions {
+  display: none;
+}
+
+.goose-animated-timer-demo__button {
+  min-block-size: 2.25rem;
+  min-inline-size: 5.5rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-animated-timer-demo__button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Darkened primary in light theme keeps the label at 4.5:1 */
+.goose-animated-timer-demo__button--primary {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  border-color: transparent;
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-animated-timer-demo__button--primary {
+  --fill: var(--primary);
+}
+
+.goose-animated-timer-demo__button--primary:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+  color: var(--primary-foreground);
+}
+
+.goose-animated-timer-demo__button:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Component */
+.goose-animated-timer {
+  --row: 3.75rem;
+  --digit: 1.875rem;
+  --colon: 1.25rem;
+  --big: 2.25rem;
+
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--primary), var(--chart-5));
+}
+
+.goose-animated-timer.goose-animated-timer--sm {
+  --row: 3.25rem;
+  --digit: 1.625rem;
+  --colon: 1rem;
+  --big: 2rem;
+
+  border-radius: 0.625rem;
+}
+
+.goose-animated-timer__face {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-animated-timer:not([data-ready]) .goose-animated-timer__face {
+  display: none;
+}
+
+/* Fallback before the script runs: plain digits on the face colour */
+.goose-animated-timer__text {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-animated-timer[data-ready] .goose-animated-timer__text {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-animated-timer__colon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--colon);
+  block-size: var(--row);
+  padding-block-end: calc(var(--big) * 0.08);
+  font-size: calc(var(--big) * 0.85);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.goose-animated-timer__slot {
+  position: relative;
+  flex: none;
+  inline-size: var(--digit);
+  block-size: var(--row);
+  overflow: hidden;
+}
+
+.goose-animated-timer__strip {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+.goose-animated-timer__digit {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: var(--row);
+}
+
+.goose-animated-timer__digit > span {
+  font-size: var(--big);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  opacity: 0.14;
+  scale: 0.62;
+}
+
+.goose-animated-timer__period {
+  align-self: center;
+  margin-inline-start: 0.375rem;
+  color: var(--soft-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.goose-animated-timer__period:empty {
+  display: none;
+}
+
+/* The strip holds ten rows, so each digit is a tenth of its height */
+.goose-animated-timer__slot[data-v="1"] > .goose-animated-timer__strip {
+  translate: 0 -10%;
+}
+
+.goose-animated-timer__slot[data-v="2"] > .goose-animated-timer__strip {
+  translate: 0 -20%;
+}
+
+.goose-animated-timer__slot[data-v="3"] > .goose-animated-timer__strip {
+  translate: 0 -30%;
+}
+
+.goose-animated-timer__slot[data-v="4"] > .goose-animated-timer__strip {
+  translate: 0 -40%;
+}
+
+.goose-animated-timer__slot[data-v="5"] > .goose-animated-timer__strip {
+  translate: 0 -50%;
+}
+
+.goose-animated-timer__slot[data-v="6"] > .goose-animated-timer__strip {
+  translate: 0 -60%;
+}
+
+.goose-animated-timer__slot[data-v="7"] > .goose-animated-timer__strip {
+  translate: 0 -70%;
+}
+
+.goose-animated-timer__slot[data-v="8"] > .goose-animated-timer__strip {
+  translate: 0 -80%;
+}
+
+.goose-animated-timer__slot[data-v="9"] > .goose-animated-timer__strip {
+  translate: 0 -90%;
+}
+
+/* The current digit: full size and opacity */
+.goose-animated-timer__slot[data-v="0"] .goose-animated-timer__digit[data-digit="0"] > span,
+.goose-animated-timer__slot[data-v="1"] .goose-animated-timer__digit[data-digit="1"] > span,
+.goose-animated-timer__slot[data-v="2"] .goose-animated-timer__digit[data-digit="2"] > span,
+.goose-animated-timer__slot[data-v="3"] .goose-animated-timer__digit[data-digit="3"] > span,
+.goose-animated-timer__slot[data-v="4"] .goose-animated-timer__digit[data-digit="4"] > span,
+.goose-animated-timer__slot[data-v="5"] .goose-animated-timer__digit[data-digit="5"] > span,
+.goose-animated-timer__slot[data-v="6"] .goose-animated-timer__digit[data-digit="6"] > span,
+.goose-animated-timer__slot[data-v="7"] .goose-animated-timer__digit[data-digit="7"] > span,
+.goose-animated-timer__slot[data-v="8"] .goose-animated-timer__digit[data-digit="8"] > span,
+.goose-animated-timer__slot[data-v="9"] .goose-animated-timer__digit[data-digit="9"] > span {
+  opacity: 1;
+  scale: 1;
+}
+
+@container goose-animated-timer-demo (inline-size >= 36rem) {
+  .goose-animated-timer {
+    --row: 6.25rem;
+    --digit: 3.125rem;
+    --colon: 2.5rem;
+    --big: 3.75rem;
+
+    border-radius: 1rem;
+  }
+
+  .goose-animated-timer__face {
+    padding-inline: 1rem;
+    border-radius: 0.75rem;
+  }
+}
+
+@container goose-animated-timer-demo (inline-size >= 52rem) {
+  .goose-animated-timer {
+    --row: 9.375rem;
+    --digit: 5rem;
+    --colon: 3rem;
+    --big: 6rem;
+
+    border-radius: 1.375rem;
+  }
+
+  .goose-animated-timer__face {
+    padding-inline: 1.25rem;
+    border-radius: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-animated-timer__strip {
+    transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .goose-animated-timer__digit > span {
+    transition:
+      scale 0.3s,
+      opacity 0.3s;
+  }
+
+  .goose-animated-timer-demo__button {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

@@ -1,0 +1,48 @@
+<form class="goose-select" id="deploy-form">
+  <div class="goose-select__field">
+    <label class="goose-select__label" for="select-workspace">Workspace</label>
+    <div class="goose-select__wrapper">
+      <select class="goose-select__control" id="select-workspace" name="workspace">
+        <button class="goose-select__button" type="button"><selectedcontent class="goose-select__selected"></selectedcontent></button>
+        <option class="goose-select__option" value="acme" selected>
+          <span class="goose-select__option-icon" aria-hidden="true">A</span>
+          <span class="goose-select__option-text"><span class="goose-select__option-label">Acme Inc.</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">12 members, Team plan</span></span>
+        </option>
+        <option class="goose-select__option" value="studio">
+          <span class="goose-select__option-icon" aria-hidden="true">N</span>
+          <span class="goose-select__option-text"><span class="goose-select__option-label">North Studio</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">4 members, Pro plan</span></span>
+        </option>
+        <option class="goose-select__option" value="personal">
+          <span class="goose-select__option-icon" aria-hidden="true">P</span>
+          <span class="goose-select__option-text"><span class="goose-select__option-label">Personal</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">Only you</span></span>
+        </option>
+      </select>
+      <svg class="goose-select__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </div>
+  </div>
+
+  <div class="goose-select__field">
+    <label class="goose-select__label" for="select-region">Region</label>
+    <div class="goose-select__wrapper">
+      <select class="goose-select__control" id="select-region" name="region" required>
+        <button class="goose-select__button" type="button"><selectedcontent class="goose-select__selected"></selectedcontent></button>
+        <option class="goose-select__option goose-select__option--placeholder" value="" selected disabled>Where to deploy</option>
+        <optgroup class="goose-select__group" label="Available">
+          <option class="goose-select__option" value="fra1"><span class="goose-select__option-text"><span class="goose-select__option-label">eu-central (fra1)</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">Frankfurt, Germany</span></span></option>
+          <option class="goose-select__option" value="iad1"><span class="goose-select__option-text"><span class="goose-select__option-label">us-east (iad1)</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">Washington, D.C., USA</span></span></option>
+          <option class="goose-select__option" value="hnd1"><span class="goose-select__option-text"><span class="goose-select__option-label">ap-northeast (hnd1)</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">Tokyo, Japan</span></span></option>
+        </optgroup>
+        <optgroup class="goose-select__group" label="Full">
+          <option class="goose-select__option" value="gru1" disabled><span class="goose-select__option-text"><span class="goose-select__option-label">sa-east (gru1)</span><span class="goose-select__sep"> · </span><span class="goose-select__option-description">Capacity limit reached</span></span></option>
+        </optgroup>
+      </select>
+      <svg class="goose-select__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </div>
+  </div>
+
+  <div class="goose-select__actions">
+    <button class="goose-select__submit" type="submit">Deploy</button>
+    <button class="goose-select__reset" type="reset">Reset</button>
+  </div>
+  <output class="goose-select__output" for="select-workspace select-region" aria-live="polite">Submit to see the form data</output>
+</form>

@@ -1,0 +1,91 @@
+<div class="goose-questionnaire">
+  <div class="goose-questionnaire__intro">
+    <p class="goose-questionnaire__heading">Tell us about your project</p>
+    <p class="goose-questionnaire__lead">Three quick questions to get things started.</p>
+  </div>
+
+  <form class="goose-questionnaire__form" novalidate aria-busy="false">
+    <div class="goose-questionnaire__header">
+      <p class="goose-questionnaire__count" aria-live="polite">Question <span class="goose-questionnaire__current">1</span> <span aria-hidden="true">/</span> 3</p>
+      <progress class="goose-questionnaire__progress" value="1" max="3" aria-label="Question"></progress>
+    </div>
+
+    <div class="goose-questionnaire__step" data-name="role" data-required>
+      <h3 class="goose-questionnaire__title" id="qn-role-prompt" tabindex="-1">
+        What are you building?
+        <span class="goose-questionnaire__required">Required</span>
+      </h3>
+      <p class="goose-questionnaire__description" id="qn-role-description">Choose the option that best describes your idea.</p>
+      <fieldset class="goose-questionnaire__fields" aria-labelledby="qn-role-prompt" aria-describedby="qn-role-description">
+        <div class="goose-questionnaire__choice">
+          <input class="goose-questionnaire__control" type="radio" name="role" value="product" id="qn-role-product">
+          <label class="goose-questionnaire__label" for="qn-role-product">
+            <span class="goose-questionnaire__choice-title">Digital product</span>
+            <span class="goose-questionnaire__choice-description">An app or service for your audience</span>
+          </label>
+        </div>
+        <div class="goose-questionnaire__choice">
+          <input class="goose-questionnaire__control" type="radio" name="role" value="site" id="qn-role-site">
+          <label class="goose-questionnaire__label" for="qn-role-site">
+            <span class="goose-questionnaire__choice-title">Website</span>
+            <span class="goose-questionnaire__choice-description">A home for your business, portfolio or shop</span>
+          </label>
+        </div>
+      </fieldset>
+      <p class="goose-questionnaire__error" id="qn-role-error" role="alert" tabindex="-1" hidden></p>
+    </div>
+
+    <div class="goose-questionnaire__step" data-name="priorities">
+      <h3 class="goose-questionnaire__title" id="qn-priorities-prompt" tabindex="-1">What matters most?</h3>
+      <p class="goose-questionnaire__description" id="qn-priorities-description">Select all that apply.</p>
+      <fieldset class="goose-questionnaire__fields" aria-labelledby="qn-priorities-prompt" aria-describedby="qn-priorities-description">
+        <div class="goose-questionnaire__choice">
+          <input class="goose-questionnaire__control" type="checkbox" name="priorities" value="accessibility" id="qn-priorities-accessibility">
+          <label class="goose-questionnaire__label" for="qn-priorities-accessibility"><span class="goose-questionnaire__choice-title">Accessibility</span></label>
+        </div>
+        <div class="goose-questionnaire__choice">
+          <input class="goose-questionnaire__control" type="checkbox" name="priorities" value="speed" id="qn-priorities-speed">
+          <label class="goose-questionnaire__label" for="qn-priorities-speed"><span class="goose-questionnaire__choice-title">Speed</span></label>
+        </div>
+        <div class="goose-questionnaire__choice">
+          <input class="goose-questionnaire__control" type="checkbox" name="priorities" value="clarity" id="qn-priorities-clarity">
+          <label class="goose-questionnaire__label" for="qn-priorities-clarity"><span class="goose-questionnaire__choice-title">Clarity</span></label>
+        </div>
+      </fieldset>
+      <p class="goose-questionnaire__error" id="qn-priorities-error" role="alert" tabindex="-1" hidden></p>
+    </div>
+
+    <div class="goose-questionnaire__step" data-name="notes">
+      <h3 class="goose-questionnaire__title" id="qn-notes-prompt" tabindex="-1">Anything else to consider?</h3>
+      <p class="goose-questionnaire__description" id="qn-notes-description">Share a timeline, an idea or anything we should know. This is optional.</p>
+      <fieldset class="goose-questionnaire__fields" aria-labelledby="qn-notes-prompt" aria-describedby="qn-notes-description">
+        <div class="goose-questionnaire__freeform">
+          <label class="goose-questionnaire__field-label" for="qn-notes-text">Your answer</label>
+          <textarea class="goose-questionnaire__textarea" id="qn-notes-text" name="notes-text" rows="4"></textarea>
+        </div>
+      </fieldset>
+      <p class="goose-questionnaire__error" id="qn-notes-error" role="alert" tabindex="-1" hidden></p>
+    </div>
+
+    <div class="goose-questionnaire__footer">
+      <button class="goose-questionnaire__button goose-questionnaire__button--outline" type="button" data-action="back">Back</button>
+      <button class="goose-questionnaire__button goose-questionnaire__button--ghost" type="button" data-action="skip">Skip</button>
+      <button class="goose-questionnaire__button goose-questionnaire__button--primary goose-questionnaire__submit" type="submit">Submit</button>
+    </div>
+  </form>
+
+  <div class="goose-questionnaire__result" role="status" hidden>
+    <span class="goose-questionnaire__badge" aria-hidden="true">
+      <svg class="goose-questionnaire__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </span>
+    <p class="goose-questionnaire__result-title">Thanks for sharing!</p>
+    <p class="goose-questionnaire__result-text">Your brief is saved. You’re ready to talk through the details.</p>
+    <dl class="goose-questionnaire__summary"></dl>
+    <button class="goose-questionnaire__button goose-questionnaire__button--outline" type="button" data-action="restart">Start again</button>
+  </div>
+
+  <label class="goose-questionnaire__fail">
+    <input class="goose-questionnaire__fail-input" type="checkbox">
+    Simulate submission failure
+  </label>
+</div>

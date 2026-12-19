@@ -1,0 +1,167 @@
+/* CopyButton: icon, label or inline variant. The copy icon morphs into a tick
+   while data-copied is set; in the label variant both texts share one grid cell
+   so the width stays put. */
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+.button:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.button[data-variant="icon"] {
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--muted-foreground);
+}
+.button[data-variant="icon"][data-size="sm"] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+}
+.button[data-variant="icon"]:hover,
+.button[data-variant="label"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.button[data-variant="inline"] {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+}
+.button[data-variant="inline"]:hover {
+  color: var(--foreground);
+}
+.button[data-variant="label"] {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+.button[data-variant="label"][data-size="sm"] {
+  block-size: 1.75rem;
+  padding-inline: 0.625rem;
+  font-size: 0.75rem;
+}
+.icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  overflow: visible;
+}
+.button:is([data-size="sm"], [data-variant="inline"]) .icon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+/* SVG geometry: percentages of the 24-unit view box (6 units = 25%) */
+.back {
+  transform-box: view-box;
+}
+.button[data-copied] .back {
+  translate: 25% 25%;
+  opacity: 0;
+}
+.front {
+  stroke-width: 2;
+  stroke-dasharray: 52.57 999;
+  stroke-dashoffset: 0;
+}
+.button[data-copied] .front {
+  stroke-width: 1.3333;
+  stroke-dasharray: 15.42 999;
+  stroke-dashoffset: -56.94;
+}
+/* SVG geometry: the tick pops around (16.55, 15) to the centre at 1.5x */
+.pop {
+  transform-box: view-box;
+  transform-origin: 68.96% 62.5%;
+}
+.button[data-copied] .pop {
+  transform: translate(-18.96%, -14.58%) scale(1.5);
+}
+.labels {
+  display: grid;
+  overflow: hidden;
+}
+.copyLabel,
+.copiedLabel {
+  grid-area: 1 / 1;
+}
+.copiedLabel {
+  translate: 0 100%;
+  opacity: 0;
+}
+.button[data-copied] .copyLabel {
+  translate: 0 -100%;
+  opacity: 0;
+}
+.button[data-copied] .copiedLabel {
+  translate: 0 0;
+  opacity: 1;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .back {
+    transition:
+      translate 0.13s cubic-bezier(0.65, 0, 0.35, 1) 0.165s,
+      opacity 0s linear 0.165s;
+  }
+  .button[data-copied] .back {
+    transition:
+      translate 0.115s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0s linear 0.115s;
+  }
+  .front {
+    transition:
+      stroke-dasharray 0.21s ease-out,
+      stroke-dashoffset 0.21s ease-out,
+      stroke-width 0.17s ease-out;
+  }
+  .button[data-copied] .front {
+    transition:
+      stroke-dasharray 0.225s ease-out 0.08s,
+      stroke-dashoffset 0.225s ease-out 0.08s,
+      stroke-width 0.2s ease-out 0.15s;
+  }
+  .pop {
+    transition: transform 0.17s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .button[data-copied] .pop {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+  }
+  .copyLabel,
+  .copiedLabel {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out;
+  }
+}

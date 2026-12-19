@@ -1,0 +1,35 @@
+{
+  "slug": "compare-slider-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/compare-slider/compare-slider.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/compare-slider/compare-slider.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/compare-slider/compare-slider-input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/compare-slider/compare-slider-input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/compare-slider/compare-slider.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/compare-slider/compare-slider.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Compare Slider with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Compare Slider с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

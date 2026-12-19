@@ -1,0 +1,69 @@
+/* Radio: the native input takes the clicks, the SVG on top of it draws the state. */
+.root {
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.input,
+.icon {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.input {
+  margin: 0;
+  border-radius: 50%;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+.input:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.icon {
+  overflow: visible;
+  pointer-events: none;
+}
+.ring {
+  fill: var(--background);
+  stroke: var(--input);
+}
+.dot {
+  fill: var(--background);
+}
+.ring,
+.dot {
+  transition:
+    fill 0.2s cubic-bezier(0.2, 0, 0, 1),
+    stroke 0.2s cubic-bezier(0.2, 0, 0, 1),
+    r 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+.input:hover + .icon .ring {
+  stroke: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+.input:checked + .icon .ring {
+  fill: var(--primary);
+  stroke: var(--primary);
+}
+.input:checked + .icon .dot {
+  r: 3;
+}
+.input[aria-invalid="true"] + .icon .ring {
+  stroke: var(--destructive);
+}
+.input:disabled + .icon {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .dot {
+    transition: none;
+  }
+}

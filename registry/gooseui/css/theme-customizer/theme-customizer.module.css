@@ -1,0 +1,511 @@
+/* Theme Customizer: six floating pickers for the light/dark mode and the
+   accent color. The active color is read from data-theme-color on <html>, so
+   the right swatch is marked on the first paint, before hydration. Each
+   variant is fixed to the viewport by default and sits in place with
+   data-inline. */
+.surface {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  border: 0.0625rem solid var(--border);
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  color: var(--foreground);
+  box-shadow:
+    0 0.625rem 0.9375rem -0.1875rem rgb(0 0 0 / 0.1),
+    0 0.25rem 0.375rem -0.25rem rgb(0 0 0 / 0.1);
+  backdrop-filter: blur(1.5rem);
+}
+.fixed {
+  position: fixed;
+  z-index: 50;
+}
+.divider {
+  flex-shrink: 0;
+  background: var(--border);
+}
+.divider[data-orientation="vertical"] {
+  inline-size: 0.0625rem;
+  block-size: 1.5rem;
+}
+.divider[data-orientation="horizontal"] {
+  inline-size: 1.5rem;
+  block-size: 0.0625rem;
+}
+
+/* Shared buttons */
+.iconButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+.iconButton:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.iconButton:focus-visible,
+.swatch:focus-visible,
+.modeButton:focus-visible,
+.cornerButton:focus-visible,
+.toolbarButton:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.icon {
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.icon[data-size="sm"] {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+/* The ThemeToggle is a ghost Button: the variant decides its box */
+.themeButton[data-slot] {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border-radius: 999rem;
+}
+.themeButton[data-slot]:hover {
+  color: var(--foreground);
+}
+.themeButton[data-tc-size="sm"] {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.themeButton[data-tc-size="lg"] {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.75rem;
+}
+.themeButton[data-square] {
+  border-radius: 0.5rem;
+}
+
+/* Color swatches */
+.swatch {
+  --tc-swatch: oklch(0.723 0.219 149.579);
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background: var(--tc-swatch);
+  cursor: pointer;
+}
+.swatch[data-color="zinc"] {
+  --tc-swatch: oklch(0.552 0.016 285.938);
+}
+.swatch[data-color="red"] {
+  --tc-swatch: oklch(0.637 0.237 25.331);
+}
+.swatch[data-color="orange"] {
+  --tc-swatch: oklch(0.705 0.213 47.604);
+}
+.swatch[data-color="blue"] {
+  --tc-swatch: oklch(0.623 0.214 259.815);
+}
+.swatch[data-color="violet"] {
+  --tc-swatch: oklch(0.606 0.25 292.717);
+}
+.swatch[data-color="pink"] {
+  --tc-swatch: oklch(0.656 0.241 354.308);
+}
+.swatch[data-size="sm"] {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.swatch[data-size="lg"] {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.swatch[data-size="xl"] {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.75rem;
+}
+.check {
+  position: absolute;
+  inset: 0;
+  display: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: auto;
+  color: rgb(255 255 255);
+}
+.check svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.check[data-size="sm"] {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+.check[data-size="lg"] {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.check[data-shadow] {
+  filter: drop-shadow(0 0.25rem 0.1875rem rgb(0 0 0 / 0.07));
+}
+:global(.dark) .check[data-shadow] {
+  color: rgb(0 0 0);
+}
+
+/* Active swatch: green is the default when <html> has no color yet */
+:global(:root:is([data-theme-color="green"], :not([data-theme-color])))
+  .swatch[data-color="green"]
+  .check,
+:global(:root[data-theme-color="zinc"]) .swatch[data-color="zinc"] .check,
+:global(:root[data-theme-color="red"]) .swatch[data-color="red"] .check,
+:global(:root[data-theme-color="orange"]) .swatch[data-color="orange"] .check,
+:global(:root[data-theme-color="blue"]) .swatch[data-color="blue"] .check,
+:global(:root[data-theme-color="violet"]) .swatch[data-color="violet"] .check,
+:global(:root[data-theme-color="pink"]) .swatch[data-color="pink"] .check {
+  display: block;
+}
+:global(:root:is([data-theme-color="green"], :not([data-theme-color])))
+  .swatch[data-ring][data-color="green"],
+:global(:root[data-theme-color="zinc"]) .swatch[data-ring][data-color="zinc"],
+:global(:root[data-theme-color="red"]) .swatch[data-ring][data-color="red"],
+:global(:root[data-theme-color="orange"])
+  .swatch[data-ring][data-color="orange"],
+:global(:root[data-theme-color="blue"]) .swatch[data-ring][data-color="blue"],
+:global(:root[data-theme-color="violet"])
+  .swatch[data-ring][data-color="violet"],
+:global(:root[data-theme-color="pink"]) .swatch[data-ring][data-color="pink"] {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.25rem var(--ring);
+}
+
+/* 1. Pill with a popup */
+.pillRoot[data-inline] {
+  position: relative;
+  display: inline-block;
+}
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999rem;
+}
+.pill.fixed {
+  inset-block-end: 1.25rem;
+  inset-inline-start: 50%;
+  /* physical: centres the pill on the viewport */
+  translate: -50% 0;
+}
+.pillPop {
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+.pillPop[data-inline] {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  margin-block-end: 0.5rem;
+}
+.pillPop:not([data-inline]) {
+  position: fixed;
+  inset-block-end: 5rem;
+  inset-inline-start: 50%;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999rem;
+  /* physical: centres the popup above the pill */
+  translate: -50% 0;
+}
+@media (min-width: 40rem) {
+  .pillPop[data-inline] {
+    inset-inline: auto 0;
+  }
+}
+
+/* 2. Bar with every option */
+/* On a narrow screen the colors wrap under the modes */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1.5rem;
+}
+.group {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.group {
+  display: flex;
+  gap: 0.25rem;
+}
+.group[data-gap="wide"] {
+  gap: 0.375rem;
+}
+.modeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.modeButton:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.modeButton[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: rgb(255 255 255);
+}
+:global(.dark) .modeButton[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* 3. Vertical sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 1rem;
+}
+.sidebar[data-inline] {
+  display: inline-flex;
+}
+.sidebar.fixed {
+  inset-block-start: 50%;
+  inset-inline-end: 1rem;
+  translate: 0 -50%;
+}
+
+/* 4. Dock */
+.dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  box-shadow: 0 1.5rem 3rem -0.75rem rgb(0 0 0 / 0.25);
+}
+.dock[data-inline] {
+  display: inline-flex;
+}
+.dock.fixed {
+  inset-block-end: 1rem;
+  inset-inline-start: 50%;
+  /* physical: centres the dock on the viewport */
+  translate: -50% 0;
+}
+.dock .divider[data-orientation="vertical"] {
+  block-size: 2.5rem;
+  margin-inline: 0.25rem;
+}
+.dock .themeButton[data-slot] {
+  background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+/* 5. Corner */
+.corner {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.corner[data-inline] {
+  display: inline-flex;
+}
+.corner.fixed {
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+}
+.cornerButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 999rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem rgb(0 0 0 / 0.1);
+  cursor: pointer;
+}
+.cornerButton[aria-expanded="true"] .icon {
+  rotate: 45deg;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+}
+.panel .divider[data-orientation="horizontal"] {
+  inline-size: 100%;
+}
+
+/* 6. Expanding toolbar */
+.toolbar[data-inline] {
+  display: inline-block;
+}
+.toolbar.fixed {
+  inset-block-end: 1rem;
+  inset-inline-start: 50%;
+  display: none;
+  /* physical: centres the toolbar on the viewport */
+  translate: -50% 0;
+}
+@media (min-width: 40rem) {
+  .toolbar.fixed {
+    display: block;
+  }
+}
+.toolbarShell {
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+}
+.toolbarTrack {
+  inline-size: 6.25rem;
+  overflow: hidden;
+}
+.toolbarTrack[data-open] {
+  inline-size: 20rem;
+}
+.toolbarInner {
+  padding: 0.5rem;
+}
+.toolbarRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.toolbarRow[data-open] {
+  inline-size: 19rem;
+  gap: 0.5rem;
+}
+.toolbarColors {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.toolbarButton,
+.toolbar .themeButton[data-slot] {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+}
+.toolbarButton:hover,
+.toolbar .themeButton[data-slot]:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.toolbarButton:active {
+  scale: 0.98;
+}
+
+@keyframes wiggle {
+  25% {
+    rotate: -10deg;
+  }
+  75% {
+    rotate: 10deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pop {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out;
+  }
+  @starting-style {
+    .pop {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+    .pillPop.pop:not([data-inline]) {
+      translate: -50% 0.5rem;
+    }
+  }
+  .toolbarTrack {
+    transition: inline-size 0.25s
+      linear(0, 0.3 10%, 0.7 25%, 0.95 40%, 1.03 55%, 1.01 75%, 1);
+  }
+  .wiggle:hover .brush {
+    transform-origin: top center;
+    animation: wiggle 0.6s ease-in-out;
+  }
+  .iconButton,
+  .modeButton,
+  .toolbarButton {
+    transition: background-color 150ms, color 150ms;
+  }
+  .swatch,
+  .cornerButton,
+  .cornerButton .icon,
+  .dock .themeButton[data-slot] {
+    transition:
+      transform 150ms,
+      translate 150ms,
+      scale 150ms,
+      rotate 150ms;
+  }
+  .swatch[data-hover="scale"]:hover {
+    scale: 1.1;
+  }
+  .swatch[data-hover="lift"]:hover,
+  .dock .themeButton[data-slot]:hover {
+    translate: 0 -0.25rem;
+  }
+  .swatch[data-hover="nudge"]:hover,
+  .cornerButton:hover {
+    scale: 1.05;
+  }
+}

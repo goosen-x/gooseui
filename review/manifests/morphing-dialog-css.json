@@ -1,0 +1,32 @@
+{
+  "slug": "morphing-dialog-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/morphing-dialog/morphing-dialog.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/morphing-dialog/morphing-dialog.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/morphing-dialog/morphing-dialog.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/morphing-dialog/morphing-dialog.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Morphing Dialog with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Morphing Dialog с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

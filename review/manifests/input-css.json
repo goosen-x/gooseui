@@ -1,0 +1,29 @@
+{
+  "slug": "input-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/input/input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Input with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Input с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,31 @@
+/* Typography: a heading, body text and secondary text with a steady rhythm. */
+.goose-prose {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.goose-prose__title {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  scroll-margin-block-start: 5rem;
+}
+
+.goose-prose__text {
+  margin: 0;
+  line-height: 1.75rem;
+}
+
+.goose-prose__muted {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 64rem) {
+  .goose-prose__title {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "card-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/card/card.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/card/card.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/card/card.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/card/card.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Card with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Card с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

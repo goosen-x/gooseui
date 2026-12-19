@@ -1,0 +1,30 @@
+/* Spinner: a rotating arc. Reduced motion keeps a slower turn so loading stays visible. */
+.spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: var(--spinner-size, 1rem);
+  block-size: var(--spinner-size, 1rem);
+}
+.icon {
+  inline-size: 100%;
+  block-size: 100%;
+  animation: spinner-turn 1s linear infinite;
+}
+.label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation-duration: 1.5s;
+  }
+}
+@keyframes spinner-turn {
+  to {
+    rotate: 1turn;
+  }
+}

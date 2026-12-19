@@ -1,0 +1,8 @@
+/* RelativeTime: "3 minutes ago" in a <time>. Stale values switch to the
+   destructive colour (a staleClassName prop replaces it). */
+.time {
+  font-variant-numeric: tabular-nums;
+}
+.stale {
+  color: var(--destructive);
+}

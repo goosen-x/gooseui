@@ -1,0 +1,130 @@
+/* GooseUI Digital Clock: seven-segment SVG digits in the primary colour. Each digit carries
+   its value in data-d and CSS dims the segments that digit does not use, so the script only
+   writes numbers. Unlit segments stay faint and the colons blink once a second. Size follows
+   font-size; the text time is kept for screen readers and as the no-script fallback. */
+.goose-digital-clock-demo {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  inline-size: min(100%, 36rem);
+  padding: 1.5rem 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-digital-clock-demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.goose-digital-clock {
+  --off: 0.14;
+
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  color: var(--primary);
+  font-size: clamp(2.25rem, 9vw, 3rem);
+}
+
+.goose-digital-clock--md {
+  font-size: 2.25rem;
+}
+
+.goose-digital-clock--sm {
+  font-size: 1.75rem;
+}
+
+.goose-digital-clock--sky {
+  color: oklch(0.685 0.169 237.323);
+}
+
+.goose-digital-clock--rose {
+  color: oklch(0.645 0.246 16.439);
+}
+
+.goose-digital-clock--amber {
+  color: oklch(0.769 0.188 70.08);
+}
+
+/* Visible only until the script draws the digits */
+.goose-digital-clock__text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+.goose-digital-clock[data-ready] .goose-digital-clock__text {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-digital-clock__caption {
+  flex-basis: 100%;
+  margin-block-start: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.goose-digital-clock__digit,
+.goose-digital-clock__colon {
+  display: block;
+  flex-shrink: 0;
+  block-size: 1.1em;
+}
+
+.goose-digital-clock__digit {
+  inline-size: 0.6em;
+}
+
+.goose-digital-clock__colon {
+  inline-size: 0.1em;
+  margin-inline: 0.1em;
+}
+
+.goose-digital-clock__template {
+  display: none;
+}
+
+.goose-digital-clock__seg {
+  opacity: 1;
+}
+
+/* Segment a is the top, g the middle, d the bottom; f/b upper left/right; e/c lower left/right */
+.goose-digital-clock__digit:is([data-d="1"], [data-d="4"]) .goose-digital-clock__seg--a,
+.goose-digital-clock__digit:is([data-d="0"], [data-d="1"], [data-d="7"]) .goose-digital-clock__seg--g,
+.goose-digital-clock__digit:is([data-d="1"], [data-d="4"], [data-d="7"]) .goose-digital-clock__seg--d,
+.goose-digital-clock__digit:is([data-d="1"], [data-d="2"], [data-d="3"], [data-d="7"]) .goose-digital-clock__seg--f,
+.goose-digital-clock__digit:is([data-d="5"], [data-d="6"]) .goose-digital-clock__seg--b,
+.goose-digital-clock__digit:is([data-d="1"], [data-d="3"], [data-d="4"], [data-d="5"], [data-d="7"], [data-d="9"]) .goose-digital-clock__seg--e,
+.goose-digital-clock__digit[data-d="2"] .goose-digital-clock__seg--c {
+  opacity: var(--off);
+}
+
+@keyframes goose-digital-clock-blink {
+  0%,
+  49.99% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0.14;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-digital-clock__colon {
+    animation: goose-digital-clock-blink 1s linear infinite;
+  }
+}

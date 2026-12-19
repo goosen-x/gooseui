@@ -1,0 +1,102 @@
+/* Input Group: an icon and a field inside one border. The group shows focus and errors. */
+.goose-input-group {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 5%, transparent);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-input-group:has(.goose-input-group__control:focus-visible) {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.4375rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-input-group:has(:user-invalid) {
+  border-color: var(--destructive);
+}
+
+.goose-input-group:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .goose-input-group {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-input-group__addon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-inline: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.goose-input-group__addon svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-input-group__control {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.goose-input-group__control:focus-visible {
+  outline: none;
+}
+
+.goose-input-group__control::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* The clear button of type="search": a cross from the tokens instead of the browser icon. */
+.goose-input-group__control::-webkit-search-cancel-button {
+  appearance: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-start: 0.5rem;
+  background-color: var(--muted-foreground);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 150ms, background-color 150ms;
+}
+
+.goose-input-group__control::-webkit-search-cancel-button:hover {
+  background-color: var(--foreground);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-input-group__control::-webkit-search-cancel-button {
+    animation: goose-input-group-pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes goose-input-group-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-input-group,
+  .goose-input-group__control::-webkit-search-cancel-button {
+    transition: none;
+  }
+}

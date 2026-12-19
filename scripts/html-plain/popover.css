@@ -1,0 +1,167 @@
+/* Popover: a popovertarget button and a native popover, so opening, light dismiss, Escape,
+   focus return, aria-expanded and the top layer all come from the browser, without a script.
+   autofocus moves focus to the first field when the popover opens. CSS anchor positioning
+   centres the box under the trigger and flips it above when there is no room below; without
+   anchor positioning the popover keeps the browser default and opens in the middle of the screen. */
+.goose-popover {
+  display: inline-flex;
+  anchor-scope: --goose-popover;
+}
+
+.goose-popover__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+  anchor-name: --goose-popover;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.goose-popover__trigger:hover,
+.goose-popover:has(.goose-popover__content:popover-open) .goose-popover__trigger {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-popover__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-popover__trigger svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--muted-foreground);
+  transition: rotate 150ms;
+}
+
+.goose-popover:has(.goose-popover__content:popover-open) .goose-popover__trigger svg {
+  rotate: 180deg;
+}
+
+/* The box */
+.goose-popover__content {
+  box-sizing: border-box;
+  inline-size: 20rem;
+  max-inline-size: calc(100vw - 1rem);
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, black 12%, transparent);
+}
+
+.goose-popover__content:popover-open {
+  display: grid;
+  gap: 1rem;
+}
+
+@supports (anchor-name: --a) {
+  .goose-popover__content {
+    position: fixed;
+    inset: auto;
+    margin: 0.25rem 0;
+    position-anchor: --goose-popover;
+    position-area: block-end;
+    position-try-fallbacks: flip-block, block-end span-inline-end, block-end span-inline-start;
+  }
+}
+
+.goose-popover__header {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.goose-popover__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.goose-popover__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+/* Label and field in a three-column row */
+.goose-popover__fields {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.goose-popover__row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.goose-popover__label {
+  font-weight: 500;
+}
+
+.goose-popover__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-popover__input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Motion: fade and grow from the trigger side. */
+@media (prefers-reduced-motion: no-preference) {
+  .goose-popover__content {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -0.25rem;
+    transition: opacity 150ms, scale 150ms, translate 150ms, display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+
+  .goose-popover__content:popover-open {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .goose-popover__content:popover-open {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-popover__trigger,
+  .goose-popover__trigger svg,
+  .goose-popover__input {
+    transition: none;
+  }
+}

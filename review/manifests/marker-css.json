@@ -1,0 +1,27 @@
+{
+  "slug": "marker-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/marker/marker.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/marker/marker.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/marker/marker.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/marker/marker.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Marker with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Marker с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

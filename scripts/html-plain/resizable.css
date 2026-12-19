@@ -1,0 +1,144 @@
+/* Resizable: flex panels whose flex-grow values (--size, in percent) are the
+   sizes. Handles are focusable separators; the script handles drag and the
+   arrow keys and keeps aria-valuenow in sync. The hit area of a handle is
+   wider than its thin line (::after). Selectors use direct children so a
+   nested group keeps its own direction. */
+.goose-resizable {
+  box-sizing: border-box;
+  inline-size: min(100%, 36rem);
+  block-size: 18rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-resizable__group {
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.goose-resizable__group[data-direction="vertical"] {
+  flex-direction: column;
+}
+
+.goose-resizable__group[data-resizing] {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.goose-resizable__group[data-resizing][data-direction="vertical"] {
+  cursor: row-resize;
+}
+
+.goose-resizable__group[data-resizing] > .goose-resizable__panel {
+  pointer-events: none;
+}
+
+.goose-resizable__panel {
+  flex: var(--size) 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.goose-resizable__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+
+.goose-resizable__title {
+  font-weight: 600;
+}
+
+.goose-resizable__note {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* Handle */
+.goose-resizable__handle {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--border);
+  touch-action: none;
+  outline: none;
+}
+
+.goose-resizable__handle:hover {
+  background: color-mix(in oklab, var(--ring) 60%, transparent);
+}
+
+.goose-resizable__handle:focus-visible,
+.goose-resizable__handle[data-dragging] {
+  background: var(--ring);
+}
+
+/* A thin line alone is hard to see: widen it with a ring on focus */
+.goose-resizable__handle:focus-visible {
+  box-shadow: 0 0 0 0.125rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-resizable__group > .goose-resizable__handle {
+  inline-size: 0.0625rem;
+  cursor: col-resize;
+}
+
+.goose-resizable__group > .goose-resizable__handle::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -0.25rem;
+}
+
+.goose-resizable__group[data-direction="vertical"] > .goose-resizable__handle {
+  inline-size: auto;
+  block-size: 0.0625rem;
+  cursor: row-resize;
+}
+
+.goose-resizable__group[data-direction="vertical"] > .goose-resizable__handle::after {
+  inset-block: -0.25rem;
+  inset-inline: 0;
+}
+
+.goose-resizable__grip {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 0.75rem;
+  block-size: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.125rem;
+  background: var(--border);
+  color: var(--foreground);
+}
+
+.goose-resizable__group[data-direction="vertical"] > .goose-resizable__handle > .goose-resizable__grip {
+  rotate: 90deg;
+}
+
+.goose-resizable__grip-icon {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-resizable__handle {
+    transition: background-color 0.15s;
+  }
+}

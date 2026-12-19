@@ -1,0 +1,67 @@
+/* Alert: a two-column grid; the first column is empty unless there is an icon. */
+.alert {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 0 1fr;
+  align-items: start;
+  row-gap: 0.125rem;
+  inline-size: 100%;
+  padding: 0.75rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.alert:has(> svg, > .icon) {
+  grid-template-columns: 1rem 1fr;
+  column-gap: 0.75rem;
+}
+.alert > svg,
+.icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  translate: 0 0.125rem;
+  color: currentColor;
+}
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon > svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.destructive {
+  color: var(--destructive);
+}
+.title {
+  grid-column-start: 2;
+  min-block-size: 1rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.description {
+  grid-column-start: 2;
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.description p {
+  margin: 0;
+  line-height: 1.625;
+}
+/* A step toward the text colour keeps 4.5:1 on the card in both themes. */
+.destructive .description {
+  color: color-mix(in oklab, var(--destructive) 85%, var(--foreground));
+}

@@ -1,0 +1,51 @@
+<div class="goose-dropdown-menu-demo">
+  <div class="goose-dropdown-menu">
+    <button class="goose-dropdown-menu__trigger" type="button" popovertarget="dm-basic" aria-haspopup="menu" aria-expanded="false" aria-controls="dm-basic" style="--dm-anchor: --dm-basic">
+      Open menu
+      <svg class="goose-dropdown-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="goose-dropdown-menu__content" id="dm-basic" popover role="menu" aria-label="Actions" style="--dm-anchor: --dm-basic">
+      <button class="goose-dropdown-menu__item" type="button" role="menuitem" tabindex="-1">Edit</button>
+      <button class="goose-dropdown-menu__item" type="button" role="menuitem" tabindex="-1">Duplicate</button>
+      <button class="goose-dropdown-menu__item" type="button" role="menuitem" tabindex="-1">Delete</button>
+    </div>
+  </div>
+
+  <div class="goose-dropdown-menu">
+    <button class="goose-dropdown-menu__trigger goose-dropdown-menu__trigger--avatar" type="button" popovertarget="dm-account" aria-haspopup="menu" aria-expanded="false" aria-controls="dm-account" style="--dm-anchor: --dm-account">
+      <img class="goose-dropdown-menu__avatar" src="https://gooseui.pro/demo/avatars/maya-chen.webp" alt="" width="28" height="28">
+      Maya Chen
+      <svg class="goose-dropdown-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="goose-dropdown-menu__content goose-dropdown-menu__content--wide" id="dm-account" popover role="menu" aria-label="Account" style="--dm-anchor: --dm-account">
+      <div class="goose-dropdown-menu__label" role="presentation">maya@example.com</div>
+      <div class="goose-dropdown-menu__group" role="group" aria-label="Account">
+        <button class="goose-dropdown-menu__item" type="button" role="menuitem" tabindex="-1">
+          <svg class="goose-dropdown-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Profile
+          <kbd class="goose-dropdown-menu__shortcut" aria-hidden="true">⇧⌘P</kbd>
+        </button>
+        <button class="goose-dropdown-menu__item" type="button" role="menuitem" tabindex="-1">
+          <svg class="goose-dropdown-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          Settings
+          <kbd class="goose-dropdown-menu__shortcut" aria-hidden="true">⌘,</kbd>
+        </button>
+        <button class="goose-dropdown-menu__item" type="button" role="menuitemcheckbox" aria-checked="true" tabindex="-1">
+          <svg class="goose-dropdown-menu__icon goose-dropdown-menu__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Email notifications
+        </button>
+        <button class="goose-dropdown-menu__item" type="button" role="menuitem" tabindex="-1" aria-disabled="true">
+          <svg class="goose-dropdown-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Team (soon)
+        </button>
+      </div>
+      <div class="goose-dropdown-menu__separator" role="separator"></div>
+      <button class="goose-dropdown-menu__item goose-dropdown-menu__item--danger" type="button" role="menuitem" tabindex="-1">
+        <svg class="goose-dropdown-menu__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Log out
+      </button>
+    </div>
+  </div>
+
+  <p class="goose-dropdown-menu-demo__status" role="status"></p>
+</div>

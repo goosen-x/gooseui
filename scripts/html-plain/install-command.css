@@ -1,0 +1,242 @@
+/* GooseUI Install Command: package manager tabs over one command per manager. The tabs are
+   radios; all commands share one grid cell and the checked radio reveals its own through
+   :has(), so switching needs no script. Where anchor positioning exists, a pill glides to the
+   checked tab; elsewhere the checked tab gets the background itself. The script only copies,
+   remembers the choice and keeps every block (and every open tab) on the same manager. */
+.goose-install-command-demo {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: min(100%, 32rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-install-command-demo__step {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-install-command {
+  position: relative;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--muted) 30%, var(--background));
+}
+
+.goose-install-command__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem 3rem;
+  overflow-x: auto;
+  border-block-end: 0.0625rem solid color-mix(in oklab, var(--border) 50%, transparent);
+  scrollbar-width: none;
+}
+
+.goose-install-command__terminal {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 0.125rem;
+  background: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+.goose-install-command__terminal-icon {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  color: var(--background);
+}
+
+.goose-install-command__tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  block-size: 2.25rem;
+}
+
+.goose-install-command__tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  block-size: 1.75rem;
+  padding-inline: 0.5rem;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-install-command__tab:hover {
+  color: var(--foreground);
+}
+
+.goose-install-command__tab:has(:checked) {
+  border-color: var(--input);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-install-command__tab:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-install-command__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-install-command__indicator {
+  display: none;
+}
+
+@supports (anchor-name: --a) {
+  .goose-install-command__tab:has(:checked) {
+    border-color: transparent;
+    background: transparent;
+    /* one anchor name per block (inline --ic-anchor), so two blocks never share a pill */
+    anchor-name: var(--ic-anchor, --goose-pm);
+  }
+
+  .goose-install-command__indicator {
+    position: absolute;
+    position-anchor: var(--ic-anchor, --goose-pm);
+    inset-block-start: anchor(top);
+    inset-block-end: anchor(bottom);
+    inset-inline-start: anchor(start);
+    inset-inline-end: anchor(end);
+    display: block;
+    box-sizing: border-box;
+    border: 0.0625rem solid var(--input);
+    border-radius: 0.375rem;
+    background: var(--accent);
+  }
+}
+
+.goose-install-command__commands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.goose-install-command__command {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  visibility: hidden;
+  opacity: 0;
+  mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+  scrollbar-width: none;
+}
+
+.goose-install-command__command:dir(rtl) {
+  mask-image: linear-gradient(to left, black calc(100% - 3rem), transparent);
+}
+
+.goose-install-command:has([value="npm"]:checked) [data-pm="npm"],
+.goose-install-command:has([value="pnpm"]:checked) [data-pm="pnpm"],
+.goose-install-command:has([value="yarn"]:checked) [data-pm="yarn"],
+.goose-install-command:has([value="bun"]:checked) [data-pm="bun"] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.goose-install-command__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.goose-install-command__copy {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.375rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-install-command__copy:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-install-command__copy:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0;
+}
+
+.goose-install-command__icon {
+  grid-area: 1 / 1;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-install-command__icon-check,
+.goose-install-command__copy[data-copied] .goose-install-command__icon-copy {
+  visibility: hidden;
+  scale: 0.5;
+  opacity: 0;
+}
+
+.goose-install-command__copy[data-copied] .goose-install-command__icon-check {
+  visibility: visible;
+  scale: 1;
+  opacity: 1;
+}
+
+.goose-install-command__status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-install-command__command {
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+
+  .goose-install-command__indicator {
+    transition: inset 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .goose-install-command__icon {
+    transition:
+      scale 0.2s ease,
+      opacity 0.2s ease,
+      visibility 0.2s;
+  }
+
+  .goose-install-command__tab {
+    transition: color 0.15s ease;
+  }
+}

@@ -1,0 +1,47 @@
+/* Hover Scroll Screenshot: a tall page screenshot in a short frame.
+   Hover or focus scrolls it slowly to the bottom; leaving brings it back quickly. */
+.goose-scroll-shot {
+  --scroll-in: 6000ms;
+  --scroll-out: 1000ms;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  block-size: 18rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  container-type: size;
+  cursor: pointer;
+}
+
+.goose-scroll-shot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-scroll-shot__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+  pointer-events: none;
+  transition: translate var(--scroll-out) cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.goose-scroll-shot:focus .goose-scroll-shot__image {
+  translate: 0 calc(100cqb - 100%);
+  transition: translate var(--scroll-in) cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+@media (hover: hover) {
+  .goose-scroll-shot:hover .goose-scroll-shot__image {
+    translate: 0 calc(100cqb - 100%);
+    transition: translate var(--scroll-in) cubic-bezier(0.45, 0, 0.15, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-scroll-shot .goose-scroll-shot__image {
+    transition: none;
+  }
+}

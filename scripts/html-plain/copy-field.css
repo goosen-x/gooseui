@@ -1,0 +1,252 @@
+/* GooseUI Copy Field: a "label: value" row with a read-only field and an inline copy button.
+   Long values are cut to one line with the full text in the title (or wrap with --wrap); a
+   masked value shows dots while the button copies the real one. The copy icon morphs into a
+   tick with CSS only while the button has data-copied: the back sheet slides onto the front
+   one, the front outline flows into the tick (one path, the visible dash moves along it) and
+   the tick pops to the centre. A small toast doubles as the polite live region. */
+.goose-copy-field-demo {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  inline-size: min(100%, 24rem);
+  min-inline-size: 0;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-copy-field-demo__card {
+  display: grid;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  gap: 0.25rem;
+  inline-size: 100%;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.goose-copy-field-demo__card--narrow {
+  max-inline-size: 20rem;
+}
+
+.goose-copy-field-demo__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-copy-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  font-size: 0.875rem;
+}
+
+.goose-copy-field__label {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.goose-copy-field--aligned .goose-copy-field__label {
+  inline-size: 5rem;
+}
+
+.goose-copy-field__field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  padding-block: 0.25rem;
+  padding-inline: 0.625rem 0.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+}
+
+.goose-copy-field__value {
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-copy-field__value--wrap {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.goose-copy-field__value--mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.92em;
+}
+
+.goose-copy-field__mask {
+  letter-spacing: 0.05em;
+}
+
+.goose-copy-field__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-copy-field__copy {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-copy-field__copy:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-copy-field__copy:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-copy-field__copy[data-copied] {
+  color: var(--foreground);
+}
+
+.goose-copy-field__icon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  overflow: visible;
+}
+
+/* Icon geometry in view-box percentages (6 units = 25%) */
+.goose-copy-field__back {
+  transform-box: view-box;
+}
+
+.goose-copy-field__copy[data-copied] .goose-copy-field__back {
+  translate: 25% 25%;
+  opacity: 0;
+}
+
+.goose-copy-field__front {
+  stroke-width: 2;
+  stroke-dasharray: 52.57 999;
+  stroke-dashoffset: 0;
+}
+
+.goose-copy-field__copy[data-copied] .goose-copy-field__front {
+  stroke-width: 1.3333;
+  stroke-dasharray: 15.42 999;
+  stroke-dashoffset: -56.94;
+}
+
+.goose-copy-field__pop {
+  transform-box: view-box;
+  transform-origin: 68.96% 62.5%;
+}
+
+.goose-copy-field__copy[data-copied] .goose-copy-field__pop {
+  transform: translate(-18.96%, -14.58%) scale(1.5);
+}
+
+/* Toast */
+.goose-copy-field__toast {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 50%;
+  z-index: 50;
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 2rem);
+  padding: 0.5rem 0.875rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 999rem;
+  background: var(--popover, var(--background));
+  color: var(--popover-foreground, var(--foreground));
+  box-shadow: 0 0.5rem 1.5rem oklch(0 0 0 / 0.14);
+  font-size: 0.875rem;
+  font-weight: 500;
+  translate: -50% 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.goose-copy-field__toast:dir(rtl) {
+  translate: 50% 0.5rem;
+}
+
+.goose-copy-field__toast[data-open] {
+  translate: -50% 0;
+  opacity: 1;
+}
+
+.goose-copy-field__toast[data-open]:dir(rtl) {
+  translate: 50% 0;
+}
+
+.goose-copy-field__toast[data-error] {
+  color: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-copy-field__copy {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .goose-copy-field__back {
+    transition:
+      translate 0.13s cubic-bezier(0.65, 0, 0.35, 1) 0.165s,
+      opacity 0s linear 0.165s;
+  }
+
+  .goose-copy-field__copy[data-copied] .goose-copy-field__back {
+    transition:
+      translate 0.115s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0s linear 0.115s;
+  }
+
+  .goose-copy-field__front {
+    transition:
+      stroke-dasharray 0.21s ease-out,
+      stroke-dashoffset 0.21s ease-out,
+      stroke-width 0.17s ease-out;
+  }
+
+  .goose-copy-field__copy[data-copied] .goose-copy-field__front {
+    transition:
+      stroke-dasharray 0.225s ease-out 0.08s,
+      stroke-dashoffset 0.225s ease-out 0.08s,
+      stroke-width 0.2s ease-out 0.15s;
+  }
+
+  .goose-copy-field__pop {
+    transition: transform 0.17s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .goose-copy-field__copy[data-copied] .goose-copy-field__pop {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+  }
+
+  .goose-copy-field__toast {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "item-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/item/item.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/item/item.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/item/item.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/item/item.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Item with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Item с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

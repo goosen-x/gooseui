@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -237,7 +237,7 @@ export default async function DropzonePage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/dropzone" />
+          <CodeInstall slug="dropzone" />
           <p className="text-sm text-muted-foreground">
             {t.installationText}{" "}
             <Link
@@ -257,7 +257,9 @@ export default async function DropzonePage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Dropzone } from "@/components/ui/dropzone"
+          <UsageCode
+            slug="dropzone"
+            react={`import { Dropzone } from "@/components/ui/dropzone"
 
 export default function Example() {
   const [files, setFiles] = useState<File[]>([])
@@ -271,7 +273,8 @@ export default function Example() {
       onValueChange={setFiles}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

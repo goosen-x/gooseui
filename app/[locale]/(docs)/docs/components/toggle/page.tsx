@@ -4,7 +4,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import { ToggleDemo, ToggleIconDemo, ToggleIconTextDemo } from "./toggle-demo"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -32,12 +32,15 @@ export default async function Page({ params }: Props) {
           <ToggleDemo />
         </DocsSection>
         <DocsSection id="installation" title={sections[1][1]}>
-          <InstallCommand packageName="@gooseui/toggle" />
+          <CodeInstall slug="toggle" />
         </DocsSection>
         <DocsSection id="usage" title={sections[2][1]}>
-          <CodeBlock>{`import { Toggle } from "@/components/ui/toggle"
+          <UsageCode
+            slug="toggle"
+            react={`import { Toggle } from "@/components/ui/toggle"
 
-<Toggle>Bold</Toggle>`}</CodeBlock>
+<Toggle>Bold</Toggle>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[3][1]}>
           <ToggleDemo all />

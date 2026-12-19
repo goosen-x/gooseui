@@ -1,0 +1,125 @@
+/* MorphingDialog: a trigger card that grows into a modal <dialog> through a
+   view transition (the shared element name is set by the script). Without
+   view transitions, or with reduced motion, the dialog simply fades and
+   scales in. Invoker commands keep it working before hydration. */
+.trigger {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+.trigger:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.trigger[data-expanded="true"] {
+  visibility: hidden;
+}
+.dialog {
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  max-block-size: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.dialog::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+  backdrop-filter: blur(0.25rem);
+}
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+.content {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1.5625rem 3.125rem -0.75rem color-mix(in oklab, black 25%, transparent);
+  outline: none;
+}
+.image {
+  object-fit: cover;
+}
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+}
+.subtitle {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.description {
+  margin-block-start: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+/* physical: the close button sits in the top right corner of the card */
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  color: var(--foreground);
+  cursor: pointer;
+  outline: none;
+  backdrop-filter: blur(0.25rem);
+}
+/* A larger invisible hit area around the small button */
+.close::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+.close:hover {
+  background: var(--background);
+}
+.close:focus-visible {
+  box-shadow: 0 0 0 0.125rem var(--ring);
+}
+.closeIcon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    transition: opacity 200ms ease-out, scale 200ms ease-out,
+      overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+  .dialog:not([open]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  /* The view transition animates the morph itself */
+  .dialog[data-vt] {
+    transition: none;
+  }
+  .close {
+    transition: background-color 150ms ease;
+  }
+}

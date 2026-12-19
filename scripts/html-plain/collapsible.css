@@ -1,0 +1,150 @@
+/* GooseUI Collapsible on <details>/<summary>: native toggle, keyboard (Enter/Space), the
+   expanded state for assistive tech, and in-page search that opens a closed panel (find-in-
+   page reveals details content). No JS. The panel animates its height to auto through
+   ::details-content + interpolate-size; content-visibility switches discretely at the end.
+   The state readout ("Open"/"Closed") follows [open] in CSS. */
+.goose-collapsible-demo {
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 18rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-collapsible-demo__case {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.goose-collapsible-demo__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-collapsible {
+  display: grid;
+  gap: 0.5rem;
+  interpolate-size: allow-keywords;
+}
+
+.goose-collapsible > summary {
+  list-style: none;
+}
+
+.goose-collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The summary drawn as an outline button */
+.goose-collapsible__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.05);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dark .goose-collapsible__trigger {
+  border-color: var(--input);
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+summary.goose-collapsible__trigger:hover,
+.goose-collapsible__row:hover .goose-collapsible__trigger--fake {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-collapsible__trigger:focus-visible,
+.goose-collapsible__row:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-collapsible--readout {
+  inline-size: 100%;
+}
+
+.goose-collapsible__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.goose-collapsible__state {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-collapsible[open] .goose-collapsible__state--closed,
+.goose-collapsible:not([open]) .goose-collapsible__state--open {
+  display: none;
+}
+
+.goose-collapsible__panel {
+  margin: 0;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.goose-collapsible__content {
+  display: grid;
+}
+
+.goose-collapsible__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-collapsible__item {
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.goose-collapsible::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+}
+
+.goose-collapsible[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-collapsible::details-content {
+    transition:
+      block-size 0.2s ease,
+      opacity 0.15s ease,
+      content-visibility 0.2s allow-discrete;
+  }
+
+  .goose-collapsible__trigger {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

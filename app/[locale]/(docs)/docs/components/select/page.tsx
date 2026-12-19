@@ -5,7 +5,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { Label } from "@/registry/gooseui/ui/label"
@@ -357,14 +357,16 @@ export default async function SelectPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/select" />
+          <CodeInstall slug="select" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Rocket, Sparkles, Users } from "lucide-react"
+          <UsageCode
+            slug="select"
+            react={`import { Rocket, Sparkles, Users } from "lucide-react"
 import { Select, SelectOption } from "@/components/ui/select"
 
 export function PlanSelect() {
@@ -381,7 +383,8 @@ export function PlanSelect() {
       </SelectOption>
     </Select>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

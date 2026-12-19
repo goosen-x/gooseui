@@ -1,0 +1,81 @@
+.trigger {
+  cursor: pointer;
+}
+.trigger:where(button) {
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  /* Darkened in the light theme so the link text keeps 4.5:1. */
+  color: color-mix(in oklab, var(--primary, CanvasText) 78%, black);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+:global(.dark) .trigger:where(button) {
+  color: var(--primary, CanvasText);
+}
+.trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.trigger:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}
+.content {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  z-index: 50;
+  margin: 0;
+  inline-size: 20rem;
+  max-inline-size: calc(100dvw - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.5rem;
+  background: var(--popover, var(--background, Canvas));
+  color: var(--popover-foreground, var(--foreground, CanvasText));
+  box-shadow: 0 0.25rem 1rem color-mix(in srgb, CanvasText 12%, transparent);
+}
+.content a {
+  cursor: pointer;
+  color: inherit;
+}
+@supports (anchor-name: --a) and (position-area: bottom) {
+  .content {
+    position-anchor: var(--hover-anchor);
+    position-area: var(--hover-area);
+    margin: var(--hover-gap);
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    opacity: 0;
+    translate: 0 0.25rem;
+    transition:
+      opacity 0.15s,
+      translate 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+  .content:popover-open {
+    opacity: 1;
+    translate: none;
+  }
+  @starting-style {
+    .content:popover-open {
+      opacity: 0;
+      translate: 0 0.25rem;
+    }
+  }
+}

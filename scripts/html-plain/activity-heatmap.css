@@ -1,0 +1,381 @@
+/* GooseUI Activity Heatmap: one row per weekday, one column per week. --cell is the design cell
+   size and --cell-min the smallest one; the script writes the fitted size to --size, so the whole
+   range fits when it can, otherwise the grid scrolls by whole weeks under a sticky weekday column
+   (--label wide). Month labels are placed by their column index --col. Levels 1-3 mix primary
+   into the background in oklab, so every step keeps the primary hue. One shared tooltip floats
+   above the hovered or focused day and never leaves the card. Weeks run left to right, so the
+   sections are dir="ltr". All sizes stay in rem, the script reads them as rem. */
+.goose-activity-heatmap-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  inline-size: min(100%, 54rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-activity-heatmap {
+  --cell: 0.75rem;
+  --cell-min: 0.625rem;
+  --size: var(--cell);
+  --gap: 0.1875rem;
+  --label: 2rem;
+  --head: 1.125rem;
+  --end: 0.25rem;
+  --level-0: var(--muted);
+  --level-1: color-mix(in oklab, var(--primary) 30%, var(--background));
+  --level-2: color-mix(in oklab, var(--primary) 55%, var(--background));
+  --level-3: color-mix(in oklab, var(--primary) 80%, var(--background));
+  --level-4: var(--primary);
+  --soft-text: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-inline-size: 0;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-activity-heatmap--lg {
+  --cell: 1.125rem;
+  --cell-min: 0.75rem;
+  --gap: 0.25rem;
+  --label: 2.25rem;
+}
+
+.goose-activity-heatmap__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.goose-activity-heatmap__heading {
+  min-inline-size: 0;
+}
+
+.goose-activity-heatmap__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.goose-activity-heatmap__summary {
+  margin: 0.125rem 0 0;
+  color: var(--soft-text);
+  font-size: 0.875rem;
+}
+
+.goose-activity-heatmap__total {
+  color: var(--card-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Week start: two radios styled as a segmented control */
+.goose-activity-heatmap__week {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-activity-heatmap__week-legend {
+  margin-block-end: 0.375rem;
+  padding: 0;
+  color: var(--soft-text);
+  font-size: 0.75rem;
+}
+
+.goose-activity-heatmap__options {
+  display: inline-flex;
+  gap: 0.1875rem;
+  padding: 0.1875rem;
+  border-radius: 0.5rem;
+  background: var(--muted);
+}
+
+.goose-activity-heatmap__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--soft-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-activity-heatmap__option:hover {
+  color: var(--card-foreground);
+}
+
+.goose-activity-heatmap__option:has(.goose-activity-heatmap__radio:checked) {
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 14%, transparent);
+}
+
+.goose-activity-heatmap__option:has(.goose-activity-heatmap__radio:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-activity-heatmap__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Without the script only the heading and a note are shown */
+.goose-activity-heatmap__fallback {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 0.875rem;
+}
+
+.goose-activity-heatmap[data-ready] .goose-activity-heatmap__fallback,
+.goose-activity-heatmap:not([data-ready]) :is(.goose-activity-heatmap__summary, .goose-activity-heatmap__scroller, .goose-activity-heatmap__footer) {
+  display: none;
+}
+
+/* Block padding and --end keep focus rings of edge cells inside the scroll box. Scroll padding
+   and snapping by week keep every resting or keyboard-revealed day clear of the weekday column. */
+.goose-activity-heatmap__scroller {
+  margin-block: -0.25rem;
+  padding-block: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--label) var(--end);
+  scroll-snap-type: inline mandatory;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+
+.goose-activity-heatmap__canvas {
+  position: relative;
+  inline-size: max-content;
+  padding-block-start: var(--head);
+  padding-inline-end: var(--end);
+}
+
+.goose-activity-heatmap__months {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--label);
+  block-size: 1rem;
+  color: var(--soft-text);
+  font-size: 0.6875rem;
+}
+
+.goose-activity-heatmap__month {
+  --col: 0;
+
+  position: absolute;
+  inset-inline-start: calc(var(--col) * (var(--size) + var(--gap)));
+  line-height: 1rem;
+  white-space: nowrap;
+}
+
+/* Set by the script while a label would be cut by the weekday column or the far edge */
+.goose-activity-heatmap__month[data-off] {
+  visibility: hidden;
+}
+
+.goose-activity-heatmap__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.goose-activity-heatmap__row {
+  display: flex;
+  gap: var(--gap);
+  block-size: var(--size);
+}
+
+/* Sticky weekday column; the vertical shadows also cover the gaps between rows */
+.goose-activity-heatmap__weekday {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  flex: none;
+  inline-size: calc(var(--label) - var(--gap));
+  background: var(--card);
+  box-shadow:
+    0 var(--gap) var(--card),
+    0 calc(-1 * var(--gap)) var(--card);
+  color: var(--soft-text);
+  font-size: 0.625rem;
+  line-height: var(--size);
+  white-space: nowrap;
+}
+
+.goose-activity-heatmap--lg .goose-activity-heatmap__weekday {
+  font-size: 0.6875rem;
+}
+
+.goose-activity-heatmap__blank,
+.goose-activity-heatmap__cell {
+  flex-shrink: 0;
+  inline-size: var(--size);
+  block-size: var(--size);
+  scroll-snap-align: start;
+}
+
+.goose-activity-heatmap__swatch {
+  flex-shrink: 0;
+  inline-size: var(--cell);
+  block-size: var(--cell);
+}
+
+.goose-activity-heatmap__cell,
+.goose-activity-heatmap__swatch {
+  border-radius: 25%;
+  background: var(--level-0);
+}
+
+.goose-activity-heatmap__cell[data-level="0"],
+.goose-activity-heatmap__swatch[data-level="0"] {
+  box-shadow: inset 0 0 0 0.0625rem color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+.goose-activity-heatmap__cell[data-level="1"],
+.goose-activity-heatmap__swatch[data-level="1"] {
+  background: var(--level-1);
+}
+
+.goose-activity-heatmap__cell[data-level="2"],
+.goose-activity-heatmap__swatch[data-level="2"] {
+  background: var(--level-2);
+}
+
+.goose-activity-heatmap__cell[data-level="3"],
+.goose-activity-heatmap__swatch[data-level="3"] {
+  background: var(--level-3);
+}
+
+.goose-activity-heatmap__cell[data-level="4"],
+.goose-activity-heatmap__swatch[data-level="4"] {
+  background: var(--level-4);
+}
+
+.goose-activity-heatmap__cell {
+  cursor: pointer;
+}
+
+.goose-activity-heatmap__cell:hover {
+  outline: 0.0625rem solid var(--soft-text);
+  outline-offset: 0.0625rem;
+}
+
+/* The picked day gets an inner ring in the text colour */
+.goose-activity-heatmap__cell[aria-selected="true"] {
+  box-shadow: inset 0 0 0 0.125rem var(--card-foreground);
+}
+
+.goose-activity-heatmap__cell:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-activity-heatmap__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.goose-activity-heatmap__readout {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 0.8125rem;
+}
+
+.goose-activity-heatmap__legend {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--soft-text);
+  font-size: 0.6875rem;
+}
+
+.goose-activity-heatmap__legend > span:first-child {
+  margin-inline-end: 0.25rem;
+}
+
+.goose-activity-heatmap__legend > span:last-child {
+  margin-inline-start: 0.25rem;
+}
+
+/* One tooltip per heatmap; the script sets --tip-x, --tip-y and --tip-arrow and clamps it to the card */
+.goose-activity-heatmap__tip {
+  --tip-x: 0rem;
+  --tip-y: 0rem;
+  --tip-arrow: 50%;
+
+  position: absolute;
+  inset-block-start: var(--tip-y);
+  inset-inline-start: var(--tip-x);
+  z-index: 10;
+  padding: 0.3125rem 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, black 14%, transparent);
+  translate: 0 calc(-100% - 0.5rem);
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.goose-activity-heatmap__tip::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: var(--tip-arrow);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 0.0625rem solid var(--border);
+  border-block-end: 0.0625rem solid var(--border);
+  background: var(--popover);
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.goose-activity-heatmap__tip[data-open] {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-activity-heatmap__tip {
+    transition:
+      opacity 0.12s,
+      visibility 0.12s;
+  }
+
+  .goose-activity-heatmap__option {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

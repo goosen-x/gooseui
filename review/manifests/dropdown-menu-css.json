@@ -1,0 +1,33 @@
+{
+  "slug": "dropdown-menu-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dropdown-menu/dropdown-menu.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/dropdown-menu/dropdown-menu.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Dropdown Menu with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Dropdown Menu с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

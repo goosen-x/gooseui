@@ -1,0 +1,40 @@
+{
+  "slug": "toggle-group-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/toggle-group/toggle-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/toggle-group.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/toggle-group/toggle-group.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/toggle-group.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/toggle/toggle.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toggle/toggle.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/toggle/toggle.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/toggle/toggle.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Toggle Group with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Toggle Group с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

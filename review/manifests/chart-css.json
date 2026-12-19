@@ -1,0 +1,30 @@
+{
+  "slug": "chart-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/chart/chart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/chart/chart.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/chart/chart.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/chart/chart.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Chart with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Chart с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

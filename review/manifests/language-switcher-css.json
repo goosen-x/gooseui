@@ -1,0 +1,43 @@
+{
+  "slug": "language-switcher-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/language-switcher/language-switcher.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/language-switcher/language-switcher.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/language-switcher/language-switcher.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/language-switcher/language-switcher.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/dropdown-menu/dropdown-menu.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/dropdown-menu/dropdown-menu.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/dropdown-menu/dropdown-menu.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Language Switcher with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Language Switcher с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

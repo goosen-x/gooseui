@@ -1,0 +1,15 @@
+<div class="goose-alert-dialog">
+  <button class="goose-alert-dialog__button goose-alert-dialog__button--outline" type="button" command="show-modal" commandfor="delete-account-dialog">Delete account</button>
+  <p class="goose-alert-dialog__status" role="status">Your account is active.</p>
+
+  <dialog class="goose-alert-dialog__content" id="delete-account-dialog" role="alertdialog" aria-labelledby="delete-account-title" aria-describedby="delete-account-text">
+    <header class="goose-alert-dialog__header">
+      <h2 class="goose-alert-dialog__title" id="delete-account-title">Are you absolutely sure?</h2>
+      <p class="goose-alert-dialog__description" id="delete-account-text">This action cannot be undone. It will permanently delete your account and remove your data from our servers.</p>
+    </header>
+    <footer class="goose-alert-dialog__footer">
+      <button class="goose-alert-dialog__button goose-alert-dialog__button--outline" type="button" command="close" commandfor="delete-account-dialog" value="cancel" autofocus>Cancel</button>
+      <button class="goose-alert-dialog__button goose-alert-dialog__button--primary" type="button" command="close" commandfor="delete-account-dialog" value="confirm">Continue</button>
+    </footer>
+  </dialog>
+</div>

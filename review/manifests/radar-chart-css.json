@@ -1,0 +1,31 @@
+{
+  "slug": "radar-chart-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/radar-chart/radar-chart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/radar-chart/radar-chart.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/radar-chart/radar-chart.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/radar-chart/radar-chart.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Radar Chart with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Radar Chart с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

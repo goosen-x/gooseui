@@ -1,0 +1,61 @@
+/* Relative Time: "3 minutes ago" in a <time datetime> that keeps the exact
+   moment for machines and a title for people. Intl.RelativeTimeFormat words
+   it in any locale; values past their stale limit (data-stale) switch to the
+   destructive colour. */
+.goose-relative-time {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 24rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-relative-time__list {
+  margin: 0;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.125rem);
+  background: var(--background);
+  list-style: none;
+}
+
+.goose-relative-time__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.goose-relative-time__row + .goose-relative-time__row {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-relative-time__label {
+  min-inline-size: 0;
+}
+
+.goose-relative-time__time {
+  flex: none;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+
+.goose-relative-time__time[data-stale] {
+  color: var(--destructive);
+  font-weight: 500;
+}
+
+.goose-relative-time__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-relative-time__time {
+    transition: color 0.3s;
+  }
+}

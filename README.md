@@ -65,7 +65,7 @@ Prefer another package manager? Use `pnpm dlx`, `yarn dlx` or `bunx --bun` inste
 | **Almost no dependencies** | Most items import only `react` and `cn`. No Radix, no Motion. The exceptions: `class-variance-authority` (Button, Toggle, Toggle Group, Typography), `lucide-react` (Dialog, Details Accordion, Breadcrumb), `next-themes` (Theme Customizer, Theme Transition). |
 | **Baseline** | Core behaviour relies on Baseline features. Newer CSS (anchor positioning, `interestfor`, `corner-shape`) is a progressive enhancement with a fallback. Every docs page shows a support table and checks your browser. |
 | **Works without JavaScript** | Accordion, tabs, switch, hint, skeletons, marquee and the language switcher keep working with JavaScript disabled. |
-| **Plain HTML too** | Switch, Details Accordion, Marquee, Tabs and Hint also come as HTML + CSS without React: pick HTML in the Installation section of their docs page. |
+| **Three formats** | All 135 components ship in three formats: React + Tailwind (shadcn CLI), React + CSS Modules (`@gooseui/<name>-css`, for example `npx shadcn@latest add @gooseui/switch-css`) and standalone HTML + CSS. The catalog has 145 standalone HTML examples: 135 components, 8 effects, Label and Textarea, with semantic `goose-` classes, theme tokens, the dark theme and vanilla JS only where it is needed. No Tailwind or framework for the HTML version: pick HTML in the Installation section of the docs page, copy everything or open it in CodePen. |
 | **Theme tokens** | Colors come from shadcn CSS variables, so dark mode and the theme customizer apply to everything. |
 | **Accessible** | Keyboard support, focus rings, ARIA states and `prefers-reduced-motion` in every animated item. |
 

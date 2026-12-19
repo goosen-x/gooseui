@@ -1,0 +1,60 @@
+/* Scroll Container: a scroll area with a thin, themed scrollbar that darkens on hover.
+   tabindex="0" lets keyboard users scroll it with the arrow keys. */
+.goose-scroll-area {
+  --thumb: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+  --thumb-hover: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+  --track: var(--muted);
+  block-size: 12rem;
+  overflow: auto;
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+  scrollbar-color: var(--thumb) var(--track);
+  transition: scrollbar-color 250ms ease;
+}
+
+.goose-scroll-area:hover {
+  scrollbar-color: var(--thumb-hover) var(--track);
+}
+
+.goose-scroll-area:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Browsers without scrollbar-color (older Safari) get the WebKit pseudo-elements. */
+@supports not (scrollbar-color: auto) {
+  .goose-scroll-area::-webkit-scrollbar {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+  }
+
+  .goose-scroll-area::-webkit-scrollbar-track {
+    background: var(--track);
+  }
+
+  .goose-scroll-area::-webkit-scrollbar-thumb {
+    border-radius: 999rem;
+    background: var(--thumb);
+  }
+
+  .goose-scroll-area:hover::-webkit-scrollbar-thumb {
+    background: var(--thumb-hover);
+  }
+}
+
+.goose-scroll-area__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+.goose-scroll-area__content > p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-scroll-area {
+    transition: none;
+  }
+}

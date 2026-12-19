@@ -1,0 +1,449 @@
+/* GooseUI Prompt Input: a form box around attachment chips, an auto-growing textarea
+   (field-sizing: content, a script measures it where that is missing) and a toolbar.
+   The ring follows the textarea focus, an over-limit value and a drag over the box. The submit
+   button shows send, a spinner or stop from the form's data-status. */
+.goose-prompt-input-chat {
+  display: flex;
+  flex-direction: column;
+  inline-size: min(100%, 36rem);
+  block-size: min(30rem, 85dvh);
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  font-family: inherit;
+}
+
+.goose-prompt-input-chat__log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.goose-prompt-input-chat__log:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+.goose-prompt-input-chat__message {
+  max-inline-size: 85%;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.goose-prompt-input-chat__message--assistant {
+  align-self: flex-start;
+  border-end-start-radius: 0.375rem;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.goose-prompt-input-chat__message--user {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  align-self: flex-end;
+  border-end-end-radius: 0.375rem;
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-prompt-input-chat__message--user {
+  --fill: var(--primary);
+}
+
+.goose-prompt-input-chat__files {
+  display: block;
+  margin-block-end: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.goose-prompt-input-chat__stopped {
+  margin-inline-start: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-prompt-input-chat__composer {
+  padding: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+/* The box */
+.goose-prompt-input {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+
+.dark .goose-prompt-input {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-prompt-input:focus-within {
+  border-color: var(--ring);
+}
+
+.goose-prompt-input:has(.goose-prompt-input__textarea:focus-visible) {
+  box-shadow: 0 0 0 0.3125rem color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.goose-prompt-input:has(.goose-prompt-input__textarea[aria-invalid="true"]) {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 0.3125rem color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.goose-prompt-input[data-dragging] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.3125rem color-mix(in oklab, var(--primary) 25%, transparent);
+}
+
+.goose-prompt-input__file {
+  display: none;
+}
+
+.goose-prompt-input__drop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  color: color-mix(in oklab, var(--primary) 70%, black);
+  font-size: 0.875rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.dark .goose-prompt-input__drop {
+  color: var(--primary);
+}
+
+.goose-prompt-input[data-dragging] .goose-prompt-input__drop {
+  display: flex;
+}
+
+/* Textarea */
+.goose-prompt-input__textarea {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  max-block-size: 13rem;
+  padding: 0.75rem 0.875rem 0.25rem;
+  overflow-y: auto;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  resize: none;
+  field-sizing: content;
+}
+
+.goose-prompt-input__textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Attachments */
+.goose-prompt-input__attachments {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.625rem 0.5rem 0.25rem;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.goose-prompt-input__attachments[hidden] {
+  display: none;
+}
+
+.goose-prompt-input__chip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 13rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.25rem 0.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--muted) 60%, var(--background));
+  color: var(--foreground);
+  font-size: 0.75rem;
+}
+
+.goose-prompt-input__thumb,
+.goose-prompt-input__file-icon {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+}
+
+.goose-prompt-input__thumb {
+  object-fit: cover;
+}
+
+.goose-prompt-input__file-icon {
+  display: grid;
+  place-items: center;
+  border: 0.0625rem solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+
+.goose-prompt-input__chip-text {
+  min-inline-size: 0;
+}
+
+.goose-prompt-input__chip-name {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-prompt-input__chip-size {
+  display: block;
+  color: color-mix(in oklab, var(--muted-foreground) 80%, var(--foreground));
+}
+
+.goose-prompt-input__remove {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-prompt-input__remove:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-prompt-input__remove:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0;
+}
+
+/* Toolbar */
+.goose-prompt-input__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+
+.goose-prompt-input__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  pointer-events: none;
+}
+
+.goose-prompt-input__button {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.goose-prompt-input__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-prompt-input__button:focus-visible,
+.goose-prompt-input__pill:focus-visible,
+.goose-prompt-input__select:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-prompt-input__attach,
+.goose-prompt-input__pill,
+.goose-prompt-input__select {
+  color: var(--muted-foreground);
+}
+
+.goose-prompt-input__attach:hover:not(:disabled),
+.goose-prompt-input__pill:hover,
+.goose-prompt-input__pill[aria-pressed="true"],
+.goose-prompt-input__select:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-prompt-input__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  block-size: 2rem;
+  padding-inline: 0.625rem;
+  border: 0;
+  border-radius: 999rem;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-prompt-input__select-wrap {
+  position: relative;
+  display: inline-flex;
+  min-inline-size: 0;
+}
+
+.goose-prompt-input__select-wrap::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.625rem;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  margin-block: auto;
+  border-block-end: 0.09375rem solid var(--muted-foreground);
+  border-inline-end: 0.09375rem solid var(--muted-foreground);
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.goose-prompt-input__select {
+  max-inline-size: 100%;
+  block-size: 2rem;
+  padding-inline: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: 999rem;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  appearance: none;
+}
+
+.goose-prompt-input__select option {
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+.goose-prompt-input__counter {
+  margin-inline-start: auto;
+  padding-inline: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-prompt-input__counter[data-over] {
+  color: var(--destructive);
+}
+
+.goose-prompt-input__count {
+  font-weight: 500;
+}
+
+.goose-prompt-input__submit {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  background: var(--fill);
+  color: var(--primary-foreground);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+
+.dark .goose-prompt-input__submit {
+  --fill: var(--primary);
+}
+
+.goose-prompt-input__submit:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-prompt-input__spinner,
+.goose-prompt-input__stop-icon,
+.goose-prompt-input[data-status="submitting"] .goose-prompt-input__send-icon,
+.goose-prompt-input[data-status="streaming"] .goose-prompt-input__send-icon {
+  display: none;
+}
+
+.goose-prompt-input[data-status="submitting"] .goose-prompt-input__spinner,
+.goose-prompt-input[data-status="streaming"] .goose-prompt-input__stop-icon {
+  display: block;
+}
+
+.goose-prompt-input__stop-icon {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+
+.goose-prompt-input__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-prompt-input-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-prompt-input {
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+
+  .goose-prompt-input__button,
+  .goose-prompt-input__pill {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      opacity 0.15s;
+  }
+
+  .goose-prompt-input__spinner {
+    animation: goose-prompt-input-spin 1s linear infinite;
+  }
+}

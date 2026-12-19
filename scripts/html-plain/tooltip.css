@@ -1,0 +1,115 @@
+/* Tooltip: a manual popover in the top layer, so no overflow: hidden parent
+   can clip it. CSS anchor positioning places it on data-side and flips it
+   when there is no room; the script opens it on hover (after a short delay)
+   or keyboard focus, closes it on Escape and places it by hand where anchor
+   positioning is missing. Inverted colours, small text. */
+.goose-tooltip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  inline-size: min(100%, 28rem);
+}
+
+.goose-tooltip__trigger {
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 6%, transparent);
+  cursor: pointer;
+  anchor-name: var(--anchor);
+}
+
+.goose-tooltip__trigger:hover {
+  background: var(--accent);
+}
+
+.goose-tooltip__trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-tooltip__content {
+  position: fixed;
+  inset: auto;
+  z-index: 50;
+  inline-size: fit-content;
+  max-inline-size: min(18rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+@supports (anchor-name: --a) {
+  .goose-tooltip__content {
+    position-anchor: var(--anchor);
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+
+  .goose-tooltip__content[data-side="top"] {
+    position-area: top;
+    margin-block-end: 0.375rem;
+  }
+
+  .goose-tooltip__content[data-side="bottom"] {
+    position-area: bottom;
+    margin-block-start: 0.375rem;
+  }
+
+  .goose-tooltip__content[data-side="left"] {
+    position-area: left;
+    margin-inline-end: 0.375rem;
+  }
+
+  .goose-tooltip__content[data-side="right"] {
+    position-area: right;
+    margin-inline-start: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-tooltip__content {
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+
+  .goose-tooltip__content:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .goose-tooltip__content:popover-open {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  .goose-tooltip__trigger {
+    transition: background-color 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-tooltip__content {
+    transition: none;
+  }
+}

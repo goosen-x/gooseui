@@ -1,0 +1,29 @@
+{
+  "slug": "stacking-cards-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/stacking-cards/stacking-cards.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stacking-cards/stacking-cards.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/stacking-cards/stacking-cards.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/stacking-cards/stacking-cards.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Stacking Cards with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Stacking Cards с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

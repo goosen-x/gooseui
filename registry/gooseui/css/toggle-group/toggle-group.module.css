@@ -1,0 +1,101 @@
+/* ToggleGroup: a row of toggles; the checked radio or checkbox inside a label fills it. */
+.group {
+  display: flex;
+  align-items: center;
+  inline-size: fit-content;
+}
+.default {
+  --toggle-group-outer: var(--radius, 0.625rem);
+  --toggle-group-pad: 0.25rem;
+  --toggle-group-inner: max(0rem, calc(var(--toggle-group-outer) - var(--toggle-group-pad)));
+  padding: var(--toggle-group-pad);
+  border-radius: var(--toggle-group-outer);
+  background: var(--muted);
+}
+:global(.dark) .default {
+  background: color-mix(in oklab, var(--input) 40%, transparent);
+}
+.outline {
+  overflow: hidden;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+}
+.ghost {
+  border-radius: 0.375rem;
+}
+
+.item {
+  position: relative;
+  flex-shrink: 0;
+  min-inline-size: 0;
+  padding-inline: 0.75rem;
+}
+.item[data-size="icon"] {
+  inline-size: 2.25rem;
+  padding-inline: 0;
+}
+/* Checked: --primary is darkened in the light theme so white text keeps 4.5:1. */
+.item:has(:checked) {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+.item:has(:checked):hover {
+  background: color-mix(in oklab, var(--primary) 72%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .item:has(:checked) {
+  background: var(--primary);
+}
+:global(.dark) .item:has(:checked):hover {
+  background: color-mix(in oklab, var(--primary) 84%, var(--foreground));
+}
+.item:has(:focus-visible) {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.item:has(:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.default > .item[data-variant="default"] {
+  border-radius: var(--toggle-group-inner);
+}
+.item[data-variant="default"]:not(:has(:checked)):hover {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: var(--foreground);
+}
+.item[data-variant="default"]:has(:checked) {
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+.item[data-variant="outline"] {
+  border-radius: 0;
+}
+.item[data-variant="outline"]:not(:has(:checked)):hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.item[data-variant="outline"]:not(:first-child) {
+  border-inline-start: 0.0625rem solid var(--input);
+}
+.ghost[data-spacing="0"] > .item {
+  border-radius: 0;
+}
+.ghost[data-spacing="0"] > .item:first-child {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+.ghost[data-spacing="0"] > .item:last-child {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+/* Visually hidden, still focusable and announced. */
+.input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  cursor: pointer;
+}

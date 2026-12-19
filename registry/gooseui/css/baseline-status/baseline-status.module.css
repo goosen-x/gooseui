@@ -1,0 +1,103 @@
+/* BaselineStatus: the Baseline icon and label for a web feature, with an
+   optional row that checks the visitor's browser. The supported and
+   unsupported colours can be themed with --baseline-supported and
+   --baseline-unsupported; the defaults keep 4.5:1 on light and dark. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.status svg {
+  flex-shrink: 0;
+  inline-size: auto;
+  block-size: 1.25rem;
+}
+.sm {
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.sm svg {
+  block-size: 1rem;
+}
+.lg {
+  gap: 0.625rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.lg svg {
+  block-size: 1.5rem;
+}
+.label {
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.noData {
+  opacity: 0.4;
+}
+
+/* Loading placeholder */
+.skeletonIcon {
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+.skeletonText {
+  inline-size: 6rem;
+  block-size: 1rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+}
+
+/* Status plus browser check */
+.panel {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid color-mix(in oklab, var(--border) 50%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--muted) 30%, transparent);
+}
+.check {
+  --baseline-ok: var(--baseline-supported, oklch(0.5 0.14 150));
+  --baseline-no: var(--baseline-unsupported, oklch(0.53 0.21 27));
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+:global(.dark) .check {
+  --baseline-ok: var(--baseline-supported, oklch(0.79 0.2 152));
+  --baseline-no: var(--baseline-unsupported, oklch(0.7 0.19 22));
+}
+.check[data-supported="true"] {
+  color: var(--baseline-ok);
+}
+.check[data-supported="false"] {
+  color: var(--baseline-no);
+}
+.pending {
+  visibility: hidden;
+}
+.checkIcon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}

@@ -1,0 +1,171 @@
+/* Split Button: a primary action joined to a chevron that opens a native
+   popover menu with more variants. The menu is anchored to the group with
+   CSS anchor positioning (falls back below the button) and flips when there
+   is no room; the script adds the menu keyboard model. */
+.goose-split-button {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 20rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-split-button__group {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  display: inline-flex;
+  align-items: stretch;
+  max-inline-size: 100%;
+  border-radius: calc(var(--radius) - 0.125rem);
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 8%, transparent);
+  anchor-name: --goose-split-button;
+}
+
+.dark .goose-split-button__group {
+  --fill: var(--primary);
+}
+
+.goose-split-button__main,
+.goose-split-button__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2.25rem;
+  border: 0;
+  background: var(--fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-split-button__main {
+  padding-inline: 1rem;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.goose-split-button__toggle {
+  padding-inline: 0.5rem;
+  border-inline-start: 0.0625rem solid color-mix(in oklab, var(--primary-foreground) 25%, transparent);
+  border-start-end-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.goose-split-button__main:hover,
+.goose-split-button__toggle:hover,
+.goose-split-button__toggle[aria-expanded="true"] {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-split-button__main:focus-visible,
+.goose-split-button__toggle:focus-visible {
+  position: relative;
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-split-button__icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Menu */
+.goose-split-button__menu {
+  position: fixed;
+  inset: auto;
+  z-index: 50;
+  box-sizing: border-box;
+  min-inline-size: 11rem;
+  max-inline-size: calc(100vw - 2rem);
+  margin: 0;
+  padding: 0.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 1rem color-mix(in oklab, black 12%, transparent);
+}
+
+@supports (anchor-name: --a) {
+  .goose-split-button__menu {
+    margin-block-start: 0.25rem;
+    position-anchor: --goose-split-button;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block, bottom span-right;
+  }
+}
+
+.goose-split-button__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+}
+
+.goose-split-button__item:is(:hover, :focus):not([aria-disabled="true"]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  outline: none;
+}
+
+.goose-split-button__item:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+.goose-split-button__item[aria-disabled="true"] {
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+.goose-split-button__status {
+  min-block-size: 1.25rem;
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-split-button__main,
+  .goose-split-button__toggle {
+    transition: background-color 0.15s;
+  }
+
+  .goose-split-button__menu {
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity 0.15s,
+      scale 0.15s,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+
+  .goose-split-button__menu:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .goose-split-button__menu:popover-open {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}

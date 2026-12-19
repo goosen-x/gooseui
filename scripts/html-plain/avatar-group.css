@@ -1,0 +1,113 @@
+/* Avatar Group: overlapping avatars that fan out on hover or focus.
+   Earlier avatars sit on top; a small stagger makes the fan-out ripple. */
+.goose-avatar-group {
+  --size: 2.25rem;
+  --overlap: calc(var(--size) * -0.3);
+  --spread: calc(var(--size) * 0.12);
+  --stagger: 30ms;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-avatar-group__item {
+  position: relative;
+  display: flex;
+  margin-inline-start: var(--overlap);
+  transition: margin-inline-start 220ms cubic-bezier(0.2, 0.8, 0.2, 1), translate 160ms ease;
+}
+
+.goose-avatar-group__item:first-child {
+  margin-inline-start: 0;
+}
+
+/* Without sibling-index(): stack order by position, up to six avatars. */
+.goose-avatar-group__item:nth-child(1) { z-index: 6; }
+.goose-avatar-group__item:nth-child(2) { z-index: 5; }
+.goose-avatar-group__item:nth-child(3) { z-index: 4; }
+.goose-avatar-group__item:nth-child(4) { z-index: 3; }
+.goose-avatar-group__item:nth-child(5) { z-index: 2; }
+.goose-avatar-group__item:nth-child(6) { z-index: 1; }
+
+@supports (z-index: sibling-index()) {
+  .goose-avatar-group__item:nth-child(n) {
+    z-index: calc(sibling-count() - sibling-index() + 1);
+    transition-delay: calc((sibling-count() - sibling-index()) * var(--stagger)), 0ms;
+  }
+
+  .goose-avatar-group:is(:hover, :focus-within) .goose-avatar-group__item {
+    transition-delay: calc((sibling-index() - 1) * var(--stagger)), 0ms;
+  }
+}
+
+.goose-avatar-group:is(:hover, :focus-within) .goose-avatar-group__item:not(:first-child) {
+  margin-inline-start: var(--spread);
+}
+
+.goose-avatar-group__item:is(:hover, :focus-within) {
+  z-index: 100;
+  translate: 0 -0.1875rem;
+}
+
+.goose-avatar-group__avatar,
+.goose-avatar-group__more {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.125rem var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Initials are tinted from the --hue of each person. */
+.goose-avatar-group__avatar {
+  --tint: oklch(0.65 0.15 var(--hue));
+  background: color-mix(in oklch, var(--tint) 25%, var(--background));
+  color: color-mix(in oklch, var(--tint) 50%, var(--foreground));
+}
+
+.goose-avatar-group__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.goose-avatar-group__status {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 27%;
+  block-size: 27%;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 0.125rem var(--background);
+}
+
+/* --muted-foreground on --muted is just under 4.5:1 in the light theme; a step
+   toward --foreground fixes it locally in both themes. */
+.goose-avatar-group__more {
+  background: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 75%, var(--foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-avatar-group__item {
+    transition: none;
+  }
+
+  .goose-avatar-group__item:is(:hover, :focus-within) {
+    translate: none;
+  }
+}

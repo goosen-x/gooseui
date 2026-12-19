@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator-css",
+  "title": "Separator (CSS Modules)",
+  "description": "A semantic or decorative divider. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/separator/separator.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./separator.module.css\"\n\nexport function Separator({\n  className,\n  orientation = \"horizontal\",\n  decorative = true,\n  ...props\n}: React.ComponentProps<\"hr\"> & {\n  orientation?: \"horizontal\" | \"vertical\"\n  decorative?: boolean\n}) {\n  return (\n    <hr\n      data-slot=\"separator\"\n      data-orientation={orientation}\n      role={decorative ? \"none\" : \"separator\"}\n      aria-orientation={\n        !decorative && orientation === \"vertical\" ? \"vertical\" : undefined\n      }\n      className={[styles.separator, className].filter(Boolean).join(\" \")}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/separator/separator.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/separator/separator.module.css",
+      "content": "/* Separator: a hairline across the inline axis, or down the block axis when vertical. */\n.separator {\n  flex-shrink: 0;\n  inline-size: 100%;\n  block-size: 0.0625rem;\n  margin: 0;\n  border: 0;\n  background: var(--border);\n}\n.separator[data-orientation=\"vertical\"] {\n  inline-size: 0.0625rem;\n  block-size: 100%;\n  align-self: stretch;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/separator/separator.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

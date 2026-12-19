@@ -1,0 +1,246 @@
+/* ScrollToTop: a plain link to #top in five looks. Appearing and the progress
+   rings run on scroll-driven animations of the nearest scroller: the link
+   fades in over 80 units of scroll after the threshold. Without
+   scroll-driven animations it is simply always visible. These animations
+   follow the scroll position, not time; with reduced motion the link only
+   fades, without the slide. */
+.link {
+  --stt-shift: 0rem;
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 50;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.link:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.25rem var(--ring);
+}
+.icon {
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* Default: round primary button */
+.round {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+.round.sm {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+.round.sm .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.round.lg {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+.round.lg .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.round:focus-visible,
+.progress:focus-visible,
+.pill:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.25rem var(--ring);
+}
+
+/* Pill with a label. The fill is darkened locally in the light theme so the
+   label keeps 4.5:1. */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+.pill:hover {
+  background: color-mix(in oklab, var(--primary) 70%, black);
+}
+:global(.dark) .pill {
+  background: var(--primary);
+}
+:global(.dark) .pill:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+.pill .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+/* Minimal: icon only */
+.minimal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.375rem;
+  color: var(--muted-foreground);
+}
+.minimal:hover {
+  color: var(--foreground);
+}
+.minimal .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+/* Progress ring around an arrow */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 10%, transparent);
+}
+/* SVG geometry: the ring starts at 12 o'clock */
+.ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  rotate: -90deg;
+}
+.ringTrack {
+  color: var(--muted);
+}
+.ringFill {
+  color: var(--primary);
+}
+.progressIcon {
+  position: relative;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--foreground);
+}
+
+/* Text link with a small progress circle */
+.text {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+}
+.text:hover {
+  color: var(--foreground);
+}
+.textLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+.textIcon {
+  overflow: visible;
+}
+.textTrack {
+  opacity: 0.2;
+}
+/* SVG geometry: rotate around the circle center so it starts at the top */
+.textFill {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    translate: 0 var(--stt-shift);
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+  }
+}
+@keyframes fill {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Intentionally not gated by prefers-reduced-motion: these track the scroll
+   position. The slide distance is zero unless motion is allowed. */
+@supports (animation-timeline: scroll()) {
+  .link {
+    animation: show linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: var(--stt-from) var(--stt-to);
+  }
+  .draw {
+    animation: draw linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: var(--stt-from) var(--stt-to);
+  }
+  .fillByScroll {
+    animation: fill linear both;
+    animation-timeline: scroll(nearest);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    --stt-shift: 1rem;
+    transition-property: scale, box-shadow, color, background-color;
+    transition-duration: var(--stt-duration, 300ms);
+    transition-timing-function: ease-out;
+  }
+  .round:hover,
+  .minimal:hover,
+  .progress:hover {
+    scale: 1.1;
+  }
+  .round:active,
+  .minimal:active,
+  .progress:active,
+  .pill:active {
+    scale: 0.95;
+  }
+  .round:hover,
+  .progress:hover,
+  .pill:hover {
+    box-shadow: 0 1.25rem 1.5625rem -0.3125rem color-mix(in oklab, black 10%, transparent);
+  }
+  /* Smooth scrolling is switched on for the page only while the link is
+     hovered, pressed or focused, so other anchors keep their behavior. */
+  :global(html):has(.link[data-smooth]:is(:hover, :active, :focus-visible)) {
+    scroll-behavior: smooth;
+  }
+}

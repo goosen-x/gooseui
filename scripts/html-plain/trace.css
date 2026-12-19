@@ -1,0 +1,238 @@
+/* Trace: the steps of an agent or a pipeline as native <details>. Each item
+   carries data-status (pending, running, success, error) that sets the
+   indicator colour through --trace-indicator and swaps the dot for a spinner
+   while running. Where ::details-content and interpolate-size exist, the
+   body slides open; everywhere else it opens instantly. */
+.goose-trace {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: min(100%, 36rem);
+  min-inline-size: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+/* Item */
+.goose-trace__item {
+  --trace-indicator: var(--muted-foreground);
+  min-inline-size: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-trace__item:is([data-status="running"], [data-status="success"]) {
+  --trace-indicator: var(--primary);
+}
+
+.goose-trace__item[data-status="error"] {
+  --trace-indicator: var(--destructive);
+  border-color: var(--destructive);
+}
+
+/* Trigger */
+.goose-trace__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+.goose-trace__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.goose-trace__trigger:hover {
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+.goose-trace__trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-trace__indicator,
+.goose-trace__chevron {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.goose-trace__indicator {
+  color: var(--trace-indicator);
+}
+
+.goose-trace__dot,
+.goose-trace__spinner {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.goose-trace__dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background: currentColor;
+}
+
+.goose-trace__spinner {
+  display: none;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0.125rem solid currentColor;
+  border-inline-end-color: transparent;
+}
+
+.goose-trace__item[data-status="running"] .goose-trace__spinner {
+  display: block;
+}
+
+.goose-trace__item[data-status="running"] .goose-trace__dot {
+  display: none;
+}
+
+.goose-trace__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.goose-trace__title,
+.goose-trace__description {
+  display: block;
+  line-height: 1.5;
+}
+
+.goose-trace__title {
+  font-weight: 500;
+}
+
+.goose-trace__description {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-trace__item[data-status="error"] .goose-trace__description {
+  color: var(--destructive);
+}
+
+.goose-trace__chevron {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.goose-trace__item[open] .goose-trace__chevron {
+  rotate: 90deg;
+}
+
+.goose-trace__chevron:dir(rtl) {
+  scale: -1 1;
+}
+
+/* Content */
+.goose-trace__content {
+  padding: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.goose-trace__code {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.goose-trace__result {
+  margin: 0 0 0.75rem;
+}
+
+.goose-trace__retry {
+  block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-trace__retry:hover:enabled {
+  background: var(--accent);
+}
+
+.goose-trace__retry:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-trace__retry:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes goose-trace-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-trace__spinner {
+    animation: goose-trace-spin 0.9s linear infinite;
+  }
+
+  .goose-trace__chevron {
+    transition: rotate 0.22s ease-out;
+  }
+
+  .goose-trace__indicator {
+    transition: color 0.18s ease;
+  }
+
+  .goose-trace__item {
+    transition: border-color 0.18s ease;
+  }
+
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    .goose-trace__item::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 0.24s ease,
+        opacity 0.2s ease,
+        content-visibility 0.24s allow-discrete;
+    }
+
+    .goose-trace__item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* Reduced motion: the spinner stops turning and reads as a ring instead */
+@media (prefers-reduced-motion: reduce) {
+  .goose-trace__spinner {
+    border-inline-end-color: currentColor;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,58 @@
+/* Avatar: a photo over initials. If the photo fails to load, the initials stay visible. */
+.goose-avatar {
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  user-select: none;
+  transition: box-shadow 200ms;
+}
+
+.goose-avatar:hover {
+  box-shadow: 0 0 0 0.125rem var(--background), 0 0 0 0.25rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+
+.goose-avatar__image,
+.goose-avatar__fallback {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.goose-avatar__image {
+  z-index: 1;
+  object-fit: cover;
+  transition: scale 300ms ease-out;
+}
+
+.goose-avatar__fallback {
+  display: grid;
+  place-items: center;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 200ms, color 200ms;
+}
+
+.goose-avatar:hover .goose-avatar__fallback {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-avatar:hover .goose-avatar__image {
+    scale: 1.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-avatar,
+  .goose-avatar__image,
+  .goose-avatar__fallback {
+    transition: none;
+  }
+}

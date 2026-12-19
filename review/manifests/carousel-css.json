@@ -1,0 +1,34 @@
+{
+  "slug": "carousel-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/carousel/carousel.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/carousel/carousel.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/carousel/carousel.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/carousel/carousel.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/carousel/carousel.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/carousel/carousel.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Carousel with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Carousel с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

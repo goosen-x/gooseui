@@ -1,0 +1,60 @@
+/* Circular Text: letters set around a circle that slowly turns.
+   Each letter is rotated by its index (--i) out of --count. Screen readers get the plain label. */
+.goose-circular-text {
+  --size: 12.5rem;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  color: var(--foreground);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.goose-circular-text__label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-circular-text__ring {
+  position: absolute;
+  inset: 0;
+  animation: goose-circular-text-spin 10s linear infinite;
+}
+
+.goose-circular-text__ring > span {
+  position: absolute;
+  inset: 0;
+  line-height: 1;
+  text-align: center;
+  white-space: pre;
+  rotate: calc(1turn / var(--count) * var(--i));
+}
+
+.goose-circular-text:hover .goose-circular-text__ring {
+  animation-play-state: paused;
+}
+
+.goose-circular-text__icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+@keyframes goose-circular-text-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-circular-text__ring {
+    animation: none;
+  }
+}

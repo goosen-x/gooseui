@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -192,14 +192,16 @@ export default async function RotaryDialPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/rotary-dial" />
+          <CodeInstall slug="rotary-dial" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { RotaryDial } from "@/components/ui/rotary-dial"
+          <UsageCode
+            slug="rotary-dial"
+            react={`import { RotaryDial } from "@/components/ui/rotary-dial"
 
 const sizes = ["XS", "S", "M", "L", "XL", "XXL"]
 
@@ -214,7 +216,8 @@ export default function Example() {
       labels={{ label: "Size" }}
     />
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

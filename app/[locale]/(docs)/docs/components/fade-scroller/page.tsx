@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -259,14 +259,16 @@ export default async function FadeScrollerPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/fade-scroller" />
+          <CodeInstall slug="fade-scroller" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { FadeScroller } from "@/components/ui/fade-scroller"
+          <UsageCode
+            slug="fade-scroller"
+            react={`import { FadeScroller } from "@/components/ui/fade-scroller"
 
 export default function Example() {
   return (
@@ -274,7 +276,8 @@ export default function Example() {
       <table className="w-full text-sm">{/* wide table */}</table>
     </FadeScroller>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

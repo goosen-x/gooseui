@@ -1,0 +1,65 @@
+/* ThemeToggle: a ghost icon Button with a sun and a moon stacked in one box.
+   The visible icon spins in, the other spins out (300 ms). Before the theme is
+   known (pending) the icon follows the .dark class on an ancestor. */
+.toggle[data-slot] {
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.icons {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+}
+/* .icons .icon outranks the Button's own svg size, so the size prop wins */
+.icons .icon {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.icon[data-visible="false"]:not([data-pending]) {
+  rotate: var(--tt-rotate);
+  scale: 0;
+  opacity: 0;
+}
+.icon[data-pending][data-icon="moon"] {
+  display: none;
+}
+:global(.dark) .icon[data-pending][data-icon="moon"] {
+  display: block;
+}
+:global(.dark) .icon[data-pending][data-icon="sun"] {
+  display: none;
+}
+@keyframes spin-in {
+  from {
+    rotate: var(--tt-rotate);
+    scale: 0;
+    opacity: 0;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes spin-out {
+  from {
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+  to {
+    rotate: var(--tt-rotate);
+    scale: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon[data-animate="true"][data-visible="true"] {
+    animation: spin-in 0.3s ease both;
+  }
+  .icon[data-animate="true"][data-visible="false"] {
+    animation: spin-out 0.3s ease both;
+  }
+}

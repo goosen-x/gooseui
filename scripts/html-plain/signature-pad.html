@@ -1,0 +1,21 @@
+<div class="goose-signature-pad">
+  <div class="goose-signature-pad__pad">
+    <span class="goose-signature-pad__guide" aria-hidden="true"></span>
+    <span class="goose-signature-pad__placeholder" aria-hidden="true">Sign here</span>
+    <canvas class="goose-signature-pad__canvas" role="img" aria-label="Signature pad, draw with a mouse, pen or finger"></canvas>
+  </div>
+  <div class="goose-signature-pad__toolbar">
+    <span class="goose-signature-pad__count" aria-live="polite">Waiting for the pen</span>
+    <button class="goose-signature-pad__button" type="button" data-action="undo" disabled>Undo</button>
+    <button class="goose-signature-pad__button" type="button" data-action="clear" disabled>Clear</button>
+    <button class="goose-signature-pad__button goose-signature-pad__button--primary" type="button" data-action="save">Save PNG</button>
+  </div>
+  <p class="goose-signature-pad__status" role="status"></p>
+  <figure class="goose-signature-pad__result" hidden>
+    <img class="goose-signature-pad__image" alt="Saved signature">
+    <figcaption class="goose-signature-pad__caption">
+      Trimmed result
+      <a class="goose-signature-pad__download" download="signature.png" href="#signature">Download</a>
+    </figcaption>
+  </figure>
+</div>

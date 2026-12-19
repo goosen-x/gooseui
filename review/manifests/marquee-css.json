@@ -1,0 +1,32 @@
+{
+  "slug": "marquee-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/marquee/marquee.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/marquee/marquee.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/marquee/marquee.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/marquee/marquee.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/marquee/marquee.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/marquee/marquee.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Marquee with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Marquee с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

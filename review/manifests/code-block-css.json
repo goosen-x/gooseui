@@ -1,0 +1,54 @@
+{
+  "slug": "code-block-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "sugar-high@^0.9.5"
+  ],
+  "registryDependencies": [
+    "@gooseui/use-copy-to-clipboard"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/code-block/code-block.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/code-block/code-block.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/code-block/code-block.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/code-block/code-block.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/code-block/code-block.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/code-block/code-block.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/code-block/copy-button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/code-block/copy-button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/gooseui-internal/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gooseui-internal/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/gooseui-internal/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/gooseui-internal/button.module.css"
+    }
+  ],
+  "features": [
+    "async-clipboard",
+    "resize-observer"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Code Block with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Code Block с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

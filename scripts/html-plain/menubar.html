@@ -1,0 +1,51 @@
+<div class="goose-menubar">
+  <div class="goose-menubar__bar" role="menubar" aria-label="Editor">
+    <button class="goose-menubar__trigger" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" popovertarget="menubar-file" style="--anchor: --menubar-file">File</button>
+    <div class="goose-menubar__content" id="menubar-file" popover role="menu" aria-label="File" tabindex="-1" style="--anchor: --menubar-file">
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">New file <kbd class="goose-menubar__shortcut">⌘N</kbd></button>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Open… <kbd class="goose-menubar__shortcut">⌘O</kbd></button>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Save <kbd class="goose-menubar__shortcut">⌘S</kbd></button>
+      <div class="goose-menubar__separator" role="separator"></div>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1" disabled>Print <kbd class="goose-menubar__shortcut">⌘P</kbd></button>
+    </div>
+
+    <button class="goose-menubar__trigger" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" popovertarget="menubar-edit" tabindex="-1" style="--anchor: --menubar-edit">Edit</button>
+    <div class="goose-menubar__content" id="menubar-edit" popover role="menu" aria-label="Edit" tabindex="-1" style="--anchor: --menubar-edit">
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Undo <kbd class="goose-menubar__shortcut">⌘Z</kbd></button>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Redo <kbd class="goose-menubar__shortcut">⇧⌘Z</kbd></button>
+      <div class="goose-menubar__separator" role="separator"></div>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Cut</button>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Copy</button>
+      <button class="goose-menubar__item" type="button" role="menuitem" tabindex="-1">Paste</button>
+    </div>
+
+    <button class="goose-menubar__trigger" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" popovertarget="menubar-view" tabindex="-1" style="--anchor: --menubar-view">View</button>
+    <div class="goose-menubar__content" id="menubar-view" popover role="menu" aria-label="View" tabindex="-1" style="--anchor: --menubar-view">
+      <button class="goose-menubar__item goose-menubar__item--checkable" type="button" role="menuitemcheckbox" aria-checked="true" tabindex="-1" data-keep-open>
+        <span class="goose-menubar__indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+        Show toolbar
+      </button>
+      <button class="goose-menubar__item goose-menubar__item--checkable" type="button" role="menuitemcheckbox" aria-checked="false" tabindex="-1" data-keep-open>
+        <span class="goose-menubar__indicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+        Show status bar
+      </button>
+      <div class="goose-menubar__separator" role="separator"></div>
+      <div class="goose-menubar__label" id="menubar-zoom" role="presentation">Zoom</div>
+      <div role="group" aria-labelledby="menubar-zoom">
+        <button class="goose-menubar__item goose-menubar__item--checkable" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-keep-open>
+          <span class="goose-menubar__indicator"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" /></svg></span>
+          Small
+        </button>
+        <button class="goose-menubar__item goose-menubar__item--checkable" type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-keep-open>
+          <span class="goose-menubar__indicator"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" /></svg></span>
+          Normal
+        </button>
+        <button class="goose-menubar__item goose-menubar__item--checkable" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-keep-open>
+          <span class="goose-menubar__indicator"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4" /></svg></span>
+          Large
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="goose-menubar__status" role="status">Pick a command from File or Edit.</p>
+</div>

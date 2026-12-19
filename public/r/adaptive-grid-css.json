@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "adaptive-grid-css",
+  "title": "Adaptive Grid (CSS Modules)",
+  "description": "Grid and cards that adapt to container size with container queries and :has(). Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/adaptive-grid/adaptive-grid.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./adaptive-grid.module.css\"\n\nconst cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(\" \")\n\ninterface AdaptiveCardProps {\n  children: React.ReactNode\n  className?: string\n  /** Card image */\n  image?: string\n  /** Card title */\n  title?: string\n}\n\n/**\n * Adaptive Card\n *\n * Uses Container Queries + :has() to adjust the layout to its content and to\n * the width of its container: with an image it becomes a two-column card once\n * there is room. Server component, no JavaScript.\n */\nexport function AdaptiveCard({\n  children,\n  className,\n  image,\n  title,\n}: AdaptiveCardProps) {\n  return (\n    <div data-slot=\"adaptive-card\" className={cx(styles.card, className)}>\n      {image && (\n        <div className={styles.media}>\n          <img src={image} alt={title || \"\"} className={styles.image} />\n        </div>\n      )}\n      <div className={styles.body}>\n        {title && <h3 className={styles.title}>{title}</h3>}\n        <div className={styles.text}>{children}</div>\n      </div>\n    </div>\n  )\n}\n\ninterface AdaptiveGridProps {\n  children: React.ReactNode\n  className?: string\n  /** Minimum card width in px */\n  minCardWidth?: number\n}\n\n/** Auto-adjusting grid: as many columns of at least minCardWidth as fit. */\nexport function AdaptiveGrid({\n  children,\n  className,\n  minCardWidth = 280,\n}: AdaptiveGridProps) {\n  return (\n    <div\n      data-slot=\"adaptive-grid\"\n      className={cx(styles.grid, className)}\n      style={{ \"--min-card-width\": `${minCardWidth}px` } as React.CSSProperties}\n    >\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/adaptive-grid/adaptive-grid.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/adaptive-grid/adaptive-grid.module.css",
+      "content": "/* AdaptiveGrid: a card with an image turns into two columns once the card itself is wide enough. */\n/* Columns come from minCardWidth: as many as fit, never wider than the grid. */\n.grid {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fill,\n    minmax(min(var(--min-card-width, 17.5rem), 100%), 1fr)\n  );\n  gap: 1rem;\n}\n\n.card {\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n  border: 0.0625rem solid var(--border);\n  border-radius: 0.75rem;\n  background: var(--card);\n  color: var(--card-foreground);\n  box-shadow: 0 0.0625rem 0.1875rem color-mix(in oklab, black 10%, transparent);\n  container: card / inline-size;\n}\n.card:has(img) {\n  display: grid;\n}\n.media {\n  position: relative;\n  aspect-ratio: 16 / 9;\n  overflow: hidden;\n  background: var(--muted);\n}\n.image {\n  display: block;\n  inline-size: 100%;\n  block-size: 100%;\n  object-fit: cover;\n}\n.body {\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  padding: 1rem;\n}\n.title {\n  margin: 0;\n  overflow: hidden;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  line-clamp: 2;\n  font-size: 1rem;\n  font-weight: 600;\n}\n.text {\n  color: var(--muted-foreground);\n  font-size: 0.875rem;\n}\n@container card (min-width: 24rem) {\n  .card:has(img) {\n    grid-template-columns: 8.75rem 1fr;\n  }\n  .media {\n    aspect-ratio: auto;\n    block-size: 100%;\n  }\n  .body {\n    padding: 1.25rem;\n  }\n  .title {\n    font-size: 1.125rem;\n  }\n}\n@container card (min-width: 28rem) {\n  .card:has(img) {\n    grid-template-columns: 12.5rem 1fr;\n  }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .image {\n    transition: transform 0.3s;\n  }\n  .card:hover .image {\n    transform: scale(1.05);\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/adaptive-grid/adaptive-grid.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

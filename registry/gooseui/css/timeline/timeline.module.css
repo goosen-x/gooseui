@@ -1,0 +1,338 @@
+/* Timeline: an ordered list of steps. Each item is a grid whose areas
+   (marker, line, content) are keyed off orientation and position, so parts
+   can be written in any order. The item's data-status (completed, current,
+   upcoming) drives the marker, the connector fill and the screen reader text.
+   Per-item --timeline-delay and --timeline-line-delay chain the transitions
+   when activeIndex jumps several steps. */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Padding with a negative margin keeps marker rings from being clipped by
+   the scroll container. */
+.timeline[data-orientation="horizontal"] {
+  flex-direction: row;
+  margin: -0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+.item {
+  position: relative;
+  display: grid;
+  column-gap: var(--timeline-gap, 0.875rem);
+}
+
+/* Marker */
+.marker {
+  grid-area: marker;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  box-sizing: border-box;
+  inline-size: var(--timeline-marker, 1.5rem);
+  block-size: var(--timeline-marker, 1.5rem);
+  border: 0.125rem solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+.marker svg {
+  flex-shrink: 0;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+/* Halo ring: grows and fades in when the step becomes current */
+.marker::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem;
+  border: 0.25rem solid color-mix(in oklab, var(--primary) 15%, transparent);
+  border-radius: 50%;
+  scale: 0.5;
+  opacity: 0;
+  pointer-events: none;
+}
+.item[data-status="current"] > .marker::before {
+  scale: 1;
+  opacity: 1;
+}
+.item[data-status="completed"] > .marker {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.item[data-status="current"] > .marker {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.item[data-status="upcoming"] > .marker {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+}
+.markerInner {
+  display: contents;
+}
+.fallback {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.glyph {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.dotNone,
+.dotCurrent {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+}
+.dotNone {
+  background: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+.dotCurrent {
+  background: var(--primary);
+  scale: 0.3;
+}
+.checkGlyph {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+/* SVG geometry: the check is drawn by its normalized path length */
+.checkGlyph path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.item:not([data-status]) > .marker .dotNone,
+.item[data-status="current"] > .marker .dotCurrent,
+.item[data-status="completed"] > .marker .checkGlyph {
+  opacity: 1;
+}
+.item[data-status="current"] > .marker .dotCurrent {
+  scale: 1;
+}
+.item[data-status="completed"] > .marker .checkGlyph path {
+  stroke-dashoffset: 0;
+}
+/* Screen reader status, read from inherited custom properties */
+.status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.status::before {
+  content: var(--timeline-label-current);
+}
+.item[data-status="completed"] > .marker .status::before {
+  content: var(--timeline-label-completed);
+}
+.item[data-status="upcoming"] > .marker .status::before {
+  content: var(--timeline-label-upcoming);
+}
+.item:not([data-status]) > .marker .status {
+  display: none;
+}
+
+/* Connector */
+.connector {
+  grid-area: line;
+  display: block;
+}
+.item:last-child > .connector {
+  visibility: hidden;
+}
+.connector[data-variant="solid"] {
+  position: relative;
+  overflow: hidden;
+  background: var(--border);
+}
+.connector[data-variant="solid"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  transform-origin: 0 0;
+}
+.connector[data-variant="dashed"] {
+  border-color: var(--border);
+}
+.item[data-status="completed"] > .connector[data-variant="dashed"] {
+  border-color: var(--primary);
+}
+.timeline[data-orientation="vertical"] .connector {
+  justify-self: center;
+  min-block-size: 1rem;
+  margin-block: 0.25rem;
+}
+.timeline[data-orientation="horizontal"] .connector {
+  align-self: center;
+  margin-inline: 0.5rem;
+}
+.timeline[data-orientation="vertical"] .connector[data-variant="solid"] {
+  inline-size: 0.125rem;
+}
+.timeline[data-orientation="horizontal"] .connector[data-variant="solid"] {
+  block-size: 0.125rem;
+}
+.timeline[data-orientation="vertical"] .connector[data-variant="dashed"] {
+  inline-size: 0;
+  border-inline-start: 0.125rem dashed var(--border);
+}
+.timeline[data-orientation="horizontal"] .connector[data-variant="dashed"] {
+  block-size: 0;
+  border-block-start: 0.125rem dashed var(--border);
+}
+.timeline[data-orientation="vertical"] .item[data-status="completed"] > .connector[data-variant="dashed"],
+.timeline[data-orientation="horizontal"] .item[data-status="completed"] > .connector[data-variant="dashed"] {
+  border-color: var(--primary);
+}
+.timeline[data-orientation="vertical"] .connector[data-variant="solid"]::after {
+  scale: 1 0;
+}
+.timeline[data-orientation="horizontal"] .connector[data-variant="solid"]::after {
+  scale: 0 1;
+}
+.timeline .item[data-status="completed"] > .connector[data-variant="solid"]::after {
+  scale: 1;
+}
+
+/* Content */
+.content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.title {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+.item[data-status="upcoming"] .title {
+  color: var(--muted-foreground);
+}
+.description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.time {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical layout */
+.timeline[data-orientation="vertical"] > .item {
+  grid-template-columns: var(--timeline-marker, 1.5rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "marker content" "line content";
+}
+.timeline[data-orientation="vertical"] .content {
+  padding-block: 0.125rem 1.75rem;
+}
+.timeline[data-orientation="vertical"] > .item:last-child > .content {
+  padding-block-end: 0;
+}
+@media (min-width: 40rem) {
+  .timeline[data-orientation="vertical"][data-position="right"] > .item {
+    grid-template-columns: minmax(0, 1fr) var(--timeline-marker, 1.5rem);
+    grid-template-areas: "content marker" "content line";
+  }
+  .timeline[data-orientation="vertical"][data-position="right"] .content {
+    text-align: end;
+  }
+  .timeline[data-orientation="vertical"][data-position="alternate"] > .item {
+    grid-template-columns: minmax(0, 1fr) var(--timeline-marker, 1.5rem) minmax(0, 1fr);
+  }
+  .timeline[data-orientation="vertical"][data-position="alternate"] > .item:nth-child(odd) {
+    grid-template-areas: "content marker ." "content line .";
+  }
+  .timeline[data-orientation="vertical"][data-position="alternate"] > .item:nth-child(odd) > .content {
+    text-align: end;
+  }
+  .timeline[data-orientation="vertical"][data-position="alternate"] > .item:nth-child(even) {
+    grid-template-areas: ". marker content" ". line content";
+  }
+}
+
+/* Horizontal layout: left means below the line, right means above */
+.timeline[data-orientation="horizontal"] > .item {
+  flex: 1 0 0;
+  min-inline-size: var(--timeline-item-min, 9rem);
+  grid-template-columns: var(--timeline-marker, 1.5rem) minmax(0, 1fr);
+}
+.timeline[data-orientation="horizontal"][data-position="left"] > .item {
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "marker line" "content content";
+}
+.timeline[data-orientation="horizontal"][data-position="right"] > .item {
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "content content" "marker line";
+}
+.timeline[data-orientation="horizontal"][data-position="alternate"] > .item {
+  grid-template-rows: 1fr auto 1fr;
+}
+.timeline[data-orientation="horizontal"][data-position="alternate"] > .item:nth-child(odd) {
+  grid-template-areas: ". ." "marker line" "content content";
+}
+.timeline[data-orientation="horizontal"][data-position="alternate"] > .item:nth-child(even) {
+  grid-template-areas: "content content" "marker line" ". .";
+}
+.timeline[data-orientation="horizontal"] .content {
+  align-self: start;
+  padding-block: 0.75rem;
+  padding-inline: 0 1rem;
+}
+.timeline[data-orientation="horizontal"][data-position="right"] .content,
+.timeline[data-orientation="horizontal"][data-position="alternate"] > .item:nth-child(even) > .content {
+  align-self: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker {
+    transition: background-color 300ms, border-color 300ms, color 300ms;
+    transition-delay: var(--timeline-delay, 0s);
+  }
+  .marker::before {
+    transition: scale 300ms, opacity 300ms;
+    transition-delay: var(--timeline-delay, 0s);
+  }
+  .glyph {
+    transition: opacity 250ms ease, scale 350ms ease;
+    transition-delay: var(--timeline-delay, 0s);
+  }
+  .checkGlyph path {
+    transition: stroke-dashoffset 350ms ease-out;
+    transition-delay: calc(var(--timeline-delay, 0s) + 100ms);
+  }
+  .connector[data-variant="solid"]::after {
+    transition: scale 450ms ease-in-out;
+    transition-delay: var(--timeline-line-delay, 0s);
+  }
+  .connector[data-variant="dashed"] {
+    transition: border-color 450ms ease;
+    transition-delay: var(--timeline-line-delay, 0s);
+  }
+  .title {
+    transition: color 300ms;
+    transition-delay: var(--timeline-delay, 0s);
+  }
+}

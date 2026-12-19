@@ -1,0 +1,64 @@
+<div class="goose-attachment-demo">
+  <article class="goose-attachment-demo__comment" aria-label="Comment from Alex">
+    <div class="goose-attachment-demo__body">
+      <header class="goose-attachment-demo__head">
+        <span class="goose-attachment-demo__author">
+          <span class="goose-attachment-demo__avatar">
+            <span class="goose-attachment-demo__avatar-initials" aria-hidden="true">AM</span>
+            <img class="goose-attachment-demo__avatar-img" src="https://gooseui.pro/demo/avatars/alex-morgan.webp" alt="" width="28" height="28">
+          </span>
+          Alex
+        </span>
+        <time class="goose-attachment-demo__time" datetime="10:42">10:42</time>
+      </header>
+      <p class="goose-attachment-demo__text">Here is the project brief with the dashboard requirements.</p>
+
+      <div class="goose-attachment-demo__slot">
+        <div class="goose-attachment-demo__removed" hidden>
+          <span class="goose-attachment-demo__removed-text" role="status">Attachment removed</span>
+          <button class="goose-attachment-demo__restore" type="button">
+            <svg class="goose-attachment__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Restore file
+          </button>
+        </div>
+        <div class="goose-attachment" data-status="done">
+          <div class="goose-attachment__row">
+            <div class="goose-attachment__media goose-attachment__media--icon">
+              <svg class="goose-attachment__file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+            </div>
+            <div class="goose-attachment__content">
+              <div class="goose-attachment__title" title="project-brief.txt">project-brief.txt</div>
+              <p class="goose-attachment__description">TXT · 57 B</p>
+            </div>
+            <div class="goose-attachment__actions">
+              <a class="goose-attachment__action goose-attachment__action--icon goose-attachment__download" download="project-brief.txt" href="data:text/plain;charset=utf-8,Project%20brief%0A%0AShip%20an%20accessible%2C%20responsive%20dashboard.%0A" aria-label="Download brief">
+                <svg class="goose-attachment__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              </a>
+              <button class="goose-attachment__action goose-attachment__action--icon goose-attachment-demo__remove" type="button" aria-label="Remove attachment">
+                <svg class="goose-attachment__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="goose-attachment-demo__uploader" aria-labelledby="goose-attachment-upload-title">
+    <div class="goose-attachment-demo__toolbar">
+      <h3 class="goose-attachment-demo__title" id="goose-attachment-upload-title">Uploads</h3>
+      <label class="goose-attachment-demo__picker">
+        <input class="goose-attachment-demo__input" type="file" multiple>
+        <svg class="goose-attachment__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        Attach files
+      </label>
+    </div>
+    <p class="goose-attachment-demo__hint">Files stay in this page: the upload is simulated. Over 5 MB fails with a size error.</p>
+    <label class="goose-attachment-demo__toggle">
+      <input class="goose-attachment-demo__drop" type="checkbox">
+      Drop the connection on the next upload
+    </label>
+    <div class="goose-attachment-group" role="list" aria-label="Attached files"></div>
+    <p class="goose-attachment-demo__live" role="status"></p>
+  </section>
+</div>

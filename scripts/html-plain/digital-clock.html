@@ -1,0 +1,45 @@
+<div class="goose-digital-clock-demo">
+  <div class="goose-digital-clock" role="timer" aria-label="Clock" data-seconds>
+    <time class="goose-digital-clock__text">00:00:00</time>
+  </div>
+
+  <div class="goose-digital-clock-demo__row">
+    <div class="goose-digital-clock goose-digital-clock--md" role="timer" aria-label="Clock without seconds">
+      <time class="goose-digital-clock__text">00:00</time>
+    </div>
+    <div class="goose-digital-clock goose-digital-clock--md" role="timer" aria-label="Clock, 12-hour" data-12h>
+      <time class="goose-digital-clock__text">00:00</time>
+    </div>
+  </div>
+
+  <div class="goose-digital-clock-demo__row">
+    <div class="goose-digital-clock goose-digital-clock--sm goose-digital-clock--sky" role="timer" aria-label="Clock, Tokyo" data-zone="Asia/Tokyo">
+      <time class="goose-digital-clock__text">00:00</time>
+      <span class="goose-digital-clock__caption">Tokyo</span>
+    </div>
+    <div class="goose-digital-clock goose-digital-clock--sm goose-digital-clock--rose" role="timer" aria-label="Clock, London" data-zone="Europe/London">
+      <time class="goose-digital-clock__text">00:00</time>
+      <span class="goose-digital-clock__caption">London</span>
+    </div>
+    <div class="goose-digital-clock goose-digital-clock--sm goose-digital-clock--amber" role="timer" aria-label="Clock, New York" data-zone="America/New_York">
+      <time class="goose-digital-clock__text">00:00</time>
+      <span class="goose-digital-clock__caption">New York</span>
+    </div>
+  </div>
+
+  <template class="goose-digital-clock__template">
+    <svg class="goose-digital-clock__digit" viewBox="0 0 60 110" fill="currentColor" aria-hidden="true" data-d="0">
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--a" x="10" y="0" width="40" height="10"/>
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--g" x="10" y="50" width="40" height="10"/>
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--d" x="10" y="100" width="40" height="10"/>
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--f" x="0" y="10" width="10" height="40"/>
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--b" x="50" y="10" width="10" height="40"/>
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--e" x="0" y="60" width="10" height="40"/>
+      <rect class="goose-digital-clock__seg goose-digital-clock__seg--c" x="50" y="60" width="10" height="40"/>
+    </svg>
+    <svg class="goose-digital-clock__colon" viewBox="0 0 10 110" fill="currentColor" aria-hidden="true">
+      <rect x="0" y="40" width="10" height="10"/>
+      <rect x="0" y="70" width="10" height="10"/>
+    </svg>
+  </template>
+</div>

@@ -1,0 +1,109 @@
+/* RatingBreakdown: average, stars and total on one side, a bar per score on
+   the other. Bars grow in one after another on first render (data-animate)
+   and slide to new widths when the counts change. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  inline-size: 100%;
+}
+.summary {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.summary .average {
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.summary .total {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+.score {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: end;
+}
+.track {
+  position: relative;
+  flex: 1;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+.bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 999rem;
+  background: var(--primary);
+  transform-origin: left; /* ltr: grows from the start edge in left-to-right text */
+}
+.root:dir(rtl) .bar {
+  transform-origin: right;
+}
+.count {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  inline-size: 3rem;
+  color: var(--muted-foreground);
+}
+.count .countNumber {
+  font-weight: 400;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .root {
+    flex-direction: row;
+    align-items: center;
+  }
+  .summary {
+    inline-size: 10rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-animate] .bar {
+    transition:
+      scale 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-i) * 80ms),
+      inline-size 0.5s cubic-bezier(0.3, 0.55, 0.35, 1);
+  }
+  @starting-style {
+    .root[data-animate] .bar {
+      scale: 0 1;
+    }
+  }
+  .root:not([data-animate]) .bar {
+    transition: inline-size 0.5s cubic-bezier(0.3, 0.55, 0.35, 1);
+  }
+}

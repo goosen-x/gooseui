@@ -1,0 +1,31 @@
+/* Collapsible: the panel animates its height to auto; closed content stays findable (until-found). */
+.trigger {
+  cursor: pointer;
+}
+.trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.content {
+  block-size: auto;
+  overflow: clip;
+  interpolate-size: allow-keywords;
+}
+.content[data-state="closed"] {
+  block-size: 0;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    transition:
+      block-size 0.2s ease,
+      opacity 0.15s ease,
+      content-visibility 0.2s allow-discrete;
+  }
+  @starting-style {
+    .content[data-state="open"] {
+      block-size: 0;
+      opacity: 0;
+    }
+  }
+}

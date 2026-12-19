@@ -1,0 +1,168 @@
+/* VideoDialog: a poster button that opens a native modal <dialog> with the
+   video (Invoker Commands, closedby="any"; the island covers older browsers).
+   The dialog keeps a 16:9 box that fits the viewport. */
+.trigger {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--muted);
+  cursor: pointer;
+  outline: none;
+}
+.trigger:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.trigger:hover .poster {
+  scale: 1.03;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+.trigger:hover .shade {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+.play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 1rem -0.25rem color-mix(in oklab, black 20%, transparent);
+  backdrop-filter: blur(0.5rem);
+  translate: -50% -50%;
+}
+/* rtl: keep the badge centred when inset-inline-start flips to the right */
+.trigger:dir(rtl) .play {
+  translate: 50% -50%;
+}
+.trigger:hover .play {
+  scale: 1.1;
+}
+/* The triangle sits a little right of centre to look optically centred */
+.playIcon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-start: 0.125rem;
+}
+.dialog {
+  inline-size: min(92vw, 68.75rem, calc((100dvh - 8rem) * 16 / 9));
+  max-inline-size: none;
+  max-block-size: none;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.dialog:not([open]) {
+  opacity: 0;
+  scale: 0.96;
+}
+.dialog::backdrop {
+  background-color: color-mix(in oklab, black 80%, transparent);
+  backdrop-filter: blur(0.25rem);
+}
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+.video {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 0.75rem;
+  background: black;
+  object-fit: contain;
+}
+.form {
+  display: contents;
+}
+/* physical: the close button hangs above the top right corner of the video */
+.close {
+  position: absolute;
+  top: -3rem;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.25rem 0.5rem color-mix(in oklab, black 15%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+.close:hover {
+  background: var(--background);
+}
+.close:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+.closeIcon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster {
+    transition: scale 0.5s;
+  }
+  .shade {
+    transition: background-color 0.2s;
+  }
+  .play {
+    transition: scale 0.2s;
+  }
+  .close {
+    transition: background-color 0.15s;
+  }
+  .dialog {
+    transition:
+      opacity 0.2s ease-out,
+      scale 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 0.24s allow-discrete,
+      display 0.24s allow-discrete;
+  }
+  .dialog::backdrop {
+    transition:
+      background-color 0.2s ease-out,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+  .dialog:not([open])::backdrop {
+    background-color: transparent;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      scale: 0.94;
+    }
+    .dialog[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+}

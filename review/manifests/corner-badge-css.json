@@ -1,0 +1,30 @@
+{
+  "slug": "corner-badge-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/corner-badge/corner-badge.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/corner-badge/corner-badge.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/corner-badge/corner-badge.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/corner-badge/corner-badge.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Corner Badge with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Corner Badge с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

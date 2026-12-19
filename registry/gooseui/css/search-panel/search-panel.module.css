@@ -1,0 +1,472 @@
+/* Search Panel: five search layouts on one context. Instant, scoped,
+   contextual and federated panels sit in the page; the command palette opens
+   in a native <dialog>. Result lists open and close with a height and fade
+   transition, rows fade in through @starting-style with a short stagger. */
+.panel {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow:
+    0 0.625rem 0.9375rem -0.1875rem rgb(0 0 0 / 0.1),
+    0 0.25rem 0.375rem -0.25rem rgb(0 0 0 / 0.1);
+}
+.command {
+  margin-inline: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: calc(var(--radius) + 0.25rem);
+  box-shadow:
+    0 0 0 0.25rem color-mix(in oklab, rgb(229 229 229) 80%, transparent),
+    0 1.5rem 3rem -0.75rem rgb(0 0 0 / 0.25);
+}
+:global(.dark) .command {
+  background: rgb(23 23 23);
+  box-shadow:
+    0 0 0 0.25rem rgb(38 38 38),
+    0 1.5rem 3rem -0.75rem rgb(0 0 0 / 0.25);
+}
+.sizeSm {
+  max-inline-size: 24rem;
+}
+.sizeMd {
+  max-inline-size: 28rem;
+}
+.sizeLg {
+  max-inline-size: 32rem;
+}
+.sizeXl {
+  max-inline-size: 36rem;
+}
+.size2xl {
+  max-inline-size: 40rem;
+}
+.sizeFull {
+  max-inline-size: 100%;
+}
+.icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.icon[data-size="xs"] {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+.muted {
+  color: var(--muted-foreground);
+}
+
+/* Field */
+.field[data-command] {
+  padding: 0.5rem;
+}
+.fieldRow {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  color: var(--muted-foreground);
+}
+.fieldRow[data-command] {
+  block-size: 2.25rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: color-mix(in oklab, var(--input) 50%, transparent);
+}
+.input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.input::placeholder {
+  color: var(--muted-foreground);
+}
+.fieldRow[data-command] .input {
+  block-size: 100%;
+  padding-block: 0;
+}
+.fieldRow:has(.input:focus-visible) {
+  box-shadow: inset 0 -0.125rem 0 var(--ring);
+}
+.fieldRow[data-command]:has(.input:focus-visible) {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+@media (min-width: 48rem) {
+  .input {
+    font-size: 0.875rem;
+  }
+}
+.clear {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.clear:hover {
+  color: var(--foreground);
+}
+.clear:focus-visible {
+  outline: 0.125rem solid var(--ring);
+}
+
+/* Command palette trigger and dialog */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.trigger:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.trigger:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.triggerHint {
+  margin-inline-start: auto;
+}
+.contents {
+  display: contents;
+}
+.dialog {
+  --gsp-gap: 0.75rem;
+  inline-size: 100%;
+  max-inline-size: calc(100% - 1.5rem);
+  max-block-size: calc(100dvh - 1.5rem);
+  margin: 0.75rem auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+@media (min-width: 40rem) {
+  .dialog {
+    --gsp-gap: max(12vh, 1rem);
+    max-inline-size: calc(100% - 2rem);
+    max-block-size: calc(100dvh - max(12vh, 1rem) - 1rem);
+    margin-block: max(12vh, 1rem) 1rem;
+  }
+}
+
+/* Scopes */
+.scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+.scope {
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.scope:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.scope[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+:global(.dark) .scope[aria-pressed="true"] {
+  background: var(--primary);
+}
+.scope:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Reveal: height and fade on open and close */
+.reveal {
+  overflow: hidden;
+}
+.reveal[data-state="closed"] {
+  block-size: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Lists, groups and rows */
+.list {
+  max-block-size: 20rem;
+  overflow-y: auto;
+  border-block-start: 0.0625rem solid var(--border);
+}
+.list[data-size="lg"] {
+  max-block-size: 24rem;
+}
+.commandList {
+  min-block-size: 0;
+  max-block-size: min(24rem, calc(100dvh - var(--gsp-gap, 0rem) - 1.5rem - 9rem));
+  margin-inline: 0.5rem;
+  overflow-y: auto;
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rows[data-padded] {
+  padding-block: 0.5rem;
+}
+.group {
+  padding-block: 0.5rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+.group:first-child {
+  border-block-start: 0;
+}
+.group[data-compact] {
+  padding-block: 0 0.25rem;
+}
+.group[data-plain] {
+  border-block-start: 0;
+}
+.group[data-plain][data-divided] {
+  border-block-start: 0.0625rem solid var(--border);
+}
+.source {
+  padding-block: 0.5rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+.source:last-child {
+  border-block-end: 0;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+.heading[data-command] {
+  padding: 0.75rem 0.75rem 0.25rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.row:hover,
+.row:focus-visible {
+  background: var(--accent);
+}
+.row:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+/* Command rows: bordered pills */
+.row[data-command] {
+  block-size: 2.25rem;
+  padding-block: 0;
+  border: 0.0625rem solid transparent;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-weight: 500;
+}
+.row[data-command]:hover,
+.row[data-command]:focus-visible {
+  border-color: var(--input);
+  background: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+.text {
+  flex: 1;
+  min-inline-size: 0;
+}
+.title,
+.description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.description {
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+.plain {
+  font-size: 0.875rem;
+}
+.category {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+.mark {
+  border-radius: 0.125rem;
+  background: color-mix(in oklab, var(--primary) 15%, transparent);
+  color: var(--foreground);
+}
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+.status[data-inline] {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+.status[data-size="xs"] {
+  font-size: 0.75rem;
+}
+.spinner {
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-end: 0.5rem;
+  border: 0.125rem solid var(--primary);
+  border-block-start-color: transparent;
+  border-radius: 999rem;
+}
+
+/* Command footer with key hints, from the sm breakpoint */
+.footer {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 0.25rem;
+  padding: 0.625rem 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+@media (min-width: 40rem) {
+  .footer {
+    display: flex;
+  }
+}
+.hints {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity 160ms ease-out;
+  }
+  .reveal[data-state="closed"] {
+    transition:
+      opacity 120ms ease-in,
+      visibility 0s linear 120ms;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .reveal {
+      interpolate-size: allow-keywords;
+      block-size: var(--gsp-height, auto);
+      transition:
+        block-size 180ms ease-out,
+        opacity 160ms ease-out;
+    }
+    .reveal[data-state="closed"] {
+      block-size: 0;
+      transition:
+        block-size 150ms ease-in,
+        opacity 120ms ease-in,
+        visibility 0s linear 150ms;
+    }
+    @starting-style {
+      .reveal[data-state="open"] {
+        block-size: 0;
+      }
+    }
+  }
+  .item {
+    transition:
+      opacity 180ms ease-out calc(var(--i, 0) * 30ms),
+      translate 180ms ease-out calc(var(--i, 0) * 30ms);
+  }
+  .status {
+    transition: opacity 180ms ease-out;
+  }
+  @starting-style {
+    .reveal[data-state="open"] {
+      opacity: 0;
+    }
+    .item {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+    .status {
+      opacity: 0;
+    }
+  }
+  .row,
+  .trigger,
+  .scope {
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+  .spinner {
+    animation: spin 1s linear infinite;
+  }
+}

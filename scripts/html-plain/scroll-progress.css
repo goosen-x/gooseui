@@ -1,0 +1,71 @@
+/* Scroll Progress: a bar that fills as you scroll the nearest scroll container.
+   Driven by a scroll timeline, so no script; without support the bar stays empty. */
+.goose-scroll-progress-box {
+  block-size: 16rem;
+  overflow-y: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+}
+
+.goose-scroll-progress-box:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-scroll-progress {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  pointer-events: none;
+}
+
+.goose-scroll-progress__bar {
+  block-size: 0.1875rem;
+  border-radius: 999rem;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.goose-scroll-progress__bar:dir(rtl) {
+  transform-origin: right;
+}
+
+@keyframes goose-scroll-progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Scroll-linked, not time-based: it follows the user's own scrolling, so it stays with reduced motion too. */
+@supports (animation-timeline: scroll()) {
+  .goose-scroll-progress__bar {
+    animation: goose-scroll-progress-grow linear both;
+    animation-timeline: scroll(nearest);
+  }
+}
+
+.goose-scroll-progress-box__content {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.goose-scroll-progress-box__section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.goose-scroll-progress-box__section > h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.goose-scroll-progress-box__section > p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}

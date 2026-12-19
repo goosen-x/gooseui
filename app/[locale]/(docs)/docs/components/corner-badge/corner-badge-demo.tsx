@@ -1,12 +1,4 @@
-import {
-  ArrowUpRight,
-  BookOpen,
-  Clock,
-  Heart,
-  Sparkles,
-  Star,
-  Zap,
-} from "lucide-react"
+import { ArrowUpRight, BookOpen, Clock, Heart, Star, Zap } from "lucide-react"
 import type { CSSProperties, ReactNode } from "react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/gooseui/ui/badge"
@@ -58,7 +50,7 @@ export function CornerBadgeDemo({ t }: { t: CornerBadgeDemoText }) {
     <div className="flex flex-wrap justify-center gap-6 px-4">
       <DemoCard title={t.cardTitle} text={t.cardText} className="rounded-2xl">
         <CornerBadge aria-hidden="true">
-          <Sparkles className="size-5" />
+          <Star className="size-5" />
         </CornerBadge>
       </DemoCard>
       <DemoCard title={t.cardTitle} text={t.cardText} className="rounded-3xl">

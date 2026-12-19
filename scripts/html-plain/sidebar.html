@@ -1,0 +1,48 @@
+<div class="goose-sidebar-layout">
+  <aside class="goose-sidebar" aria-label="Main navigation">
+    <nav class="goose-sidebar__content">
+      <details class="goose-sidebar__group" open>
+        <summary class="goose-sidebar__group-label">
+          <span class="goose-sidebar__group-title">Platform</span>
+          <svg class="goose-sidebar__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </summary>
+        <ul class="goose-sidebar__menu">
+          <li><a class="goose-sidebar__link" href="#home" aria-current="page">Home</a></li>
+          <li><a class="goose-sidebar__link" href="#projects">Projects</a></li>
+          <li><a class="goose-sidebar__link" href="#settings">Settings</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+  <main class="goose-sidebar-layout__main">
+    <header class="goose-sidebar-layout__header">
+      <label class="goose-sidebar__toggle" data-for="collapse">
+        <input class="goose-sidebar__toggle-input" type="checkbox" aria-label="Collapse sidebar" data-toggle="collapse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+        </svg>
+      </label>
+      <label class="goose-sidebar__toggle" data-for="open">
+        <input class="goose-sidebar__toggle-input" id="sidebar-open" type="checkbox" aria-label="Open sidebar" data-toggle="open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+        </svg>
+      </label>
+      <span class="goose-sidebar-layout__crumb">Home</span>
+    </header>
+    <section class="goose-sidebar-layout__body" aria-labelledby="sidebar-page-title">
+      <h2 class="goose-sidebar-layout__title" id="sidebar-page-title">Welcome back</h2>
+      <p class="goose-sidebar-layout__text">Three projects changed today.</p>
+      <ul class="goose-sidebar-layout__list">
+        <li class="goose-sidebar-layout__item"><span>Website redesign</span><span class="goose-sidebar-layout__meta">2h ago</span></li>
+        <li class="goose-sidebar-layout__item"><span>Mobile app</span><span class="goose-sidebar-layout__meta">5h ago</span></li>
+        <li class="goose-sidebar-layout__item"><span>Brand kit</span><span class="goose-sidebar-layout__meta">Yesterday</span></li>
+      </ul>
+    </section>
+  </main>
+  <label class="goose-sidebar__backdrop" for="sidebar-open" aria-hidden="true"></label>
+</div>

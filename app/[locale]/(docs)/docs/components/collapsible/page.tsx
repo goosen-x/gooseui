@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
   Collapsible,
@@ -68,10 +68,12 @@ export default async function Page({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={sections[2][1]}>
-          <InstallCommand packageName="@gooseui/collapsible" />
+          <CodeInstall slug="collapsible" />
         </DocsSection>
         <DocsSection id="usage" title={sections[3][1]}>
-          <CodeBlock>{`import {
+          <UsageCode
+            slug="collapsible"
+            react={`import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -80,7 +82,8 @@ export default async function Page({ params }: Props) {
 <Collapsible>
   <CollapsibleTrigger>Toggle</CollapsibleTrigger>
   <CollapsibleContent>Hidden content</CollapsibleContent>
-</Collapsible>`}</CodeBlock>
+</Collapsible>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[4][1]}>
           <div className="space-y-6">

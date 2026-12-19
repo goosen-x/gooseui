@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import { Demo } from "./demo"
 
 export default async function Page({
@@ -58,10 +58,12 @@ export default async function Page({
           </div>
         </DocsSection>
         <DocsSection id="installation" title={sections[2][1]}>
-          <InstallCommand packageName="@gooseui/sheet" />
+          <CodeInstall slug="sheet" />
         </DocsSection>
         <DocsSection id="usage" title={sections[3][1]}>
-          <CodeBlock>{`import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from "@/components/ui/sheet"
+          <UsageCode
+            slug="sheet"
+            react={`import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 
 <Sheet>
@@ -70,7 +72,8 @@ import { Button } from "@/components/ui/button"
     <SheetHeader><SheetTitle>Profile settings</SheetTitle><SheetDescription>Update your settings.</SheetDescription></SheetHeader>
     <SheetFooter><SheetClose asChild><Button>Close</Button></SheetClose></SheetFooter>
   </SheetContent>
-</Sheet>`}</CodeBlock>
+</Sheet>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={sections[4][1]}>
           <div className="space-y-8">

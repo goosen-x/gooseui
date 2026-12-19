@@ -1,0 +1,150 @@
+.root {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+.item {
+  min-inline-size: 0;
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.5rem;
+  background: var(--card, var(--background, Canvas));
+  color: var(--card-foreground, var(--foreground, CanvasText));
+  --trace-indicator: var(
+    --muted-foreground,
+    color-mix(in srgb, CanvasText 70%, Canvas)
+  );
+}
+.item:is([data-status="running"], [data-status="success"]) {
+  --trace-indicator: var(--primary, CanvasText);
+}
+.item[data-status="error"] {
+  --trace-indicator: var(--destructive, MarkText);
+  border-color: var(--destructive, MarkText);
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: inherit;
+}
+.trigger::-webkit-details-marker {
+  display: none;
+}
+.trigger:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}
+.indicator,
+.chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  color: var(--trace-indicator);
+}
+.dot,
+.spinner {
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background: currentColor;
+}
+.spinner {
+  display: none;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0.125rem solid currentColor;
+  border-inline-end-color: transparent;
+}
+.item[data-status="running"] > .trigger .spinner {
+  display: inline-block;
+}
+.item[data-status="running"] > .trigger .dot {
+  display: none;
+}
+.label {
+  min-inline-size: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.chevron {
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+  transform-origin: center;
+}
+.item[open] > .trigger > .chevron {
+  rotate: 90deg;
+}
+.title,
+.description {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.description {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+}
+.content {
+  padding: 0.75rem;
+  border-block-start: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+.content a,
+.content button:enabled {
+  cursor: pointer;
+}
+.content > pre {
+  white-space: pre-wrap;
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 0.9s linear infinite;
+  }
+  .chevron {
+    transition: rotate 0.22s ease-out;
+  }
+  .indicator {
+    transition: color 0.18s ease;
+  }
+  .item {
+    transition: border-color 0.18s ease;
+  }
+  @supports selector(::details-content) and (interpolate-size: allow-keywords)
+    and (interactivity: inert) {
+    .item::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 0.24s ease,
+        opacity 0.2s ease,
+        content-visibility 0.24s allow-discrete;
+    }
+    .item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+    .item:not([open]) > :not(summary) {
+      interactivity: inert;
+    }
+  }
+}

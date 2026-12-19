@@ -1,0 +1,37 @@
+{
+  "slug": "progress-ring-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/progress-ring/progress-ring.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/progress-ring/progress-ring.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/progress-ring/progress-ring.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/progress-ring/progress-ring.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/sliding-number/sliding-number.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sliding-number/sliding-number.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/sliding-number/sliding-number.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/sliding-number/sliding-number.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Progress Ring with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Progress Ring с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

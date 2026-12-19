@@ -1,0 +1,450 @@
+/* GooseUI Bubble: chat message bubbles with start/end alignment, default / secondary / outline
+   variants, connected runs and emoji reactions. The tail corner is the one nearest the
+   author; in a connected run the joined corners square off too. Reactions are toggle buttons
+   (aria-pressed); the picker is a native popover anchored to its smiley button. */
+.goose-bubble-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  inline-size: min(100%, 60rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-bubble-demo__card {
+  flex: 1 1 22rem;
+  max-inline-size: 36rem;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card, var(--background));
+  color: var(--card-foreground, var(--foreground));
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+.goose-bubble-demo__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-block-end: 0.0625rem solid var(--border);
+}
+
+.goose-bubble-demo__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.goose-bubble-demo__avatar-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.goose-bubble-demo__avatar-initials {
+  line-height: 1;
+}
+
+.goose-bubble-demo__person {
+  min-inline-size: 0;
+}
+
+.goose-bubble-demo__name,
+.goose-bubble-demo__role {
+  margin: 0;
+}
+
+.goose-bubble-demo__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.goose-bubble-demo__role,
+.goose-bubble-demo__stamp {
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  font-size: 0.75rem;
+}
+
+.goose-bubble-demo__log {
+  max-block-size: 30rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.goose-bubble-demo__stamp {
+  margin: 0 0 0.25rem;
+  text-align: center;
+}
+
+.goose-bubble-demo__stamp--end {
+  margin: 0;
+  text-align: end;
+}
+
+.goose-bubble-demo__composer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-bubble-demo__input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.goose-bubble-demo__input::placeholder {
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+
+.goose-bubble-demo__send {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--primary-foreground);
+  cursor: pointer;
+}
+
+.dark .goose-bubble-demo__send {
+  --fill: var(--primary);
+}
+
+.goose-bubble-demo__send:hover:enabled {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-bubble-demo__send:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.goose-bubble-demo__variants {
+  display: grid;
+  flex: 1 1 18rem;
+  gap: 1.5rem;
+  max-inline-size: 24rem;
+  min-inline-size: 0;
+}
+
+.goose-bubble-demo__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Component */
+.goose-bubble-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+.goose-bubble-group--connected {
+  gap: 0.375rem;
+}
+
+.goose-bubble {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: min(85%, calc(100% - 2.25rem));
+  min-inline-size: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--primary) 10%, var(--card, var(--background)));
+  color: var(--foreground);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.goose-bubble[data-align="start"] {
+  margin-inline-end: auto;
+  border-end-start-radius: 0.25rem;
+}
+
+.goose-bubble[data-align="end"] {
+  margin-inline-start: auto;
+  border-end-end-radius: 0.25rem;
+}
+
+.goose-bubble[data-variant="secondary"] {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.goose-bubble[data-variant="outline"] {
+  border: 0.0625rem solid var(--border);
+  background: var(--background);
+}
+
+.goose-bubble-group--connected > .goose-bubble[data-align="start"]:not(:first-child) {
+  border-start-start-radius: 0.25rem;
+}
+
+.goose-bubble-group--connected > .goose-bubble[data-align="end"]:not(:first-child) {
+  border-start-end-radius: 0.25rem;
+}
+
+.goose-bubble__content {
+  line-height: 1.625;
+  white-space: pre-wrap;
+}
+
+.goose-bubble__reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block-start: 0.5rem;
+}
+
+.goose-bubble__reaction {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  min-block-size: 1.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 62rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.goose-bubble__reaction:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-bubble__reaction[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, var(--background));
+}
+
+.goose-bubble__reactions[hidden],
+.goose-bubble__reaction[hidden] {
+  display: none;
+}
+
+.goose-bubble__emoji {
+  line-height: 1;
+}
+
+.goose-bubble__count {
+  display: inline-block;
+  min-inline-size: 1ch;
+}
+
+.goose-bubble__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-bubble__picker-trigger {
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+  translate: 0 -50%;
+  cursor: pointer;
+  anchor-name: var(--bubble-anchor);
+}
+
+.goose-bubble[data-align="start"] .goose-bubble__picker-trigger {
+  inset-inline-start: calc(100% + 0.25rem);
+}
+
+.goose-bubble[data-align="end"] .goose-bubble__picker-trigger {
+  inset-inline-end: calc(100% + 0.25rem);
+}
+
+.goose-bubble__picker-trigger:hover,
+.goose-bubble__picker-trigger[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-bubble__picker {
+  margin: 0;
+  padding: 0.375rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 62rem;
+  background: var(--popover, var(--background));
+  color: var(--popover-foreground, var(--foreground));
+  box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+@supports (anchor-name: --a) {
+  .goose-bubble__picker {
+    position-anchor: var(--bubble-anchor);
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin-block: 0.375rem;
+    inset: auto;
+  }
+
+  .goose-bubble[data-align="end"] .goose-bubble__picker {
+    position-area: block-start span-inline-start;
+  }
+}
+
+.goose-bubble__picker-list {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.goose-bubble__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-bubble__reaction:focus-visible,
+.goose-bubble__picker-trigger:focus-visible,
+.goose-bubble-demo__send:focus-visible,
+.goose-bubble-demo__input:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-bubble__reaction:focus-visible {
+  outline-offset: -0.125rem;
+}
+
+@keyframes goose-bubble-press {
+  30% {
+    scale: 0.93;
+  }
+
+  65% {
+    scale: 1.03;
+  }
+}
+
+@keyframes goose-bubble-release {
+  30% {
+    scale: 0.94;
+  }
+
+  65% {
+    scale: 1.02;
+  }
+}
+
+@keyframes goose-bubble-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.1875rem;
+    scale: 0.8;
+  }
+}
+
+@keyframes goose-bubble-roll-up {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+
+@keyframes goose-bubble-roll-down {
+  from {
+    opacity: 0;
+    translate: 0 -0.5em;
+  }
+}
+
+@keyframes goose-bubble-arrive {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-bubble__reaction,
+  .goose-bubble__picker-trigger,
+  .goose-bubble-demo__send {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      scale 0.15s;
+  }
+
+  .goose-bubble__picker-trigger:active,
+  .goose-bubble-demo__send:active:enabled {
+    scale: 0.92;
+  }
+
+  .goose-bubble__reaction[data-pulse="a"] {
+    animation: goose-bubble-press 0.26s ease-out;
+  }
+
+  .goose-bubble__reaction[data-pulse="b"] {
+    animation: goose-bubble-release 0.26s ease-out;
+  }
+
+  .goose-bubble__reaction[data-enter] {
+    animation: goose-bubble-enter 0.2s ease-out 0.06s both;
+  }
+
+  .goose-bubble__count[data-roll="up"] {
+    animation: goose-bubble-roll-up 0.2s ease-out;
+  }
+
+  .goose-bubble__count[data-roll="down"] {
+    animation: goose-bubble-roll-down 0.2s ease-out;
+  }
+
+  .goose-bubble[data-new] {
+    animation: goose-bubble-arrive 0.25s ease-out;
+  }
+}

@@ -1,0 +1,405 @@
+/* GooseUI Gantt Chart: a sticky name column and a time scale that scrolls on narrow screens.
+   Planned spans are dashed, actual spans are solid bars, groups fold with native <details>.
+   Every bar, tick and hatch carries its own start/end (--s / --e, --at) in hours from the
+   range start; the chart's --gantt-span turns them into percentages, so the whole chart is
+   CSS. The script only moves the live "now" line. */
+.goose-gantt-demo {
+  display: grid;
+  gap: 2.5rem;
+  inline-size: min(100%, 60rem);
+  padding: 1rem;
+  font-family: inherit;
+}
+
+.goose-gantt {
+  --gantt-row: 2.25rem;
+  --gantt-head: 2.75rem;
+  --gantt-line: color-mix(in oklab, var(--border) 60%, transparent);
+  --gantt-hatch: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--foreground) 9%, transparent) 0 0.0625rem,
+    transparent 0.0625rem 0.4375rem
+  );
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-gantt__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Legend */
+.goose-gantt__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-gantt__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.goose-gantt__swatch {
+  inline-size: 1.25rem;
+  block-size: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.goose-gantt__swatch--planned {
+  border: 0.0625rem dashed color-mix(in oklab, var(--primary) 60%, transparent);
+  background: color-mix(in oklab, var(--primary) 15%, transparent);
+}
+
+.goose-gantt__swatch--actual {
+  block-size: 0.375rem;
+  border-radius: 999rem;
+  background: var(--primary);
+}
+
+.goose-gantt__swatch--shaded {
+  border: 0.0625rem solid var(--border);
+  background-image: var(--gantt-hatch);
+}
+
+.goose-gantt__swatch--now {
+  inline-size: 0.0625rem;
+  border-radius: 0;
+  background: var(--foreground);
+}
+
+/* Frame and scale */
+.goose-gantt__scroller {
+  overflow-x: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-gantt__scroller:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-gantt__canvas {
+  position: relative;
+  min-inline-size: calc(var(--gantt-label) + var(--gantt-min));
+}
+
+.goose-gantt__underlay {
+  position: absolute;
+  inset-block: var(--gantt-head) 0;
+  inset-inline: var(--gantt-label) 0;
+  background-image: linear-gradient(to right, var(--gantt-line) 0 0.0625rem, transparent 0.0625rem);
+  background-size: calc(100% / var(--gantt-ticks)) 100%;
+  pointer-events: none;
+}
+
+.goose-gantt__hatch,
+.goose-gantt__planned,
+.goose-gantt__actual,
+.goose-gantt__span {
+  --gantt-from: calc(var(--s) / var(--gantt-span) * 100%);
+  --gantt-width: calc((var(--e) - var(--s)) / var(--gantt-span) * 100%);
+
+  position: absolute;
+  inset-inline-start: var(--gantt-from);
+}
+
+.goose-gantt__hatch {
+  inset-block: 0;
+  inline-size: var(--gantt-width);
+  background-image: var(--gantt-hatch);
+}
+
+.goose-gantt__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gantt-label) minmax(0, 1fr);
+  block-size: var(--gantt-row);
+  border-block-end: 0.0625rem solid var(--border);
+}
+
+.goose-gantt__row--head {
+  block-size: var(--gantt-head);
+}
+
+.goose-gantt__name {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding-inline: 0.75rem;
+  border-inline-end: 0.0625rem solid var(--border);
+  background: var(--card);
+}
+
+.goose-gantt__name--nested {
+  padding-inline-start: 2rem;
+}
+
+.goose-gantt__row--head .goose-gantt__name {
+  align-items: flex-end;
+  padding-block-end: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-gantt__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-gantt__scale {
+  position: relative;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-gantt__tick {
+  position: absolute;
+  inset-block-end: 0.375rem;
+  inset-inline-start: calc(var(--at) / var(--gantt-span) * 100%);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.goose-gantt__tick--start {
+  padding-inline-start: 0.375rem;
+  translate: none;
+}
+
+.goose-gantt__tick--end {
+  padding-inline-end: 0.375rem;
+  translate: -100% 0;
+}
+
+.goose-gantt__tick:dir(rtl) {
+  translate: 50% 0;
+}
+
+.goose-gantt__tick--start:dir(rtl) {
+  translate: none;
+}
+
+.goose-gantt__tick--end:dir(rtl) {
+  translate: 100% 0;
+}
+
+/* Status badge: text stays at 4.5:1 on the card */
+.goose-gantt__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 1.25rem;
+  margin-inline-start: auto;
+  padding-inline: 0.375rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.goose-gantt__badge[data-status="planned"] {
+  border-style: dashed;
+  color: var(--muted-foreground);
+}
+
+.goose-gantt__badge[data-status="running"] {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.goose-gantt__badge[data-status="done"] {
+  background: var(--muted);
+}
+
+.goose-gantt__badge[data-status="delayed"],
+.goose-gantt__badge[data-status="failed"] {
+  border-color: color-mix(in oklab, var(--destructive) 50%, transparent);
+  color: color-mix(in oklab, var(--destructive) 75%, var(--foreground));
+}
+
+.goose-gantt__badge[data-status="failed"] {
+  border-color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 10%, var(--card));
+}
+
+/* Bars */
+.goose-gantt__track {
+  position: relative;
+}
+
+.goose-gantt__planned,
+.goose-gantt__actual,
+.goose-gantt__span {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.goose-gantt__planned {
+  inline-size: max(0.375rem, var(--gantt-width));
+  block-size: 1.25rem;
+  box-sizing: border-box;
+  border: 0.0625rem dashed color-mix(in oklab, var(--primary) 60%, transparent);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: color-mix(in oklab, var(--primary) 15%, transparent);
+}
+
+.goose-gantt__actual {
+  inline-size: max(0.25rem, var(--gantt-width));
+  block-size: 0.5rem;
+  border-radius: 999rem;
+  background: var(--primary);
+}
+
+.goose-gantt__actual[data-status="failed"],
+.goose-gantt__actual[data-status="delayed"] {
+  background: var(--destructive);
+}
+
+.goose-gantt__span {
+  inline-size: max(0.25rem, var(--gantt-width));
+  block-size: 0.25rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+}
+
+/* Groups */
+.goose-gantt__summary {
+  list-style: none;
+  background: color-mix(in oklab, var(--muted) 40%, var(--card));
+  cursor: pointer;
+}
+
+.goose-gantt__summary::-webkit-details-marker {
+  display: none;
+}
+
+.goose-gantt__summary .goose-gantt__name {
+  gap: 0.375rem;
+  background: color-mix(in oklab, var(--muted) 40%, var(--card));
+  font-weight: 500;
+}
+
+.goose-gantt__summary:hover,
+.goose-gantt__summary:hover .goose-gantt__name,
+.goose-gantt__summary:focus-visible,
+.goose-gantt__summary:focus-visible .goose-gantt__name {
+  background: var(--muted);
+}
+
+.goose-gantt__summary:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+.goose-gantt__chevron {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--muted-foreground);
+  rotate: -90deg;
+}
+
+.goose-gantt__chevron:dir(rtl) {
+  rotate: 90deg;
+}
+
+.goose-gantt__group[open] .goose-gantt__chevron {
+  rotate: 0deg;
+}
+
+.goose-gantt__count {
+  margin-inline-start: auto;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+/* Now line */
+.goose-gantt__now-layer {
+  --gantt-now: calc(var(--now) / var(--gantt-span) * 100%);
+
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--gantt-label) 0;
+  pointer-events: none;
+}
+
+.goose-gantt__now-line {
+  position: absolute;
+  inset-block: var(--gantt-head) 0;
+  inset-inline-start: var(--gantt-now);
+  z-index: 1;
+  inline-size: 0.0625rem;
+  background: var(--foreground);
+}
+
+.goose-gantt__now-label {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-start: var(--gantt-now);
+  z-index: 1;
+  padding-inline: 0.375rem;
+  border-radius: 999rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  translate: -50% 0;
+}
+
+.goose-gantt__now-label:dir(rtl) {
+  translate: 50% 0;
+}
+
+.goose-gantt__now-layer[data-edge="start"] .goose-gantt__now-label {
+  translate: none;
+}
+
+.goose-gantt__now-layer[data-edge="end"] .goose-gantt__now-label {
+  translate: -100% 0;
+}
+
+@keyframes goose-gantt-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-gantt__chevron {
+    transition: rotate 0.15s ease;
+  }
+
+  .goose-gantt__summary,
+  .goose-gantt__summary .goose-gantt__name {
+    transition: background-color 0.12s;
+  }
+
+  .goose-gantt__actual[data-status="running"] {
+    animation: goose-gantt-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}

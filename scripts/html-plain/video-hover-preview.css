@@ -1,0 +1,326 @@
+/* Video Hover Preview: testimonial cards that show the poster at rest
+   (data-mode="idle"), play a muted loop on hover or keyboard focus
+   ("preview") and start the full video with sound on click ("playing"),
+   with small custom controls and native WebVTT captions styled via ::cue.
+   Text over the video sits on dark gradients, so it stays white in both
+   themes. */
+.goose-video-hover-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  inline-size: min(100%, 52rem);
+}
+
+/* Card */
+.goose-video-hover-preview__card {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--muted);
+  color: white;
+  font-size: 0.875rem;
+}
+
+.goose-video-hover-preview__video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.goose-video-hover-preview__video::cue {
+  background: color-mix(in oklab, black 70%, transparent);
+  color: white;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.goose-video-hover-preview__icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Text layers */
+.goose-video-hover-preview__header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  padding: 0.75rem 3.5rem 2rem 0.75rem;
+  background: linear-gradient(to bottom, color-mix(in oklab, black 60%, transparent), transparent);
+  pointer-events: none;
+}
+
+.goose-video-hover-preview__name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 35%, transparent);
+}
+
+.goose-video-hover-preview__role {
+  margin: 0.25rem 0 0;
+  color: color-mix(in oklab, white 85%, transparent);
+  line-height: 1.25;
+}
+
+.goose-video-hover-preview__quote {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 4rem 1rem 1rem;
+  background: linear-gradient(to top, color-mix(in oklab, black 75%, transparent), transparent);
+  line-height: 1.375;
+  pointer-events: none;
+}
+
+.goose-video-hover-preview__quote-text {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.goose-video-hover-preview__quote-text::before {
+  content: open-quote;
+}
+
+.goose-video-hover-preview__quote-text::after {
+  content: close-quote;
+}
+
+.goose-video-hover-preview__card:not([data-mode="idle"]) .goose-video-hover-preview__quote {
+  opacity: 0;
+}
+
+.goose-video-hover-preview__card[data-mode="playing"] .goose-video-hover-preview__header {
+  opacity: 0;
+}
+
+/* Play button over the whole card */
+.goose-video-hover-preview__play-area {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-video-hover-preview__play-area:focus-visible {
+  box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 70%, transparent);
+}
+
+.goose-video-hover-preview__card[data-mode="playing"] .goose-video-hover-preview__play-area {
+  display: none;
+}
+
+.goose-video-hover-preview__play-button {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.5rem 1rem color-mix(in oklab, black 20%, transparent);
+  backdrop-filter: blur(0.5rem);
+}
+
+.goose-video-hover-preview__card:hover .goose-video-hover-preview__play-button {
+  scale: 1.1;
+}
+
+.goose-video-hover-preview__card[data-mode="preview"] .goose-video-hover-preview__play-button {
+  opacity: 0.85;
+}
+
+.goose-video-hover-preview__play-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-inline-start: 0.125rem;
+  fill: currentColor;
+}
+
+.goose-video-hover-preview__muted-badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  color: var(--foreground);
+  opacity: 0;
+}
+
+.goose-video-hover-preview__card[data-mode="preview"] .goose-video-hover-preview__muted-badge {
+  opacity: 1;
+}
+
+/* Custom controls, only while the video plays with sound */
+.goose-video-hover-preview__controls {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 20;
+  display: none;
+  gap: 0.5rem;
+  padding: 2.5rem 0.75rem 0.75rem;
+  background: linear-gradient(to top, color-mix(in oklab, black 55%, transparent), transparent);
+}
+
+.goose-video-hover-preview__card[data-mode="playing"] .goose-video-hover-preview__controls {
+  display: grid;
+}
+
+.goose-video-hover-preview__control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-video-hover-preview__spacer {
+  flex: 1;
+}
+
+.goose-video-hover-preview__control {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  color: var(--foreground);
+  cursor: pointer;
+  outline: none;
+}
+
+.goose-video-hover-preview__control > .goose-video-hover-preview__icon {
+  grid-area: 1 / 1;
+}
+
+.goose-video-hover-preview__control:hover {
+  background: var(--background);
+}
+
+/* Primary fill darkened in the light theme for 4.5:1 */
+.goose-video-hover-preview__control[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-video-hover-preview__control[aria-pressed="true"] {
+  background: var(--primary);
+}
+
+.goose-video-hover-preview__control:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 70%, transparent);
+}
+
+.goose-video-hover-preview__icon--play,
+.goose-video-hover-preview__icon--muted,
+.goose-video-hover-preview__control[data-paused] .goose-video-hover-preview__icon--pause,
+.goose-video-hover-preview__control[data-muted] .goose-video-hover-preview__icon--sound {
+  visibility: hidden;
+}
+
+.goose-video-hover-preview__control[data-paused] .goose-video-hover-preview__icon--play,
+.goose-video-hover-preview__control[data-muted] .goose-video-hover-preview__icon--muted {
+  visibility: visible;
+}
+
+/* Seek bar: a native range input, the played part painted with --value */
+.goose-video-hover-preview__seek {
+  appearance: none;
+  inline-size: 100%;
+  block-size: 1rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.goose-video-hover-preview__seek::-webkit-slider-runnable-track {
+  block-size: 0.25rem;
+  border-radius: 999rem;
+  background: linear-gradient(to right, white var(--value), color-mix(in oklab, white 30%, transparent) var(--value));
+}
+
+.goose-video-hover-preview__seek::-moz-range-track {
+  block-size: 0.25rem;
+  border-radius: 999rem;
+  background: linear-gradient(to right, white var(--value), color-mix(in oklab, white 30%, transparent) var(--value));
+}
+
+.goose-video-hover-preview__seek::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-block-start: -0.25rem;
+  border-radius: 50%;
+  background: white;
+}
+
+.goose-video-hover-preview__seek::-moz-range-thumb {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+}
+
+.goose-video-hover-preview__seek:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+  border-radius: 999rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-video-hover-preview__quote,
+  .goose-video-hover-preview__header,
+  .goose-video-hover-preview__muted-badge {
+    transition: opacity 0.3s;
+  }
+
+  .goose-video-hover-preview__play-button {
+    transition: scale 0.2s, opacity 0.2s;
+  }
+
+  .goose-video-hover-preview__control {
+    transition: background-color 0.15s, scale 0.15s;
+  }
+
+  .goose-video-hover-preview__control:active {
+    scale: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-video-hover-preview__card:hover .goose-video-hover-preview__play-button {
+    scale: none;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "attachment-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/attachment/attachment.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/attachment/attachment.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/attachment/attachment.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/attachment/attachment.module.css"
+    }
+  ],
+  "features": [
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Attachment with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Attachment с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,109 @@
+/* Burger Button: three bars of different length turn into a cross while the menu popover is open.
+   The state comes from the popover itself (:popover-open), so no script is needed. */
+.goose-burger-header {
+  display: flex;
+}
+
+.goose-burger {
+  --bar-gap: 0.375rem;
+  --bar-thickness: 0.125rem;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  anchor-name: --goose-burger;
+  transition: background-color 150ms;
+}
+
+.goose-burger:hover {
+  background: var(--accent);
+}
+
+.goose-burger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-burger__icon {
+  display: grid;
+  justify-items: end;
+  row-gap: calc(var(--bar-gap) - var(--bar-thickness));
+  inline-size: 1.25rem;
+}
+
+.goose-burger__bar {
+  inline-size: var(--length, 100%);
+  block-size: var(--bar-thickness);
+  border-radius: 999rem;
+  background: currentColor;
+  transition: translate 300ms ease-out, rotate 300ms ease-out, inline-size 300ms ease-out, opacity 300ms ease-out;
+}
+
+.goose-burger:hover .goose-burger__bar {
+  inline-size: 100%;
+}
+
+/* Open: the outer bars meet in the middle and cross, the middle one fades. */
+.goose-burger-header:has(.goose-burger-menu:popover-open) .goose-burger__bar {
+  inline-size: 100%;
+}
+
+.goose-burger-header:has(.goose-burger-menu:popover-open) .goose-burger__bar:nth-child(1) {
+  translate: 0 var(--bar-gap);
+  rotate: 45deg;
+}
+
+.goose-burger-header:has(.goose-burger-menu:popover-open) .goose-burger__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.goose-burger-header:has(.goose-burger-menu:popover-open) .goose-burger__bar:nth-child(3) {
+  translate: 0 calc(var(--bar-gap) * -1);
+  rotate: -45deg;
+}
+
+.goose-burger-menu {
+  inset: auto;
+  min-inline-size: 12rem;
+  margin: 0.375rem 0;
+  padding: 0.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, var(--foreground) 12%, transparent);
+  position-anchor: --goose-burger;
+  position-area: block-end span-inline-end;
+}
+
+.goose-burger-menu:popover-open {
+  display: grid;
+}
+
+.goose-burger-menu__link {
+  padding: 0.5rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.goose-burger-menu__link:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-burger,
+  .goose-burger__bar {
+    transition: none;
+  }
+}

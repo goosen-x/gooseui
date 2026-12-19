@@ -1,0 +1,253 @@
+/* Searchbar: a search input with debounced async suggestions (ARIA combobox
+   + listbox). The popup fades and slides open via data-state, the first
+   options stagger in, the matched part of each name is a <mark>, and the
+   search icon turns into a spinner while a request is running. */
+.goose-searchbar {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 22rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.goose-searchbar__field {
+  position: relative;
+}
+
+.goose-searchbar__icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.75rem;
+  display: grid;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--muted-foreground);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.goose-searchbar__glass,
+.goose-searchbar__spinner {
+  grid-area: 1 / 1;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-searchbar__glass {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.goose-searchbar__spinner {
+  box-sizing: border-box;
+  border: 0.125rem solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  visibility: hidden;
+}
+
+.goose-searchbar[data-loading] .goose-searchbar__glass {
+  visibility: hidden;
+}
+
+.goose-searchbar[data-loading] .goose-searchbar__spinner {
+  visibility: visible;
+}
+
+.goose-searchbar__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.5rem;
+  padding-inline: 2.25rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+  outline: none;
+}
+
+.goose-searchbar__input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-searchbar__input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.goose-searchbar__input:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Popup */
+.goose-searchbar__popup {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  z-index: 50;
+  margin-block-start: 0.25rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.375rem -0.0625rem color-mix(in oklab, black 10%, transparent);
+  transform-origin: 50% 0;
+}
+
+.goose-searchbar__popup[data-state="closed"] {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -0.25rem;
+  pointer-events: none;
+}
+
+.goose-searchbar__list {
+  max-block-size: 16rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.goose-searchbar__list:empty {
+  display: none;
+}
+
+.goose-searchbar__option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+}
+
+.goose-searchbar__option:hover,
+.goose-searchbar__option[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Muted text on the accent highlight is a bit darker to keep 4.5:1 */
+.goose-searchbar__option:hover .goose-searchbar__meta,
+.goose-searchbar__option[aria-selected="true"] .goose-searchbar__meta {
+  color: color-mix(in oklab, var(--muted-foreground) 70%, var(--foreground));
+}
+
+.goose-searchbar__mark {
+  background: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+.goose-searchbar__meta {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-searchbar__message {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.25rem;
+}
+
+.goose-searchbar__message:empty {
+  display: none;
+}
+
+.goose-searchbar__message[data-error] {
+  color: var(--destructive);
+}
+
+/* Demo controls */
+.goose-searchbar__fail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-searchbar__checkbox {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.goose-searchbar__checkbox:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-searchbar__selected {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.goose-searchbar__value {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.goose-searchbar__sr-only {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-searchbar-item {
+  from {
+    opacity: 0;
+    translate: 0 -0.125rem;
+  }
+}
+
+@keyframes goose-searchbar-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-searchbar__popup {
+    transition: opacity 0.15s ease-out, translate 0.15s ease-out, visibility 0s;
+  }
+
+  .goose-searchbar__popup[data-state="closed"] {
+    transition: opacity 0.12s ease-in, translate 0.12s ease-in, visibility 0s 0.12s;
+  }
+
+  .goose-searchbar__option {
+    animation: goose-searchbar-item 0.18s ease-out both;
+    animation-delay: calc(min(var(--i, 0), 5) * 25ms);
+  }
+
+  .goose-searchbar__spinner {
+    animation: goose-searchbar-spin 0.8s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-searchbar__spinner {
+    border-inline-end-color: currentColor;
+    opacity: 0.6;
+  }
+}

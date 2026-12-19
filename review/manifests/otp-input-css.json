@@ -1,0 +1,30 @@
+{
+  "slug": "otp-input-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/otp-input/otp-input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/otp-input/otp-input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/otp-input/otp-input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/otp-input/otp-input.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install OTP Input with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "OTP Input с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

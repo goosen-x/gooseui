@@ -1,0 +1,56 @@
+{
+  "slug": "theme-customizer-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "@gooseui/slot",
+    "@gooseui/theme-view-transition"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/theme-customizer/theme-customizer.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/theme-customizer/theme-customizer.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/theme-customizer/theme-customizer.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/theme-customizer/theme-customizer.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/theme-toggle/theme-toggle.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/theme-toggle/theme-toggle.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/theme-toggle/theme-toggle.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/theme-toggle/theme-toggle.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "starting-style",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Theme Customizer with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Theme Customizer с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

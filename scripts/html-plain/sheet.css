@@ -1,0 +1,289 @@
+/* Sheet: a native modal <dialog> pinned to one edge (data-side) that slides in.
+   Invoker Commands open and close it, closedby="any" adds the backdrop click, and the browser
+   handles Escape, the inert page and focus return. The closed panel is display: none, so the
+   slide uses @starting-style on open and allow-discrete transitions on close.
+   data-side="right" means the inline end: in a right-to-left page the panel follows the text. */
+.goose-sheet {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 24rem);
+  text-align: center;
+}
+
+.goose-sheet__status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Buttons */
+.goose-sheet__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 1rem;
+  border: 0.0625rem solid transparent;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.goose-sheet__button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-sheet__button--outline {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-sheet__button--outline:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* The light --primary under white text is about 3:1, so the fill is darkened locally. */
+.goose-sheet__button--primary {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.goose-sheet__button--primary:hover {
+  --fill: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+.dark .goose-sheet__button--primary {
+  --fill: var(--primary);
+}
+
+.dark .goose-sheet__button--primary:hover {
+  --fill: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+/* The panel */
+.goose-sheet__panel {
+  --offset: 100% 0;
+  position: fixed;
+  box-sizing: border-box;
+  display: none;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 1.875rem color-mix(in oklab, black 18%, transparent);
+  text-align: start;
+}
+
+.goose-sheet__panel[open] {
+  display: block;
+}
+
+.goose-sheet__panel::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+}
+
+.goose-sheet__panel[data-side="right"] {
+  inset-block: 0;
+  inset-inline: auto 0;
+  inline-size: 75%;
+  block-size: 100%;
+  border-inline-start: 0.0625rem solid var(--border);
+}
+
+html:has(.goose-sheet__panel[open]) {
+  overflow: hidden;
+}
+
+.goose-sheet__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-block-size: 100%;
+}
+
+.goose-sheet__header {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1rem 3rem 0 1rem;
+}
+
+.goose-sheet__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.goose-sheet__description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+/* Form fields */
+.goose-sheet__body {
+  display: grid;
+  gap: 1.25rem;
+  padding-inline: 1rem;
+}
+
+.goose-sheet__field {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.goose-sheet__label {
+  font-weight: 500;
+  line-height: 1;
+}
+
+.goose-sheet__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.goose-sheet__input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-sheet__input:user-invalid {
+  border-color: var(--destructive);
+}
+
+.goose-sheet__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.goose-sheet__checkbox {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.goose-sheet__checkbox:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-sheet__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: auto;
+  padding: 1rem;
+}
+
+/* The close icon in the corner */
+.goose-sheet__close {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.goose-sheet__close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-sheet__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-sheet__close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .goose-sheet__panel[data-side="right"] {
+    max-inline-size: 24rem;
+  }
+}
+
+/* Motion: the panel slides in from its edge, the backdrop fades. */
+@media (prefers-reduced-motion: no-preference) {
+  .goose-sheet__panel {
+    translate: var(--offset);
+    transition: translate 300ms ease-in-out, display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .goose-sheet__panel[open] {
+    translate: 0 0;
+  }
+
+  .goose-sheet__panel::backdrop {
+    opacity: 0;
+    transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .goose-sheet__panel[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .goose-sheet__panel[open] {
+      translate: var(--offset);
+    }
+
+    .goose-sheet__panel[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .goose-sheet__panel:dir(rtl) {
+    --offset: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-sheet__button,
+  .goose-sheet__input,
+  .goose-sheet__close {
+    transition: none;
+  }
+}

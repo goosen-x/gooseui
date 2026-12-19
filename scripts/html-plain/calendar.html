@@ -1,0 +1,53 @@
+<div class="goose-calendar-demo">
+  <section class="goose-calendar-demo__case" aria-labelledby="goose-cal-single-title">
+    <h3 class="goose-calendar-demo__title" id="goose-cal-single-title">Single date</h3>
+    <div class="goose-calendar" data-month="2026-12" data-week-start="0">
+      <input class="goose-calendar__native" type="date" name="date" value="2026-12-15" aria-label="Date">
+      <div class="goose-calendar__toolbar">
+        <button class="goose-calendar__nav" type="button" data-step="-1"><svg class="goose-calendar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-calendar__sr">Previous month</span></button>
+        <div class="goose-calendar__month" id="goose-cal-month-1" aria-live="polite"></div>
+        <button class="goose-calendar__nav" type="button" data-step="1"><svg class="goose-calendar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-calendar__sr">Next month</span></button>
+      </div>
+      <table class="goose-calendar__grid" role="grid" aria-labelledby="goose-cal-month-1">
+        <thead><tr class="goose-calendar__weekdays"></tr></thead>
+        <tbody class="goose-calendar__days"></tbody>
+      </table>
+    </div>
+    <p class="goose-calendar-demo__readout" aria-live="polite">2026-12-15</p>
+  </section>
+
+  <section class="goose-calendar-demo__case" aria-labelledby="goose-cal-range-title">
+    <h3 class="goose-calendar-demo__title" id="goose-cal-range-title">Range, week starts on Monday</h3>
+    <div class="goose-calendar" data-mode="range" data-month="2026-12" data-week-start="1">
+      <input class="goose-calendar__native" type="date" name="stay-from" value="2026-12-10" aria-label="Start date">
+      <input class="goose-calendar__native" type="date" name="stay-to" value="2026-12-17" aria-label="End date">
+      <div class="goose-calendar__toolbar">
+        <button class="goose-calendar__nav" type="button" data-step="-1"><svg class="goose-calendar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-calendar__sr">Previous month</span></button>
+        <div class="goose-calendar__month" id="goose-cal-month-2" aria-live="polite"></div>
+        <button class="goose-calendar__nav" type="button" data-step="1"><svg class="goose-calendar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-calendar__sr">Next month</span></button>
+      </div>
+      <table class="goose-calendar__grid" role="grid" aria-labelledby="goose-cal-month-2" aria-multiselectable="true">
+        <thead><tr class="goose-calendar__weekdays"></tr></thead>
+        <tbody class="goose-calendar__days"></tbody>
+      </table>
+    </div>
+    <p class="goose-calendar-demo__readout" aria-live="polite">2026-12-10 - 2026-12-17</p>
+  </section>
+
+  <section class="goose-calendar-demo__case" aria-labelledby="goose-cal-limits-title">
+    <h3 class="goose-calendar-demo__title" id="goose-cal-limits-title">Limits and unavailable days</h3>
+    <div class="goose-calendar" data-month="2026-12" data-week-start="0" data-min="2026-12-08" data-max="2027-01-20" data-disabled="2026-12-24 2026-12-25 2026-12-31">
+      <input class="goose-calendar__native" type="date" name="delivery" value="2026-12-16" min="2026-12-08" max="2027-01-20" aria-label="Delivery date">
+      <div class="goose-calendar__toolbar">
+        <button class="goose-calendar__nav" type="button" data-step="-1"><svg class="goose-calendar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="goose-calendar__sr">Previous month</span></button>
+        <div class="goose-calendar__month" id="goose-cal-month-3" aria-live="polite"></div>
+        <button class="goose-calendar__nav" type="button" data-step="1"><svg class="goose-calendar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="goose-calendar__sr">Next month</span></button>
+      </div>
+      <table class="goose-calendar__grid" role="grid" aria-labelledby="goose-cal-month-3">
+        <thead><tr class="goose-calendar__weekdays"></tr></thead>
+        <tbody class="goose-calendar__days"></tbody>
+      </table>
+    </div>
+    <p class="goose-calendar-demo__readout" aria-live="polite">2026-12-16</p>
+  </section>
+</div>

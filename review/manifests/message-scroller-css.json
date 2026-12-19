@@ -1,0 +1,29 @@
+{
+  "slug": "message-scroller-css",
+  "verdict": "js",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/message-scroller/message-scroller.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/message-scroller/message-scroller.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/message-scroller/message-scroller.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/message-scroller/message-scroller.module.css"
+    }
+  ],
+  "features": [
+    "starting-style"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Message Scroller with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Message Scroller с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

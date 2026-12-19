@@ -1,0 +1,116 @@
+/* RotaryDial: an ARIA slider drawn as an SVG dial. The inner ring turns so
+   the current item sits under the pointer at 12 o'clock; an optional fixed
+   outer ring is read against it. The turn eases with a damped spring that
+   can be tuned with --rotary-dial-easing and --rotary-dial-duration; with
+   reduced motion it is a short ease-out. */
+.dial {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 50%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  outline: none;
+}
+.dial[data-dragging] {
+  cursor: grabbing;
+}
+.dial[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.dial:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.3125rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.outerFace {
+  fill: color-mix(in oklab, var(--muted) 60%, transparent);
+  stroke: var(--border);
+}
+.face {
+  fill: var(--card);
+  stroke: var(--border);
+}
+.hub {
+  fill: var(--background);
+  stroke: var(--border);
+}
+.guide {
+  stroke: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+.pointer {
+  fill: var(--primary);
+}
+/* SVG geometry: the ring turns around the dial centre (the middle of the
+   view box) */
+.ring {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.label {
+  fill: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  user-select: none;
+}
+.label[data-active] {
+  fill: var(--foreground);
+  font-weight: 700;
+}
+.outerRing .label {
+  fill: color-mix(in oklab, var(--muted-foreground) 75%, var(--foreground));
+}
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.centerBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: center;
+}
+.centerValue {
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The turn is functional feedback, so it keeps a short ease-out with
+   reduced motion instead of disappearing. */
+.motion {
+  transition-property: transform, fill;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+.motion[data-dragging] {
+  transition-property: fill;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion {
+    transition-duration: var(--rotary-dial-duration, 520ms);
+    transition-timing-function: var(--rotary-dial-easing, cubic-bezier(0.34, 1.56, 0.64, 1));
+  }
+  @supports (transition-timing-function: linear(0, 1)) {
+    .motion {
+      transition-timing-function: var(--rotary-dial-easing, linear(0, 0.024, 0.086, 0.175, 0.279, 0.39, 0.5, 0.606, 0.703, 0.789, 0.864, 0.925, 0.975, 1.013, 1.041, 1.061, 1.072, 1.077, 1.078, 1.075, 1.069, 1.061, 1.053, 1.044, 1.036, 1.028, 1.02, 1.014, 1.009, 1.004, 1.001, 0.998, 0.996, 0.995, 0.994, 0.994, 0.994, 0.994, 0.995, 0.995, 0.996, 0.997, 0.997, 0.998, 1));
+    }
+  }
+}

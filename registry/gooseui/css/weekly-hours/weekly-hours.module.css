@@ -1,0 +1,205 @@
+.root {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(0.75rem, 4%, 1.5rem);
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.75rem;
+  background: var(--card, var(--background, Canvas));
+  color: var(--card-foreground, var(--foreground, CanvasText));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.legend {
+  padding-inline: 0.5rem;
+  font-weight: 600;
+}
+.days > .day + .day {
+  border-block-start: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+}
+.day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+.day:last-child {
+  padding-block-end: 0;
+}
+.dayHeader {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  inline-size: 10rem;
+  max-inline-size: 100%;
+  gap: 0.75rem;
+}
+.toggle {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.125rem;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  border: 0;
+  border-radius: 999rem;
+  background: var(
+    --input,
+    var(--border, color-mix(in srgb, CanvasText 25%, transparent))
+  );
+  cursor: pointer;
+}
+.toggle::before {
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--background, Canvas);
+  box-shadow: 0 0.0625rem 0.125rem
+    color-mix(in srgb, CanvasText 25%, transparent);
+}
+.toggle:checked {
+  background: var(--primary, CanvasText);
+}
+.toggle:checked::before {
+  background: var(--primary-foreground, Canvas);
+  translate: 100%;
+}
+.toggle:dir(rtl):checked::before {
+  translate: -100%;
+}
+.toggle:disabled,
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.toggle:focus-visible,
+.input:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}
+.dayText {
+  display: grid;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.label {
+  cursor: pointer;
+  font-weight: 500;
+}
+.closed,
+.dash {
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+}
+.closed {
+  font-size: 0.75rem;
+}
+.range {
+  flex: 1 1 13rem;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+.error {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--destructive, MarkText);
+  font-size: 0.75rem;
+}
+.anchor {
+  position: relative;
+  min-inline-size: 0;
+}
+.input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  border: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+  border-radius: 0.375rem;
+  background: var(--background, Canvas);
+  color: var(--foreground, CanvasText);
+  padding-inline: 0.5rem 2rem;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.input[aria-invalid="true"] {
+  border-color: var(--destructive, MarkText);
+}
+.anchor .picker {
+  position: absolute;
+  inset-inline-end: 0.125rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+}
+.picker .icon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+.panel {
+  inline-size: 11rem;
+}
+.columns {
+  display: flex;
+  padding-block: 0.25rem;
+}
+.column {
+  flex: 1;
+  min-inline-size: 0;
+}
+.column + .column {
+  border-inline-start: 0.0625rem solid
+    var(--border, color-mix(in srgb, CanvasText 20%, transparent));
+}
+.unit {
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.list {
+  max-block-size: 12rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(
+      --muted-foreground,
+      color-mix(in srgb, CanvasText 70%, Canvas)
+    )
+    transparent;
+  padding: 0.25rem;
+}
+.option {
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.option[aria-selected="true"] {
+  font-weight: 600;
+  background: var(--accent, color-mix(in srgb, CanvasText 10%, Canvas));
+  color: var(--accent-foreground, CanvasText);
+}
+.done {
+  margin-block-start: 0.5rem;
+  inline-size: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle {
+    transition: background-color 0.2s;
+  }
+  .toggle::before {
+    transition: translate 0.2s ease-out;
+  }
+}

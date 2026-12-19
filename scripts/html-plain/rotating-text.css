@@ -1,0 +1,82 @@
+/* Rotating Text: words take turns in one slot, letter by letter.
+   Every word gets a quarter of a 10 s cycle (--w); letters enter one after another (--i)
+   with a flip and a blur, then leave together. The slot is as wide as the longest word. */
+.goose-rotating-heading {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.goose-rotating-text {
+  --cycle: 10s;
+  --slot: calc(var(--cycle) / 4);
+  position: relative;
+  display: inline-block;
+  color: var(--primary);
+  vertical-align: bottom;
+}
+
+.goose-rotating-text__label {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-rotating-text__words {
+  display: inline-grid;
+  perspective: 37.5rem;
+}
+
+.goose-rotating-text__word {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  white-space: pre;
+}
+
+.goose-rotating-text__word > span {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 50% -0.25em;
+  animation: goose-rotating-letter var(--cycle) linear infinite;
+  animation-delay: calc(var(--w) * var(--slot) + var(--i) * 40ms - 780ms);
+}
+
+/* 0–5 %: in, 5–21 %: shown, 21–24 %: out (a quarter of the cycle is 25 %). */
+@keyframes goose-rotating-letter {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em) rotateX(90deg);
+    filter: blur(0.375rem);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  5%, 21% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+  }
+
+  24%, 100% {
+    opacity: 0;
+    transform: translateY(-0.35em) rotateX(-90deg);
+    filter: blur(0.375rem);
+  }
+}
+
+@keyframes goose-rotating-letter-fade {
+  0%, 24%, 100% { opacity: 0; }
+  5%, 21% { opacity: 1; }
+}
+
+/* Reduced motion: the words still change, but only fade. */
+@media (prefers-reduced-motion: reduce) {
+  .goose-rotating-text__word > span {
+    animation-name: goose-rotating-letter-fade;
+    animation-delay: calc(var(--w) * var(--slot) - 780ms);
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "scroll-to-top-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/scroll-to-top/scroll-to-top.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-to-top/scroll-to-top.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scroll-to-top/scroll-to-top.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-to-top/scroll-to-top.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scroll-to-top/scroll-to-top.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-to-top/scroll-to-top.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Scroll To Top with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Scroll To Top с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

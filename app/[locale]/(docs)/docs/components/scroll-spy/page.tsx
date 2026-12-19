@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { ScrollSpyDemo, ScrollSpyRightDemo } from "./scroll-spy-demo"
@@ -174,14 +174,16 @@ export default async function ScrollSpyPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/scroll-spy" />
+          <CodeInstall slug="scroll-spy" />
         </div>
 
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { Briefcase, Home, Mail } from "lucide-react"
+          <UsageCode
+            slug="scroll-spy"
+            react={`import { Briefcase, Home, Mail } from "lucide-react"
 import { ScrollSpy } from "@/components/ui/scroll-spy"
 
 const sections = [
@@ -199,7 +201,8 @@ export default function Page() {
       <ScrollSpy items={sections} />
     </>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

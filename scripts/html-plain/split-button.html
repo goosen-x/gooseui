@@ -1,0 +1,23 @@
+<div class="goose-split-button">
+  <div class="goose-split-button__group" role="group" aria-label="Save">
+    <button class="goose-split-button__main" type="button" data-message="Changes saved">Save changes</button>
+    <button class="goose-split-button__toggle" type="button" popovertarget="split-button-menu" aria-haspopup="menu" aria-expanded="false" aria-label="More save options">
+      <svg class="goose-split-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </button>
+  </div>
+  <div class="goose-split-button__menu" id="split-button-menu" popover role="menu" aria-label="More save options">
+    <button class="goose-split-button__item" type="button" role="menuitem" tabindex="-1" data-message="Draft saved">
+      <svg class="goose-split-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.38 3.62a2.12 2.12 0 1 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84.84-2.87a2 2 0 0 1 .5-.86z"></path></svg>
+      Save as draft
+    </button>
+    <button class="goose-split-button__item" type="button" role="menuitem" tabindex="-1" data-message="Copy saved">
+      <svg class="goose-split-button__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+      Save a copy
+    </button>
+    <button class="goose-split-button__item" type="button" role="menuitem" tabindex="-1" aria-disabled="true">
+      <svg class="goose-split-button__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"></path></svg>
+      Archive
+    </button>
+  </div>
+  <p class="goose-split-button__status" role="status" aria-live="polite"></p>
+</div>

@@ -1,0 +1,46 @@
+{
+  "slug": "phone-input-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/phone-countries"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/phone-input/phone-input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/phone-input/phone-input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/phone-input/phone-input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/phone-input/phone-input.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.module.css"
+    }
+  ],
+  "features": [
+    "popover",
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Phone Input with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Phone Input с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

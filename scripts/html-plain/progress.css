@@ -1,0 +1,51 @@
+/* Progress: --value sets the filled share. Without aria-valuenow the bar is indeterminate. */
+.goose-progress {
+  position: relative;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+.goose-progress__indicator {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  translate: calc(var(--value, 0%) - 100%) 0;
+  transition: translate 300ms;
+}
+
+.goose-progress:not([aria-valuenow]) .goose-progress__indicator {
+  inline-size: 40%;
+  animation: goose-progress-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes goose-progress-slide {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 250% 0;
+  }
+}
+
+@keyframes goose-progress-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-progress__indicator {
+    transition: none;
+  }
+
+  .goose-progress:not([aria-valuenow]) .goose-progress__indicator {
+    inline-size: 100%;
+    translate: none;
+    animation: goose-progress-pulse 2s ease-in-out infinite;
+  }
+}

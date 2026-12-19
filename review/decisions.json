@@ -647,6 +647,542 @@
     "message-scroller": {
       "status": "accepted",
       "comment": ""
+    },
+    "empty-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "slide-to-confirm-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "loading-overlay-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "date-picker-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hover-card-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "attachment-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "bubble-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "message-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "marker-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "trace-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "message-scroller-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "questionnaire-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "code-block-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "split-button-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "weekly-hours-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "dynamic-grid-gallery-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "button-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "badge-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "card-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "input-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "separator-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "kbd-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "spinner-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "aspect-ratio-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "alert-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "typography-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "checkbox-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "radio-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "toggle-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "toggle-group-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "progress-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "avatar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "skeleton-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "table-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "button-group-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "item-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "field-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "form-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "input-group-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "breadcrumb-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "collapsible-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "scroll-container-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "tabs-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "adaptive-grid-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "masonry-grid-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "tooltip-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hint-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "dropdown-menu-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "dialog-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "sheet-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "popover-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "alert-dialog-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "drawer-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hover-scroll-screenshot-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "step-progress-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "scroll-progress-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "relative-time-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "sliding-number-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "paint-roller-loader-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "ripple-loader-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "copy-button-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "copy-field-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "animated-timer-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "digital-clock-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "stacking-cards-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "silhouette-reveal-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "range-slider-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "language-switcher-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "progress-ring-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "rating-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "rating-breakdown-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "marquee-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "theme-toggle-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "details-accordion-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "pagination-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "compare-slider-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "slider-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "burger-button-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "scroll-spy-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "fade-scroller-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "otp-input-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "install-command-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "gauge-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "stat-counter-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "floating-label-input-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "select-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "resizable-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "video-dialog-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "notification-prompt-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "toc-scrollspy-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "responsive-hint-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "testimonial-rotator-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "add-to-calendar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "option-picker-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "timeline-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "corner-badge-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "scroll-to-top-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "share-buttons-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "baseline-status-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "avatar-group-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "promo-banner-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "signature-pad-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "scratch-card-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "toast-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "device-frame-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "morphing-dialog-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "searchbar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "tag-input-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "rotary-dial-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "video-synced-steps-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "radar-chart-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "quantity-slider-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "activity-heatmap-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "calendar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "menubar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "context-menu-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "image-viewer-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "chart-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "combobox-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "cookie-consent-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "step-wizard-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "dropzone-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "sidebar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "phone-input-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "prompt-input-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "video-hover-preview-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "carousel-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "github-star-dialog-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "booking-calendar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "gantt-chart-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "story-player-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "theme-customizer-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "data-table-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "search-panel-css": {
+      "status": "accepted",
+      "comment": ""
     }
   },
   "comment": ""

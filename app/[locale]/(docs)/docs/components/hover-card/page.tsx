@@ -4,7 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { HoverCardControlledDemo, HoverCardDemo } from "./hover-card-demo"
@@ -207,13 +207,15 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/hover-card" />
+          <CodeInstall slug="hover-card" />
         </div>
         <div className="space-y-4">
           <h2 id="usage" className={h2}>
             {t.usage}
           </h2>
-          <CodeBlock>{`import { HoverCard, HoverCardTrigger, HoverCardContent }
+          <UsageCode
+            slug="hover-card"
+            react={`import { HoverCard, HoverCardTrigger, HoverCardContent }
   from "@/components/ui/hover-card"
 
 <HoverCard>
@@ -224,7 +226,8 @@ export default async function Page({ params }: Props) {
     <p>Product designer at Goose Labs.</p>
     <a href="/people/alex">View profile</a>
   </HoverCardContent>
-</HoverCard>`}</CodeBlock>
+</HoverCard>`}
+          />
         </div>
         <div className="space-y-8">
           <h2 id="examples" className={h2}>

@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import {
@@ -297,7 +297,7 @@ export default async function CookieConsentPage({ params }: Props) {
           <h2 id="installation" className={h2}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/cookie-consent" />
+          <CodeInstall slug="cookie-consent" />
         </div>
 
         <div className="space-y-4">
@@ -305,7 +305,9 @@ export default async function CookieConsentPage({ params }: Props) {
             {t.usage}
           </h2>
           <p className="text-sm text-muted-foreground">{t.usageText}</p>
-          <CodeBlock>{`import { CookieConsent } from "@/components/ui/cookie-consent"
+          <UsageCode
+            slug="cookie-consent"
+            react={`import { CookieConsent } from "@/components/ui/cookie-consent"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -316,7 +318,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </body>
     </html>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">

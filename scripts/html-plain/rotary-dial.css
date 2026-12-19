@@ -1,0 +1,136 @@
+/* Rotary Dial: an ARIA slider drawn as an SVG dial. The ring of labels turns by
+   the --rotation custom property, so the current item sits under the pointer at
+   12 o'clock. The turn eases with a damped spring (linear() where supported); with
+   reduced motion it is a short ease-out, because the turn is functional feedback.
+   While dragging the ring follows the pointer without a transition. */
+.goose-rotary-dial {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  inline-size: min(100%, 20rem);
+}
+
+.goose-rotary-dial__dial {
+  --size: 16.25rem;
+  --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .goose-rotary-dial__dial {
+    --ease: linear(0, 0.086, 0.279, 0.5, 0.703, 0.864, 0.975, 1.041, 1.072, 1.078, 1.069, 1.053, 1.036, 1.02, 1.009, 1.001, 0.996, 0.994, 0.995, 0.997, 1);
+  }
+}
+
+.goose-rotary-dial__dial[data-dragging] {
+  cursor: grabbing;
+}
+
+.goose-rotary-dial__dial:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.3125rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-rotary-dial__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* Faces */
+.goose-rotary-dial__face {
+  fill: var(--card);
+  stroke: var(--border);
+}
+
+.goose-rotary-dial__hub {
+  fill: var(--background);
+  stroke: var(--border);
+}
+
+.goose-rotary-dial__guide {
+  stroke: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+.goose-rotary-dial__pointer {
+  fill: var(--primary);
+}
+
+/* Ring: turns around the dial centre (100, 100). The view-box reference box starts
+   at user-space 0,0 and is 216 units wide (the viewBox is -8 -8 216 216), so the
+   centre is at 100 / 216 of it. */
+.goose-rotary-dial__ring {
+  transform: rotate(var(--rotation));
+  transform-box: view-box;
+  transform-origin: 46.2963% 46.2963%;
+  transition: transform 520ms var(--ease);
+}
+
+.goose-rotary-dial__dial[data-dragging] .goose-rotary-dial__ring {
+  transition: none;
+}
+
+.goose-rotary-dial__label {
+  fill: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition: fill 200ms;
+}
+
+.goose-rotary-dial__label[data-active] {
+  fill: var(--foreground);
+  font-weight: 700;
+}
+
+/* Centre: the current item, read out by aria-valuetext */
+.goose-rotary-dial__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.goose-rotary-dial__caption {
+  color: var(--muted-foreground);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.goose-rotary-dial__value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.goose-rotary-dial__hint {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-rotary-dial__ring {
+    transition: transform 120ms ease-out;
+  }
+
+  .goose-rotary-dial__label {
+    transition: none;
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "gantt-chart-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/gantt-chart/gantt-chart.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gantt-chart/gantt-chart.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/gantt-chart/gantt-chart.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/gantt-chart/gantt-chart.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/gantt-chart/gantt-chart.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/gantt-chart/gantt-chart.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Gantt Chart with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Gantt Chart с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

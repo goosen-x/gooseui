@@ -1,0 +1,63 @@
+<div class="goose-bubble-demo">
+  <article class="goose-bubble-demo__card" aria-labelledby="goose-bubble-person">
+    <header class="goose-bubble-demo__header">
+      <span class="goose-bubble-demo__avatar">
+        <span class="goose-bubble-demo__avatar-initials" aria-hidden="true">AN</span>
+        <img class="goose-bubble-demo__avatar-img" src="https://gooseui.pro/demo/avatars/anna-novak.webp" alt="" width="40" height="40">
+      </span>
+      <div class="goose-bubble-demo__person">
+        <p class="goose-bubble-demo__name" id="goose-bubble-person">Anna Novak</p>
+        <p class="goose-bubble-demo__role">Product designer</p>
+      </div>
+    </header>
+
+    <div class="goose-bubble-group goose-bubble-demo__log" role="log" aria-label="Conversation">
+      <p class="goose-bubble-demo__stamp">Today, 10:42</p>
+      <div class="goose-bubble" data-align="start" data-variant="secondary">
+        <div class="goose-bubble__content">Hi! I updated the homepage design. Could you take a look before our meeting?</div>
+      </div>
+      <div class="goose-bubble" data-align="end" data-variant="default">
+        <div class="goose-bubble__content">Absolutely. The new hero makes the story much clearer.</div>
+      </div>
+      <div class="goose-bubble" data-align="start" data-variant="secondary" data-likes="1">
+        <div class="goose-bubble__content">Thanks! Let’s go through the remaining details at 2 pm.</div>
+      </div>
+      <p class="goose-bubble-demo__stamp goose-bubble-demo__stamp--end">Seen at 10:44</p>
+    </div>
+
+    <form class="goose-bubble-demo__composer">
+      <input class="goose-bubble-demo__input" type="text" name="message" aria-label="Message" placeholder="Write a message…" autocomplete="off">
+      <button class="goose-bubble-demo__send" type="submit" disabled>
+        <svg class="goose-bubble__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <span class="goose-bubble__sr">Send message</span>
+      </button>
+    </form>
+  </article>
+
+  <section class="goose-bubble-demo__variants" aria-labelledby="goose-bubble-variants">
+    <h3 class="goose-bubble-demo__title" id="goose-bubble-variants">Variants</h3>
+    <div class="goose-bubble-group">
+      <div class="goose-bubble" data-align="start" data-variant="default">
+        <div class="goose-bubble__content">Default: a soft primary tint.</div>
+      </div>
+      <div class="goose-bubble" data-align="end" data-variant="secondary">
+        <div class="goose-bubble__content">Secondary: neutral surface, aligned to the end.</div>
+      </div>
+      <div class="goose-bubble" data-align="start" data-variant="outline">
+        <div class="goose-bubble__content">Outline keeps the page background.
+Line breaks and long links such as https://gooseui.pro/docs/components/bubble wrap.</div>
+      </div>
+    </div>
+    <div class="goose-bubble-group goose-bubble-group--connected" role="group" aria-label="Connected run">
+      <div class="goose-bubble" data-align="end" data-variant="default">
+        <div class="goose-bubble__content">A connected run</div>
+      </div>
+      <div class="goose-bubble" data-align="end" data-variant="default">
+        <div class="goose-bubble__content">tightens the gap</div>
+      </div>
+      <div class="goose-bubble" data-align="end" data-variant="default">
+        <div class="goose-bubble__content">and squares the joined corners.</div>
+      </div>
+    </div>
+  </section>
+</div>

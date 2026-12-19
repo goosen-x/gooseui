@@ -1,0 +1,500 @@
+/* GooseUI Cookie Consent: a non-modal <dialog open> with <form method="dialog">, so every
+   button closes it without JavaScript. Entry and exit are transitions on [open] with
+   @starting-style and allow-discrete. "bar" spans the bottom edge, "card" sits in a corner;
+   opening the settings <details> hides the main buttons (pure CSS through :has()). The switches
+   have form="" so Enter in a switch cannot submit "Accept all". The script only stores the
+   choice in localStorage and reopens the banner after "Show again". */
+.goose-cookie-consent-demo {
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 44rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-cookie-consent-demo__case {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.goose-cookie-consent-demo__frame {
+  position: relative;
+  block-size: 21rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.goose-cookie-consent-demo__frame--tall {
+  block-size: 29rem;
+}
+
+.goose-cookie-consent-demo__page {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.goose-cookie-consent-demo__line {
+  inline-size: 66%;
+  block-size: 0.75rem;
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+.goose-cookie-consent-demo__line--title {
+  inline-size: 33%;
+  block-size: 1rem;
+  background: var(--muted);
+}
+
+.goose-cookie-consent-demo__line--short {
+  inline-size: 50%;
+}
+
+.goose-cookie-consent-demo__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+}
+
+.goose-cookie-consent-demo__tile {
+  block-size: 5rem;
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+
+.goose-cookie-consent-demo__footer,
+.goose-cookie-consent-demo__script {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.goose-cookie-consent-demo__status {
+  color: var(--muted-foreground);
+}
+
+.goose-cookie-consent-demo__code {
+  color: var(--foreground);
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.goose-cookie-consent-demo__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-cookie-consent-demo__reset:hover:enabled {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-cookie-consent-demo__reset:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.goose-cookie-consent-demo__script {
+  max-inline-size: 24rem;
+  padding: 0.75rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card, var(--background));
+}
+
+.goose-cookie-consent-demo__pill {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999rem;
+  background: var(--muted);
+  color: color-mix(in oklab, var(--muted-foreground) 70%, var(--foreground));
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.goose-cookie-consent-demo__pill[data-allowed="true"] {
+  background: color-mix(in oklab, var(--primary) 12%, var(--background));
+  color: color-mix(in oklab, var(--primary) 72%, black);
+}
+
+.dark .goose-cookie-consent-demo__pill[data-allowed="true"] {
+  color: var(--primary);
+}
+
+/* Banner */
+.goose-cookie-consent {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 40;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.goose-cookie-consent[data-variant="card"] {
+  inset-block-end: 1rem;
+  inset-inline: auto 1rem;
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 24rem;
+  padding: 0;
+}
+
+.goose-cookie-consent[data-variant="card"][data-side="left"] {
+  inset-inline: 1rem auto;
+}
+
+.goose-cookie-consent__panel {
+  position: relative;
+  max-inline-size: 48rem;
+  max-block-size: calc(100cqb - 2rem);
+  overflow-y: auto;
+  margin-inline: auto;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card, var(--background));
+  color: var(--card-foreground, var(--foreground));
+  box-shadow: 0 0.625rem 1.5rem oklch(0 0 0 / 0.12);
+}
+
+.goose-cookie-consent__icon {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-cookie-consent__close {
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.625rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-cookie-consent__close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-cookie-consent__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.goose-cookie-consent__badge {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: color-mix(in oklab, var(--primary) 78%, black);
+}
+
+.dark .goose-cookie-consent__badge {
+  color: var(--primary);
+}
+
+.goose-cookie-consent[data-variant="card"] .goose-cookie-consent__badge {
+  display: flex;
+}
+
+.goose-cookie-consent__badge-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.goose-cookie-consent__text {
+  flex: 1;
+  min-inline-size: 0;
+  padding-inline-end: 2rem;
+}
+
+.goose-cookie-consent__title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-cookie-consent__description {
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-cookie-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@container (min-width: 40rem) {
+  .goose-cookie-consent[data-variant="bar"] {
+    padding: 1rem;
+  }
+
+  .goose-cookie-consent[data-variant="bar"] .goose-cookie-consent__row {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .goose-cookie-consent[data-variant="bar"] .goose-cookie-consent__badge {
+    display: flex;
+  }
+
+  .goose-cookie-consent[data-variant="bar"] .goose-cookie-consent__actions {
+    flex-shrink: 0;
+    padding-inline-end: 2rem;
+  }
+}
+
+.goose-cookie-consent-demo__frame {
+  container-type: size;
+}
+
+/* Buttons */
+.goose-cookie-consent__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: 2.25rem;
+  padding-inline: 1rem;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goose-cookie-consent__button--primary {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  background: var(--fill);
+  color: var(--primary-foreground);
+}
+
+.dark .goose-cookie-consent__button--primary {
+  --fill: var(--primary);
+}
+
+.goose-cookie-consent__button--primary:hover {
+  background: color-mix(in oklab, var(--fill) 88%, var(--foreground));
+}
+
+.goose-cookie-consent__button--outline {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-cookie-consent__button--ghost {
+  color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
+
+.goose-cookie-consent__button--outline:hover,
+.goose-cookie-consent__button--ghost:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-cookie-consent__button:focus-visible,
+.goose-cookie-consent__close:focus-visible,
+.goose-cookie-consent-demo__reset:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* Settings */
+.goose-cookie-consent__settings > summary {
+  list-style: none;
+}
+
+.goose-cookie-consent__settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.goose-cookie-consent__settings[open] {
+  flex-basis: 100%;
+}
+
+.goose-cookie-consent__settings[open] > summary,
+.goose-cookie-consent:has(.goose-cookie-consent__settings[open]) .goose-cookie-consent__actions > .goose-cookie-consent__button {
+  display: none;
+}
+
+.goose-cookie-consent__settings-body {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-cookie-consent__categories {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-cookie-consent__settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block-start: 0.25rem;
+}
+
+.goose-cookie-consent__category {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.goose-cookie-consent__category-text {
+  min-inline-size: 0;
+}
+
+.goose-cookie-consent__category-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-cookie-consent__category:has(:disabled) .goose-cookie-consent__category-label {
+  cursor: default;
+}
+
+.goose-cookie-consent__category-description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* Switch drawn on the checkbox itself */
+.goose-cookie-consent__switch {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 2.25rem;
+  block-size: 1.25rem;
+  margin: 0.125rem 0 0;
+  border-radius: 999rem;
+  background: var(--input);
+  cursor: pointer;
+  appearance: none;
+}
+
+.dark .goose-cookie-consent__switch {
+  background: var(--muted);
+}
+
+.goose-cookie-consent__switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.15);
+}
+
+.goose-cookie-consent__switch:checked,
+.dark .goose-cookie-consent__switch:checked {
+  background: var(--primary);
+}
+
+.goose-cookie-consent__switch:checked::before {
+  translate: 1rem 0;
+}
+
+.goose-cookie-consent__switch:checked:dir(rtl)::before {
+  translate: -1rem 0;
+}
+
+.goose-cookie-consent__switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.goose-cookie-consent__switch:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-cookie-consent {
+    transition:
+      opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  .goose-cookie-consent:not([open]) {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition-duration: 0.2s;
+  }
+
+  @starting-style {
+    .goose-cookie-consent[open] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  .goose-cookie-consent__button,
+  .goose-cookie-consent__close,
+  .goose-cookie-consent__switch,
+  .goose-cookie-consent__switch::before {
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      translate 0.15s;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "cookie-consent-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/cookie-consent/cookie-consent.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/cookie-consent/cookie-consent.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/cookie-consent/cookie-consent.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/cookie-consent/cookie-consent.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/cookie-consent/cookie-consent.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/cookie-consent/cookie-consent.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "transition-behavior",
+    "starting-style",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Cookie Consent with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Cookie Consent с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

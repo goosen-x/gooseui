@@ -3,7 +3,7 @@
  * - /llms.txt — оглавление со ссылками на Markdown-версии страниц;
  * - /llms-full.txt — все страницы одним файлом;
  * - /docs/{components|effects|hooks}/<slug>.md — одна страница: описание, установка, исходники
- *   из реестра (public/r/<slug>.json) и HTML-версии, если они есть.
+ *   из реестра (public/r/<slug>.json), React + CSS Modules и самостоятельная HTML-версия, если они есть.
  * Всё собирается при сборке (force-static). В список попадает то же, что видно на проде:
  * без черновиков, «скоро» и компонентов, не принятых на ревью (как в proxy.ts).
  */
@@ -101,17 +101,16 @@ export function pageMarkdown(kind: Kind, item: NavItem) {
         out.push(`### ${fileName(f)}`, fence(lang(f.path), f.content))
   }
 
-  const html = kind === "components" ? HTML_SNIPPETS[item.slug] : undefined
+  // Hooks have no markup. Components and effects share one HTML format: standalone
+  // HTML + CSS (+ vanilla JS where needed), the same text as "Copy everything" in the docs.
+  const html = kind === "hooks" ? undefined : HTML_SNIPPETS[item.slug]
   if (html) {
     out.push(
-      `## HTML + CSS`,
-      "The CSS includes the GooseUI color tokens and the dark theme (`.dark`).",
+      `## HTML + CSS${html.js ? " + JS" : ""} (standalone)`,
+      'No Tailwind, no framework, no build step. The CSS includes the GooseUI color tokens and the dark theme (`class="dark"` on `<html>`).',
       fence("html", html.html),
-      fence("css", html.plainCss),
+      fence("css", html.css),
     )
-    if (html.js) out.push(fence("js", html.js))
-    out.push(`## HTML + Tailwind CSS v4`, fence("html", html.html))
-    if (html.css) out.push(fence("css", html.css))
     if (html.js) out.push(fence("js", html.js))
   }
   return `${out.join("\n\n")}\n`
@@ -119,7 +118,7 @@ export function pageMarkdown(kind: Kind, item: NavItem) {
 
 const INTRO = `# GooseUI
 
-> GooseUI is a component library for React, Next.js and plain HTML built on modern CSS: native HTML state (\`<details>\`, \`<dialog>\`, \`popover\`, \`:has()\`), scroll-driven animations, View Transitions, anchor positioning and OKLCH colors. Components are React Server Components by default; when a script is unavoidable it lives in a small \`*.client.tsx\` island, with no Radix or Motion. Components install with the shadcn CLI (\`npx shadcn@latest add @gooseui/<name>\`) and use the shadcn color tokens, so they fit any shadcn/ui project. Some components also ship as React + CSS Modules and as plain HTML + CSS without Tailwind.
+> GooseUI is a component library for React, Next.js and plain HTML built on modern CSS: native HTML state (\`<details>\`, \`<dialog>\`, \`popover\`, \`:has()\`), scroll-driven animations, View Transitions, anchor positioning and OKLCH colors. Components are React Server Components by default; when a script is unavoidable it lives in a small \`*.client.tsx\` island, with no Radix or Motion. Components install with the shadcn CLI (\`npx shadcn@latest add @gooseui/<name>\`) and use the shadcn color tokens, so they fit any shadcn/ui project. Some components also ship as React + CSS Modules, and many as standalone HTML + CSS (vanilla JS only where needed) with no Tailwind and no framework.
 
 - Build a complete site with the GooseUI skill: ${SITE}/gooseui.md
 - GooseUI MCP server (Streamable HTTP): ${SITE}/api/mcp

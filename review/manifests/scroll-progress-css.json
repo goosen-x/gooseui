@@ -1,0 +1,27 @@
+{
+  "slug": "scroll-progress-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/scroll-progress/scroll-progress.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-progress/scroll-progress.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scroll-progress/scroll-progress.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-progress/scroll-progress.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Install Scroll Progress with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Scroll Progress с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "field-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/field/field.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/field/field.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/field/field.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/field/field.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/input/input.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/input/input.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/label/label.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/label/label.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/label/label.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/label/label.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Field with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Field с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

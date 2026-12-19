@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-container-css",
+  "title": "Scroll Container (CSS Modules)",
+  "description": "Container with custom styled scrollbar. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/scroll-container/scroll-container.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./scroll-container.module.css\"\n\nexport interface ScrollContainerProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  /** Container height (a number is in px) */\n  height?: string | number\n  /** Show the scrollbar only while hovered or focused (always shown on touch screens) */\n  autoHide?: boolean\n  /** Scrollbar variant */\n  variant?: \"default\" | \"minimal\" | \"primary\"\n  /** Reserve space for the scrollbar (scrollbar-gutter: stable). No effect on overlay scrollbars */\n  forceVisible?: boolean\n  ref?: React.Ref<HTMLDivElement>\n}\n\n/**\n * Scroll Container: a scroll area with a themed scrollbar.\n * Pure CSS (scrollbar-color, scrollbar-width, scrollbar-gutter), no JavaScript.\n */\nexport function ScrollContainer({\n  className,\n  style,\n  height = \"100%\",\n  autoHide = false,\n  variant = \"default\",\n  forceVisible = false,\n  ref,\n  ...props\n}: ScrollContainerProps) {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"scroll-container\"\n      data-variant={variant}\n      data-auto-hide={autoHide || undefined}\n      data-force-visible={forceVisible || undefined}\n      className={[styles.container, className].filter(Boolean).join(\" \")}\n      style={{\n        blockSize: typeof height === \"number\" ? `${height}px` : height,\n        ...style,\n      }}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-container/scroll-container.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/scroll-container/scroll-container.module.css",
+      "content": "/* ScrollContainer: standard scrollbar-color first; ::-webkit-scrollbar only for older Safari. */\n.container {\n  --sc-thumb: color-mix(in oklch, var(--muted-foreground) 50%, transparent);\n  --sc-thumb-hover: color-mix(in oklch, var(--muted-foreground) 70%, transparent);\n  --sc-track: var(--muted);\n  --sc-size: 0.5rem;\n  overflow: auto;\n  scrollbar-width: thin;\n  scrollbar-color: var(--sc-thumb) var(--sc-track);\n}\n.container[data-variant=\"minimal\"] {\n  --sc-thumb: color-mix(in oklch, var(--muted-foreground) 25%, transparent);\n  --sc-thumb-hover: color-mix(in oklch, var(--muted-foreground) 45%, transparent);\n  --sc-track: transparent;\n  --sc-size: 0.25rem;\n}\n.container[data-variant=\"primary\"] {\n  --sc-thumb: var(--primary);\n  --sc-thumb-hover: color-mix(in oklch, var(--primary) 80%, var(--foreground));\n  --sc-track: color-mix(in oklch, var(--primary) 12%, transparent);\n}\n.container[data-force-visible] {\n  scrollbar-gutter: stable;\n}\n.container:hover {\n  scrollbar-color: var(--sc-thumb-hover) var(--sc-track);\n}\n.container:focus-visible {\n  outline: 0.125rem solid var(--ring);\n  outline-offset: 0.125rem;\n}\n@media (hover: hover) {\n  .container[data-auto-hide] {\n    scrollbar-color: transparent transparent;\n  }\n  .container[data-auto-hide]:is(:hover, :focus-within) {\n    scrollbar-color: var(--sc-thumb) var(--sc-track);\n  }\n}\n@supports not (scrollbar-color: red blue) {\n  .container {\n    scrollbar-width: auto;\n  }\n  /* webkit scrollbars only take physical sizes. */\n  .container::-webkit-scrollbar {\n    width: var(--sc-size);\n    height: var(--sc-size);\n  }\n  .container::-webkit-scrollbar-track {\n    background: var(--sc-track);\n  }\n  .container::-webkit-scrollbar-thumb {\n    border-radius: 999rem;\n    background: var(--sc-thumb);\n  }\n  .container:hover::-webkit-scrollbar-thumb {\n    background: var(--sc-thumb-hover);\n  }\n  .container::-webkit-scrollbar-corner {\n    background: transparent;\n  }\n  @media (hover: hover) {\n    .container[data-auto-hide]::-webkit-scrollbar-thumb {\n      background: transparent;\n    }\n    .container[data-auto-hide]:is(:hover, :focus-within)::-webkit-scrollbar-thumb {\n      background: var(--sc-thumb);\n    }\n  }\n}\n@media (prefers-reduced-motion: no-preference) {\n  .container {\n    transition: scrollbar-color 0.25s ease;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/scroll-container/scroll-container.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

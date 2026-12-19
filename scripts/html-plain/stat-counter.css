@@ -1,0 +1,108 @@
+/* Stat Counter: counts up from 0 to --to in pure CSS.
+   A typed --n is animated; each slot shows one digit of it through a counter.
+   Leading slots stay collapsed until the number reaches their place value.
+   The final number keeps the width while counting; screen readers read only the visually hidden copy. */
+@property --n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --q {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --q10 {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --digit {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.goose-stat {
+  text-align: center;
+}
+
+.goose-stat__counter {
+  display: inline-grid;
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-stat__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-stat__final,
+.goose-stat__ticker {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.goose-stat__ticker {
+  display: none;
+}
+
+/* Integer division with rounding: (n / place - 0.5) rounds down. */
+.goose-stat__slot {
+  --q: calc(var(--n) / var(--place) - 0.5);
+  font-size: calc(min(var(--q), 1) * 1em);
+}
+
+.goose-stat__slot[data-fixed] {
+  font-size: inherit;
+}
+
+.goose-stat__slot[data-digit] {
+  --q10: calc(var(--q) / 10 - 0.5);
+  --digit: calc(var(--q) - var(--q10) * 10);
+  counter-reset: digit var(--digit);
+}
+
+.goose-stat__slot[data-digit]::before {
+  content: counter(digit);
+}
+
+.goose-stat__label {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+@keyframes goose-stat-count {
+  from {
+    --n: 0;
+  }
+
+  to {
+    --n: var(--to);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-stat__counter {
+    --n: var(--to);
+    animation: goose-stat-count 2.5s cubic-bezier(0.4, 0.2, 0.2, 1) both;
+  }
+
+  .goose-stat__final {
+    visibility: hidden;
+  }
+
+  .goose-stat__ticker {
+    display: block;
+  }
+}

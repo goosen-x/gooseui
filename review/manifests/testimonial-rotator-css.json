@@ -1,0 +1,36 @@
+{
+  "slug": "testimonial-rotator-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/testimonial-rotator/testimonial-rotator.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/testimonial-rotator/testimonial-rotator.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/testimonial-rotator/testimonial-rotator.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/testimonial-rotator/testimonial-rotator.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/testimonial-rotator/testimonial-rotator.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/testimonial-rotator/testimonial-rotator.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "transition-behavior",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Testimonial Rotator with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Testimonial Rotator с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

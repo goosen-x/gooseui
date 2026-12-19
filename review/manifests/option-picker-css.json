@@ -1,0 +1,40 @@
+{
+  "slug": "option-picker-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/option-picker/option-picker.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/option-picker/option-picker.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/option-picker/option-picker.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/option-picker/option-picker.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/radio/radio.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/radio/radio.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/radio/radio.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/radio/radio.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Option Picker with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Option Picker с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

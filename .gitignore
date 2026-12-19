@@ -45,3 +45,8 @@ next-env.d.ts
 
 # Draft registry, built locally only (pnpm registry:build:drafts), never deployed
 /public/r-drafts/
+
+# Generated from the registry during build
+/public/r/*.pen.json
+/public/r/*.preview.js
+/public/r/*.preview.html

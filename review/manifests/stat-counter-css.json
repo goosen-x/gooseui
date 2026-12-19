@@ -1,0 +1,29 @@
+{
+  "slug": "stat-counter-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/stat-counter/stat-counter.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/stat-counter/stat-counter.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/stat-counter/stat-counter.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/stat-counter/stat-counter.module.css"
+    }
+  ],
+  "features": [
+    "transition-behavior"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Stat Counter with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Stat Counter с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

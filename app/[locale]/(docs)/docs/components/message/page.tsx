@@ -1,9 +1,8 @@
 import { setRequestLocale } from "next-intl/server"
-import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { MessageDemo } from "./message-demo"
@@ -91,17 +90,18 @@ export default async function Page({ params }: Props) {
           <h2 id="installation" className={heading}>
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/message" />
+          <CodeInstall slug="message" />
         </section>
         <section className="space-y-4">
           <h2 id="usage" className={heading}>
             {t.usage}
           </h2>
-          <CodeBlock>
-            {
+          <UsageCode
+            slug="message"
+            react={
               'import { Message, MessageAvatar, MessageHeader, MessageAuthor, MessageContent, MessageFooter } from "@/components/ui/message"\n\nexport function Example() {\n  return (\n    <Message side="start">\n      <MessageAvatar aria-label="Anna">AN</MessageAvatar>\n      <div>\n        <MessageHeader><MessageAuthor>Anna</MessageAuthor></MessageHeader>\n        <MessageContent>The design is ready.</MessageContent>\n        <MessageFooter><time dateTime="2026-12-13T10:42:00Z">10:42</time></MessageFooter>\n      </div>\n    </Message>\n  )\n}'
             }
-          </CodeBlock>
+          />
         </section>
         <section className="space-y-4">
           <h2 id="examples" className={heading}>

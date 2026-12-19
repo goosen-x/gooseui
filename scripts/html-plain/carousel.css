@@ -1,0 +1,398 @@
+/* GooseUI Carousel: a native scroll-snap scroller (swipe, wheel, trackpad and arrow keys on
+   the focused viewport all work without JS). Dots and thumbnails are links to the slides, so
+   they work without JS too. The script enables the arrows, loop and auto-play (with a pause
+   button, off for reduced motion) and marks the current slide with aria-current; arrows,
+   counter and progress stay hidden until it runs. */
+.goose-carousel-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  inline-size: min(100%, 36rem);
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-carousel-demo__title {
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-carousel-demo__title:first-child {
+  margin-block-start: 0;
+}
+
+.goose-carousel {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.goose-carousel__stage {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.goose-carousel__viewport {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 0.75rem;
+  outline: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.goose-carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.goose-carousel__viewport:focus-visible {
+  box-shadow:
+    0 0 0 0.125rem var(--background),
+    0 0 0 0.25rem var(--ring);
+}
+
+.goose-carousel--vertical .goose-carousel__viewport {
+  flex-direction: column;
+  block-size: 25rem;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+}
+
+.goose-carousel__item {
+  flex-shrink: 0;
+  inline-size: 100%;
+  scroll-snap-align: start;
+}
+
+.goose-carousel--thirds .goose-carousel__item {
+  inline-size: calc((100% - 2rem) / 3);
+}
+
+.goose-carousel--vertical .goose-carousel__item {
+  block-size: 100%;
+}
+
+.goose-carousel__photo {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  background: var(--muted);
+  object-fit: cover;
+  user-select: none;
+}
+
+.goose-carousel__photo--square {
+  aspect-ratio: 1;
+}
+
+.goose-carousel__photo--wide {
+  aspect-ratio: 4 / 3;
+}
+
+.goose-carousel__photo--fill {
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+
+.goose-carousel__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Arrows and play button */
+.goose-carousel__nav,
+.goose-carousel__play {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.08);
+  cursor: pointer;
+  backdrop-filter: blur(0.25rem);
+}
+
+.goose-carousel:not([data-ready]) :is(.goose-carousel__nav, .goose-carousel__play, .goose-carousel__meta) {
+  display: none;
+}
+
+.goose-carousel__nav:hover:enabled,
+.goose-carousel__play:hover {
+  background: var(--background);
+  scale: 1.05;
+}
+
+.goose-carousel__nav:focus-visible,
+.goose-carousel__play:focus-visible,
+.goose-carousel__dot:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-carousel__nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.goose-carousel__nav {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.goose-carousel__nav--previous {
+  inset-inline-start: 0.5rem;
+}
+
+.goose-carousel__nav--next {
+  inset-inline-end: 0.5rem;
+}
+
+.goose-carousel--vertical .goose-carousel__nav {
+  inset-inline: 0;
+  margin-inline: auto;
+  translate: none;
+  rotate: 90deg;
+}
+
+.goose-carousel--vertical .goose-carousel__nav--previous {
+  inset-block: 0.5rem auto;
+}
+
+.goose-carousel--vertical .goose-carousel__nav--next {
+  inset-block: auto 0.5rem;
+}
+
+.goose-carousel__chevron,
+.goose-carousel__play-icon {
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.goose-carousel__chevron:dir(rtl) {
+  scale: -1 1;
+}
+
+.goose-carousel--vertical .goose-carousel__chevron:dir(rtl) {
+  scale: 1;
+}
+
+.goose-carousel__play {
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.75rem;
+}
+
+.goose-carousel__play-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-carousel__play[aria-pressed="true"] .goose-carousel__play-icon--pause,
+.goose-carousel__play[aria-pressed="false"] .goose-carousel__play-icon--play {
+  display: none;
+}
+
+/* Dots */
+.goose-carousel__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 1rem;
+}
+
+.goose-carousel__dot {
+  cursor: pointer;
+}
+
+.goose-carousel__dots .goose-carousel__dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+}
+
+.goose-carousel__dots .goose-carousel__dot:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+
+.goose-carousel__dots .goose-carousel__dot[aria-current="true"] {
+  background: var(--primary);
+  scale: 1.25;
+}
+
+.goose-carousel__dots--line .goose-carousel__dot {
+  block-size: 0.25rem;
+}
+
+.goose-carousel__dots--line .goose-carousel__dot[aria-current="true"] {
+  inline-size: 1.5rem;
+  scale: 1;
+}
+
+.goose-carousel__dots--numbers .goose-carousel__dot {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.dark .goose-carousel__dots--numbers .goose-carousel__dot {
+  --fill: var(--primary);
+}
+
+.goose-carousel__dots--numbers .goose-carousel__dot:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 20%, var(--muted));
+}
+
+.goose-carousel__dots--numbers .goose-carousel__dot[aria-current="true"] {
+  background: var(--fill);
+  color: var(--primary-foreground);
+  scale: 1;
+}
+
+/* Thumbnails */
+.goose-carousel__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.goose-carousel__thumb {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 5rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0.125rem solid transparent;
+  border-radius: 0.375rem;
+  background: var(--muted);
+  opacity: 0.6;
+}
+
+.goose-carousel__thumb:hover,
+.goose-carousel__thumb[aria-current="true"] {
+  opacity: 1;
+}
+
+.goose-carousel__thumb[aria-current="true"] {
+  border-color: var(--primary);
+}
+
+.goose-carousel__thumb-image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 40rem) {
+  .goose-carousel__thumb {
+    inline-size: 6rem;
+  }
+}
+
+/* Progress and counter */
+.goose-carousel__meta {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+.goose-carousel__progress {
+  inline-size: 100%;
+  block-size: 0.25rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+
+.goose-carousel__progress-fill {
+  inline-size: var(--carousel-progress, 20%);
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.goose-carousel__counter {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.goose-carousel__current {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.goose-carousel__slash {
+  margin-inline: 0.25rem;
+}
+
+.goose-carousel__total {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-carousel__viewport,
+  .goose-carousel__thumbs {
+    scroll-behavior: smooth;
+  }
+
+  .goose-carousel__nav,
+  .goose-carousel__play {
+    transition:
+      scale 0.15s,
+      opacity 0.15s,
+      background-color 0.15s;
+  }
+
+  .goose-carousel__dot {
+    transition:
+      background-color 0.15s,
+      inline-size 0.15s,
+      scale 0.15s,
+      opacity 0.15s,
+      border-color 0.15s;
+  }
+
+  .goose-carousel__progress-fill {
+    transition: inline-size 0.3s ease-out;
+  }
+}

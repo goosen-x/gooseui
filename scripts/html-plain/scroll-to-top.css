@@ -1,0 +1,190 @@
+/* Scroll to Top: a plain link to #stt-top, no script. It is sticky at the
+   bottom corner of the scroll area; scroll-driven animations of the nearest
+   scroller fade it in after the first lines and fill the ring around it as
+   the article is read. Without scroll-driven animations the button is simply
+   always visible with a full ring. These animations follow the scroll
+   position, not time; with reduced motion the button only fades, without
+   the slide, and the jump back is instant. */
+.goose-scroll-to-top {
+  --shift: 0rem;
+  box-sizing: border-box;
+  inline-size: min(100%, 36rem);
+  block-size: 22rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 1.25rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.goose-scroll-to-top:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-scroll-to-top__article {
+  max-inline-size: 65ch;
+}
+
+.goose-scroll-to-top__title {
+  margin: 0;
+  padding-block-start: 1.25rem;
+  scroll-margin-block-start: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.goose-scroll-to-top__text {
+  margin: 0.75rem 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+}
+
+/* Button */
+.goose-scroll-to-top__link {
+  --fill: color-mix(in oklab, var(--primary) 78%, black);
+  position: sticky;
+  /* Room below so the focus outline is not clipped by the scroller edge */
+  inset-block-end: 0.375rem;
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 15%, transparent);
+  cursor: pointer;
+}
+
+.dark .goose-scroll-to-top__link {
+  --fill: var(--primary);
+  background: var(--card);
+}
+
+.goose-scroll-to-top__link:hover {
+  background: var(--accent);
+}
+
+/* A real outline (survives forced colours), drawn outside the shadow */
+.goose-scroll-to-top__link:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-scroll-to-top__ring {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  rotate: -90deg;
+}
+
+.goose-scroll-to-top__ring-track,
+.goose-scroll-to-top__ring-fill {
+  fill: none;
+  stroke-width: 3;
+}
+
+.goose-scroll-to-top__ring-track {
+  stroke: var(--muted);
+}
+
+.goose-scroll-to-top__ring-fill {
+  stroke: var(--fill);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.goose-scroll-to-top__icon {
+  grid-area: 1 / 1;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Opacity only, no visibility: the link stays in the tab order near the top of the article,
+   and :focus-visible below reveals it, like a skip link. */
+@keyframes goose-scroll-to-top-show {
+  from {
+    opacity: 0;
+    translate: 0 var(--shift);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes goose-scroll-to-top-fill {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* These track the scroll position, so they are not gated by reduced motion;
+   the slide distance is zero unless motion is allowed. */
+@supports (animation-timeline: scroll()) {
+  .goose-scroll-to-top__link {
+    animation: goose-scroll-to-top-show linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: 4rem 9rem;
+  }
+
+  .goose-scroll-to-top__ring-fill {
+    animation: goose-scroll-to-top-fill linear both;
+    animation-timeline: --goose-scroll-to-top;
+  }
+
+  .goose-scroll-to-top {
+    scroll-timeline: --goose-scroll-to-top block;
+  }
+
+  /* Keyboard focus always shows the button, whatever the scroll position or motion setting */
+  .goose-scroll-to-top__link:focus-visible {
+    animation: none;
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-scroll-to-top {
+    --shift: 1rem;
+    scroll-behavior: smooth;
+  }
+
+  .goose-scroll-to-top__link {
+    transition: scale 0.2s ease-out, background-color 0.2s;
+  }
+
+  .goose-scroll-to-top__link:hover {
+    scale: 1.08;
+  }
+
+  .goose-scroll-to-top__link:active {
+    scale: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-scroll-to-top__link:hover {
+    scale: none;
+  }
+}

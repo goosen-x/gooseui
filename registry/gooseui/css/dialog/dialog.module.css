@@ -1,0 +1,120 @@
+/* Dialog: a native modal <dialog> in the top layer with its own ::backdrop.
+   Hidden state uses display: none so closing can animate out (allow-discrete). */
+.action {
+  cursor: pointer;
+}
+.content {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: none;
+  gap: 1rem;
+  inline-size: 100%;
+  max-inline-size: calc(100% - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0.625rem 1.875rem color-mix(in oklab, black 18%, transparent);
+  outline: none;
+}
+.content[open] {
+  display: grid;
+}
+.content::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+}
+/* The close button keeps the Button ghost look and adds placement */
+.content > .close {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  border-radius: 50%;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.content > .close:not(:hover) {
+  background: var(--muted);
+}
+.content > .close:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+}
+.footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+}
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+@media (min-width: 40rem) {
+  .content {
+    max-inline-size: 32rem;
+  }
+  .header {
+    text-align: start;
+  }
+  .footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    opacity: 0;
+    scale: 1;
+    transition:
+      opacity 0.2s,
+      scale 0.2s,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .content[open] {
+    opacity: 1;
+    scale: 1;
+  }
+  .content::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .content[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .content[open],
+    .content[open]::backdrop {
+      opacity: 0;
+    }
+    .content[open] {
+      scale: 0.95;
+    }
+  }
+}

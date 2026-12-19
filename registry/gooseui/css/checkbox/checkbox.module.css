@@ -1,0 +1,81 @@
+/* Checkbox: one SVG path is both the box and the tick; :checked moves the dash along it. */
+.root {
+  --checkbox-unchecked: var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+.root:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.default {
+  --checkbox-checked: var(--primary);
+}
+.destructive {
+  --checkbox-checked: var(--destructive);
+}
+.success {
+  --checkbox-checked: var(--success);
+}
+.sm {
+  --checkbox-size: 1rem;
+}
+.md {
+  --checkbox-size: 1.5rem;
+}
+.lg {
+  --checkbox-size: 2rem;
+}
+/* Visually hidden, still focusable and announced. */
+.input {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.box {
+  flex-shrink: 0;
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  overflow: visible;
+  border-radius: 22%;
+}
+.input:focus-visible + .box {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.path {
+  fill: none;
+  stroke: var(--checkbox-unchecked);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 241 9999999;
+  stroke-dashoffset: 0;
+  transition:
+    stroke 0.5s ease-out,
+    stroke-dasharray 0.5s ease-out,
+    stroke-dashoffset 0.5s ease-out;
+}
+.input:checked + .box .path {
+  stroke: var(--checkbox-checked);
+  stroke-dasharray: 70.5096664428711 9999999;
+  stroke-dashoffset: -262.2723388671875;
+}
+.label {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .path {
+    transition: none;
+  }
+}

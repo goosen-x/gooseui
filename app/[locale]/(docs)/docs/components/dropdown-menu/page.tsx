@@ -5,7 +5,7 @@ import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -137,17 +137,20 @@ export default async function Page({ params }: Props) {
           </div>
         </DocsSection>
         <DocsSection id="installation" title={t.installation}>
-          <InstallCommand packageName="@gooseui/dropdown-menu" />
+          <CodeInstall slug="dropdown-menu" />
         </DocsSection>
         <DocsSection id="usage" title={t.usage}>
-          <CodeBlock>{`import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
+          <UsageCode
+            slug="dropdown-menu"
+            react={`import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild><button>Actions</button></DropdownMenuTrigger>
   <DropdownMenuContent align="end">
     <DropdownMenuItem onSelect={() => console.log("Edit")}>Edit</DropdownMenuItem>
   </DropdownMenuContent>
-</DropdownMenu>`}</CodeBlock>
+</DropdownMenu>`}
+          />
         </DocsSection>
         <DocsSection id="examples" title={t.examples}>
           <h3 className="mb-3 text-lg font-medium">{t.example}</h3>

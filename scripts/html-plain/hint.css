@@ -1,0 +1,95 @@
+/* Hint: a small tooltip shown on hover (after a short delay) or keyboard focus.
+   Anchor positioning keeps it on screen and flips it below near the top edge.
+   The script only adds Escape to dismiss it, as WCAG 1.4.13 asks. */
+.goose-hint {
+  --delay: 500ms;
+  position: relative;
+  display: inline-flex;
+}
+
+.goose-hint__trigger {
+  padding: 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  anchor-name: --goose-hint;
+}
+
+.goose-hint__trigger:hover {
+  background: var(--accent);
+}
+
+.goose-hint__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-hint__bubble {
+  position: absolute;
+  inset-block-end: calc(100% + 0.375rem);
+  inset-inline-start: 50%;
+  z-index: 50;
+  inline-size: max-content;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  padding: 0.125rem 0.5rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  translate: -50% 0.125rem;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease, translate 120ms ease, visibility 0s 120ms;
+}
+
+@supports (anchor-name: --a) {
+  .goose-hint__bubble {
+    position: fixed;
+    inset: auto;
+    margin-block-end: 0.375rem;
+    translate: 0 0.125rem;
+    position-anchor: --goose-hint;
+    position-area: top;
+    position-try-fallbacks: flip-block, top span-right, top span-left;
+  }
+}
+
+.goose-hint:not([data-dismissed]):has(.goose-hint__trigger:focus-visible) .goose-hint__bubble {
+  visibility: visible;
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: var(--delay);
+}
+
+@media (hover: hover) {
+  .goose-hint:not([data-dismissed]):hover .goose-hint__bubble {
+    visibility: visible;
+    opacity: 1;
+    translate: -50% 0;
+    transition-delay: var(--delay);
+  }
+}
+
+@supports (anchor-name: --a) {
+  .goose-hint:not([data-dismissed]):has(.goose-hint__trigger:focus-visible) .goose-hint__bubble {
+    translate: 0 0;
+  }
+
+  @media (hover: hover) {
+    .goose-hint:not([data-dismissed]):hover .goose-hint__bubble {
+      translate: 0 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-hint__bubble {
+    transition-property: opacity, visibility;
+  }
+}

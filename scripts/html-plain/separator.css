@@ -1,0 +1,19 @@
+/* Separator: a thin rule between groups of content. */
+.goose-separator-demo {
+  display: grid;
+  gap: 0.75rem;
+  max-inline-size: 24rem;
+  font-size: 0.875rem;
+}
+
+.goose-separator-demo > p {
+  margin: 0;
+}
+
+.goose-separator {
+  inline-size: 100%;
+  block-size: 0.0625rem;
+  margin: 0;
+  border: 0;
+  background: var(--border);
+}

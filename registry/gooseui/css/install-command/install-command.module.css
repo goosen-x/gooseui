@@ -1,0 +1,135 @@
+/* InstallCommand: package manager tabs (CSS Tabs) over one command per
+   manager. All commands share one grid cell and the checked radio shows its
+   own, so the switch is instant even before hydration; the indicator anchor
+   follows the checked input for the same reason. */
+.root {
+  position: relative;
+}
+.root[data-restoring] * {
+  transition: none !important;
+}
+/* [data-slot] lifts these over the base Tabs rules */
+.tabs[data-slot] {
+  gap: 0;
+}
+.frame {
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--muted) 30%, transparent);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  overflow-x: auto;
+  border-block-end: 0.0625rem solid color-mix(in oklab, var(--border) 50%, transparent);
+  scrollbar-width: none;
+}
+.bar::-webkit-scrollbar {
+  display: none;
+}
+.lead {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-start: 0.75rem;
+}
+.terminal {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 0.0625rem;
+  background: var(--foreground);
+  opacity: 0.7;
+}
+.terminalIcon {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  color: var(--background);
+}
+.list[data-slot] {
+  block-size: 2.25rem;
+  padding: 0;
+  padding-inline-end: 0.75rem;
+  background: transparent;
+}
+.list[data-slot] > .indicator {
+  border: 0.0625rem solid var(--input);
+  background: var(--accent);
+  box-shadow: none;
+}
+.list[data-slot] > .trigger {
+  block-size: 1.75rem;
+  padding-inline: 0.5rem;
+  padding-block: 0.125rem 0;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+@supports (anchor-name: --tab) {
+  .root [data-slot="tabs-trigger"][data-state="active"]:not(:has(input:checked)) {
+    anchor-name: none;
+  }
+  .root [data-slot="tabs-trigger"]:has(input:checked) {
+    anchor-name: --tab;
+  }
+}
+.commands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.command {
+  grid-area: 1 / 1;
+  padding-block: 0.875rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  visibility: hidden;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent); /* webkit prefix */
+  mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+}
+.command::-webkit-scrollbar {
+  display: none;
+}
+.root:has(input[value="npm"]:checked) .command[data-pm="npm"],
+.root:has(input[value="pnpm"]:checked) .command[data-pm="pnpm"],
+.root:has(input[value="yarn"]:checked) .command[data-pm="yarn"],
+.root:has(input[value="bun"]:checked) .command[data-pm="bun"] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.pre {
+  display: inline-block;
+  min-inline-size: 100%;
+  margin: 0;
+  padding-inline: 1rem;
+  box-sizing: border-box;
+}
+.code {
+  position: relative;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* physical: sits over the top right corner, beside the tab bar */
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 10;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .command {
+    transition:
+      opacity 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+}

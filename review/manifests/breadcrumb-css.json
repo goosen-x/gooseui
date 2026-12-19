@@ -1,0 +1,31 @@
+{
+  "slug": "breadcrumb-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/breadcrumb/breadcrumb.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/breadcrumb/breadcrumb.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/breadcrumb/breadcrumb.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/breadcrumb/breadcrumb.module.css"
+    }
+  ],
+  "features": [
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Breadcrumb with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Breadcrumb с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

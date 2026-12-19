@@ -1,0 +1,416 @@
+/* GooseUI Promo Banner: a non-modal <dialog open> pinned to a screen corner. Closing is a
+   form method="dialog" button, so it works without JavaScript. Position and tint are picked
+   with radios and applied through :has(), no script; the script only reopens the banner and
+   remembers a dismissal. The hero is a gradient from --promo-from to --promo-to with
+   background-coloured text; a marquee strip runs underneath. */
+.goose-promo-banner-demo {
+  inline-size: min(100%, 34rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-promo-banner-demo__panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-promo-banner-demo__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-promo-banner-demo__legend {
+  margin-block-end: 0.5rem;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.goose-promo-banner-demo__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding-inline: 0.875rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 999rem;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-promo-banner-demo__option:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-promo-banner-demo__option:has(:checked) {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.goose-promo-banner-demo__option:has(:focus-visible),
+.goose-promo-banner-demo__check:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-promo-banner-demo__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-promo-banner-demo__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.goose-promo-banner-demo__checkbox {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.goose-promo-banner-demo__show {
+  justify-self: start;
+  min-block-size: 2.5rem;
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--foreground);
+  color: var(--background);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-promo-banner-demo__show:hover {
+  background: color-mix(in oklab, var(--foreground) 88%, var(--background));
+}
+
+.goose-promo-banner-demo__show:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+/* The banner */
+.goose-promo-banner {
+  --promo-from: var(--foreground);
+  --promo-to: color-mix(in oklab, var(--foreground) 55%, var(--primary));
+
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 50;
+  box-sizing: border-box;
+  inline-size: 22rem;
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  color: inherit;
+  box-shadow: 0 1.5rem 3rem -0.75rem color-mix(in oklab, black 25%, transparent);
+}
+
+/* Screen corners are physical on purpose: the corner does not flip with the text direction */
+.goose-promo-banner-demo:has([value="bottom-left"]:checked) .goose-promo-banner {
+  inset: auto auto 1rem 1rem;
+}
+
+.goose-promo-banner-demo:has([value="top-right"]:checked) .goose-promo-banner {
+  inset: 1rem 1rem auto auto;
+}
+
+.goose-promo-banner-demo:has([value="top-left"]:checked) .goose-promo-banner {
+  inset: 1rem auto auto 1rem;
+}
+
+.goose-promo-banner-demo:has([value="deep"]:checked) .goose-promo-banner {
+  --promo-to: color-mix(in oklab, var(--foreground) 40%, var(--primary));
+}
+
+.goose-promo-banner-demo:has([value="neutral"]:checked) .goose-promo-banner {
+  --promo-to: color-mix(in oklab, var(--foreground) 80%, var(--background));
+}
+
+.goose-promo-banner-demo:has([value="solid"]:checked) .goose-promo-banner {
+  --promo-to: var(--foreground);
+}
+
+.goose-promo-banner__hero {
+  position: relative;
+  padding: 1.5rem;
+  overflow: hidden;
+  background-image: linear-gradient(to bottom right, var(--promo-from), var(--promo-to));
+}
+
+.goose-promo-banner__pattern {
+  position: absolute;
+  inset: 0;
+  display: none;
+  opacity: 0.08;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 0.375rem, var(--background) 0.375rem 0.5625rem);
+  pointer-events: none;
+}
+
+.goose-promo-banner-demo:has([value="solid"]:checked) .goose-promo-banner__pattern {
+  display: block;
+}
+
+.goose-promo-banner__close-form {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  margin: 0;
+}
+
+.goose-promo-banner__close {
+  display: flex;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--background) 20%, transparent);
+  color: color-mix(in oklab, var(--background) 85%, transparent);
+  cursor: pointer;
+  backdrop-filter: blur(0.25rem);
+}
+
+.goose-promo-banner__close:hover {
+  background: color-mix(in oklab, var(--background) 30%, transparent);
+  color: var(--background);
+}
+
+.goose-promo-banner__close:focus-visible {
+  outline: 0.125rem solid var(--background);
+  outline-offset: 0.125rem;
+}
+
+.goose-promo-banner__close-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.goose-promo-banner__discount {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 1;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+}
+
+.goose-promo-banner__body {
+  position: relative;
+  margin-block-start: 1rem;
+  color: var(--background);
+  text-align: center;
+}
+
+.goose-promo-banner__eyebrow {
+  margin: 0;
+  color: color-mix(in oklab, var(--background) 85%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.goose-promo-banner__headline {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.goose-promo-banner__prices {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.goose-promo-banner__price {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+
+.goose-promo-banner__original {
+  color: color-mix(in oklab, var(--background) 80%, transparent);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.goose-promo-banner__cta {
+  display: inline-block;
+  margin-block-start: 1.25rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 999rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-decoration: none;
+  box-shadow: 0 0.625rem 0.9375rem -0.1875rem color-mix(in oklab, black 20%, transparent);
+  cursor: pointer;
+}
+
+.goose-promo-banner__cta:focus-visible {
+  outline: 0.125rem solid var(--background);
+  outline-offset: 0.1875rem;
+}
+
+/* Marquee strip */
+.goose-promo-banner__strip {
+  padding-block: 0.5rem;
+  border-block-start: 0.0625rem solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-promo-banner__marquee {
+  display: flex;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.goose-promo-banner__track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  min-inline-size: 100%;
+}
+
+.goose-promo-banner__phrase {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.goose-promo-banner__star {
+  flex-shrink: 0;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  fill: var(--primary);
+}
+
+.goose-promo-banner__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes goose-promo-banner-marquee {
+  to {
+    translate: calc(-100% - 1rem) 0;
+  }
+}
+
+@keyframes goose-promo-banner-marquee-rtl {
+  to {
+    translate: calc(100% + 1rem) 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-promo-banner {
+    transition:
+      opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      inset 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 0.5s allow-discrete,
+      overlay 0.5s allow-discrete;
+  }
+
+  .goose-promo-banner:not([open]) {
+    opacity: 0;
+    translate: 0 2rem;
+    scale: 0.95;
+    transition-duration: 0.3s;
+  }
+
+  @starting-style {
+    .goose-promo-banner[open] {
+      opacity: 0;
+      translate: 0 2rem;
+      scale: 0.95;
+    }
+  }
+
+  .goose-promo-banner__close {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .goose-promo-banner__cta {
+    transition: scale 0.15s ease;
+  }
+
+  .goose-promo-banner__cta:hover {
+    scale: 1.02;
+  }
+
+  .goose-promo-banner__cta:active {
+    scale: 0.98;
+  }
+
+  .goose-promo-banner__track {
+    animation: goose-promo-banner-marquee 15s linear infinite;
+  }
+
+  .goose-promo-banner__track:dir(rtl) {
+    animation-name: goose-promo-banner-marquee-rtl;
+  }
+
+  .goose-promo-banner__marquee:hover .goose-promo-banner__track {
+    animation-play-state: paused;
+  }
+}

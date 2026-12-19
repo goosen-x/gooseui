@@ -1,0 +1,35 @@
+{
+  "slug": "step-wizard-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/step-wizard/step-wizard.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/step-wizard/step-wizard.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/step-wizard/step-wizard-client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/step-wizard/step-wizard-client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/step-wizard/step-wizard.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/step-wizard/step-wizard.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Step Wizard with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Step Wizard с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

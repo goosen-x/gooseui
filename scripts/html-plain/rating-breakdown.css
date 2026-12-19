@@ -1,0 +1,232 @@
+/* GooseUI Rating Breakdown: average, stars and total on one side, a bar per score on the other.
+   Bar widths come from --rb-percent; on first paint they grow in one after another
+   (@starting-style, staggered by --rb-i) and slide to new widths when the counts change. */
+.goose-rating-breakdown-demo {
+  --rb-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 1.8l3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z'/%3E%3C/svg%3E");
+  --rb-empty: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+
+  container-type: inline-size;
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 34rem);
+  padding: 1rem;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.goose-rating-breakdown {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-rating-breakdown__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.goose-rating-breakdown__average {
+  font-size: 3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.goose-rating-breakdown__stars {
+  --rb-fill: calc(var(--rb-average) / 5 * 100%);
+
+  display: block;
+  inline-size: 6rem;
+  block-size: 1.2rem;
+  background: linear-gradient(to right, var(--primary) var(--rb-fill), var(--rb-empty) var(--rb-fill));
+  mask: var(--rb-star) 0 0 / 1.2rem 1.2rem repeat-x;
+}
+
+.goose-rating-breakdown__stars:dir(rtl) {
+  background: linear-gradient(to left, var(--primary) var(--rb-fill), var(--rb-empty) var(--rb-fill));
+}
+
+.goose-rating-breakdown__total {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-rating-breakdown__rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-rating-breakdown__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.goose-rating-breakdown__score {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: end;
+}
+
+.goose-rating-breakdown__track {
+  position: relative;
+  flex: 1;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: var(--muted);
+}
+
+.goose-rating-breakdown__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--rb-percent);
+  border-radius: 999rem;
+  background: var(--primary);
+  transform-origin: left;
+}
+
+.goose-rating-breakdown__bar:dir(rtl) {
+  transform-origin: right;
+}
+
+.goose-rating-breakdown__count {
+  flex-shrink: 0;
+  inline-size: 3rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Voting: five radios; a star is lit when it or a later star is checked or hovered */
+.goose-rating-breakdown__vote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border: 0;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-rating-breakdown__legend {
+  float: inline-start;
+  inline-size: 100%;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.goose-rating-breakdown__choices {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.goose-rating-breakdown__choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 0.5rem;
+  color: var(--rb-empty);
+  cursor: pointer;
+}
+
+.goose-rating-breakdown__choice::before {
+  content: "";
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  background: currentColor;
+  mask: var(--rb-star) center / contain no-repeat;
+}
+
+.goose-rating-breakdown__choice:has(:checked),
+.goose-rating-breakdown__choice:has(~ .goose-rating-breakdown__choice :checked) {
+  color: var(--primary);
+}
+
+.goose-rating-breakdown__choice:has(:focus-visible) {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+@media (hover: hover) {
+  .goose-rating-breakdown__choices:hover .goose-rating-breakdown__choice {
+    color: var(--rb-empty);
+  }
+
+  .goose-rating-breakdown__choices:hover .goose-rating-breakdown__choice:is(:hover, :has(~ .goose-rating-breakdown__choice:hover)) {
+    color: var(--primary);
+  }
+}
+
+.goose-rating-breakdown__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.goose-rating-breakdown__status {
+  min-block-size: 1.25rem;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-rating-breakdown__sr {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (min-width: 32rem) {
+  .goose-rating-breakdown {
+    grid-template-columns: 9rem 1fr;
+    align-items: center;
+  }
+
+  .goose-rating-breakdown__vote {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-rating-breakdown__bar {
+    transition:
+      scale 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rb-i) * 80ms),
+      inline-size 0.5s cubic-bezier(0.3, 0.55, 0.35, 1);
+  }
+
+  .goose-rating-breakdown__choice {
+    transition: color 0.15s ease;
+  }
+
+  @starting-style {
+    .goose-rating-breakdown__bar {
+      scale: 0 1;
+    }
+  }
+}

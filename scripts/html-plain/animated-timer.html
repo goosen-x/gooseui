@@ -1,0 +1,33 @@
+<div class="goose-animated-timer-demo">
+  <figure class="goose-animated-timer-demo__case">
+    <div class="goose-animated-timer" role="timer" aria-label="Current time" data-seconds>
+      <time class="goose-animated-timer__text">00:00:00</time>
+      <div class="goose-animated-timer__face" aria-hidden="true"></div>
+    </div>
+    <figcaption class="goose-animated-timer-demo__caption">Local time, 24-hour, with seconds</figcaption>
+  </figure>
+
+  <div class="goose-animated-timer-demo__row">
+    <figure class="goose-animated-timer-demo__case">
+      <div class="goose-animated-timer goose-animated-timer--sm" role="timer" aria-label="Current time, 12-hour" data-12h>
+        <time class="goose-animated-timer__text">00:00</time>
+        <div class="goose-animated-timer__face" aria-hidden="true">
+          <span class="goose-animated-timer__period"></span>
+        </div>
+      </div>
+      <figcaption class="goose-animated-timer-demo__caption">12-hour, without seconds</figcaption>
+    </figure>
+
+    <figure class="goose-animated-timer-demo__case">
+      <div class="goose-animated-timer goose-animated-timer--sm" role="timer" aria-label="Stopwatch, minutes and seconds" data-stopwatch>
+        <time class="goose-animated-timer__text">00:00</time>
+        <div class="goose-animated-timer__face" aria-hidden="true"></div>
+      </div>
+      <div class="goose-animated-timer-demo__actions">
+        <button class="goose-animated-timer-demo__button goose-animated-timer-demo__button--primary" type="button" data-action="toggle">Start</button>
+        <button class="goose-animated-timer-demo__button" type="button" data-action="reset">Reset</button>
+      </div>
+      <figcaption class="goose-animated-timer-demo__caption">Stopwatch: the same digits show any value</figcaption>
+    </figure>
+  </div>
+</div>

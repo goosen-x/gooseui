@@ -1,0 +1,114 @@
+/* Mesh Gradient: five blurred blobs drift slowly behind the content.
+   Their colors are derived from --primary with relative color syntax, a grain layer softens the banding. */
+.goose-mesh {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 24rem;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.goose-mesh__layer {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Grain: SVG turbulence, desaturated. */
+.goose-mesh__layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.15;
+}
+
+.goose-mesh__blob {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.7;
+  filter: blur(5rem);
+  will-change: transform;
+}
+
+.goose-mesh__blob:nth-child(1) {
+  inset-block-start: -15%;
+  inset-inline-start: -10%;
+  inline-size: 60%;
+  background: var(--primary);
+  animation: goose-mesh-a 22s ease-in-out infinite;
+}
+
+.goose-mesh__blob:nth-child(2) {
+  inset-block-start: -20%;
+  inset-inline-start: 45%;
+  inline-size: 55%;
+  background: oklch(from var(--primary) calc(l + 0.08) c calc(h + 35));
+  animation: goose-mesh-b 26s ease-in-out infinite;
+}
+
+.goose-mesh__blob:nth-child(3) {
+  inset-block-start: 40%;
+  inset-inline-start: 55%;
+  inline-size: 60%;
+  background: oklch(from var(--primary) calc(l - 0.04) c calc(h - 35));
+  animation: goose-mesh-c 30s ease-in-out infinite;
+}
+
+.goose-mesh__blob:nth-child(4) {
+  inset-block-start: 45%;
+  inset-inline-start: -5%;
+  inline-size: 55%;
+  background: oklch(from var(--primary) calc(l + 0.12) calc(c * 0.8) calc(h + 70));
+  animation: goose-mesh-d 24s ease-in-out infinite;
+}
+
+.goose-mesh__blob:nth-child(5) {
+  inset-block-start: 15%;
+  inset-inline-start: 25%;
+  inline-size: 45%;
+  background: oklch(from var(--primary) calc(l - 0.02) c calc(h - 70));
+  animation: goose-mesh-e 34s ease-in-out infinite;
+}
+
+.goose-mesh__title {
+  position: relative;
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+@keyframes goose-mesh-a {
+  33% { transform: translate(18%, 12%) scale(1.15); }
+  66% { transform: translate(-8%, 20%) scale(0.9); }
+}
+
+@keyframes goose-mesh-b {
+  33% { transform: translate(-20%, 15%) scale(0.9); }
+  66% { transform: translate(10%, 25%) scale(1.1); }
+}
+
+@keyframes goose-mesh-c {
+  33% { transform: translate(-15%, -18%) scale(1.1); }
+  66% { transform: translate(-25%, 5%) scale(0.95); }
+}
+
+@keyframes goose-mesh-d {
+  33% { transform: translate(20%, -15%) scale(1.05); }
+  66% { transform: translate(28%, -5%) scale(0.9); }
+}
+
+@keyframes goose-mesh-e {
+  50% { transform: translate(-12%, 14%) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-mesh__blob:nth-child(n) {
+    animation: none;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-css",
+  "title": "Alert (CSS Modules)",
+  "description": "Callout with an optional icon, a title and a description, in default and destructive variants. Styled with CSS Modules.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/alert/alert.tsx",
+      "content": "import type * as React from \"react\"\nimport styles from \"./alert.module.css\"\n\n/**\n * Callout for important messages. Server component, no JavaScript.\n *\n * The icon is a slot: put an <svg> as the first child (shadcn/ui style) or pass\n * any node through `icon`. Without an icon the text takes the full width.\n */\n\ntype AlertVariant = \"default\" | \"destructive\"\n\nconst cx = (...names: (string | false | null | undefined)[]) =>\n  names.filter(Boolean).join(\" \")\n\n/** Class names of the alert look for other elements. */\nfunction alertVariants({\n  variant,\n  className,\n}: {\n  variant?: AlertVariant | null\n  className?: string\n} = {}) {\n  return cx(\n    styles.alert,\n    variant === \"destructive\" && styles.destructive,\n    className,\n  )\n}\n\nexport type AlertProps = React.ComponentProps<\"div\"> & {\n  variant?: AlertVariant | null\n  /** Icon in the first column. An <svg> child works the same way */\n  icon?: React.ReactNode\n}\n\nfunction Alert({ className, variant, icon, children, ...props }: AlertProps) {\n  return (\n    <div\n      data-slot=\"alert\"\n      role=\"alert\"\n      className={alertVariants({ variant, className })}\n      {...props}\n    >\n      {icon != null && (\n        <span data-slot=\"alert-icon\" aria-hidden=\"true\" className={styles.icon}>\n          {icon}\n        </span>\n      )}\n      {children}\n    </div>\n  )\n}\n\nfunction AlertTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-title\"\n      className={cx(styles.title, className)}\n      {...props}\n    />\n  )\n}\n\nfunction AlertDescription({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-description\"\n      className={cx(styles.description, className)}\n      {...props}\n    />\n  )\n}\n\nexport { Alert, AlertTitle, AlertDescription, alertVariants }\n",
+      "type": "registry:ui",
+      "target": "components/ui/alert/alert.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/alert/alert.module.css",
+      "content": "/* Alert: a two-column grid; the first column is empty unless there is an icon. */\n.alert {\n  position: relative;\n  box-sizing: border-box;\n  display: grid;\n  grid-template-columns: 0 1fr;\n  align-items: start;\n  row-gap: 0.125rem;\n  inline-size: 100%;\n  padding: 0.75rem 1rem;\n  border: 0.0625rem solid var(--border);\n  border-radius: 0.5rem;\n  background: var(--card);\n  color: var(--card-foreground);\n  font-size: 0.875rem;\n  line-height: 1.25rem;\n}\n.alert:has(> svg, > .icon) {\n  grid-template-columns: 1rem 1fr;\n  column-gap: 0.75rem;\n}\n.alert > svg,\n.icon {\n  inline-size: 1rem;\n  block-size: 1rem;\n  translate: 0 0.125rem;\n  color: currentColor;\n}\n.icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.icon > svg {\n  inline-size: 1rem;\n  block-size: 1rem;\n}\n.destructive {\n  color: var(--destructive);\n}\n.title {\n  grid-column-start: 2;\n  min-block-size: 1rem;\n  overflow: hidden;\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 1;\n  line-clamp: 1;\n  font-weight: 500;\n  letter-spacing: -0.025em;\n}\n.description {\n  grid-column-start: 2;\n  display: grid;\n  justify-items: start;\n  gap: 0.25rem;\n  color: var(--muted-foreground);\n  font-size: 0.875rem;\n}\n.description p {\n  margin: 0;\n  line-height: 1.625;\n}\n/* A step toward the text colour keeps 4.5:1 on the card in both themes. */\n.destructive .description {\n  color: color-mix(in oklab, var(--destructive) 85%, var(--foreground));\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/alert/alert.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}

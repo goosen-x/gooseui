@@ -1,0 +1,317 @@
+/* Story Player: a 9:16 card with segmented progress, tap zones and hold to
+   pause. The segment fill and the photo drift are CSS animations timed by
+   --story-duration; the client island only flips data attributes on the
+   root, slides and segments and listens for the fill's animationend. */
+.player {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 9 / 16;
+  inline-size: 100%;
+  max-inline-size: 21.25rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 0.25rem);
+  background: var(--muted);
+  color: rgb(255 255 255);
+  outline: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.player:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 60%, transparent);
+}
+.srOnly {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Slides */
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+.slide[data-pos="active"] {
+  opacity: 1;
+  visibility: visible;
+}
+.player[data-transition="slide"] .slide {
+  opacity: 1;
+}
+.player[data-transition="slide"] .slide[data-pos="before"] {
+  /* physical: earlier slides wait off the left edge, like a swipe */
+  transform: translateX(-100%);
+}
+.player[data-transition="slide"] .slide[data-pos="after"] {
+  /* physical: later slides wait off the right edge */
+  transform: translateX(100%);
+}
+.player[data-transition="blur"] .slide:not([data-pos="active"]) {
+  filter: blur(1.125rem);
+  transform: scale(1.06);
+}
+.media {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.image {
+  will-change: transform;
+}
+.caption {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 4rem 1rem 1.25rem;
+  text-shadow: 0 0.0625rem 0.375rem rgb(0 0 0 / 0.55);
+}
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: rgb(255 255 255);
+  text-wrap: balance;
+}
+.subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.375;
+  color: rgb(255 255 255 / 0.9);
+  text-wrap: pretty;
+}
+
+/* Readability scrims: the top one sits under the header, the bottom one is
+   part of each slide so it darkens the photo, not the caption */
+.scrimTop {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 5;
+  block-size: 7rem;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent);
+  pointer-events: none;
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 10rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+  pointer-events: none;
+}
+.caption {
+  z-index: 1;
+}
+
+/* Tap zones: the first third goes back, the rest goes forward */
+.zone {
+  position: absolute;
+  inset-block: 0;
+  z-index: 10;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.zone[data-story-action="prev"] {
+  inset-inline-start: 0;
+  inline-size: 33.333%;
+}
+.zone[data-story-action="next"] {
+  inset-inline-end: 0;
+  inline-size: 66.667%;
+}
+.zone:focus-visible {
+  box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 70%, transparent);
+}
+
+/* Header: progress and author */
+.chrome {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  pointer-events: none;
+  text-shadow: 0 0.0625rem 0.25rem rgb(0 0 0 / 0.5);
+}
+.segments {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segment {
+  flex: 1;
+  block-size: 0.1875rem;
+  overflow: hidden;
+  border-radius: 999rem;
+  background: rgb(255 255 255 / 0.35);
+}
+.fill {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 999rem;
+  background: rgb(255 255 255);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+:dir(rtl) .fill {
+  /* physical: in right-to-left text the bar grows from the right */
+  transform-origin: right center;
+}
+.segment[data-state="done"] .fill {
+  transform: scaleX(1);
+}
+.segment[data-state="active"] .fill {
+  animation: storyFill var(--story-duration, 5000ms) linear forwards paused;
+}
+.player[data-running="true"]:not([data-buffering])
+  .segment[data-state="active"]:not([data-pending])
+  .fill {
+  animation-play-state: running;
+}
+.player[data-manual] .segment[data-state="active"] .fill {
+  animation: none;
+  transform: scaleX(1);
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 999rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.0625rem rgb(255 255 255 / 0.6);
+}
+.avatar[data-initials] {
+  background: rgb(255 255 255 / 0.2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.author {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.meta {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.8);
+}
+.toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background: transparent;
+  color: inherit;
+  outline: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.toggle:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.toggle:focus-visible {
+  box-shadow: 0 0 0 0.1875rem rgb(255 255 255 / 0.7);
+}
+.icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: currentColor;
+}
+.player[data-paused-ui="true"] .icon[data-icon="pause"],
+.player:not([data-paused-ui="true"]) .icon[data-icon="play"] {
+  display: none;
+}
+
+@keyframes storyFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes driftA {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-2%, -1.5%, 0);
+  }
+}
+@keyframes driftB {
+  from {
+    transform: scale(1.12) translate3d(2%, 1%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* The fill always runs: it is the timer, and under reduced motion the
+   player starts paused. Slide moves and the photo drift are motion only. */
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    transition:
+      opacity 450ms ease,
+      transform 450ms cubic-bezier(0.4, 0, 0.2, 1),
+      filter 450ms ease,
+      visibility 0s linear 450ms;
+  }
+  .slide[data-pos="active"] {
+    transition-delay: 0s;
+  }
+  .player[data-ken-burns] .image {
+    animation: driftA var(--story-duration, 5000ms) linear both paused;
+  }
+  .player[data-ken-burns] .slide[data-kb="1"] .image {
+    animation-name: driftB;
+  }
+  .player[data-running="true"]:not([data-buffering])
+    .slide[data-pos="active"]
+    .image {
+    animation-play-state: running;
+  }
+  .toggle {
+    transition: background-color 150ms;
+  }
+}

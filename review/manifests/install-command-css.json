@@ -1,0 +1,54 @@
+{
+  "slug": "install-command-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/use-copy-to-clipboard"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/install-command/install-command.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/install-command/install-command.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/install-command/install-command.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/install-command/install-command.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/copy-button/copy-button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/copy-button/copy-button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/copy-button/copy-button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/copy-button/copy-button.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/tabs/tabs.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/tabs/tabs.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/tabs/tabs.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/tabs/tabs.module.css"
+    }
+  ],
+  "features": [
+    "has",
+    "starting-style",
+    "anchor-positioning",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Install Command with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Install Command с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

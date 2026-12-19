@@ -1,0 +1,77 @@
+.root,
+.header,
+.content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.root {
+  flex: 1;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 5%, 3rem);
+  border-radius: 0.5rem;
+  border: 0.0625rem dashed transparent;
+  color: var(--foreground, CanvasText);
+}
+.header,
+.content {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  gap: 0.5rem;
+}
+.content {
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-end: 0.5rem;
+  flex: none;
+}
+.media svg {
+  flex: none;
+  pointer-events: none;
+}
+.media[data-variant="icon"] {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--muted, color-mix(in srgb, CanvasText 7%, Canvas));
+  color: var(--foreground, CanvasText);
+}
+.media[data-variant="icon"] svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+}
+.description {
+  margin: 0;
+  color: var(--muted-foreground, color-mix(in srgb, CanvasText 70%, Canvas));
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+.root a {
+  cursor: pointer;
+  color: inherit;
+  text-underline-offset: 0.25rem;
+}
+.root a:hover {
+  color: var(--primary, CanvasText);
+}
+.root a:focus-visible {
+  outline: 0.125rem solid var(--ring, Highlight);
+  outline-offset: 0.125rem;
+}

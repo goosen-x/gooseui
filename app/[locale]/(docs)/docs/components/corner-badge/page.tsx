@@ -353,14 +353,14 @@ export default async function CornerBadgePage({ params }: Props) {
           <p className="text-sm text-muted-foreground">{t.usageText}</p>
           <UsageCode
             slug="corner-badge"
-            react={`import { Sparkles } from "lucide-react"
+            react={`import { Star } from "lucide-react"
 import { CornerBadge } from "@/components/ui/corner-badge"
 
 export default function Example() {
   return (
     <div className="relative rounded-2xl border bg-card p-6">
       <CornerBadge aria-hidden="true">
-        <Sparkles className="size-5" />
+        <Star className="size-5" />
       </CornerBadge>
       <h3 className="font-semibold">Starter kit</h3>
     </div>

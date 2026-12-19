@@ -1,0 +1,489 @@
+/* DeviceFrame: a 3D phone (or book-style foldable) drawn with CSS layers.
+   Everything is sized from one unit, the short side of the phone, taken from
+   the width of the root (a size container) with cqw. Colours are custom
+   properties, so a phone can override any of them with style. The client
+   island only writes the pointer-driven rotation (--df-px/py, --df-dx/dy);
+   bobbing, hover lift and the intro are plain CSS and stop with reduced
+   motion. Registered --df-* properties are dashed idents and stay global. */
+.frame {
+  inline-size: 15rem;
+}
+.frame[data-model="foldable"] {
+  inline-size: 20rem;
+}
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.imageScroll {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+@property --df-px { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-py { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-dx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-dy { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-iy { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --df-open { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.frame {
+  --device-bezel-color: oklch(0.1 0 0);
+  --device-screen: oklch(0 0 0);
+  --device-shadow: oklch(0 0 0 / 0.5);
+  --df-short: 100cqw;
+  --df-radius: calc(var(--df-short) * 0.165);
+  --df-rim: calc(var(--df-short) * 0.02);
+  --df-depth: calc(var(--df-short) * 0.118);
+  --df-bezel: calc(var(--df-short) * var(--df-bezel-k, 3.4) / 100);
+  --df-inset: calc(var(--df-rim) + var(--df-bezel));
+  --df-light: color-mix(in oklab, var(--device-frame) calc(100% - var(--df-hi)), white);
+  --df-dark: color-mix(in oklab, var(--device-frame) calc(100% - var(--df-lo)), black);
+  --df-ax: calc(var(--df-rx, 0) + var(--df-px, 0) + var(--df-dx, 0));
+  --df-ay: calc(var(--df-ry, 0) + var(--df-py, 0) + var(--df-dy, 0) + var(--df-iy, 0));
+  position: relative;
+  container-type: inline-size;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    --df-px 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-py 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-dx 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-dy 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    --df-open 750ms cubic-bezier(0.65, 0, 0.3, 1);
+}
+.frame[data-orientation="landscape"] {
+  --df-short: calc(100cqw * 70 / 146);
+}
+/* Foldable: the root keeps the open size (146 x 104), the closed body is the
+   middle half of it. --df-open runs 0 (closed) to 1 (open); the body width,
+   the thickness, the hinge and the crease all follow it */
+.frame[data-model="foldable"] {
+  --df-short: 50cqw;
+  --df-radius: calc(var(--df-short) * 0.155);
+  --df-depth: calc(var(--df-short) * 0.118 * (1.7 - 0.7 * var(--df-open)));
+}
+.frame[data-model="foldable"][data-folded="false"] {
+  --df-open: 1;
+}
+.frame[data-finish="black"] {
+  --device-frame: oklch(0.27 0.006 260);
+  --df-hi: 30%;
+  --df-lo: 50%;
+}
+.frame[data-finish="titanium"] {
+  --device-frame: oklch(0.6 0.014 75);
+  --df-hi: 35%;
+  --df-lo: 40%;
+}
+.frame[data-finish="silver"] {
+  --device-frame: oklch(0.84 0.005 250);
+  --df-hi: 55%;
+  --df-lo: 28%;
+}
+.frame[data-finish="gold"] {
+  --device-frame: oklch(0.78 0.075 85);
+  --df-hi: 35%;
+  --df-lo: 38%;
+}
+.frame[data-finish="blue"] {
+  --device-frame: oklch(0.42 0.045 255);
+  --df-hi: 32%;
+  --df-lo: 45%;
+}
+.frame[data-interacting] {
+  transition-duration: 140ms, 140ms, 140ms, 140ms, 750ms;
+}
+.frame[data-dragging] {
+  transition-duration: 50ms, 50ms, 50ms, 50ms, 750ms;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.frame[data-dragging],
+.frame[data-dragging] * {
+  cursor: grabbing;
+}
+
+.stage {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 70 / 146;
+  perspective: calc(100cqw * var(--df-persp, 5));
+}
+.frame[data-orientation="landscape"] > .stage {
+  aspect-ratio: 146 / 70;
+}
+.frame[data-model="foldable"] > .stage {
+  aspect-ratio: 146 / 104;
+}
+.float,
+.lift,
+.body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.body {
+  transform:
+    rotateX(calc(var(--df-ax) * 1deg))
+    rotateY(calc(var(--df-ay) * 1deg))
+    rotateZ(calc(var(--df-rz, 0) * 1deg));
+}
+.frame[data-model="foldable"] .body {
+  inset-inline: calc((1 - var(--df-open)) * 25%);
+}
+
+.shadow {
+  /* physical: device geometry, the sides of the phone itself */
+  position: absolute;
+  inset-inline: 12%;
+  bottom: calc(var(--df-short) * -0.07);
+  block-size: calc(var(--df-short) * 0.1);
+  pointer-events: none;
+}
+.frame[data-model="foldable"] > .shadow {
+  inset-inline: calc(12% + (1 - var(--df-open)) * 22%);
+}
+.shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, var(--device-shadow), transparent);
+}
+
+.slice {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--df-radius);
+  transform: translateZ(calc(var(--df-depth) * var(--i) / -8));
+  background: var(--device-frame);
+}
+.slice[data-i="1"] { background: var(--df-light); }
+.slice[data-i="7"] { background: var(--df-dark); }
+.slice[data-i="8"] {
+  background: linear-gradient(145deg, var(--df-light), var(--device-frame) 45%, var(--df-dark));
+}
+.button {
+  position: absolute;
+  border-radius: calc(var(--df-short) * 0.006);
+  background: linear-gradient(90deg, var(--df-dark), var(--device-frame) 50%, var(--df-light));
+  transform: translateZ(calc(var(--df-depth) * -0.5));
+}
+.button[data-side="left"] {
+  /* physical: device geometry, the sides of the phone itself */
+  left: calc(var(--df-short) * -0.01);
+  inline-size: calc(var(--df-short) * 0.013);
+  top: calc(var(--df-short) * var(--pos));
+  block-size: calc(var(--df-short) * var(--len));
+}
+.button[data-side="right"] {
+  /* physical: device geometry, the sides of the phone itself */
+  right: calc(var(--df-short) * -0.01);
+  inline-size: calc(var(--df-short) * 0.013);
+  top: calc(var(--df-short) * var(--pos));
+  block-size: calc(var(--df-short) * var(--len));
+}
+.frame[data-orientation="landscape"] .button[data-side="left"] {
+  inset: auto auto calc(var(--df-short) * -0.01) calc(var(--df-short) * var(--pos));
+  inline-size: calc(var(--df-short) * var(--len));
+  block-size: calc(var(--df-short) * 0.013);
+}
+.frame[data-orientation="landscape"] .button[data-side="right"] {
+  inset: calc(var(--df-short) * -0.01) auto auto calc(var(--df-short) * var(--pos));
+  inline-size: calc(var(--df-short) * var(--len));
+  block-size: calc(var(--df-short) * 0.013);
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--df-radius);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.shell {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--df-radius);
+  background: conic-gradient(
+    from calc(30deg + var(--df-ay) * 2deg),
+    var(--device-frame),
+    var(--df-light) 6%,
+    var(--device-frame) 14%,
+    var(--df-dark) 30%,
+    var(--device-frame) 44%,
+    var(--df-light) 52%,
+    var(--device-frame) 64%,
+    var(--df-dark) 82%,
+    var(--device-frame)
+  );
+  box-shadow:
+    inset 0 0 0 calc(var(--df-short) * 0.004) color-mix(in oklab, var(--df-light) 60%, transparent),
+    inset 0 0 calc(var(--df-short) * 0.012) oklch(0 0 0 / 0.35);
+  touch-action: none;
+}
+.bezel {
+  position: absolute;
+  inset: var(--df-rim);
+  border-radius: max(0rem, calc(var(--df-radius) - var(--df-rim)));
+  background: var(--device-bezel-color);
+  box-shadow:
+    0 0 0 calc(var(--df-short) * 0.002) oklch(0 0 0 / 0.6),
+    inset 0 0 0 0.0625rem oklch(1 0 0 / 0.05);
+  touch-action: none;
+}
+.frame[data-drag="true"] .shell,
+.frame[data-drag="true"] .bezel,
+.frame[data-drag="true"] .hinge,
+.frame[data-drag="true"][data-drag-area="screen"] .screen {
+  cursor: grab;
+}
+.screen {
+  position: absolute;
+  inset: var(--df-inset);
+  border-radius: max(0rem, calc(var(--df-radius) - var(--df-inset)));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--device-screen);
+  container: device-screen / inline-size;
+}
+.content {
+  position: absolute;
+  inset: 0;
+}
+.content[data-scrollable="true"] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 40%, transparent) transparent;
+}
+.content[data-scrollable="true"]::-webkit-scrollbar {
+  inline-size: 0.375rem;
+}
+.content[data-scrollable="true"]::-webkit-scrollbar-thumb {
+  border-radius: 0.1875rem;
+  background: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+.content[data-scrollable="true"]:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: -0.125rem;
+}
+
+.island {
+  /* physical: device geometry, the sides of the phone itself */
+  position: absolute;
+  top: calc(var(--df-inset) + var(--df-short) * 0.027);
+  left: 50%;
+  inline-size: calc(var(--df-short) * 0.31);
+  block-size: calc(var(--df-short) * 0.09);
+  translate: -50% 0;
+  border-radius: 62.4375rem;
+  background: oklch(0 0 0);
+  pointer-events: none;
+}
+.frame[data-orientation="landscape"] .island {
+  /* physical: device geometry, the sides of the phone itself */
+  top: 50%;
+  left: calc(var(--df-inset) + var(--df-short) * 0.027);
+  inline-size: calc(var(--df-short) * 0.09);
+  block-size: calc(var(--df-short) * 0.31);
+  translate: 0 -50%;
+}
+.island::after {
+  /* physical: device geometry, the sides of the phone itself */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--df-short) * 0.028);
+  inline-size: calc(var(--df-short) * 0.034);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, oklch(0.4 0.08 260), oklch(0.12 0.03 260) 60%, oklch(0 0 0));
+}
+.frame[data-orientation="landscape"] .island::after {
+  /* physical: device geometry, the sides of the phone itself */
+  top: calc(var(--df-short) * 0.028);
+  right: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+.glare {
+  position: absolute;
+  inset: var(--df-inset);
+  border-radius: max(0rem, calc(var(--df-radius) - var(--df-inset)));
+  pointer-events: none;
+  background: linear-gradient(
+    calc(115deg + var(--df-ax) * 0.6deg),
+    transparent calc(18% - var(--df-ay) * 0.9%),
+    oklch(1 0 0 / 0.13) calc(33% - var(--df-ay) * 0.9%),
+    oklch(1 0 0 / 0.03) calc(46% - var(--df-ay) * 0.9%),
+    transparent calc(47% - var(--df-ay) * 0.9%)
+  );
+}
+
+/* Foldable parts. The spine of the hinge shows on the left of the closed
+   body and slides under it while the phone opens */
+.hinge {
+  /* physical: device geometry, the sides of the phone itself */
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: calc(var(--df-short) * -0.03);
+  inline-size: calc(var(--df-short) * 0.06);
+  border-radius: 62.4375rem;
+  background: linear-gradient(
+    90deg,
+    var(--df-dark),
+    var(--df-light) 30%,
+    var(--device-frame) 55%,
+    var(--df-dark)
+  );
+  box-shadow: inset 0 0 0 calc(var(--df-short) * 0.003) oklch(0 0 0 / 0.25);
+  transform: translateZ(calc(var(--df-depth) * -0.5));
+  opacity: calc(1 - var(--df-open));
+  translate: calc(var(--df-open) * var(--df-short) * 0.04) 0;
+  touch-action: none;
+}
+.speaker {
+  /* physical: device geometry, the sides of the phone itself */
+  position: absolute;
+  top: calc(var(--df-rim) + var(--df-bezel) * 0.4);
+  left: 50%;
+  inline-size: calc(var(--df-short) * 0.22);
+  block-size: max(0.0625rem, calc(var(--df-short) * 0.007));
+  translate: -50% -50%;
+  background: linear-gradient(
+    90deg,
+    oklch(0.32 0 0) 0 44%,
+    transparent 44% 56%,
+    oklch(0.32 0 0) 56%
+  );
+  border-radius: 62.4375rem;
+  opacity: calc(1 - var(--df-open));
+  pointer-events: none;
+}
+.camera {
+  /* physical: device geometry, the sides of the phone itself */
+  position: absolute;
+  top: calc(var(--df-inset) + var(--df-short) * 0.04);
+  right: calc(var(--df-inset) + var(--df-short) * 0.05);
+  inline-size: calc(var(--df-short) * 0.05);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, oklch(0.4 0.08 260), oklch(0.12 0.03 260) 45%, oklch(0 0 0) 70%);
+  box-shadow: 0 0 0 calc(var(--df-short) * 0.006) oklch(0 0 0);
+  pointer-events: none;
+}
+.crease {
+  /* physical: device geometry, the sides of the phone itself */
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  inline-size: calc(var(--df-short) * 0.05);
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0 0 0 / 0.16) 38%,
+    oklch(0 0 0 / 0.5) 49%,
+    oklch(1 0 0 / 0.14) 52%,
+    oklch(0 0 0 / 0.08) 64%,
+    transparent
+  );
+  opacity: var(--df-open);
+  pointer-events: none;
+}
+/* While it opens, the body swings a little and the left leaf is in shade,
+   both peak halfway. Guarded: without trig functions it simply resizes */
+@supports (width: calc(0.0625rem * sin(30deg))) {
+  .frame[data-model="foldable"] .body {
+    rotate: y calc(sin(var(--df-open) * 180deg) * -16deg);
+  }
+  .leaf {
+    /* physical: device geometry, the sides of the phone itself */
+    position: absolute;
+    inset: var(--df-inset);
+    right: 50%;
+    border-radius: max(0rem, calc(var(--df-radius) - var(--df-inset))) 0 0
+      max(0rem, calc(var(--df-radius) - var(--df-inset)));
+    background: linear-gradient(90deg, oklch(0 0 0 / 0.55), oklch(0 0 0 / 0.15));
+    opacity: calc(sin(var(--df-open) * 180deg));
+    pointer-events: none;
+  }
+}
+
+.frame[data-float="true"] .float {
+  animation: bob 7s ease-in-out infinite;
+}
+.frame[data-float="true"] .shadow::before {
+  animation: bobShadow 7s ease-in-out infinite;
+}
+.frame[data-visible="false"] .float,
+.frame[data-visible="false"] .shadow::before {
+  animation-play-state: paused;
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translate3d(0, -1.6%, 0) rotateX(1.6deg) rotateY(-2.4deg); }
+}
+@keyframes bobShadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.frame[data-intro="pending"] .stage {
+  opacity: 0;
+}
+.frame[data-intro="play"] {
+  animation: introSpin 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.frame[data-intro="play"] .stage {
+  animation: intro 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes intro {
+  from { opacity: 0; transform: translateY(8%) scale(0.94); }
+}
+@keyframes introSpin {
+  from { --df-iy: -28; }
+}
+@media (scripting: none) {
+  .frame[data-intro="pending"] .stage {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .frame[data-lift="true"] .lift {
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .frame[data-lift="true"] .shadow {
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 450ms ease;
+  }
+  .frame[data-lift="true"]:hover .lift {
+    transform: translate3d(0, -1.5%, 0) scale(1.025);
+  }
+  .frame[data-lift="true"]:hover .shadow {
+    transform: scale(0.88);
+    opacity: 0.65;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .frame[data-interacting],
+  .frame[data-dragging] {
+    transition: none;
+  }
+  .frame[data-float="true"] .float,
+  .frame[data-float="true"] .shadow::before,
+  .frame[data-intro="play"],
+  .frame[data-intro="play"] .stage {
+    animation: none;
+  }
+  .frame[data-intro="pending"] .stage {
+    opacity: 1;
+  }
+}

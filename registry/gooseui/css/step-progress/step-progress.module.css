@@ -1,0 +1,84 @@
+/* StepProgress: "04 / 05" counter, a dashed fill on a thin rail with a dot at
+   the current position, and the percentage. */
+.root {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  color: var(--foreground);
+}
+.counter,
+.percent {
+  flex-shrink: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.counter {
+  color: var(--muted-foreground);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.current {
+  color: var(--foreground);
+}
+.percent {
+  inline-size: 2.25rem;
+  text-align: end;
+}
+.track {
+  position: relative;
+  flex: 1;
+  block-size: 0.625rem;
+}
+.rail,
+.fill,
+.thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+.rail {
+  inset-inline: 0;
+  block-size: 0.0625rem;
+  background: var(--border);
+}
+.fill {
+  inset-inline-start: 0;
+  block-size: 0.125rem;
+  overflow: hidden;
+}
+.dashes {
+  inline-size: 100%;
+  block-size: 100%;
+  background: repeating-linear-gradient(90deg, currentColor 0 0.5rem, transparent 0.5rem 0.75rem);
+  background-size: 0.75rem 100%;
+}
+.thumb {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 0.125rem var(--background);
+  translate: -50% -50%;
+}
+/* ltr: the dot centres on its inline start edge; mirror the shift in RTL */
+.root:dir(rtl) .thumb {
+  translate: 50% -50%;
+}
+@keyframes dash {
+  to {
+    background-position: 0.75rem 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: inline-size 0.5s ease-out;
+  }
+  .thumb {
+    transition: inset-inline-start 0.5s ease-out;
+  }
+  .dashes[data-animated] {
+    animation: dash 0.6s linear infinite;
+  }
+}

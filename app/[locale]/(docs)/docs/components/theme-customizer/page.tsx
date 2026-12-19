@@ -3,7 +3,7 @@ import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
-import { InstallCommand } from "@/components/docs/install-command"
+import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { ThemeCustomizerDemo } from "./theme-customizer-demo"
@@ -153,7 +153,7 @@ export default async function ThemeCustomizerPage({ params }: Props) {
           >
             {t.installation}
           </h2>
-          <InstallCommand packageName="@gooseui/theme-customizer" />
+          <CodeInstall slug="theme-customizer" />
         </div>
 
         <div className="space-y-4">
@@ -163,7 +163,9 @@ export default async function ThemeCustomizerPage({ params }: Props) {
           >
             {t.usage}
           </h2>
-          <CodeBlock>{`import { ThemeCustomizer } from "@/components/ui/theme-customizer"
+          <UsageCode
+            slug="theme-customizer"
+            react={`import { ThemeCustomizer } from "@/components/ui/theme-customizer"
 
 export default function Page() {
   return (
@@ -172,7 +174,8 @@ export default function Page() {
       <ThemeCustomizer />
     </div>
   )
-}`}</CodeBlock>
+}`}
+          />
         </div>
 
         <div className="space-y-4">
