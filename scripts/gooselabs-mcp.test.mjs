@@ -3,6 +3,7 @@ import { spawn } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import test from "node:test"
+import "./gooseui-controls.test.mjs"
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"))
 
@@ -74,6 +75,20 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
   )
   for (const task of kits) {
     const kit = await call("get_site_kit", { task, packageManager: "pnpm" })
+    assert(
+      kit.componentPolicy && hello.instructions.includes(kit.componentPolicy),
+    )
+    if (task === "booking") {
+      const names = kit.components.map(({ name }) => name)
+      for (const required of [
+        "select",
+        "field",
+        "booking-calendar",
+        "button",
+      ]) {
+        assert(names.includes(required), required)
+      }
+    }
     assert(kit.components.length > 0)
     assert(kit.components.every((component) => published.has(component.name)))
     assert.equal(
@@ -81,6 +96,116 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
       "pnpm dlx shadcn@latest add " +
         kit.components.map((item) => "@gooseui/" + item.name).join(" "),
     )
+  }
+
+  // All scenarios go through MCP so the schema, command and data agree.
+  const scenarios = [
+    [
+      "booking",
+      "Сделай современный сайт стоматологии с выбором даты, записью на приём и галереей работ.",
+      ["select", "booking-calendar", "field", "form", "image-viewer"],
+      [
+        "dialog",
+        "phone-input",
+        "compare-slider",
+        "details-accordion",
+        "add-to-calendar",
+      ],
+    ],
+    [
+      "store",
+      "Интернет-магазин с поиском, фильтрами, вариантами товаров и корзиной",
+      ["searchbar", "select", "option-picker", "sheet"],
+    ],
+    [
+      "booking",
+      "Restaurant. Book a table with a party size, phone, opening hours and add to calendar",
+      [
+        "booking-calendar",
+        "select",
+        "phone-input",
+        "weekly-hours",
+        "add-to-calendar",
+      ],
+    ],
+    [
+      "portfolio",
+      "Портфолио фотографа, галерея до и после, запись на съёмку и FAQ",
+      [
+        "image-viewer",
+        "compare-slider",
+        "booking-calendar",
+        "details-accordion",
+      ],
+    ],
+    [
+      "dashboard",
+      "SaaS dashboard with sidebar, charts and a searchable data table",
+      ["sidebar", "chart", "data-table"],
+    ],
+    [
+      "booking",
+      "Стоматология с записью в модальном окне, формой, телефоном, до/после, галереей, FAQ и добавлением в календарь",
+      [
+        "dialog",
+        "select",
+        "phone-input",
+        "form",
+        "compare-slider",
+        "image-viewer",
+        "details-accordion",
+        "add-to-calendar",
+      ],
+    ],
+  ]
+  for (const [task, brief, expected, optional = []] of scenarios) {
+    const kit = await call("get_site_kit", { brief, packageManager: "pnpm" })
+    assert.equal(kit.task, task, brief)
+    const names = kit.components.map((item) => item.name)
+    const suggestions = kit.suggestions.map((item) => item.name)
+    for (const name of expected)
+      assert(names.includes(name), brief + " / " + name)
+    for (const name of optional)
+      assert(suggestions.includes(name), brief + " / " + name)
+    const all = [...names, ...suggestions]
+    assert.equal(new Set(all).size, all.length)
+    assert(all.every((name) => published.has(name)))
+    assert.equal(
+      kit.command,
+      "pnpm dlx shadcn@latest add " +
+        names.map((name) => "@gooseui/" + name).join(" "),
+    )
+    if (task === "booking") assert(!names.includes("date-picker"))
+    if (brief.startsWith("Restaurant")) assert(!names.includes("data-table"))
+  }
+  const pinned = await call("get_site_kit", {
+    task: "portfolio",
+    brief:
+      "Clinic appointment form without phone or FAQ, use @gooseui/carousel and @gooseui/unknown-item",
+    packageManager: "yarn",
+  })
+  assert.equal(pinned.task, "portfolio")
+  assert(pinned.command.startsWith("yarn dlx shadcn@latest add "))
+  assert(pinned.command.includes("@gooseui/carousel"))
+  assert(pinned.command.includes("@gooseui/field"))
+  assert(!JSON.stringify(pinned).includes("unknown-item"))
+  assert(
+    ![...pinned.components, ...pinned.suggestions].some((item) =>
+      ["phone-input", "details-accordion"].includes(item.name),
+    ),
+  )
+  const noFAQ = await call("get_site_kit", {
+    task: "product",
+    brief: "Лендинг без FAQ, с галереей",
+  })
+  assert(!noFAQ.command.includes("details-accordion"))
+  assert(noFAQ.command.includes("image-viewer"))
+  for (const args of [{}, { brief: "   " }, { brief: "x".repeat(8001) }]) {
+    const reply = await request("tools/call", {
+      name: "get_site_kit",
+      arguments: args,
+    })
+    assert.equal(reply.isError, true)
   }
 
   const search = (query) => call("search_components", { query })

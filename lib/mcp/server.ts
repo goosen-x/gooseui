@@ -5,8 +5,12 @@ import { z } from "zod"
 import registry from "../../public/r/registry.json"
 import { getNavItemBySlug } from "../config/docs-navigation"
 import { getInstallPackageName } from "../config/registry"
+import { planSite } from "./site-brief"
 import { siteKits } from "./site-kits"
 import { readGooseUISkill } from "./skill"
+
+const componentPolicy =
+  "Map every interaction, including nested and mobile controls, to the main GooseUI registry. Search beyond the kit. Use matching registry implementations throughout. Check for raw controls and custom substitutes before handoff. Ask before adding an unavailable control."
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/)
 const annotations = { readOnlyHint: true, openWorldHint: false }
@@ -58,10 +62,11 @@ function install(names: readonly string[], manager: keyof typeof runners) {
 
 export function createGooseUIServer() {
   const server = new McpServer(
-    { name: "gooselabs", version: "1.1.0" },
+    { name: "gooselabs", version: "1.2.0" },
     {
       instructions:
-        "For full GooseUI sites, start with get_site_kit. For individual controls use search_components and get_component. The build_site prompt provides the complete design and verification workflow.",
+        "For full GooseUI sites, pass the feature brief without private data to get_site_kit. Use search_components and get_component for each control. The build_site prompt provides the complete workflow. " +
+        componentPolicy,
     },
   )
 
@@ -91,23 +96,29 @@ export function createGooseUIServer() {
     "get_site_kit",
     {
       description:
-        "Choose a visitor task to get a design direction, verified GooseUI item names, install command, integration advice and a test path. Adapt the selection to the brief.",
+        "Pass a Russian or English feature brief, a task, or both. The task sets the primary guide. The brief adds matching controls. Review optional suggestions separately before installing.",
       inputSchema: z.object({
-        task: z.enum(Object.keys(siteKits) as (keyof typeof siteKits)[]),
+        task: z
+          .enum(Object.keys(siteKits) as (keyof typeof siteKits)[])
+          .optional(),
+        brief: z.string().trim().min(1).max(8000).optional(),
         packageManager: packageManagerSchema,
       }),
       annotations,
     },
-    ({ task, packageManager }) => {
-      const { components, ...guide } = siteKits[task]
-      const names = components.filter((name) => items.has(name))
+    ({ task, brief, packageManager }) => {
+      if (!task && !brief) return failure("Provide a task or feature brief.")
+      const plan = planSite(task, brief)
+      const published = (name: string) => items.has(name)
+      const describe = (name: string) => ({ name, docs: items.get(name)?.docs })
+      const names = plan.names.filter(published)
       return result({
-        ...guide,
-        components: names.map((name) => ({
-          name,
-          docs: items.get(name)?.docs,
-        })),
-        command: install(names, packageManager),
+        task: plan.task,
+        ...plan.guide,
+        componentPolicy,
+        components: names.map(describe),
+        suggestions: plan.suggestions.filter(published).map(describe),
+        command: names.length ? install(names, packageManager) : null,
       })
     },
   )

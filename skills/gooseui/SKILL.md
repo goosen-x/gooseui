@@ -1,11 +1,19 @@
 ---
 name: gooseui
-description: Design, build and test a responsive React site in one pass with GooseUI. Use for new sites, landing pages, stores, booking flows, portfolios and dashboards when the user requests GooseUI, @gooseui or gooselabs, or the project already uses this registry.
+description: Build, update and verify React sites using GooseUI registry controls throughout. Use for new sites, landing pages, stores, booking flows, portfolios and dashboards when the user requests GooseUI, @gooseui or gooselabs, or the project already uses this registry.
 ---
 
 # Build a site with GooseUI
 
 Turn the brief into a working page or flow in the current project. Follow the user's language, assets and constraints. For a short brief, infer the audience, primary action and a fitting visual direction. Make reversible design decisions and continue through implementation and testing. Ask only when a missing fact prevents a useful result or the next action requires permission.
+
+## Use GooseUI for every control
+
+Before writing UI, map each interaction to a published GooseUI item. Include mobile navigation, secondary actions, dialogs, form steps, filters, empty and error states. The site kit is a starting list. Search the main registry for every missing item, including controls added during iteration.
+
+- When GooseUI covers the behavior, install or reuse its actual implementation. Never substitute raw controls, lookalikes, another library or a same-named local component. A simple control still counts. A booking flow may need `Select` and `SelectOption`, `Field`, `Dialog` and `Button` alongside `BookingCalendar`. Look up `compare-slider` for before/after and `details-accordion` for FAQs.
+- Compose layouts, semantic HTML, navigation links, domain logic and styling freely around those controls. Preserve the registry component's behavior, accessibility and client boundaries. Native elements inside installed GooseUI source are expected.
+- If a search misses, try synonyms and inspect the full main index. A missing kit entry or a failed install does not mean the component is absent. Compose existing GooseUI primitives first. If a new control is still necessary, explain the gap and get explicit permission before implementing it. Continue independent work.
 
 ## Start from the visitor's task
 
@@ -17,8 +25,8 @@ Turn the brief into a working page or flow in the current project. Follow the us
 
 ## Use the real registry
 
-1. Inspect the existing routes, package manager, React version, Tailwind entry, alias and components.json. Respect existing components and local edits. Check that @/lib/utils exports cn, that aliases resolve in both TypeScript and the bundler, and that shadcn CSS variables are connected to the Tailwind theme. In an empty directory for a new site, scaffold a minimal React 19 + TypeScript project with Tailwind v4 and the shadcn aliases. Prefer the requested framework. Keep a working framework intact.
-2. With the gooselabs MCP, call get_site_kit for the closest visitor task when useful. Select only components that advance the brief. Use search_components with short English or Russian keywords for other needs. Use get_component to check exports, required props, labels and client boundaries. File indices start at zero. Follow nextOffset for longer files.
+1. Inspect the existing routes, package manager, React version, Tailwind entry, alias and components.json. Respect existing components and local edits. Check that @/lib/utils exports cn, that aliases resolve in both TypeScript and the bundler, and that shadcn CSS variables are connected to the Tailwind theme. For a new site in an empty directory, default to Next.js App Router, React 19, TypeScript, Tailwind CSS v4, GooseUI, Lucide React and pnpm. Configure shadcn aliases. Follow explicit user choices first. Keep an existing project’s working framework, package manager, icons and tooling.
+2. With the gooselabs MCP, call get_site_kit with a sanitized Russian or English brief listing all requested interactions and the project packageManager. Omit private data. Supply task to pin the primary flow if needed. Older servers accept task alone. Review components and suggestions against the interaction list before installing. Include suggestions only for features you will build. Use search_components with short English or Russian keywords for other needs. Use get_component to check exports, required props, labels and client boundaries. File indices start at zero. Follow nextOffset for longer files.
 3. Without MCP, read https://gooseui.pro/llms.txt and https://gooseui.pro/r/registry.json. Look up selected files at https://gooseui.pro/r/NAME.json. In a local GooseUI checkout the same artifacts live under public/r. Use only items in the main registry. Component names and props can differ from other shadcn libraries.
 4. Use get_install_command with the chosen names and package manager or run the equivalent of `npx shadcn@latest add @gooseui/button`. Install missing items together. If the namespace is missing, merge `"@gooseui": "https://gooseui.pro/r/{name}.json"` into the registries map in components.json. Keep existing aliases. Inspect conflicts before replacing files. In the GooseUI source repo import existing modules directly from @/registry/gooseui instead of installing duplicates.
    If the CLI is unavailable, use the JSON files as a fallback. Resolve registryDependencies recursively, install the declared npm dependencies, map file targets and internal @/registry/gooseui imports to the app's actual ui, hooks and lib aliases, and merge any cssVars. Include client files. Verify imports with the compiler.
@@ -29,6 +37,10 @@ Turn the brief into a working page or flow in the current project. Follow the us
 Wire navigation, forms, filters, drawers and links to real states or destinations. Build the shortest useful end-to-end path. Localize component labels, validation and dates. Preserve input after errors. Include empty, pending and recovery states where relevant. If a service is unavailable, support a clearly marked local demo or draft with a useful output. Never report that a reservation, payment or message reached a real service without confirmation.
 
 ## Inspect and improve before handing over
+
+Audit every new or changed interaction before handoff. From the target project, run `node <skill-dir>/scripts/check-controls.mjs <authored React files...>` with the actual path of this skill and all authored page, component and wrapper files. Exclude installed registry source. The checker uses the project's TypeScript parser and reports direct controls with file locations. Review each finding, replace every duplicate and rerun. If only the web or MCP prompt is available or the checker cannot run, inspect the same files manually for native controls, ARIA widgets and click handlers.
+
+Always trace imported controls and custom wrappers to verified GooseUI sources, including composite interactions the checker cannot identify. Check the rendered result against the interaction list. Fix unresolved substitutions before declaring completion. Disclose any approved exceptions.
 
 Run the project's type check and production build or nearest equivalents. With a browser available, inspect the rendered page at phone and desktop widths, including a long localized label. Check the first viewport for a clear focal point, readable contrast and an obvious next action. Check the rest for repeated filler, awkward line breaks, missing media, overflow and clipped focus. Exercise the primary action and one failure or empty state. Test keyboard operation, narrow navigation and the console. Correct issues, then repeat the affected checks.
 

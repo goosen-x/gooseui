@@ -4,9 +4,9 @@ export const siteKits = {
   booking: {
     focus:
       "Show the service, duration and next availability together. Put time selection next to the thing being booked.",
-    components: ["booking-calendar", "field", "input", "button"],
+    components: ["booking-calendar", "field", "select", "input", "button"],
     integration:
-      "Supply slots keyed by local YYYY-MM-DD dates, locale and translated labels. Keep selection across validation errors. Connect onBook in a client boundary.",
+      "Use Select for a service dropdown and Dialog for a modal flow. Supply slots keyed by local YYYY-MM-DD dates, locale and translated labels. Keep selection across validation errors. Connect onBook in a client boundary.",
     verify:
       "Choose an available time, change it and check the final summary. Handle unavailable days and a rejected submission.",
   },

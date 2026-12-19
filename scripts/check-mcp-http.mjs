@@ -33,6 +33,27 @@ const hello = await request("initialize", {
 assert.equal(hello.serverInfo.name, "gooselabs")
 const { tools } = await request("tools/list", {})
 assert(tools.some((tool) => tool.name === "get_site_kit"))
+const kitReply = await request("tools/call", {
+  name: "get_site_kit",
+  arguments: {
+    brief: "Стоматология с записью на приём, галереей до и после и FAQ",
+    packageManager: "pnpm",
+  },
+})
+const kit = JSON.parse(kitReply.content[0].text)
+assert.equal(kit.task, "booking")
+for (const name of [
+  "booking-calendar",
+  "select",
+  "image-viewer",
+  "compare-slider",
+  "details-accordion",
+]) {
+  assert(
+    kit.components.some((item) => item.name === name),
+    name,
+  )
+}
 const source = await request("tools/call", {
   name: "get_component",
   arguments: { name: "button" },
