@@ -548,7 +548,7 @@
       "name": "header-magazine",
       "type": "registry:block",
       "title": "Header — Magazine",
-      "description": "Sticky magazine header with a full-width Sections panel (categories with article previews), Formats/More panels on hover or click, search overlay with debounced results, animated sun/moon theme toggle, subscribe popover/drawer with an email form and a mobile menu. Texts, links and data come through props.",
+      "description": "Sticky magazine header with a categories mega-menu, format/more dropdowns, search dialog, theme toggle, brand CTA and mobile drawer. Texts, links and data come through props.",
       "dependencies": [
         "lucide-react",
         "next-themes"
@@ -556,9 +556,8 @@
       "registryDependencies": [
         "@gooseui/dialog",
         "@gooseui/sheet",
-        "@gooseui/popover",
-        "@gooseui/drawer",
-        "@gooseui/checkbox"
+        "@gooseui/dropdown-menu",
+        "@gooseui/mega-menu"
       ],
       "files": [
         {

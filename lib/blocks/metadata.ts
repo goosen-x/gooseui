@@ -235,7 +235,7 @@ export const blocksMetadata: BlockMetadata[] = [
   {
     id: "header-21",
     category: "headers",
-    name: "Magazine Header",
+    name: "Newsroom Header",
     description: {
       en: "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
       ru: "Хедер медиа в духе новостного сайта: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",

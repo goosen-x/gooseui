@@ -18,6 +18,8 @@ async function check(path, expected) {
 
 await check("/api/local-pages/shop", 404)
 await check("/review/api", 404)
+const shot = await check("/blocks/header-sources/pixeltool-d.jpg", preview ? 200 : 404)
+await shot.body?.cancel()
 const gallery = await (await check("/ru/docs/pages", preview ? 200 : 404)).text()
 for (const slug of ["shop", "dental", "bistro", "photo", "saas"]) {
   const route = "/examples/" + slug

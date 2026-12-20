@@ -28,9 +28,9 @@ import { HeaderCobrand } from "@/registry/gooseui/blocks/headers/header-cobrand"
 import { HeaderDocs } from "@/registry/gooseui/blocks/headers/header-docs"
 import { HeaderFloating } from "@/registry/gooseui/blocks/headers/header-floating"
 import { HeaderGame } from "@/registry/gooseui/blocks/headers/header-game"
-import { HeaderMagazine } from "@/registry/gooseui/blocks/headers/header-magazine"
 // ===== HEADERS =====
 import { HeaderMegaMenu } from "@/registry/gooseui/blocks/headers/header-mega-menu"
+import { HeaderNewsroom } from "@/registry/gooseui/blocks/headers/header-newsroom"
 import { HeaderPortfolio } from "@/registry/gooseui/blocks/headers/header-portfolio"
 import { HeaderShop } from "@/registry/gooseui/blocks/headers/header-shop"
 import { HeaderSimple } from "@/registry/gooseui/blocks/headers/header-simple"
@@ -67,7 +67,7 @@ export const blocksComponents: Record<string, ComponentType> = {
   "header-18": HeaderGame,
   "header-19": HeaderShop,
   "header-20": HeaderTwoTier,
-  "header-21": HeaderMagazine,
+  "header-21": HeaderNewsroom,
   "header-22": HeaderCobrand,
 
   // Web3

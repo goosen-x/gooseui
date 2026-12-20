@@ -291,6 +291,30 @@
       ]
     },
     {
+      "name": "header-newsroom",
+      "type": "registry:block",
+      "title": "Newsroom Header",
+      "description": "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/dialog",
+        "@gooseui/sheet",
+        "@gooseui/popover",
+        "@gooseui/drawer",
+        "@gooseui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-newsroom.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-newsroom.tsx"
+        }
+      ]
+    },
+    {
       "name": "header-cobrand",
       "type": "registry:block",
       "title": "Co-Branded Header",

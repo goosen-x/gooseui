@@ -34,7 +34,7 @@ export function getBlockFilePath(id: string): string {
     "header-18": "headers/header-game.tsx",
     "header-19": "headers/header-shop.tsx",
     "header-20": "headers/header-two-tier.tsx",
-    "header-21": "headers/header-magazine.tsx",
+    "header-21": "headers/header-newsroom.tsx",
     "header-22": "headers/header-cobrand.tsx",
     "web3-04": "web3/tap-coin.tsx",
     "marketing-02": "marketing/pricing-table.tsx",

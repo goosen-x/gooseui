@@ -429,8 +429,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     blockId: "header-20",
   },
   {
-    slug: "header-magazine",
-    name: "Magazine Header",
+    slug: "header-newsroom",
+    name: "Newsroom Header",
     description: {
       en: "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
       ru: "Хедер медиа в духе новостного сайта: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
