@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import { Block } from "@/components/blocks/block"
@@ -25,6 +25,7 @@ const en = {
   working: (name: string) =>
     `We're working on ${name.toLowerCase()} blocks. Stay tuned!`,
   empty: "No blocks in this category yet.",
+  allHeaders: "All headers side by side with their sites",
 }
 
 const content: Dict<typeof en> = {
@@ -37,6 +38,7 @@ const content: Dict<typeof en> = {
     working: (name) =>
       `Мы работаем над блоками «${name}». Следите за новостями!`,
     empty: "В этой категории пока нет блоков.",
+    allHeaders: "Все хедеры рядом с сайтами",
   },
 }
 
@@ -122,6 +124,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </p>
           </div>
         </div>
+        {categoryId === "headers" && (
+          <Button
+            variant="outline"
+            size="sm"
+            asChild
+            className="cursor-pointer"
+          >
+            <Link href="/docs/blocks/all-headers">
+              {t.allHeaders}
+              <ChevronRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
+        )}
       </div>
 
       {/* Coming soon notice (only in dev mode) */}
