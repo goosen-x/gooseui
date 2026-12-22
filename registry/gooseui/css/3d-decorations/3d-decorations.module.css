@@ -1,0 +1,13 @@
+.frame {
+  display: block;
+  inline-size: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}

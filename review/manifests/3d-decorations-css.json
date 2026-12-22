@@ -1,0 +1,27 @@
+{
+  "slug": "3d-decorations-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/3d-decorations/3d-decorations.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/3d-decorations/3d-decorations.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/3d-decorations/3d-decorations.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/3d-decorations/3d-decorations.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Ten looping transparent illustrations with ink outlines and a still frame for reduced motion.",
+    "ru": "Десять зацикленных иллюстраций с чёрным контуром на прозрачном фоне. При ограничении движения виден статичный кадр."
+  }
+}

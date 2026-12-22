@@ -280,6 +280,15 @@ async function exercise(page, slug) {
       await click("[data-slot=toggle]")
       await wait("[data-slot=toggle][aria-pressed=true]")
       break
+    case "category-hero":
+      await click('label:has-text("Listen")')
+      await wait('[data-slot="category-hero"][data-value="listen"]')
+      await page.keyboard.press("ArrowLeft")
+      await wait('[data-slot="category-hero"][data-value="read"]')
+      break
+    case "3d-decorations":
+      await wait('picture[data-shape="trefoil"] img')
+      break
     case "toggle-group":
       await click("label:has-text('Day')")
       await wait("[role=status]:has-text('Range: day')")

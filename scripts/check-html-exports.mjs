@@ -189,6 +189,14 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "category-hero"(page) {
+    await page.locator(".goose-category-hero button").nth(1).click()
+    await page.waitForSelector('.goose-category-hero h2:has-text("Personality")')
+    assert.equal(await page.locator(".goose-category-hero h2").innerText(), "Personality")
+  },
+  async "3d-decorations"(page) {
+    assert.equal(await page.locator(".goose-decorations picture").count(), 10)
+  },
   async switch(page) {
     const input = page.locator(".goose-switch__input")
     const thumb = () => page.locator(".goose-switch__thumb").evaluate((el) => el.getBoundingClientRect().left)
