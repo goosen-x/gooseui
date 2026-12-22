@@ -41,6 +41,8 @@ export interface RegistryItem {
  * first and keeps its own docs form (snippet.module).
  */
 const CSS_MODULE_VARIANTS: [slug: string, name: string][] = [
+  ["3d-decorations", "3D Decorations"],
+  ["category-hero", "Category Hero"],
   ["switch", "Switch"],
   ["empty", "Empty"],
   ["slide-to-confirm", "Slide to Confirm"],
@@ -184,6 +186,8 @@ const CSS_MODULE_VARIANTS: [slug: string, name: string][] = [
  */
 export const REGISTRY_ITEMS: RegistryItem[] = [
   // Components
+  { slug: "3d-decorations", name: "3D Decorations", type: "component" },
+  { slug: "category-hero", name: "Category Hero", type: "component" },
   { slug: "attachment", name: "Attachment", type: "component" },
   { slug: "bubble", name: "Bubble", type: "component" },
   { slug: "code-block", name: "Code Block", type: "component" },

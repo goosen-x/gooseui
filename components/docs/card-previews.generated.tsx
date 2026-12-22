@@ -6,6 +6,13 @@ import dynamic from "next/dynamic"
 import type { ComponentType } from "react"
 
 export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
+  "3d-decorations": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/3d-decorations/card-preview"
+      ),
+    { ssr: false },
+  ),
   "activity-heatmap": dynamic(
     () =>
       import(
@@ -93,6 +100,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   ),
   carousel: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/carousel/card-preview"),
+    { ssr: false },
+  ),
+  "category-hero": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/category-hero/card-preview"
+      ),
     { ssr: false },
   ),
   chart: dynamic(

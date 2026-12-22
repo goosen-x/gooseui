@@ -1,0 +1,50 @@
+{
+  "slug": "category-hero-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/category-hero/category-hero.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/category-hero/category-hero.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/category-hero/category-hero.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/category-hero/category-hero.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/toggle-group/toggle-group.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/toggle-group.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/toggle-group/toggle-group.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/toggle-group/toggle-group.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/toggle/toggle.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/toggle/toggle.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/toggle/toggle.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/toggle/toggle.module.css"
+    }
+  ],
+  "features": [
+    "view-transitions",
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Choose a category to change the title, description, color and artwork without moving the controls.",
+    "ru": "Выберите раздел, чтобы сменить заголовок, описание, цвет и иллюстрацию. Кнопки остаются на месте."
+  }
+}

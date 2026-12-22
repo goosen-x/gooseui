@@ -1,0 +1,24 @@
+.goose-decorations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+  inline-size: min(100%, 54rem);
+  margin-inline: auto;
+  font: 600 .9375rem/1.5 system-ui, sans-serif;
+  color: var(--foreground);
+}
+.goose-decorations figure { margin: 0; }
+.goose-decorations picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: color-mix(in oklab, var(--chart-4) 80%, var(--background));
+  border: .125rem solid var(--foreground);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.goose-decorations figure:nth-child(3n+2) picture { background: color-mix(in oklab, var(--chart-2) 45%, var(--background)); }
+.goose-decorations figure:nth-child(3n) picture { background: color-mix(in oklab, var(--chart-1) 55%, var(--background)); }
+.goose-decorations img { display: block; inline-size: 100%; }
+.goose-decorations figure:first-child img { inline-size: 84%; }
+.goose-decorations figcaption { margin-block-start: .375rem; }

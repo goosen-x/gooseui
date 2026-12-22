@@ -1,0 +1,26 @@
+{
+  "slug": "category-hero",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/category-hero.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "view-transitions",
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Choose a category to change the title, description, color and artwork without moving the controls.",
+    "ru": "Выберите раздел, чтобы сменить заголовок, описание, цвет и иллюстрацию. Кнопки остаются на месте."
+  }
+}

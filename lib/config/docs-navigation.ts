@@ -510,6 +510,27 @@ const rawNavigation: NavSection[] = [
       },
       // A
       {
+        slug: "3d-decorations",
+        title: "3D Decorations",
+        description: {
+          en: "Ten looping transparent illustrations with ink outlines and a still frame for reduced motion.",
+          ru: "Десять зацикленных иллюстраций с чёрным контуром на прозрачном фоне. При ограничении движения виден статичный кадр.",
+        },
+        href: "/docs/components/3d-decorations",
+        category: "Media",
+        isNew: true,
+        keywords: [
+          "3d",
+          "shape",
+          "spiral",
+          "category",
+          "hero",
+          "animation",
+          "спираль",
+        ],
+        icon: Shapes,
+      },
+      {
         slug: "adaptive-grid",
         title: "Adaptive Grid",
         href: "/docs/components/adaptive-grid",
@@ -736,6 +757,27 @@ const rawNavigation: NavSection[] = [
         keywords: ["click", "action", "submit"],
       },
       // C
+      {
+        slug: "category-hero",
+        title: "Category Hero",
+        description: {
+          en: "Choose a category to change the title, description, color and artwork without moving the controls.",
+          ru: "Выберите раздел, чтобы сменить заголовок, описание, цвет и иллюстрацию. Кнопки остаются на месте.",
+        },
+        href: "/docs/components/category-hero",
+        category: "Marketing",
+        isNew: true,
+        keywords: [
+          "3d",
+          "shape",
+          "spiral",
+          "category",
+          "hero",
+          "animation",
+          "спираль",
+        ],
+        icon: Shapes,
+      },
       {
         slug: "card",
         title: "Card",
