@@ -1,4 +1,8 @@
 {
+  "3d-decorations": {
+    "url": "https://codepen.io/gooselabs/pen/azWemLJ",
+    "sha256": "3ef0cab18c6c1cb6fb4a84bb27b9c7870ac67ab6571a3df33297a21b43065cb1"
+  },
   "activity-heatmap": {
     "url": "https://codepen.io/gooselabs/pen/GgmbQwq",
     "sha256": "965300b08e72fd7c531cde361960d9fb4a766af59233af228cd746cf59de64b2"
@@ -86,6 +90,10 @@
   "carousel": {
     "url": "https://codepen.io/gooselabs/pen/ogWrEJv",
     "sha256": "ca7f42c15b6943a7aa27cdb0b75c4a31c110d6b53c1b3a1be3e41a95aaf412b0"
+  },
+  "category-hero": {
+    "url": "https://codepen.io/gooselabs/pen/OPmKRxr",
+    "sha256": "9097ec0f785e00126af5684b9e51c356e44049f879633903012919bfc59dee3b"
   },
   "chart": {
     "url": "https://codepen.io/gooselabs/pen/vEmqdvN",

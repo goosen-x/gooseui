@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "3d-decorations-css",
+  "title": "3D Decorations (CSS Modules)",
+  "description": "Ten looping transparent illustrations with ink outlines and a still frame for reduced motion.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/3d-decorations/3d-decorations.tsx",
+      "content": "import styles from \"./3d-decorations.module.css\"\n\nexport const decorationShapes = [\n  \"spiral\",\n  \"trefoil\",\n  \"wave\",\n  \"links\",\n  \"star\",\n  \"knot\",\n  \"infinity\",\n  \"curl\",\n  \"bloom\",\n  \"chain\",\n] as const\n\nexport type DecorationShape = (typeof decorationShapes)[number]\n\nexport interface Decoration3DProps {\n  shape?: DecorationShape\n  still?: boolean\n  baseUrl?: string\n  className?: string\n  alt?: string\n  loading?: \"eager\" | \"lazy\"\n}\n\nexport function Decoration3D({\n  shape = \"spiral\",\n  still = false,\n  baseUrl = \"https://skillquiz.ru/images\",\n  className,\n  alt = \"\",\n  loading = \"lazy\",\n}: Decoration3DProps) {\n  const coil = shape === \"spiral\"\n  const root = baseUrl.replace(/\\/$/, \"\")\n  const path = coil ? root + \"/spiral\" : root + \"/figures/\" + shape\n  const poster = path + \"-still.webp\"\n  return (\n    <picture\n      data-slot=\"3d-decorations\"\n      data-shape={shape}\n      className={[styles.frame, className].filter(Boolean).join(\" \")}\n    >\n      {!still && (\n        <>\n          <source media=\"(prefers-reduced-motion: reduce)\" srcSet={poster} />\n          <source\n            media=\"(max-width: 40rem)\"\n            srcSet={path + (coil ? \"-216.webp\" : \"-180.webp\")}\n          />\n        </>\n      )}\n      <img\n        className={styles.image}\n        alt={alt}\n        loading={loading}\n        decoding=\"async\"\n        width={coil ? 540 : shape === \"chain\" ? 1000 : 384}\n        height={coil ? 640 : shape === \"chain\" ? 400 : 384}\n        src={still ? poster : path + (coil ? \"-540.webp\" : \".webp\")}\n      />\n    </picture>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/3d-decorations/3d-decorations.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/3d-decorations/3d-decorations.module.css",
+      "content": ".frame {\n  display: block;\n  inline-size: 100%;\n  user-select: none;\n  pointer-events: none;\n}\n\n.image {\n  display: block;\n  inline-size: 100%;\n  block-size: auto;\n  object-fit: contain;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/3d-decorations/3d-decorations.module.css"
+    }
+  ],
+  "type": "registry:ui"
+}
