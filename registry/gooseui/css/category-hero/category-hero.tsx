@@ -1,6 +1,6 @@
 "use client"
 
-import { type ReactNode, useRef, useState } from "react"
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group"
 import styles from "./category-hero.module.css"
@@ -45,6 +45,54 @@ export function CategoryHero({
   >(null)
   const art = useRef<HTMLDivElement>(null)
   const active = useRef<ViewTransition | null>(null)
+  const highlight = useRef<HTMLDivElement>(null)
+  const previous = useRef<HTMLElement | null>(null)
+  const motion = useRef<Animation | null>(null)
+  useLayoutEffect(() => {
+    const layer = highlight.current
+    const group = layer?.parentElement
+    const next = group?.querySelector("input:checked")?.closest("label")
+    const old = previous.current
+    previous.current = next ?? null
+    if (
+      !layer ||
+      !group ||
+      !next ||
+      !old ||
+      !group.contains(old) ||
+      old === next
+    )
+      return
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const bounds = group.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+    function mask(element: HTMLElement) {
+      const cell = element.getBoundingClientRect()
+      const top = (100 * (cell.top - bounds.top)) / bounds.height
+      const right = (100 * (bounds.right - cell.right)) / bounds.width
+      const bottom = (100 * (bounds.bottom - cell.bottom)) / bounds.height
+      const left = (100 * (cell.left - bounds.left)) / bounds.width
+      return `inset(${top}% ${right}% ${bottom}% ${left}% round 2rem)`
+    }
+    const from = motion.current ? getComputedStyle(layer).clipPath : mask(old)
+    motion.current?.cancel()
+    group.dataset.sliding = ""
+    const slide = layer.animate(
+      [{ clipPath: from }, { clipPath: mask(next) }],
+      {
+        duration: 320,
+        easing: "cubic-bezier(.22,.8,.24,1)",
+        fill: "both",
+      },
+    )
+    motion.current = slide
+    slide.onfinish = () => {
+      if (motion.current !== slide) return
+      motion.current = null
+      delete group.dataset.sliding
+      slide.cancel()
+    }
+  }, [current?.id])
   if (!current) return null
 
   function select(id: string) {
@@ -141,6 +189,16 @@ export function CategoryHero({
               )}
             </ToggleGroupItem>
           ))}
+          <div aria-hidden="true" ref={highlight} className={styles.highlight}>
+            {items.map((item) => (
+              <span key={item.id} className={styles.item}>
+                <span>{item.label}</span>
+                {item.count != null && (
+                  <span className={styles.count}>{item.count}</span>
+                )}
+              </span>
+            ))}
+          </div>
         </ToggleGroup>
       </div>
     </section>

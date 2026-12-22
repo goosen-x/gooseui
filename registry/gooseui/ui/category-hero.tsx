@@ -1,6 +1,6 @@
 "use client"
 
-import { type ReactNode, useRef, useState } from "react"
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
 import {
@@ -48,6 +48,54 @@ export function CategoryHero({
   >(null)
   const art = useRef<HTMLDivElement>(null)
   const active = useRef<ViewTransition | null>(null)
+  const highlight = useRef<HTMLDivElement>(null)
+  const previous = useRef<HTMLElement | null>(null)
+  const motion = useRef<Animation | null>(null)
+  useLayoutEffect(() => {
+    const layer = highlight.current
+    const group = layer?.parentElement
+    const next = group?.querySelector("input:checked")?.closest("label")
+    const old = previous.current
+    previous.current = next ?? null
+    if (
+      !layer ||
+      !group ||
+      !next ||
+      !old ||
+      !group.contains(old) ||
+      old === next
+    )
+      return
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const bounds = group.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+    function mask(element: HTMLElement) {
+      const cell = element.getBoundingClientRect()
+      const top = (100 * (cell.top - bounds.top)) / bounds.height
+      const right = (100 * (bounds.right - cell.right)) / bounds.width
+      const bottom = (100 * (bounds.bottom - cell.bottom)) / bounds.height
+      const left = (100 * (cell.left - bounds.left)) / bounds.width
+      return `inset(${top}% ${right}% ${bottom}% ${left}% round 2rem)`
+    }
+    const from = motion.current ? getComputedStyle(layer).clipPath : mask(old)
+    motion.current?.cancel()
+    group.dataset.sliding = ""
+    const slide = layer.animate(
+      [{ clipPath: from }, { clipPath: mask(next) }],
+      {
+        duration: 320,
+        easing: "cubic-bezier(.22,.8,.24,1)",
+        fill: "both",
+      },
+    )
+    motion.current = slide
+    slide.onfinish = () => {
+      if (motion.current !== slide) return
+      motion.current = null
+      delete group.dataset.sliding
+      slide.cancel()
+    }
+  }, [current?.id])
   if (!current) return null
 
   function select(id: string) {
@@ -147,6 +195,22 @@ export function CategoryHero({
               )}
             </ToggleGroupItem>
           ))}
+          <div
+            aria-hidden="true"
+            ref={highlight}
+            className={"goose-ch-highlight"}
+          >
+            {items.map((item) => (
+              <span key={item.id} className={"goose-ch-item"}>
+                <span>{item.label}</span>
+                {item.count != null && (
+                  <span className={"tabular-nums opacity-80"}>
+                    {item.count}
+                  </span>
+                )}
+              </span>
+            ))}
+          </div>
         </ToggleGroup>
       </div>
     </section>
@@ -229,13 +293,40 @@ const styles = `
   border-radius: var(--radius);
   font-size: .875rem;
   line-height: 1.25;
-  transition: background-color .18s ease, color .18s ease;
+  transition: none;
 }
 .goose-ch-stage .goose-ch-group .goose-ch-item input { cursor: pointer; }
 .goose-ch-stage .goose-ch-group .goose-ch-item:hover { background: var(--muted); color: var(--foreground); }
 .goose-ch-stage .goose-ch-group .goose-ch-item:has(:checked) { background: var(--foreground); color: var(--background); }
 .goose-ch-stage .goose-ch-group .goose-ch-item:has(:focus-visible) { outline: .1875rem solid var(--foreground); outline-offset: .125rem; }
 
+.goose-ch-stage .goose-ch-group { position: relative; }
+.goose-ch-highlight {
+  position: absolute;
+  inset: 0;
+  display: none;
+  grid-template-columns: inherit;
+  gap: inherit;
+  background: var(--foreground);
+  color: var(--background);
+  pointer-events: none;
+  z-index: 1;
+}
+.goose-ch-group[data-sliding] .goose-ch-highlight { display: grid; }
+.goose-ch-stage .goose-ch-group[data-sliding] .goose-ch-item:has(:checked) {
+  background: var(--background);
+  color: var(--foreground);
+}
+.goose-ch-stage .goose-ch-group .goose-ch-highlight .goose-ch-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  font-weight: 500;
+  cursor: inherit;
+}
 @container (min-width: 35rem) {
   .goose-ch-stage .goose-ch-group { grid-template-columns: repeat(auto-fit, minmax(max(22%, 6rem), 1fr)); }
 }

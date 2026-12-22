@@ -12,6 +12,40 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
   const copy = hero.querySelector("[aria-live]")
   let transition
   const buttons = hero.querySelectorAll("button")
+  const group = hero.querySelector("[role=group]")
+  const layer = document.createElement("span")
+  layer.className = "goose-category-highlight"
+  layer.setAttribute("aria-hidden", "true")
+  for (const button of buttons) {
+    const label = document.createElement("span")
+    label.textContent = button.textContent
+    layer.append(label)
+  }
+  group.append(layer)
+  let slide
+  function move(button) {
+    const bounds = group.getBoundingClientRect()
+    function mask(element) {
+      const cell = element.getBoundingClientRect()
+      const top = 100 * (cell.top - bounds.top) / bounds.height
+      const right = 100 * (bounds.right - cell.right) / bounds.width
+      const bottom = 100 * (bounds.bottom - cell.bottom) / bounds.height
+      const left = 100 * (cell.left - bounds.left) / bounds.width
+      return `inset(${top}% ${right}% ${bottom}% ${left}% round 2rem)`
+    }
+    const from = slide ? getComputedStyle(layer).clipPath : mask(group.querySelector("[aria-pressed=true]"))
+    slide?.cancel()
+    group.dataset.sliding = ""
+    slide = layer.animate([{ clipPath: from }, { clipPath: mask(button) }], {
+      duration: 320, easing: "cubic-bezier(.22,.8,.24,1)", fill: "both"
+    })
+    slide.onfinish = event => {
+      if (slide !== event.target) return
+      delete group.dataset.sliding
+      slide.cancel()
+      slide = null
+    }
+  }
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
       if (button.getAttribute("aria-pressed") === "true") return
@@ -28,6 +62,7 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
       }
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return update()
       const render = () => {
+        move(button)
         update()
         hero.querySelector("picture").animate([{ opacity: 0 }, { opacity: 1 }], 240)
       }

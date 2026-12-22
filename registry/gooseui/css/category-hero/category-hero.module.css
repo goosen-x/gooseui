@@ -73,13 +73,40 @@
   border-radius: var(--radius);
   font-size: .875rem;
   line-height: 1.25;
-  transition: background-color .18s ease, color .18s ease;
+  transition: none;
 }
 .stage .group .item input { cursor: pointer; }
 .stage .group .item:hover { background: var(--muted); color: var(--foreground); }
 .stage .group .item:has(:checked) { background: var(--foreground); color: var(--background); }
 .stage .group .item:has(:focus-visible) { outline: .1875rem solid var(--foreground); outline-offset: .125rem; }
 .count { font-variant-numeric: tabular-nums; opacity: .8; }
+.stage .group { position: relative; }
+.highlight {
+  position: absolute;
+  inset: 0;
+  display: none;
+  grid-template-columns: inherit;
+  gap: inherit;
+  background: var(--foreground);
+  color: var(--background);
+  pointer-events: none;
+  z-index: 1;
+}
+.group[data-sliding] .highlight { display: grid; }
+.stage .group[data-sliding] .item:has(:checked) {
+  background: var(--background);
+  color: var(--foreground);
+}
+.stage .group .highlight .item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  font-weight: 500;
+  cursor: inherit;
+}
 @container (min-width: 35rem) {
   .stage .group { grid-template-columns: repeat(auto-fit, minmax(max(22%, 6rem), 1fr)); }
 }
