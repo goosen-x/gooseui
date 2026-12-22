@@ -44,7 +44,7 @@ export function CategoryHero({
     }
   >(null)
   const art = useRef<HTMLDivElement>(null)
-  const active = useRef<ViewTransition | null>(null)
+  const pending = useRef<ViewTransition | null>(null)
   const highlight = useRef<HTMLDivElement>(null)
   const previous = useRef<HTMLElement | null>(null)
   const motion = useRef<Animation | null>(null)
@@ -95,7 +95,15 @@ export function CategoryHero({
   }, [current?.id])
   if (!current) return null
 
+  // A checked radio emits a click but no change when the user returns to it.
+  function cancelPending() {
+    const transition = pending.current
+    pending.current = null
+    transition?.skipTransition()
+  }
+
   function select(id: string) {
+    cancelPending()
     if (id === current.id) return
     const update = () => {
       if (value === undefined) setSelected(id)
@@ -111,9 +119,18 @@ export function CategoryHero({
       flushSync(update)
       art.current?.animate([{ opacity: 0 }, { opacity: 1 }], 240)
     }
-    active.current?.skipTransition()
     if (el.startViewTransition) {
-      active.current = el.startViewTransition(render)
+      const transition = el.startViewTransition(() => {
+        // Skipping a transition still runs its update callback.
+        if (pending.current !== transition) return
+        pending.current = null
+        render()
+      })
+      // Cancelling before the first frame rejects ready, even for an intentional skip.
+      transition.ready.catch((error) => {
+        if (error.name !== "AbortError") throw error
+      })
+      pending.current = transition
     } else {
       render()
       el.animate([{ opacity: 0 }, { opacity: 1 }], 200)
@@ -181,6 +198,7 @@ export function CategoryHero({
             <ToggleGroupItem
               key={item.id}
               value={item.id}
+              onClick={item === current ? cancelPending : undefined}
               className={styles.item}
             >
               <span>{item.label}</span>

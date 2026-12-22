@@ -10,7 +10,6 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
     ["Finance", "Explore your saving and spending habits.", "figures/curl", 3],
   ]
   const copy = hero.querySelector("[aria-live]")
-  let transition
   const buttons = hero.querySelectorAll("button")
   const group = hero.querySelector("[role=group]")
   const layer = document.createElement("span")
@@ -46,8 +45,24 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
       slide = null
     }
   }
+  let requested = group.querySelector("[aria-pressed=true]")
+  let transition
   buttons.forEach((button, index) => {
+    button.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+      event.preventDefault()
+      const rtl = getComputedStyle(group).direction === "rtl"
+      const step = (event.key === "ArrowRight") !== rtl ? 1 : -1
+      const next = buttons[(index + step + buttons.length) % buttons.length]
+      next.focus()
+      next.click()
+    })
     button.addEventListener("click", () => {
+      if (button === requested) return
+      requested = button
+      transition?.skipTransition()
+      transition = null
       if (button.getAttribute("aria-pressed") === "true") return
       const [title, description, shape, chart] = topics[index]
       const path = "https://skillquiz.ru/images/" + shape
@@ -66,9 +81,16 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
         update()
         hero.querySelector("picture").animate([{ opacity: 0 }, { opacity: 1 }], 240)
       }
-      transition?.skipTransition()
-      if (copy.startViewTransition) transition = copy.startViewTransition(render)
-      else {
+      if (copy.startViewTransition) {
+        const pending = copy.startViewTransition(() => {
+          if (pending !== transition) return
+          render()
+        })
+        pending.ready.catch(error => {
+          if (error.name !== "AbortError") throw error
+        })
+        transition = pending
+      } else {
         render()
         copy.animate([{ opacity: 0 }, { opacity: 1 }], 200)
       }

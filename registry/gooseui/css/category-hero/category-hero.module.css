@@ -59,6 +59,7 @@
   margin-block-start: 1.75rem;
 }
 .stage .group .item {
+  box-sizing: border-box;
   inline-size: 100%;
   min-block-size: var(--control-height);
   block-size: auto;

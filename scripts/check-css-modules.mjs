@@ -280,12 +280,33 @@ async function exercise(page, slug) {
       await click("[data-slot=toggle]")
       await wait("[data-slot=toggle][aria-pressed=true]")
       break
-    case "category-hero":
+    case "category-hero": {
+      const group = page.locator('[data-slot="category-hero"] [role=radiogroup]')
+      const aligned = await group.evaluate((el) => {
+        const labels = el.querySelectorAll("label")
+        const copies = el.querySelectorAll(":scope > [aria-hidden=true] > span")
+        el.dataset.sliding = ""
+        const matches = copies.length === labels.length && [...copies].every((copy, i) => {
+          const a = copy.getBoundingClientRect()
+          const b = labels[i].getBoundingClientRect()
+          return a.left === b.left && a.width === b.width && a.height === b.height
+        })
+        delete el.dataset.sliding
+        return matches
+      })
+      assert(aligned, "highlight must match label bounds without a global reset")
+      await group.locator("label").evaluateAll(([read, listen]) => {
+        listen.click()
+        read.click()
+      })
+      await page.waitForTimeout(400)
+      assert.equal(await group.locator("input:checked").inputValue(), "read")
       await click('label:has-text("Listen")')
       await wait('[data-slot="category-hero"][data-value="listen"]')
       await page.keyboard.press("ArrowLeft")
       await wait('[data-slot="category-hero"][data-value="read"]')
       break
+    }
     case "3d-decorations":
       await wait('picture[data-shape="trefoil"] img')
       break
