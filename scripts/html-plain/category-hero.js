@@ -9,6 +9,8 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
     ["Habits", "Find your best hours for focused work.", "figures/infinity", 1],
     ["Finance", "Explore your saving and spending habits.", "figures/curl", 3],
   ]
+  const copy = hero.querySelector("[aria-live]")
+  let transition
   const buttons = hero.querySelectorAll("button")
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
@@ -24,9 +26,17 @@ for (const hero of document.querySelectorAll(".goose-category-hero")) {
         hero.style.backgroundColor = "color-mix(in oklab, var(--chart-" + chart + ") 35%, var(--background))"
         buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)))
       }
-      if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.startViewTransition(update)
-      } else update()
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return update()
+      const render = () => {
+        update()
+        hero.querySelector("picture").animate([{ opacity: 0 }, { opacity: 1 }], 240)
+      }
+      transition?.skipTransition()
+      if (copy.startViewTransition) transition = copy.startViewTransition(render)
+      else {
+        render()
+        copy.animate([{ opacity: 0 }, { opacity: 1 }], 200)
+      }
     })
   })
 }

@@ -41,7 +41,12 @@ export function CategoryHero({
   const [selected, setSelected] = useState(defaultValue)
   const current =
     items.find((item) => item.id === (value ?? selected)) ?? items[0]
-  const panel = useRef<HTMLDivElement>(null)
+  const copy = useRef<
+    HTMLDivElement & {
+      startViewTransition?: (update: () => void) => ViewTransition
+    }
+  >(null)
+  const art = useRef<HTMLDivElement>(null)
   const active = useRef<ViewTransition | null>(null)
   if (!current) return null
 
@@ -51,25 +56,23 @@ export function CategoryHero({
       if (value === undefined) setSelected(id)
       onValueChange?.(id)
     }
-    const el = panel.current
-    if (
-      !el ||
-      !document.startViewTransition ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    const el = copy.current
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       update()
       return
     }
-    // Capture the rounded, clipped stage so artwork stays inside its frame.
+    // A document snapshot would intercept clicks on the category controls.
+    const render = () => {
+      flushSync(update)
+      art.current?.animate([{ opacity: 0 }, { opacity: 1 }], 240)
+    }
     active.current?.skipTransition()
-    el.style.viewTransitionName = "goose-category-panel"
-    const transition = document.startViewTransition(() => flushSync(update))
-    active.current = transition
-    transition.finished.finally(() => {
-      if (active.current !== transition) return
-      active.current = null
-      el.style.removeProperty("view-transition-name")
-    })
+    if (el.startViewTransition) {
+      active.current = el.startViewTransition(render)
+    } else {
+      render()
+      el.animate([{ opacity: 0 }, { opacity: 1 }], 200)
+    }
   }
   return (
     <section
@@ -82,7 +85,6 @@ export function CategoryHero({
       </style>
       <div
         className={"goose-ch-stage"}
-        ref={panel}
         data-art={items.some((item) => item.art != null)}
         style={{ backgroundColor: current.color, color: current.ink }}
       >
@@ -91,6 +93,7 @@ export function CategoryHero({
             {current.pattern}
           </div>
           <div
+            ref={copy}
             className={"goose-ch-copy"}
             aria-live="polite"
             aria-atomic="true"
@@ -116,6 +119,7 @@ export function CategoryHero({
           </div>
           <div
             className={"goose-ch-art"}
+            ref={art}
             data-align={current.align}
             aria-hidden="true"
           >

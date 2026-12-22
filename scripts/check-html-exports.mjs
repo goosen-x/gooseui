@@ -193,6 +193,13 @@ const INTERACTIONS = {
     await page.locator(".goose-category-hero button").nth(1).click()
     await page.waitForSelector('.goose-category-hero h2:has-text("Personality")')
     assert.equal(await page.locator(".goose-category-hero h2").innerText(), "Personality")
+    // A snapshot of the entire page can swallow the next pointer event.
+    const next = page.locator(".goose-category-hero button").nth(2)
+    const box = await next.boundingBox()
+    assert(box)
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await page.waitForSelector('.goose-category-hero h2:has-text("Emotions")', { timeout: 3000 })
+    assert.equal(await next.getAttribute("aria-pressed"), "true")
   },
   async "3d-decorations"(page) {
     assert.equal(await page.locator(".goose-decorations picture").count(), 10)

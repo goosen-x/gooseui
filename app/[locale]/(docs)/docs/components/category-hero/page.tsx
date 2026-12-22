@@ -22,7 +22,7 @@ const en = {
   props: "Props",
   example: "Two categories without artwork",
   browser: "Browser support",
-  vt: "Text and artwork cross-fade. Without View Transitions the selected category changes immediately.",
+  vt: "The text cross-fades with scoped View Transitions. Other browsers use a short fade-in.",
   cq: "The layout follows its container width.",
   notes:
     'Pass a custom illustration as art or install 3D Decorations separately. Use align="top" for the spiral. Arrow keys move between categories.',
@@ -47,7 +47,7 @@ const content: Dict<typeof en> = {
     props: "Свойства",
     example: "Две категории без иллюстраций",
     browser: "Поддержка браузеров",
-    vt: "Текст и иллюстрация плавно сменяют друг друга. Без View Transitions разделы переключаются мгновенно.",
+    vt: "Для смены текста используется View Transition внутри блока. В остальных браузерах текст плавно появляется.",
     cq: "Компоновка зависит от ширины контейнера.",
     notes:
       'Передайте свою иллюстрацию в art или установите 3D Decorations отдельно. Для спирали задайте align="top". Переключать разделы можно стрелками.',
