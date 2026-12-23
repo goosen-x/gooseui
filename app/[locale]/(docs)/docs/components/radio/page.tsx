@@ -8,6 +8,7 @@ import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Label } from "@/registry/gooseui/ui/label"
 import { Radio } from "@/registry/gooseui/ui/radio"
@@ -81,7 +82,12 @@ const content: Dict<typeof en> = {
 type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return { title: "Radio", description: content[locale as Locale].description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/radio",
+    title: "Radio",
+    description: content[locale as Locale].description,
+  })
 }
 export default async function RadioPage({ params }: Props) {
   const { locale } = await params

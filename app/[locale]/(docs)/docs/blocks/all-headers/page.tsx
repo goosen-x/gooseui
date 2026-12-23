@@ -15,6 +15,7 @@ import {
   type HeaderSource,
 } from "@/lib/blocks/header-sources"
 import { BLOCK_ITEMS, isDraftBlock } from "@/lib/config/blocks-registry"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
 
@@ -82,7 +83,12 @@ interface AllHeadersPageProps {
 export async function generateMetadata({ params }: AllHeadersPageProps) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.metaTitle, description: t.metaDescription }
+  return pageMetadata({
+    locale,
+    path: "/docs/blocks/all-headers",
+    title: t.metaTitle,
+    description: t.metaDescription,
+  })
 }
 
 const sourceIds = new Set(HEADER_SOURCES.map((s) => s.blockId))

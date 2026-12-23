@@ -7,6 +7,7 @@ import {
   filterDraftItems,
   navTitle,
 } from "@/lib/config/docs-navigation"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { type CatalogHook, hookGroupBySlug } from "./catalog-data"
 import { HooksCatalog } from "./hooks-catalog"
 
@@ -34,7 +35,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.metaTitle, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/hooks",
+    title: t.metaTitle,
+    description: t.description,
+  })
 }
 
 export default async function HooksPage({ params }: Props) {

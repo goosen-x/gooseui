@@ -6,9 +6,26 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { ThemeToggleDemo, ThemeToggleTransitionDemo } from "./theme-toggle-demo"
 
 type Props = { params: Promise<{ locale: string }> }
+const description = {
+  en: "Theme Toggle is a button that switches between light and dark themes with a sun and moon animation. The component knows nothing about a theme provider: it takes the current theme in theme and reports a change through onThemeChange. That lets you wire it to next-themes or any store of your own. It is built on Button, the icon size comes from the size prop, and the animation turns off under prefers-reduced-motion. The transition prop adds a page-wide View Transitions API animation of the theme change: fade, scale, slide, circle, wipe, blur or diamond.",
+  ru: "Theme Toggle - кнопка переключения светлой и тёмной темы с анимацией солнца и луны. Компонент ничего не знает о провайдере тем: текущую тему он получает в theme, а смену отдаёт в onThemeChange. Поэтому его можно подключить к next-themes или к любому своему хранилищу. Кнопка построена на Button, размер иконки задаётся пропом size, анимация отключается при prefers-reduced-motion. Проп transition добавляет анимацию смены темы на всей странице через View Transitions API: fade, scale, slide, circle, wipe, blur или diamond.",
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/theme-toggle",
+    title: "Theme Toggle",
+    description: pick(description, locale),
+  })
+}
+
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -43,9 +60,7 @@ export default async function Page({ params }: Props) {
       <div className="space-y-8">
         <DocsPageNav title="Theme Toggle" />
         <p className="text-lg text-muted-foreground">
-          {ru
-            ? "Theme Toggle - кнопка переключения светлой и тёмной темы с анимацией солнца и луны. Компонент ничего не знает о провайдере тем: текущую тему он получает в theme, а смену отдаёт в onThemeChange. Поэтому его можно подключить к next-themes или к любому своему хранилищу. Кнопка построена на Button, размер иконки задаётся пропом size, анимация отключается при prefers-reduced-motion. Проп transition добавляет анимацию смены темы на всей странице через View Transitions API: fade, scale, slide, circle, wipe, blur или diamond."
-            : "Theme Toggle is a button that switches between light and dark themes with a sun and moon animation. The component knows nothing about a theme provider: it takes the current theme in theme and reports a change through onThemeChange. That lets you wire it to next-themes or any store of your own. It is built on Button, the icon size comes from the size prop, and the animation turns off under prefers-reduced-motion. The transition prop adds a page-wide View Transitions API animation of the theme change: fade, scale, slide, circle, wipe, blur or diamond."}
+          {pick(description, locale)}
         </p>
         <BrowserSupport
           title={sections[0][1]}

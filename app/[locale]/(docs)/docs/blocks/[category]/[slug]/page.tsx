@@ -16,6 +16,7 @@ import {
   isDraftBlock,
 } from "@/lib/config/blocks-registry"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
 import { BlockDocs } from "./block-docs"
@@ -70,10 +71,12 @@ export async function generateMetadata({ params }: BlockPageProps) {
     return { title: t.notFound }
   }
 
-  return {
+  return pageMetadata({
+    locale,
+    path: `/docs/blocks/${block.category}/${block.slug}`,
     title: t.metaTitle(block.name),
     description: pick(block.description, locale),
-  }
+  })
 }
 
 export default async function BlockPage({ params }: BlockPageProps) {

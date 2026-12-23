@@ -8,6 +8,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { MasonryGrid, MasonryItem } from "@/registry/gooseui/ui/masonry-grid"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -309,7 +310,12 @@ const heights = [120, 200, 90, 160, 240, 110, 180, 130, 210, 100, 150, 190]
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "Masonry Grid", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/masonry-grid",
+    title: "Masonry Grid",
+    description: t.description,
+  })
 }
 
 export default async function MasonryGridPage({ params }: Props) {

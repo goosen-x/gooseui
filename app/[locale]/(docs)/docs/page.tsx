@@ -7,6 +7,7 @@ import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -93,7 +94,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.metaTitle, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs",
+    title: t.metaTitle,
+    description: t.description,
+  })
 }
 
 export default async function IntroductionPage({ params }: Props) {

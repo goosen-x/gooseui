@@ -8,6 +8,7 @@ import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { TooltipDemo } from "./demo"
 
 const en = {
@@ -72,10 +73,12 @@ const content: Dict<typeof en> = {
 type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return {
+  return pageMetadata({
+    locale,
+    path: "/docs/components/tooltip",
     title: "Tooltip",
     description: content[locale as Locale].description,
-  }
+  })
 }
 export default async function Page({ params }: Props) {
   const { locale } = await params

@@ -14,6 +14,7 @@ import {
   filterDraftItems,
   navTitle,
 } from "@/lib/config/docs-navigation"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { type CatalogItem, SearchPanelDemo } from "./search-panel-demo"
 import { SearchPanelMorphDemo } from "./search-panel-morph-demo"
 
@@ -195,10 +196,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return {
+  return pageMetadata({
+    locale,
+    path: "/docs/components/search-panel",
     title: "Search Panel",
     description: t.description,
-  }
+  })
 }
 
 export default async function SearchPanelPage({ params }: Props) {

@@ -7,6 +7,7 @@ import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   NotificationPromptCompactDemo,
   NotificationPromptDemo,
@@ -123,7 +124,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "Notification Prompt", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/notification-prompt",
+    title: "Notification Prompt",
+    description: t.description,
+  })
 }
 
 export default async function NotificationPromptPage({ params }: Props) {

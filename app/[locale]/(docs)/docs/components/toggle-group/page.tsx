@@ -6,6 +6,8 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   ToggleGroupDemo,
   ToggleGroupFormattingDemo,
@@ -14,6 +16,21 @@ import {
 } from "./toggle-group-demo"
 
 type Props = { params: Promise<{ locale: string }> }
+const description = {
+  en: "Browser support",
+  ru: "Поддержка браузеров",
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/toggle-group",
+    title: "Toggle Group",
+    description: pick(description, locale),
+  })
+}
+
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -36,7 +53,7 @@ export default async function Page({ params }: Props) {
             : 'Toggle Group lets users choose one option or several from a set. It uses native radio inputs (type="single") or checkboxes (type="multiple"), so values go into form data without JavaScript. The selected option can be controlled by the parent. Each option can contain text or an icon.'}
         </p>
         <BrowserSupport
-          title={ru ? "Поддержка браузеров" : "Browser support"}
+          title={pick(description, locale)}
           features={[
             {
               featureId: "has",

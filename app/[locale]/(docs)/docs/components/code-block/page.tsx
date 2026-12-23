@@ -7,6 +7,7 @@ import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { CodeBlockDemo } from "./code-block-demo"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -230,7 +231,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/code-block",
+    title: t.title,
+    description: t.description,
+  })
 }
 const heading =
   "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"

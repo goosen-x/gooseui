@@ -7,6 +7,7 @@ import { InstallCommand } from "@/components/docs/install-command"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   AddToCalendarAllDayDemo,
   AddToCalendarDemo,
@@ -233,7 +234,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/add-to-calendar",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 const tableClass = "w-full text-sm min-w-[500px]"

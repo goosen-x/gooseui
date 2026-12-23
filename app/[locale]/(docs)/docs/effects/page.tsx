@@ -15,6 +15,7 @@ import {
   groupNavItems,
   navTitle,
 } from "@/lib/config/docs-navigation"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/gooseui/ui/badge"
 
@@ -84,7 +85,12 @@ const content: Dict<Content> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.metaTitle, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/effects",
+    title: t.metaTitle,
+    description: t.description,
+  })
 }
 
 export default async function EffectsPage({ params }: Props) {

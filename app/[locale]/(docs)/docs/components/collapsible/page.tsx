@@ -6,6 +6,8 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
   Collapsible,
@@ -15,6 +17,21 @@ import {
 import { CollapsibleControlledDemo } from "./collapsible-controlled-demo"
 
 type Props = { params: Promise<{ locale: string }> }
+const description = {
+  en: "Basic",
+  ru: "Базовый",
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/collapsible",
+    title: "Collapsible",
+    description: pick(description, locale),
+  })
+}
+
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -87,7 +104,7 @@ export default async function Page({ params }: Props) {
         </DocsSection>
         <DocsSection id="examples" title={sections[4][1]}>
           <div className="space-y-6">
-            <h3 className="font-medium">{ru ? "Базовый" : "Basic"}</h3>
+            <h3 className="font-medium">{pick(description, locale)}</h3>
             <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-12">
               <Collapsible className="w-72 space-y-2">
                 <CollapsibleTrigger asChild>

@@ -6,6 +6,7 @@ import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   ResizableHandle,
   ResizablePanel,
@@ -124,7 +125,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/resizable",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 const cell = "flex h-full items-center justify-center p-4 text-sm font-medium"

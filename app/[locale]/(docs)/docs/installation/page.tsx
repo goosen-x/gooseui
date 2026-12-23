@@ -14,6 +14,7 @@ import {
   filterDraftItems,
   navTitle,
 } from "@/lib/config/docs-navigation"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -190,7 +191,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/installation",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 export default async function InstallationPage({ params }: Props) {

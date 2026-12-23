@@ -15,6 +15,7 @@ import {
 import { getBlockCode } from "@/lib/blocks/utils.server"
 import { getBlocksByCategory, isDraftBlock } from "@/lib/config/blocks-registry"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 
 const en = {
@@ -60,10 +61,12 @@ export async function generateMetadata({ params }: CategoryPageProps) {
     return { title: t.notFound }
   }
 
-  return {
+  return pageMetadata({
+    locale,
+    path: `/docs/blocks/${category.id}`,
     title: t.metaTitle(pick(category.name, locale)),
     description: pick(category.description, locale),
-  }
+  })
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

@@ -34,6 +34,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 
 // import { ComponentName } from "@/registry/gooseui/ui/component-name"
 // import { ComponentDemo } from "./component-demo"
@@ -108,7 +109,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/my-component",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 export default async function ComponentNamePage({ params }: Props) {
