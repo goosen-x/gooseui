@@ -18,6 +18,10 @@ async function check(path, expected) {
 
 await check("/api/local-pages/shop", 404)
 await check("/review/api", 404)
+for (const path of ["/docs/blocks", "/docs/blocks/hero", "/ru/docs/blocks/all-headers"]) {
+  const page = await check(path, preview ? 200 : 404)
+  await page.body?.cancel()
+}
 const shot = await check("/blocks/header-sources/pixeltool-d.jpg", preview ? 200 : 404)
 await shot.body?.cancel()
 const gallery = await (await check("/ru/docs/pages", preview ? 200 : 404)).text()
