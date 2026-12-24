@@ -4,6 +4,7 @@ import type { ComponentType } from "react"
 import { LazyCardPreview } from "@/components/docs/lazy-card-preview"
 
 const SLUGS = [
+  "3d-decorations",
   "activity-heatmap",
   "add-to-calendar",
   "alert",
@@ -21,6 +22,7 @@ const SLUGS = [
   "button-group",
   "calendar",
   "carousel",
+  "category-hero",
   "chart",
   "code-block",
   "collapsible",

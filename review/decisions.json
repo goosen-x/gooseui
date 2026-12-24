@@ -1183,6 +1183,22 @@
     "search-panel-css": {
       "status": "accepted",
       "comment": ""
+    },
+    "category-hero": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "category-hero-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "3d-decorations": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "3d-decorations-css": {
+      "status": "accepted",
+      "comment": ""
     }
   },
   "comment": ""

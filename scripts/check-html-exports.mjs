@@ -189,6 +189,36 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "category-hero"(page, mode) {
+    const buttons = page.locator(".goose-category-hero button")
+    // Both clicks must precede the scoped transition's deferred update.
+    await buttons.evaluateAll(([all, personality]) => {
+      personality.click()
+      all.click()
+    })
+    await settle(page, mode)
+    assert.equal(await buttons.first().getAttribute("aria-pressed"), "true")
+    assert.equal(await page.locator(".goose-category-hero h2").innerText(), "All tests")
+    await buttons.first().focus()
+    for (const [key, index] of [["ArrowLeft", 7], ["ArrowRight", 0]]) {
+      await page.keyboard.press(key)
+      await page.waitForSelector(".goose-category-hero button:focus[aria-pressed=true]", { timeout: 3000 })
+      assert(await buttons.nth(index).evaluate((el) => el === document.activeElement))
+    }
+    await buttons.nth(1).click()
+    await page.waitForSelector('.goose-category-hero h2:has-text("Personality")')
+    assert.equal(await page.locator(".goose-category-hero h2").innerText(), "Personality")
+    // A snapshot of the entire page can swallow the next pointer event.
+    const next = page.locator(".goose-category-hero button").nth(2)
+    const box = await next.boundingBox()
+    assert(box)
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await page.waitForSelector('.goose-category-hero h2:has-text("Emotions")', { timeout: 3000 })
+    assert.equal(await next.getAttribute("aria-pressed"), "true")
+  },
+  async "3d-decorations"(page) {
+    assert.equal(await page.locator(".goose-decorations picture").count(), 10)
+  },
   async switch(page) {
     const input = page.locator(".goose-switch__input")
     const thumb = () => page.locator(".goose-switch__thumb").evaluate((el) => el.getBoundingClientRect().left)

@@ -1,5 +1,13 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
+  "category-hero": [
+    "CategoryHero",
+    `<CategoryHero items={[
+      { id: "read", label: "Read", title: "Books", description: "Novels and stories.", count: 18 },
+      { id: "listen", label: "Listen", title: "Audio", description: "Read by authors.", count: 6 },
+    ]} />`,
+  ],
+  "3d-decorations": ["Decoration3D", `<Decoration3D shape="trefoil" />`],
   empty: [
     "Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyIcon, EmptyMedia",
     `<Empty>
