@@ -9,4 +9,5 @@ docs
 
 .local-pages
 
-/examples/
+/examples/*
+!/examples/presets
