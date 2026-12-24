@@ -47,18 +47,20 @@ import { PriceCards } from "@/registry/gooseui/blocks/prices/price-cards"
 import { PriceTable } from "@/registry/gooseui/blocks/prices/price-table"
 import { ReviewColumns } from "@/registry/gooseui/blocks/reviews/review-columns"
 import { ReviewSlider } from "@/registry/gooseui/blocks/reviews/review-slider"
+import { TeamGrid } from "@/registry/gooseui/blocks/team/team-grid"
 import { TeamList } from "@/registry/gooseui/blocks/team/team-list"
 import { TeamPortraits } from "@/registry/gooseui/blocks/team/team-portraits"
 
-// English texts live in the blocks, so a demo only adds the Russian ones.
+// English texts live in the blocks, so a demo usually adds only the Russian ones.
 function demo<P extends object>(
   Block: ComponentType<P>,
   ru: NoInfer<P>,
   wide = false,
+  en: Partial<P> = {},
 ) {
   return function Demo() {
     const block =
-      useLocale() === "ru" ? <Block {...ru} /> : <Block {...({} as P)} />
+      useLocale() === "ru" ? <Block {...ru} /> : <Block {...(en as P)} />
     return wide ? (
       block
     ) : (
@@ -174,6 +176,7 @@ const people = [
   {
     id: "anna",
     name: "Анна Соколова",
+    image: photo("team/anna", "Анна Соколова в очках и зелёном свитере"),
     role: "Терапевт",
     description: "Лечит кариес и каналы, восстанавливает сколы.",
     action: contactsLink("Записаться"),
@@ -181,6 +184,7 @@ const people = [
   {
     id: "mark",
     name: "Михаил Левин",
+    image: photo("team/mark", "Михаил Левин, короткие седые волосы"),
     role: "Хирург",
     description: "Удаляет зубы и ставит импланты.",
     action: contactsLink("Записаться"),
@@ -188,6 +192,7 @@ const people = [
   {
     id: "daria",
     name: "Дарья Орлова",
+    image: photo("team/darya", "Дарья Орлова в светлом свитере"),
     role: "Ортодонт",
     description: "Исправляет прикус брекетами и каппами.",
     action: contactsLink("Записаться"),
@@ -195,9 +200,45 @@ const people = [
   {
     id: "oleg",
     name: "Олег Маркин",
+    image: photo("team/oleg", "Олег Маркин с короткой бородой"),
     role: "Гигиенист",
     description: "Чистит зубы и помогает выбрать щётку.",
     action: contactsLink("Записаться"),
+  },
+]
+const bookVisit = contactsLink("Book a visit")
+const peopleEn = [
+  {
+    id: "anna",
+    name: "Anna Reed",
+    image: photo("team/anna", "Anna Reed in glasses and a green sweater"),
+    role: "Dentist",
+    description: "Treats caries and restores teeth.",
+    action: bookVisit,
+  },
+  {
+    id: "mark",
+    name: "Mark Olsen",
+    image: photo("team/mark", "Mark Olsen, short grey hair"),
+    role: "Orthodontist",
+    description: "Straightens teeth with braces and clear aligners.",
+    action: bookVisit,
+  },
+  {
+    id: "lena",
+    name: "Lena Fox",
+    image: photo("team/darya", "Lena Fox in a light sweater"),
+    role: "Hygienist",
+    description: "Cleans teeth and helps to choose a brush.",
+    action: bookVisit,
+  },
+  {
+    id: "paul",
+    name: "Paul Marsh",
+    image: photo("team/oleg", "Paul Marsh with a short beard"),
+    role: "Surgeon",
+    description: "Removes wisdom teeth and places implants.",
+    action: bookVisit,
   },
 ]
 const source = { label: "Пример источника", href: "https://example.com" }
@@ -624,11 +665,24 @@ export const LocationMapDemo = demo(LocationMap, {
     map: "Карта",
   },
 })
-export const TeamListDemo = demo(TeamList, { title: "Наши врачи", people })
-export const TeamPortraitsDemo = demo(TeamPortraits, {
-  title: "Наши врачи",
-  people,
-})
+export const TeamGridDemo = demo(
+  TeamGrid,
+  { title: "Наши врачи", people: people.slice(0, 3) },
+  false,
+  { people: peopleEn.slice(0, 3) },
+)
+export const TeamListDemo = demo(
+  TeamList,
+  { title: "Наши врачи", people },
+  false,
+  { people: peopleEn },
+)
+export const TeamPortraitsDemo = demo(
+  TeamPortraits,
+  { title: "Наши врачи", people },
+  false,
+  { people: peopleEn },
+)
 export const ReviewSliderDemo = demo(ReviewSlider, {
   title: "Отзывы",
   reviews,

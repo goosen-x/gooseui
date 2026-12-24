@@ -19,7 +19,6 @@ import { LogoRow } from "@/registry/gooseui/blocks/marketing/logo-row"
 import { Plans } from "@/registry/gooseui/blocks/prices/plans"
 import { PriceList } from "@/registry/gooseui/blocks/prices/price-list"
 import { ReviewsGrid } from "@/registry/gooseui/blocks/reviews/reviews-grid"
-import { TeamGrid } from "@/registry/gooseui/blocks/team/team-grid"
 
 const useRu = () => useLocale() === "ru"
 function Frame({ children }: { children: ReactNode }) {
@@ -100,45 +99,6 @@ export function PriceListDemo() {
         />
       ) : (
         <PriceList />
-      )}
-    </Frame>
-  )
-}
-
-export function TeamGridDemo() {
-  const ru = useRu()
-  const action = { label: "Записаться", href: "#contacts" }
-  return (
-    <Frame>
-      {ru ? (
-        <TeamGrid
-          title="Наши врачи"
-          people={[
-            {
-              id: "anna",
-              name: "Анна Соколова",
-              role: "Терапевт",
-              description: "Лечит кариес и каналы, восстанавливает сколы.",
-              action,
-            },
-            {
-              id: "mark",
-              name: "Михаил Левин",
-              role: "Хирург",
-              description: "Удаляет зубы и ставит импланты.",
-              action,
-            },
-            {
-              id: "lena",
-              name: "Дарья Орлова",
-              role: "Ортодонт",
-              description: "Исправляет прикус брекетами и капами.",
-              action,
-            },
-          ]}
-        />
-      ) : (
-        <TeamGrid />
       )}
     </Frame>
   )

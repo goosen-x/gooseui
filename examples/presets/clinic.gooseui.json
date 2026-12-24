@@ -394,6 +394,10 @@
             "target": {
               "sectionId": "contacts"
             }
+          },
+          "image": {
+            "src": "/blocks/presets/team/anna.webp",
+            "alt": "Анна Соколова в очках и зелёном свитере"
           }
         },
         {
@@ -406,6 +410,10 @@
             "target": {
               "sectionId": "contacts"
             }
+          },
+          "image": {
+            "src": "/blocks/presets/team/mark.webp",
+            "alt": "Михаил Левин, короткие седые волосы"
           }
         },
         {
@@ -418,6 +426,10 @@
             "target": {
               "sectionId": "contacts"
             }
+          },
+          "image": {
+            "src": "/blocks/presets/team/darya.webp",
+            "alt": "Дарья Орлова в светлом свитере"
           }
         },
         {
@@ -430,6 +442,10 @@
             "target": {
               "sectionId": "contacts"
             }
+          },
+          "image": {
+            "src": "/blocks/presets/team/ilya.webp",
+            "alt": "Илья Белов, тёмные волосы"
           }
         }
       ]

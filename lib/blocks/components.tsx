@@ -28,7 +28,6 @@ import {
   ReviewsGridDemo,
   StepsDemo,
   StoryDemo,
-  TeamGridDemo,
 } from "@/components/blocks/section-demos"
 import {
   ContactCardsDemo,
@@ -66,6 +65,7 @@ import {
   StepTimelineDemo,
   StoryPanelDemo,
   StoryWideDemo,
+  TeamGridDemo,
   TeamListDemo,
   TeamPortraitsDemo,
 } from "@/components/blocks/section-variants"

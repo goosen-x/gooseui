@@ -98,7 +98,7 @@ export function TeamGrid({
                 src={person.image.src}
                 alt={person.image.alt}
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-top"
+                className="aspect-square w-full object-cover object-top"
               />
             ) : (
               <div
@@ -106,7 +106,7 @@ export function TeamGrid({
                 className={cn(
                   "grid place-items-center bg-primary/10 font-semibold text-foreground",
                   photos
-                    ? "aspect-[4/3] w-full text-5xl"
+                    ? "aspect-square w-full text-5xl"
                     : "m-6 me-0 size-14 shrink-0 rounded-full text-lg @2xl:mb-0 @2xl:size-16 @2xl:text-xl",
                 )}
               >
