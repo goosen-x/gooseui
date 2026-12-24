@@ -158,6 +158,8 @@ async function focusProblems(page) {
       const el = document.activeElement
       if (!el || el === document.body) return null
       const target = visible(el) && el.getBoundingClientRect().width > 4 ? el : (el.closest("label, summary") ?? el.parentElement)
+      // A hidden radio sits at the top of its group, the ring is on its label, possibly below the fold.
+      if (target === el.parentElement) [...(el.labels ?? [])].find(visible)?.scrollIntoView({ block: "center" })
       const r = target.getBoundingClientRect()
       const x = Math.max(0, r.left - 8), y = Math.max(0, r.top - 8)
       return {
