@@ -48,6 +48,19 @@ const nextConfig: NextConfig = {
   // Reduce response headers
   poweredByHeader: false,
 
+  // Pictures of the Pokémon grid on preview
+  images: {
+    remotePatterns: BLOCKS_ENABLED
+      ? [
+          {
+            protocol: "https",
+            hostname: "raw.githubusercontent.com",
+            pathname: "/PokeAPI/sprites/master/sprites/pokemon/other/home/**",
+          },
+        ]
+      : [],
+  },
+
   // Async Autocomplete was renamed to Searchbar
   // Thumbnail Gallery was merged into Carousel (CarouselThumbnails);
   // Install Prompt (PWA) became Notification Prompt
