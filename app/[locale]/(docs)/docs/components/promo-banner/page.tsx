@@ -6,6 +6,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   PromoBannerDemo,
   PromoBannerGradients,
@@ -128,10 +129,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return {
+  return pageMetadata({
+    locale,
+    path: "/docs/components/promo-banner",
     title: "Promo Banner",
     description: t.description,
-  }
+  })
 }
 
 export default async function PromoBannerPage({ params }: Props) {

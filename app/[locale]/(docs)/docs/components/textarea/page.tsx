@@ -4,6 +4,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Textarea } from "@/registry/gooseui/ui/textarea"
 
 const en = {
@@ -28,10 +29,12 @@ const content: Dict<typeof en> = {
 type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
-  return {
+  return pageMetadata({
+    locale,
+    path: "/docs/components/textarea",
     title: "Textarea",
     description: content[locale as Locale].description,
-  }
+  })
 }
 export default async function TextareaPage({ params }: Props) {
   const { locale } = await params

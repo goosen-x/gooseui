@@ -7,6 +7,7 @@ import { DocsPreview } from "@/components/docs/docs-preview"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { StackingCardsDemo } from "./demo"
 
 const en = {
@@ -76,7 +77,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "Stacking Cards", description: t.cardsThatStackOn }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/stacking-cards",
+    title: "Stacking Cards",
+    description: t.cardsThatStackOn,
+  })
 }
 
 export default async function StackingCardsPage({ params }: Props) {

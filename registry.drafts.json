@@ -56,6 +56,285 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "header-announcement",
+      "type": "registry:block",
+      "title": "Announcement Header",
+      "description": "Dismissible announcement bar above a header with pill navigation, a ⌘K search button, favorites and a theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/dialog",
+        "@gooseui/dropdown-menu",
+        "@gooseui/kbd",
+        "@gooseui/sheet",
+        "@gooseui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-announcement.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-announcement.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-announcement.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-announcement.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-docs",
+      "type": "registry:block",
+      "title": "Docs Header",
+      "description": "Documentation header with search, GitHub stars and a language switcher.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/search-panel",
+        "@gooseui/sheet",
+        "@gooseui/kbd",
+        "@gooseui/github-stars",
+        "@gooseui/language-switcher"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-docs.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-docs.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-docs.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-docs.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-floating",
+      "type": "registry:block",
+      "title": "Floating Header",
+      "description": "Floating capsule header with a services dropdown and a call-to-action button with an arrow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/navigation-menu",
+        "@gooseui/burger-button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-floating.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-floating.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-floating.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-floating.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-portfolio",
+      "type": "registry:block",
+      "title": "Portfolio Header",
+      "description": "Personal site header with an underlined active link, a résumé download, a language select and a theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/language-switcher",
+        "@gooseui/theme-toggle",
+        "@gooseui/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-portfolio.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-portfolio.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-portfolio.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-portfolio.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-centered",
+      "type": "registry:block",
+      "title": "Centered Header",
+      "description": "Minimal header with centered navigation and a theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/sheet",
+        "@gooseui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-centered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-centered.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-centered.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-centered.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-capsule",
+      "type": "registry:block",
+      "title": "Capsule Header",
+      "description": "Inverted capsule header for apps with many sections, a sign-in button and a settings key.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/popover",
+        "@gooseui/burger-button",
+        "@gooseui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-capsule.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-capsule.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-capsule.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-capsule.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-game",
+      "type": "registry:block",
+      "title": "Game Header",
+      "description": "Game header with a streak counter and a coin balance that opens a drawer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-game.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-game.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-shop",
+      "type": "registry:block",
+      "title": "Shop Header",
+      "description": "Store header with uppercase navigation, a phone number and a cart with an item count.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-shop.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-shop.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-shop.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-shop.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-two-tier",
+      "type": "registry:block",
+      "title": "Two-Tier Header",
+      "description": "Two-row header with a promo countdown bar, search, contacts, a catalog button and dropdown navigation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/mega-menu",
+        "@gooseui/dropdown-menu",
+        "@gooseui/sheet",
+        "@gooseui/sliding-number"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-two-tier.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-two-tier.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-two-tier.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-two-tier.client.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-newsroom",
+      "type": "registry:block",
+      "title": "Newsroom Header",
+      "description": "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/dialog",
+        "@gooseui/sheet",
+        "@gooseui/popover",
+        "@gooseui/drawer",
+        "@gooseui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-newsroom.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-newsroom.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-cobrand",
+      "type": "registry:block",
+      "title": "Co-Branded Header",
+      "description": "Header with two logos side by side, secondary links and a primary call-to-action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/burger-button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-cobrand.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-cobrand.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-cobrand.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-cobrand.client.tsx"
+        }
+      ]
     }
   ]
 }

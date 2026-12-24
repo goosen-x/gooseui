@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server"
 import type { ReactNode } from "react"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -380,7 +381,12 @@ const content: Dict<LegalContent> = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/privacy",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 export default async function PrivacyPage({ params }: Props) {

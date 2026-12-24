@@ -5,6 +5,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   ScrollSpyBasicDemo,
   ScrollSpyDynamicDemo,
@@ -144,7 +145,12 @@ const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "useScrollSpy", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/hooks/use-scroll-spy",
+    title: "useScrollSpy",
+    description: t.description,
+  })
 }
 
 export default async function UseScrollSpyPage({ params }: Props) {

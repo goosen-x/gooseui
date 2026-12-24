@@ -6,7 +6,28 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Demo } from "./demo"
+
+const description = {
+  en: "Sheet presents content in a modal layer above the page. The native dialog element manages focus and the Escape key. Its state can be controlled or uncontrolled. Animations respect reduced motion preferences.",
+  ru: "Sheet открывает содержимое в модальном окне поверх страницы. Нативный элемент dialog управляет фокусом и клавишей Escape. Компонент поддерживает управляемое и неуправляемое состояние. Анимация учитывает настройки уменьшения движения.",
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/sheet",
+    title: "Sheet",
+    description: pick(description, locale),
+  })
+}
 
 export default async function Page({
   params,
@@ -29,9 +50,7 @@ export default async function Page({
       <div className="space-y-8">
         <DocsPageNav title="Sheet" />
         <p className="text-lg text-muted-foreground">
-          {ru
-            ? "Sheet открывает содержимое в модальном окне поверх страницы. Нативный элемент dialog управляет фокусом и клавишей Escape. Компонент поддерживает управляемое и неуправляемое состояние. Анимация учитывает настройки уменьшения движения."
-            : "Sheet presents content in a modal layer above the page. The native dialog element manages focus and the Escape key. Its state can be controlled or uncontrolled. Animations respect reduced motion preferences."}
+          {pick(description, locale)}
         </p>
         <BrowserSupport
           title={sections[0][1]}

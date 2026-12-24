@@ -6,6 +6,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { RevealOnScrollDemo } from "./demo"
 
 const en = {
@@ -69,10 +70,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return {
+  return pageMetadata({
+    locale,
+    path: "/docs/effects/reveal-on-scroll",
     title: "Reveal on Scroll",
     description: t.elementsRevealWithAnimation,
-  }
+  })
 }
 
 export default async function RevealOnScrollPage({ params }: Props) {

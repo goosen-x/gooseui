@@ -5,6 +5,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { BaselineStatus } from "@/registry/gooseui/ui/baseline-status"
 
 const en = {
@@ -96,10 +97,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return {
+  return pageMetadata({
+    locale,
+    path: "/docs/components/baseline-status",
     title: "Baseline Status",
     description: t.description,
-  }
+  })
 }
 
 export default async function BaselineStatusPage({ params }: Props) {

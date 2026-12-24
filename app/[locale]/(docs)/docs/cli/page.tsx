@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { getAvailableComponents } from "@/lib/config/docs-navigation"
 import { getInstallPackageName } from "@/lib/config/registry"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import registry from "@/registry.json"
 
@@ -80,7 +81,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "CLI", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/cli",
+    title: "CLI",
+    description: t.description,
+  })
 }
 
 export default async function CLIPage({ params }: Props) {

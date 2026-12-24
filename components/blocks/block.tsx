@@ -11,6 +11,7 @@ import {
 import Link from "next/link"
 import { useLocale } from "next-intl"
 import * as React from "react"
+import { DemoLinkGuard } from "@/components/blocks/demo-link-guard"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsLink } from "@/components/docs/docs-link"
 import { useCopyToast } from "@/hooks/use-copy-toast"
@@ -240,12 +241,12 @@ export function Block({
             style={{ width: size }}
           >
             {BlockComponent ? (
-              <div
+              <DemoLinkGuard
                 className="w-full overflow-hidden"
                 style={{ minHeight: block.iframeHeight || 200 }}
               >
                 <BlockComponent />
-              </div>
+              </DemoLinkGuard>
             ) : (
               <div
                 className="flex items-center justify-center bg-muted/50"

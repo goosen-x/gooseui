@@ -9,6 +9,7 @@ import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   GlitchTextColorDemo,
   GlitchTextDemo,
@@ -122,7 +123,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "Glitch Text", description: t.animatedGlitchTextEffect }
+  return pageMetadata({
+    locale,
+    path: "/docs/effects/glitch-text",
+    title: "Glitch Text",
+    description: t.animatedGlitchTextEffect,
+  })
 }
 
 export default async function GlitchTextPage({ params }: Props) {

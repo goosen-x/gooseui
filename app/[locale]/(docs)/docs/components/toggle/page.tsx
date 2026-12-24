@@ -5,9 +5,26 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { ToggleDemo, ToggleIconDemo, ToggleIconTextDemo } from "./toggle-demo"
 
 type Props = { params: Promise<{ locale: string }> }
+const description = {
+  en: "Toggle is a two-state button. It exposes its state through aria-pressed. Use it for settings that can be switched on and off. It supports controlled and uncontrolled state.",
+  ru: "Toggle — кнопка с двумя состояниями. Она сообщает состояние через aria-pressed. Используйте её для включения и выключения параметров. Поддерживаются управляемый и неуправляемый режимы.",
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/toggle",
+    title: "Toggle",
+    description: pick(description, locale),
+  })
+}
+
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -24,9 +41,7 @@ export default async function Page({ params }: Props) {
       <div className="space-y-8">
         <DocsPageNav title="Toggle" />
         <p className="text-lg text-muted-foreground">
-          {ru
-            ? "Toggle — кнопка с двумя состояниями. Она сообщает состояние через aria-pressed. Используйте её для включения и выключения параметров. Поддерживаются управляемый и неуправляемый режимы."
-            : "Toggle is a two-state button. It exposes its state through aria-pressed. Use it for settings that can be switched on and off. It supports controlled and uncontrolled state."}
+          {pick(description, locale)}
         </p>
         <DocsSection id="preview" title={sections[0][1]}>
           <ToggleDemo />

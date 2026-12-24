@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import { Block } from "@/components/blocks/block"
@@ -15,6 +15,7 @@ import {
 import { getBlockCode } from "@/lib/blocks/utils.server"
 import { getBlocksByCategory, isDraftBlock } from "@/lib/config/blocks-registry"
 import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 
 const en = {
@@ -25,6 +26,7 @@ const en = {
   working: (name: string) =>
     `We're working on ${name.toLowerCase()} blocks. Stay tuned!`,
   empty: "No blocks in this category yet.",
+  allHeaders: "All headers side by side with their sites",
 }
 
 const content: Dict<typeof en> = {
@@ -37,6 +39,7 @@ const content: Dict<typeof en> = {
     working: (name) =>
       `Мы работаем над блоками «${name}». Следите за новостями!`,
     empty: "В этой категории пока нет блоков.",
+    allHeaders: "Все хедеры рядом с сайтами",
   },
 }
 
@@ -58,10 +61,12 @@ export async function generateMetadata({ params }: CategoryPageProps) {
     return { title: t.notFound }
   }
 
-  return {
+  return pageMetadata({
+    locale,
+    path: `/docs/blocks/${category.id}`,
     title: t.metaTitle(pick(category.name, locale)),
     description: pick(category.description, locale),
-  }
+  })
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -122,6 +127,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </p>
           </div>
         </div>
+        {categoryId === "headers" && (
+          <Button
+            variant="outline"
+            size="sm"
+            asChild
+            className="cursor-pointer"
+          >
+            <Link href="/docs/blocks/all-headers">
+              {t.allHeaders}
+              <ChevronRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
+        )}
       </div>
 
       {/* Coming soon notice (only in dev mode) */}

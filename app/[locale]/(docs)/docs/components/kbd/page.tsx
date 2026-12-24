@@ -5,6 +5,8 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   Kbd,
   KbdArrowDownIcon,
@@ -14,6 +16,21 @@ import {
 } from "@/registry/gooseui/ui/kbd"
 
 type Props = { params: Promise<{ locale: string }> }
+const description = {
+  en: "Kbd displays a keyboard key or shortcut. It uses the native kbd element for semantic markup. Combine keys in a group to show shortcuts. It works without JavaScript.",
+  ru: "Kbd показывает клавишу или сочетание клавиш. Компонент использует семантический элемент kbd. Объединяйте клавиши в группы для отображения сочетаний. Компонент работает без JavaScript.",
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/kbd",
+    title: "Kbd",
+    description: pick(description, locale),
+  })
+}
+
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -30,9 +47,7 @@ export default async function Page({ params }: Props) {
       <div className="space-y-8">
         <DocsPageNav title="Kbd" />
         <p className="text-lg text-muted-foreground">
-          {ru
-            ? "Kbd показывает клавишу или сочетание клавиш. Компонент использует семантический элемент kbd. Объединяйте клавиши в группы для отображения сочетаний. Компонент работает без JavaScript."
-            : "Kbd displays a keyboard key or shortcut. It uses the native kbd element for semantic markup. Combine keys in a group to show shortcuts. It works without JavaScript."}
+          {pick(description, locale)}
         </p>
         <DocsSection id="preview" title={sections[0][1]}>
           <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-12">

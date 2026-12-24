@@ -27,6 +27,7 @@ import {
   groupNavItems,
   navTitle,
 } from "@/lib/config/docs-navigation"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { cn } from "@/lib/utils"
 import { AnimatedTimer } from "@/registry/gooseui/ui/animated-timer"
 import { Badge } from "@/registry/gooseui/ui/badge"
@@ -288,7 +289,12 @@ const content: Content = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.metaTitle, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components",
+    title: t.metaTitle,
+    description: t.description,
+  })
 }
 
 export default async function ComponentsPage({ params }: Props) {

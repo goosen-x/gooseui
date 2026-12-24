@@ -5,6 +5,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   TypographyAffectsDemo,
   TypographyAsDemo,
@@ -104,7 +105,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "Typography", description: t.consistentTextStylingWith }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/typography",
+    title: "Typography",
+    description: t.consistentTextStylingWith,
+  })
 }
 
 export default async function TypographyPage({ params }: Props) {

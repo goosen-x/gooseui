@@ -17,7 +17,8 @@ ARG SITE_URL=https://gooseui.pro
 ENV NEXT_PUBLIC_DEPLOY_ENV=$DEPLOY_ENV
 ENV NEXT_PUBLIC_BASE_URL=$SITE_URL
 ENV NEXT_PUBLIC_APP_URL=$SITE_URL
-RUN if [ "$DEPLOY_ENV" = preview ]; then test -f public/examples/shop.html; else rm -rf public/examples; fi
+# Preview-only files: example sites and screenshots of our sites for /docs/blocks/all-headers
+RUN if [ "$DEPLOY_ENV" = preview ]; then test -f public/examples/shop.html; else rm -rf public/examples public/blocks/header-sources; fi
 RUN pnpm build
 # Files copied from a working folder can arrive as 600, the server then answers 500
 RUN chmod -R a+rX public .next/static

@@ -5,6 +5,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { UseDeferredInteractionDemo } from "./use-deferred-interaction-demo"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -107,7 +108,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "useDeferredInteraction", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/hooks/use-deferred-interaction",
+    title: "useDeferredInteraction",
+    description: t.description,
+  })
 }
 
 export default async function UseDeferredInteractionPage({ params }: Props) {

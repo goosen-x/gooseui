@@ -6,6 +6,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { ThemeTransitionDemo } from "./theme-transition-demo"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -100,7 +101,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "Theme Transition", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/effects/theme-transition",
+    title: "Theme Transition",
+    description: t.description,
+  })
 }
 
 const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"

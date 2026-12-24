@@ -4,6 +4,7 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { OtpExample, OtpInputDemo } from "./otp-input-demo"
 
 const DEMO_CODE = "1234"
@@ -101,6 +102,20 @@ const examples = [
     code: `<InputOTP maxLength={6} disabled aria-label="One-time code">\n  <InputOTPGroup>{/* six slots */}</InputOTPGroup>\n</InputOTP>`,
   },
 ] as const
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/otp-input",
+    title: "OTP Input",
+    description: translations[locale === "ru" ? "ru" : "en"].intro,
+  })
+}
 
 export default async function OtpInputPage({
   params,

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation"
+import { DemoLinkGuard } from "@/components/blocks/demo-link-guard"
 import { pick } from "@/i18n/dict"
 import {
   blocksMetadata,
@@ -49,8 +50,8 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <DemoLinkGuard className="min-h-screen bg-background">
       <BlockComponent />
-    </div>
+    </DemoLinkGuard>
   )
 }

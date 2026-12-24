@@ -5,6 +5,7 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   UseNowCountdownDemo,
   UseNowDemo,
@@ -103,7 +104,12 @@ const content: Dict<typeof en> = {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: "useNow", description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/hooks/use-now",
+    title: "useNow",
+    description: t.description,
+  })
 }
 
 export default async function UseNowPage({ params }: Props) {
