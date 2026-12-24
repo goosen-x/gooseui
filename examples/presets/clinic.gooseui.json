@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "ocean",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Улыбка — стоматология в Москве",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-16",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-02",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "care",
+          "variant": "composition-01",
+          "version": 1,
+          "contentId": "care"
+        },
+        {
+          "id": "prices",
+          "variant": "prices-01",
+          "version": 1,
+          "contentId": "prices"
+        },
+        {
+          "id": "doctors",
+          "variant": "team-02",
+          "version": 1,
+          "contentId": "doctors"
+        },
+        {
+          "id": "visit",
+          "variant": "composition-01",
+          "version": 1,
+          "contentId": "visit"
+        },
+        {
+          "id": "place",
+          "variant": "locations-01",
+          "version": 1,
+          "contentId": "place"
+        },
+        {
+          "id": "faq",
+          "variant": "faq-04",
+          "version": 1,
+          "contentId": "faq"
+        },
+        {
+          "id": "contacts",
+          "variant": "contact-01",
+          "version": 1,
+          "contentId": "contacts"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-04",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Улыбка",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "care-link",
+          "label": "Услуги",
+          "target": {
+            "sectionId": "care"
+          }
+        },
+        {
+          "id": "prices-link",
+          "label": "Цены",
+          "target": {
+            "sectionId": "prices"
+          }
+        },
+        {
+          "id": "doctors-link",
+          "label": "Врачи",
+          "target": {
+            "sectionId": "doctors"
+          }
+        },
+        {
+          "id": "visit-link",
+          "label": "Первый приём",
+          "target": {
+            "sectionId": "visit"
+          }
+        },
+        {
+          "id": "place-link",
+          "label": "Адрес",
+          "target": {
+            "sectionId": "place"
+          }
+        }
+      ],
+      "phone": {
+        "label": "+7 (000) 000-00-00",
+        "href": "tel:+70000000000"
+      },
+      "cta": {
+        "label": "Записаться",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "start": {
+      "eyebrow": "Стоматология для взрослых и детей",
+      "title": "Вылечим зубы без спешки",
+      "description": "На осмотре покажем снимки, объясним, что лечить сейчас, а что может подождать. План и цену вы получите до начала лечения.",
+      "images": [
+        {
+          "src": "/blocks/presets/clinic/chair.webp",
+          "alt": "Светлый кабинет со стоматологическим креслом"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "time",
+          "text": "Каждый день"
+        },
+        {
+          "icon": "people",
+          "text": "Дети с 3 лет"
+        },
+        {
+          "icon": "document",
+          "text": "Письменный план"
+        }
+      ],
+      "action": {
+        "label": "Записаться на осмотр",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "care": {
+      "version": 1,
+      "id": "care",
+      "title": "С чем приходят",
+      "intent": "parallel",
+      "items": [
+        {
+          "id": "pain",
+          "title": "Болит зуб",
+          "description": "Примем в день обращения, если есть свободное время. Сначала снимем боль, потом обсудим лечение.",
+          "action": {
+            "id": "ask-pain",
+            "label": "Записаться",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "clean",
+          "title": "Нужна чистка",
+          "description": "Снимем камень и налёт, отполируем эмаль. Обычно это занимает около часа.",
+          "action": {
+            "id": "ask-clean",
+            "label": "Записаться",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "missing",
+          "title": "Нет зуба",
+          "description": "Сравним имплант, мост и протез. Расскажем о сроках и ограничениях каждого варианта.",
+          "action": {
+            "id": "ask-missing",
+            "label": "Записаться",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "bite",
+          "title": "Хочу ровные зубы",
+          "description": "Ортодонт оценит прикус и предложит брекеты или прозрачные капы.",
+          "action": {
+            "id": "ask-bite",
+            "label": "Записаться",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "child",
+          "title": "Привести ребёнка",
+          "description": "Первый визит нужен для знакомства. Врач покажет инструменты и посчитает зубы.",
+          "action": {
+            "id": "ask-child",
+            "label": "Записаться",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "second",
+          "title": "Нужно второе мнение",
+          "description": "Возьмите снимки и план из другой клиники. Врач посмотрит их вместе с вами.",
+          "action": {
+            "id": "ask-second",
+            "label": "Записаться",
+            "sectionId": "contacts"
+          }
+        }
+      ]
+    },
+    "prices": {
+      "title": "Цены",
+      "groups": [
+        {
+          "id": "checkup",
+          "title": "Осмотр и снимки",
+          "items": [
+            {
+              "id": "exam",
+              "name": "Осмотр и план лечения",
+              "prices": [
+                {
+                  "value": "1 500 ₽"
+                }
+              ]
+            },
+            {
+              "id": "shot",
+              "name": "Прицельный снимок",
+              "prices": [
+                {
+                  "value": "600 ₽"
+                }
+              ]
+            },
+            {
+              "id": "pano",
+              "name": "Панорамный снимок",
+              "prices": [
+                {
+                  "value": "1 800 ₽"
+                }
+              ]
+            },
+            {
+              "id": "ct",
+              "name": "Томография",
+              "prices": [
+                {
+                  "label": "одна челюсть",
+                  "value": "2 900 ₽"
+                },
+                {
+                  "label": "обе",
+                  "value": "4 200 ₽"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "therapy",
+          "title": "Лечение",
+          "items": [
+            {
+              "id": "caries",
+              "name": "Кариес",
+              "description": "С анестезией и пломбой",
+              "prices": [
+                {
+                  "value": "от 6 500 ₽"
+                }
+              ]
+            },
+            {
+              "id": "canals",
+              "name": "Лечение каналов",
+              "description": "Под микроскопом",
+              "prices": [
+                {
+                  "label": "один канал",
+                  "value": "от 9 000 ₽"
+                },
+                {
+                  "label": "три канала",
+                  "value": "от 16 000 ₽"
+                }
+              ]
+            },
+            {
+              "id": "baby",
+              "name": "Молочный зуб",
+              "prices": [
+                {
+                  "value": "от 4 500 ₽"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hygiene",
+          "title": "Гигиена",
+          "items": [
+            {
+              "id": "cleaning",
+              "name": "Чистка",
+              "description": "Ультразвук, полировка, советы по уходу",
+              "prices": [
+                {
+                  "label": "взрослые",
+                  "value": "6 900 ₽"
+                },
+                {
+                  "label": "дети",
+                  "value": "3 900 ₽"
+                }
+              ]
+            },
+            {
+              "id": "whitening",
+              "name": "Отбеливание",
+              "description": "После осмотра и чистки",
+              "prices": [
+                {
+                  "value": "24 000 ₽"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "surgery",
+          "title": "Хирургия и протезы",
+          "items": [
+            {
+              "id": "remove",
+              "name": "Удаление зуба",
+              "prices": [
+                {
+                  "value": "от 4 000 ₽"
+                }
+              ]
+            },
+            {
+              "id": "implant",
+              "name": "Имплант с установкой",
+              "description": "Коронка оплачивается отдельно",
+              "prices": [
+                {
+                  "value": "от 48 000 ₽"
+                }
+              ]
+            },
+            {
+              "id": "crown",
+              "name": "Коронка из циркония",
+              "prices": [
+                {
+                  "value": "от 32 000 ₽"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Точную сумму врач назовёт после осмотра и запишет в план лечения."
+    },
+    "doctors": {
+      "title": "Врачи",
+      "people": [
+        {
+          "id": "sokolova",
+          "name": "Анна Соколова",
+          "role": "Терапевт",
+          "description": "Лечит кариес и каналы, восстанавливает сколы.",
+          "action": {
+            "label": "Записаться",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "levin",
+          "name": "Михаил Левин",
+          "role": "Хирург-имплантолог",
+          "description": "Удаляет зубы, ставит импланты, наращивает кость.",
+          "action": {
+            "label": "Записаться",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "orlova",
+          "name": "Дарья Орлова",
+          "role": "Ортодонт",
+          "description": "Исправляет прикус брекетами и капами.",
+          "action": {
+            "label": "Записаться",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "belov",
+          "name": "Илья Белов",
+          "role": "Детский стоматолог",
+          "description": "Принимает детей с трёх лет.",
+          "action": {
+            "label": "Записаться",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        }
+      ]
+    },
+    "visit": {
+      "version": 1,
+      "id": "visit",
+      "title": "Как проходит первый приём",
+      "intent": "sequence",
+      "items": [
+        {
+          "id": "talk",
+          "title": "Разговор",
+          "description": "Расскажете, что беспокоит, какие лекарства принимаете и на что есть аллергия."
+        },
+        {
+          "id": "look",
+          "title": "Осмотр и снимки",
+          "description": "Врач проверит зубы и дёсны, при необходимости сделает снимок."
+        },
+        {
+          "id": "plan",
+          "title": "План лечения",
+          "description": "Получите список работ с ценами. Отметим, что срочно, а что можно отложить."
+        },
+        {
+          "id": "decide",
+          "title": "Решение",
+          "description": "Можно начать сразу или взять план домой."
+        }
+      ]
+    },
+    "place": {
+      "title": "Как нас найти",
+      "places": [
+        {
+          "id": "main",
+          "name": "Клиника на Соколе",
+          "address": "Москва, Ленинградский проспект, вымышленный дом 300",
+          "note": "Первый этаж, есть пандус. У входа две парковки для пациентов.",
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "open": "08:00",
+              "close": "21:00"
+            },
+            {
+              "days": [
+                6,
+                7
+              ],
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "timeZone": "Europe/Moscow",
+          "phone": {
+            "label": "+7 (000) 000-00-00",
+            "href": "tel:+70000000000"
+          },
+          "mapHref": "https://yandex.ru/maps/213/moscow/"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Вопросы",
+      "items": [
+        {
+          "id": "hurt",
+          "question": "Лечить больно?",
+          "answer": "Перед лечением врач делает анестезию и проверяет, что она подействовала. Если почувствуете боль, поднимите руку, врач остановится."
+        },
+        {
+          "id": "child",
+          "question": "Нужно ли готовить ребёнка к приёму?",
+          "answer": "Скажите, что врач посмотрит и посчитает зубы. Лучше приходить утром, когда ребёнок выспался и поел."
+        },
+        {
+          "id": "docs",
+          "question": "Можно вернуть часть денег через налоговую?",
+          "answer": "Да, если вы платите подоходный налог. Справку подготовим по вашему запросу."
+        },
+        {
+          "id": "cancel",
+          "question": "Как отменить запись?",
+          "answer": "Позвоните хотя бы за день. Так мы успеем отдать время другому пациенту."
+        }
+      ]
+    },
+    "contacts": {
+      "title": "Запишитесь на приём",
+      "description": "Оставьте телефон, администратор перезвонит и подберёт время.",
+      "topic": "Врач или причина визита",
+      "message": "Удобные дни и часы",
+      "submit": "Записаться",
+      "delivery": "demo"
+    },
+    "bottom": {
+      "description": "Стоматология для взрослых и детей.",
+      "note": "Демонстрационный сайт. Клиника, врачи и цены вымышлены. Имеются противопоказания, необходима консультация специалиста.",
+      "address": "Москва, Ленинградский проспект, вымышленный дом 300",
+      "hours": "пн–пт 8:00–21:00, сб и вс 10:00–18:00"
+    }
+  }
+}

@@ -36,6 +36,8 @@ export interface HeaderPortfolioLabels {
 }
 
 export interface HeaderPortfolioProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
   /** Bold wordmark next to the mark. */
   brand?: string
   /** Replaces the default round mark. */
@@ -123,6 +125,7 @@ const HATCH_CSS = `
  * small client islands.
  */
 export function HeaderPortfolio({
+  actions,
   brand = "brightfold",
   logo,
   links = DEFAULT_LINKS,
@@ -208,19 +211,19 @@ export function HeaderPortfolio({
           />
         </>
       )}
-      <div className="flex h-16 items-center justify-between gap-6 px-5">
+      <div className="flex min-h-16 items-center justify-between gap-4 px-5">
         <div className="flex min-w-0 items-center">
           {renderLink({
             href: homeHref,
             className: cn(
-              "flex shrink-0 cursor-pointer items-center gap-2 rounded-full text-2xl font-bold tracking-tight transition-colors hover:text-foreground/80",
+              "flex min-w-0 cursor-pointer items-center gap-2 rounded-full text-2xl font-bold tracking-tight transition-colors hover:text-foreground/80",
               focusRing,
             ),
             children: (
               <>
                 <span className="sr-only">{labels.home}</span>
                 {mark}
-                <span aria-hidden="true">{brand}</span>
+                <span className="truncate">{brand}</span>
               </>
             ),
           })}
@@ -272,9 +275,14 @@ export function HeaderPortfolio({
         </div>
 
         {/* Desktop: links and controls */}
-        <div className="hidden shrink-0 items-center gap-6 xl:flex">
+        <div
+          className={cn(
+            "hidden items-center gap-6",
+            actions ? "min-w-0 lg:flex" : "shrink-0 xl:flex",
+          )}
+        >
           <nav aria-label={labels.navigation}>
-            <ul className="flex items-center gap-8">
+            <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 py-2">
               {links.map((link) => {
                 const active = link.href === activeHref
                 return (
@@ -296,60 +304,64 @@ export function HeaderPortfolio({
               })}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
-            {cv()}
-            {language()}
-            <HeaderPortfolioTheme />
-          </div>
+          {!actions && (
+            <div className="flex items-center gap-2">
+              {cv()}
+              {language()}
+              <HeaderPortfolioTheme />
+            </div>
+          )}
         </div>
 
         {/* Mobile: burger and sheet */}
-        <div className="flex shrink-0 items-center xl:hidden">
-          <HeaderPortfolioSheet
-            labels={{ open: labels.openMenu, title: labels.menu }}
-          >
-            <div className="flex min-h-[calc(100dvh-4.5rem)] flex-col">
-              <nav aria-label={labels.navigation} className="flex-1 px-4">
-                <ul className="space-y-1">
-                  {links.map((link) => {
-                    const active = link.href === activeHref
-                    return (
-                      <li key={link.href + link.label}>
-                        {renderLink({
-                          href: link.href,
-                          "aria-current": active ? "page" : undefined,
-                          className: cn(
-                            "block cursor-pointer rounded-lg px-4 py-2.5 font-medium transition-colors",
-                            active
-                              ? "bg-(--header-accent) text-(--header-accent-foreground)"
-                              : "text-muted-foreground hover:bg-(--header-accent-tint) hover:text-foreground",
-                            focusRing,
-                          ),
-                          children: link.label,
-                        })}
-                      </li>
-                    )
-                  })}
-                </ul>
-              </nav>
-              <div className="mt-6 space-y-3 border-t p-4">
-                {cv(true)}
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {labels.theme}
-                  </span>
-                  <HeaderPortfolioTheme />
-                </div>
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {labels.language}
-                  </span>
-                  {language()}
+        {actions ?? (
+          <div className="flex shrink-0 items-center xl:hidden">
+            <HeaderPortfolioSheet
+              labels={{ open: labels.openMenu, title: labels.menu }}
+            >
+              <div className="flex min-h-[calc(100dvh-4.5rem)] flex-col">
+                <nav aria-label={labels.navigation} className="flex-1 px-4">
+                  <ul className="space-y-1">
+                    {links.map((link) => {
+                      const active = link.href === activeHref
+                      return (
+                        <li key={link.href + link.label}>
+                          {renderLink({
+                            href: link.href,
+                            "aria-current": active ? "page" : undefined,
+                            className: cn(
+                              "block cursor-pointer rounded-lg px-4 py-2.5 font-medium transition-colors",
+                              active
+                                ? "bg-(--header-accent) text-(--header-accent-foreground)"
+                                : "text-muted-foreground hover:bg-(--header-accent-tint) hover:text-foreground",
+                              focusRing,
+                            ),
+                            children: link.label,
+                          })}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </nav>
+                <div className="mt-6 space-y-3 border-t p-4">
+                  {cv(true)}
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-sm font-medium text-muted-foreground">
+                      {labels.theme}
+                    </span>
+                    <HeaderPortfolioTheme />
+                  </div>
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-sm font-medium text-muted-foreground">
+                      {labels.language}
+                    </span>
+                    {language()}
+                  </div>
                 </div>
               </div>
-            </div>
-          </HeaderPortfolioSheet>
-        </div>
+            </HeaderPortfolioSheet>
+          </div>
+        )}
       </div>
     </header>
   )

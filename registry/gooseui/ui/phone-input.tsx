@@ -472,7 +472,8 @@ function PhoneInput({
     if (next instanceof Node && event.currentTarget.contains(next)) return
     // The search field is removed when the list closes, that is not a blur
     if (!next && listRef.current?.contains(event.target as Node)) return
-    setTouched(true)
+    // Passing by an empty field is not a mistake yet, submitting it is
+    if (state.national) setTouched(true)
   }
 
   const fieldRef = React.useRef<HTMLDivElement>(null)

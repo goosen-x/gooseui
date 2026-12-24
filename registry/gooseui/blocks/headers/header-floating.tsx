@@ -1,10 +1,19 @@
-import { ArrowRight, ChevronRight } from "lucide-react"
+import {
+  ArrowRight,
+  ChevronRight,
+  Phone,
+  Search,
+  ShoppingCart,
+  UserRound,
+} from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import {
   HeaderFloatingMenu,
   HeaderFloatingNav,
+  HeaderFloatingRoot,
 } from "@/registry/gooseui/blocks/headers/header-floating.client"
+import { Input } from "@/registry/gooseui/ui/input"
 import {
   NavigationMenuContent,
   NavigationMenuItem,
@@ -32,6 +41,7 @@ export interface HeaderFloatingLinkProps {
   href: string
   className?: string
   children: React.ReactNode
+  title?: string
   "aria-current"?: "page"
   /** Lets the desktop menu include the link in arrow-key navigation. */
   "data-slot"?: string
@@ -41,6 +51,8 @@ export interface HeaderFloatingLabels {
   home: string
   navigation: string
   services: string
+  cart: string
+  search: string
   cta: string
   openMenu: string
   closeMenu: string
@@ -59,7 +71,14 @@ export interface HeaderFloatingProps {
   activeHref?: string
   labels?: Partial<HeaderFloatingLabels>
   homeHref?: string
-  ctaHref?: string
+  /** A formatted number with a tel: link. */
+  phone?: HeaderFloatingLink | null
+  signIn?: HeaderFloatingLink | null
+  cartHref?: string | null
+  /** GET endpoint accepting a q parameter. */
+  searchAction?: string | null
+  /** Pass null to omit the action. */
+  ctaHref?: string | null
   /** Accent of the call-to-action pill and of hover tints. Default: `var(--primary)`. */
   accentColor?: string
   /** Text colour on the accent. Default: `var(--primary-foreground)`. */
@@ -75,6 +94,8 @@ const DEFAULT_LABELS: HeaderFloatingLabels = {
   home: "Home",
   navigation: "Main",
   services: "Services",
+  cart: "Cart",
+  search: "Search",
   cta: "Fill in the brief",
   openMenu: "Open menu",
   closeMenu: "Close menu",
@@ -140,6 +161,10 @@ export function HeaderFloating({
   activeHref,
   labels: labelsProp,
   homeHref = "/",
+  phone,
+  signIn,
+  cartHref,
+  searchAction,
   ctaHref = "#brief",
   accentColor,
   accentForeground,
@@ -176,10 +201,13 @@ export function HeaderFloating({
     </span>
   )
 
+  const expandedActions = phone || signIn || searchAction || cartHref
+  const compactSignIn = Boolean(cartHref || (phone && searchAction && ctaHref))
   const home = renderLink({
     href: homeHref,
     className: cn(
-      "flex shrink-0 cursor-pointer items-center gap-2.5 rounded-full",
+      "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-full",
+      expandedActions && "lg:min-w-32 lg:max-w-56",
       focusRing,
     ),
     children: (
@@ -188,7 +216,7 @@ export function HeaderFloating({
         {mark}
         <span
           aria-hidden="true"
-          className="whitespace-nowrap text-lg font-bold tracking-[-0.015em]"
+          className="truncate text-lg font-bold tracking-[-0.015em]"
         >
           {brand}
         </span>
@@ -197,16 +225,17 @@ export function HeaderFloating({
   })
 
   const cta = (wide?: boolean) =>
+    ctaHref &&
     renderLink({
       href: ctaHref,
       className: cn(
-        "group/cta inline-flex h-11 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-full bg-(--header-accent) py-1.5 pr-1.5 pl-5 text-sm font-semibold text-(--header-accent-foreground) transition-[filter] hover:brightness-95",
+        "group/cta inline-flex max-w-full h-11 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-full bg-(--header-accent) py-1.5 pr-1.5 pl-5 text-sm font-semibold text-(--header-accent-foreground) transition-[filter] hover:brightness-95",
         focusRing,
         wide && "w-full",
       ),
       children: (
         <>
-          <span className="whitespace-nowrap">{labels.cta}</span>
+          <span className="truncate">{labels.cta}</span>
           <span
             aria-hidden="true"
             className="flex size-8 items-center justify-center rounded-full bg-background text-foreground transition-transform duration-300 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
@@ -217,9 +246,70 @@ export function HeaderFloating({
       ),
     })
 
+  const actions = (mobile: boolean) => (
+    <>
+      {searchAction && (
+        <form
+          role="search"
+          action={searchAction}
+          className={cn("relative", mobile ? "w-full" : "w-28 xl:w-36")}
+        >
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            type="search"
+            name="q"
+            aria-label={labels.search}
+            placeholder={labels.search}
+            className={cn("rounded-full ps-9", mobile ? "h-11" : "text-sm")}
+          />
+        </form>
+      )}
+      {signIn &&
+        renderLink({
+          href: signIn.href,
+          title: !mobile && compactSignIn ? signIn.label : undefined,
+          className: cn(
+            "flex min-h-11 cursor-pointer items-center justify-center rounded-full px-3 text-sm font-medium wrap-anywhere",
+            !mobile && (compactSignIn ? "size-11" : "max-w-28"),
+            tint,
+            focusRing,
+          ),
+          children:
+            !mobile && compactSignIn ? (
+              <>
+                <UserRound aria-hidden="true" className="size-5 shrink-0" />
+                <span className="sr-only">{signIn.label}</span>
+              </>
+            ) : (
+              signIn.label
+            ),
+        })}
+      {phone && (
+        <a
+          href={phone.href}
+          className={cn(
+            "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-sm font-medium tabular-nums wrap-anywhere",
+            !mobile && "max-w-52",
+            tint,
+            focusRing,
+          )}
+        >
+          <Phone aria-hidden="true" className="size-4 shrink-0" />
+          <span dir="ltr">{phone.label}</span>
+        </a>
+      )}
+    </>
+  )
+
   const desktopNav = (
-    <HeaderFloatingNav aria-label={labels.navigation} className="max-lg:hidden">
-      <NavigationMenuList className="flex-nowrap gap-0.5">
+    <HeaderFloatingNav
+      aria-label={labels.navigation}
+      className="min-w-0 max-lg:hidden"
+    >
+      <NavigationMenuList className="justify-center gap-0.5">
         {services.length > 0 && (
           <NavigationMenuItem value="services">
             <NavigationMenuTrigger
@@ -269,7 +359,7 @@ export function HeaderFloating({
                 "aria-current": active ? "page" : undefined,
                 "data-slot": "navigation-menu-link",
                 className: cn(
-                  "inline-flex h-9 cursor-pointer items-center rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors motion-reduce:transition-none",
+                  "inline-flex min-h-9 max-w-40 cursor-pointer items-center rounded-full px-3 text-sm font-medium wrap-anywhere transition-colors motion-reduce:transition-none",
                   tint,
                   focusRing,
                   active && "bg-(--header-accent-tint)",
@@ -284,13 +374,18 @@ export function HeaderFloating({
   )
 
   const mobileItem = cn(
-    "flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-3 text-base font-medium",
+    "flex w-full cursor-pointer items-center justify-between wrap-anywhere rounded-xl px-3 py-3 text-base font-medium",
     tint,
     focusRing,
   )
 
   const mobilePanel = (
     <>
+      {expandedActions && (
+        <div className="mb-2 grid min-w-0 gap-2 border-b pb-2">
+          {actions(true)}
+        </div>
+      )}
       <nav aria-label={labels.navigation} className="flex flex-col divide-y">
         {services.length > 0 && (
           <details className="group/services pb-2">
@@ -349,15 +444,15 @@ export function HeaderFloating({
           )
         })}
       </nav>
-      <div className="mt-4">{cta(true)}</div>
+      {ctaHref && <div className="mt-4">{cta(true)}</div>}
     </>
   )
 
   return (
-    <header
+    <HeaderFloatingRoot
       data-slot="header-floating"
       className={cn(
-        "sticky top-0 z-50 w-full",
+        "group/floating sticky top-0 z-50 w-full",
         band ? "bg-foreground pt-2.5 dark:bg-muted" : "pointer-events-none",
         className,
       )}
@@ -365,16 +460,49 @@ export function HeaderFloating({
     >
       <div
         className={cn(
-          "px-4 pt-4 pb-3 lg:px-8 lg:pt-5",
+          "px-4 pt-4 pb-3 lg:px-8 lg:pt-[1.1875rem] group-data-compact/floating:pt-[0.4375rem] motion-safe:transition-[padding] motion-safe:duration-200",
           band &&
             "rounded-t-[1.75rem] bg-linear-to-b from-muted to-background dark:from-background",
         )}
       >
-        <div className="pointer-events-auto relative mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-4 rounded-full border bg-background/70 px-2 text-foreground shadow-sm backdrop-blur-md lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div
+          className={cn(
+            "pointer-events-auto relative mx-auto flex min-h-14 group-data-compact/floating:min-h-12 motion-safe:transition-[min-height] motion-safe:duration-200 max-w-[90rem] items-center justify-between gap-4 rounded-full border bg-background/70 px-2 text-foreground shadow-sm backdrop-blur-md",
+            !expandedActions && "lg:grid lg:grid-cols-[1fr_auto_1fr]",
+          )}
+        >
           {home}
           {desktopNav}
-          <div className="flex items-center gap-2 justify-self-end">
-            <span className="max-lg:hidden">{cta()}</span>
+          <div
+            className={cn(
+              "flex min-w-0 items-center justify-self-end",
+              expandedActions && "shrink-0",
+            )}
+          >
+            <div className="hidden min-w-0 items-center gap-1 lg:flex">
+              {actions(false)}
+              {ctaHref && (
+                <div className={cn("min-w-0", expandedActions && "max-w-52")}>
+                  {cta()}
+                </div>
+              )}
+            </div>
+            {cartHref &&
+              renderLink({
+                href: cartHref,
+                title: labels.cart,
+                className: cn(
+                  "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full",
+                  tint,
+                  focusRing,
+                ),
+                children: (
+                  <>
+                    <ShoppingCart className="size-5" aria-hidden="true" />
+                    <span className="sr-only">{labels.cart}</span>
+                  </>
+                ),
+              })}
             <HeaderFloatingMenu
               labels={{ open: labels.openMenu, close: labels.closeMenu }}
             >
@@ -383,6 +511,6 @@ export function HeaderFloating({
           </div>
         </div>
       </div>
-    </header>
+    </HeaderFloatingRoot>
   )
 }

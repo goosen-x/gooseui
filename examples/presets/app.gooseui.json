@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "graphite",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Квиток — счета для самозанятых и студий",
+      "description": "Создайте счёт, отправьте ссылку и смотрите, когда его оплатят.",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-14",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-16",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "formats",
+          "variant": "logos-02",
+          "version": 1,
+          "contentId": "formats"
+        },
+        {
+          "id": "features",
+          "variant": "benefits-02",
+          "version": 1,
+          "contentId": "features"
+        },
+        {
+          "id": "steps",
+          "variant": "steps-02",
+          "version": 1,
+          "contentId": "steps",
+          "tone": "muted"
+        },
+        {
+          "id": "plans",
+          "variant": "plans-02",
+          "version": 1,
+          "contentId": "plans"
+        },
+        {
+          "id": "faq",
+          "variant": "faq-03",
+          "version": 1,
+          "contentId": "faq",
+          "tone": "muted"
+        },
+        {
+          "id": "contacts",
+          "variant": "contact-01",
+          "version": 1,
+          "contentId": "contacts"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-05",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Квиток",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "features-link",
+          "label": "Возможности",
+          "target": {
+            "sectionId": "features"
+          }
+        },
+        {
+          "id": "steps-link",
+          "label": "Как работает",
+          "target": {
+            "sectionId": "steps"
+          }
+        },
+        {
+          "id": "plans-link",
+          "label": "Тарифы",
+          "target": {
+            "sectionId": "plans"
+          }
+        },
+        {
+          "id": "faq-link",
+          "label": "Вопросы",
+          "target": {
+            "sectionId": "faq"
+          }
+        }
+      ],
+      "cta": {
+        "label": "Попробовать",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "start": {
+      "eyebrow": "Для самозанятых и небольших студий",
+      "title": "Счета без таблиц",
+      "description": "Создайте счёт, отправьте ссылку и смотрите, когда его оплатят.",
+      "images": [
+        {
+          "src": "/blocks/presets/app/invoices.webp",
+          "alt": "Список счетов с суммами и статусами оплаты"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "calendar",
+          "text": "14 дней бесплатно"
+        },
+        {
+          "icon": "money",
+          "text": "Карта не нужна"
+        },
+        {
+          "icon": "document",
+          "text": "Данные можно выгрузить"
+        }
+      ],
+      "action": {
+        "label": "Попробовать бесплатно",
+        "target": {
+          "sectionId": "contacts"
+        }
+      },
+      "secondary": {
+        "label": "Как это работает",
+        "target": {
+          "sectionId": "steps"
+        }
+      }
+    },
+    "formats": {
+      "title": "Счета и отчёты выгружаются в привычные форматы",
+      "items": [
+        {
+          "id": "pdf",
+          "name": "PDF"
+        },
+        {
+          "id": "xlsx",
+          "name": "XLSX"
+        },
+        {
+          "id": "csv",
+          "name": "CSV"
+        },
+        {
+          "id": "xml",
+          "name": "XML"
+        }
+      ]
+    },
+    "features": {
+      "title": "Всё, что нужно после «работа готова»",
+      "items": [
+        {
+          "id": "pay",
+          "title": "Клиент платит по ссылке",
+          "description": "Открывает счёт в браузере и выбирает карту, СБП или перевод. Регистрация не нужна.",
+          "image": {
+            "src": "/blocks/presets/app/invoice.webp",
+            "alt": "Страница счёта с кнопкой оплаты"
+          }
+        },
+        {
+          "id": "minute",
+          "icon": "document",
+          "title": "Новый счёт за минуту",
+          "description": "Клиенты и услуги уже сохранены. Остаётся выбрать их и проверить сумму."
+        },
+        {
+          "id": "remind",
+          "icon": "bell",
+          "title": "Напомним сами",
+          "description": "Вежливое письмо уйдёт клиенту за день до срока и ещё раз после него."
+        },
+        {
+          "id": "report",
+          "title": "Весь год на одном экране",
+          "description": "Видно, сколько пришло, что ждёте и какие месяцы были слабыми.",
+          "image": {
+            "src": "/blocks/presets/app/report.webp",
+            "alt": "График дохода по месяцам"
+          }
+        }
+      ]
+    },
+    "steps": {
+      "title": "Как это работает",
+      "items": [
+        {
+          "id": "fill",
+          "title": "Заполните счёт",
+          "description": "Выберите клиента, добавьте услуги и срок оплаты.",
+          "time": "1 минута"
+        },
+        {
+          "id": "send",
+          "title": "Отправьте ссылку",
+          "description": "В почту, мессенджер или любым другим способом."
+        },
+        {
+          "id": "paid",
+          "title": "Получите деньги",
+          "description": "Статус в списке изменится, а вам придёт уведомление."
+        }
+      ]
+    },
+    "plans": {
+      "title": "Тарифы",
+      "description": "Первые 14 дней доступно всё. Потом выберите тариф или останьтесь на бесплатном.",
+      "items": [
+        {
+          "id": "free",
+          "name": "Старт",
+          "price": "0 ₽",
+          "description": "Чтобы попробовать на настоящих клиентах.",
+          "features": [
+            "5 счетов в месяц",
+            "Оплата по ссылке",
+            "Выгрузка в PDF"
+          ],
+          "action": {
+            "label": "Начать",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "work",
+          "name": "Работа",
+          "price": "490 ₽",
+          "unit": "в месяц",
+          "description": "Для тех, кто выставляет счета каждую неделю.",
+          "features": [
+            "Счета без ограничений",
+            "Напоминания клиентам",
+            "Отчёт за год",
+            "Все форматы выгрузки"
+          ],
+          "badge": "Чаще выбирают",
+          "featured": true,
+          "action": {
+            "label": "Попробовать",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "studio",
+          "name": "Студия",
+          "price": "1 490 ₽",
+          "unit": "в месяц",
+          "description": "Для команды до пяти человек.",
+          "features": [
+            "Всё из «Работы»",
+            "Доступ для бухгалтера",
+            "Свой логотип в счетах"
+          ],
+          "action": {
+            "label": "Попробовать",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        }
+      ],
+      "note": "При оплате за год два месяца бесплатно."
+    },
+    "faq": {
+      "title": "Вопросы",
+      "description": "Если ответа нет, напишите в форме ниже.",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Что будет, когда закончатся 14 дней?",
+          "answer": "Вы перейдёте на бесплатный тариф. Созданные счета останутся, списаний не будет."
+        },
+        {
+          "id": "q2",
+          "question": "Можно перенести старые счета?",
+          "answer": "Да. Загрузите таблицу XLSX или CSV, и мы создадим из неё клиентов и счета."
+        },
+        {
+          "id": "q3",
+          "question": "Клиенту нужно регистрироваться?",
+          "answer": "Нет. Он открывает ссылку и сразу видит сумму и кнопку оплаты."
+        },
+        {
+          "id": "q4",
+          "question": "Как отказаться от подписки?",
+          "answer": "В настройках, одной кнопкой. Тариф проработает до конца оплаченного месяца."
+        }
+      ]
+    },
+    "contacts": {
+      "title": "Попробуйте на одном счёте",
+      "description": "Оставьте почту, пришлём ссылку для входа. Карта не понадобится.",
+      "phone": false,
+      "name": "Имя",
+      "email": "Почта",
+      "topic": "Тариф",
+      "submit": "Получить ссылку",
+      "consent": {
+        "text": "Согласен на обработку персональных данных"
+      },
+      "delivery": "demo"
+    },
+    "bottom": {
+      "note": "Демонстрационный сайт. Компания и цены вымышлены."
+    }
+  }
+}

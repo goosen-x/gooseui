@@ -18,6 +18,7 @@
     "check:components": "pnpm html:check && pnpm validate:nav && node scripts/lint-css-modules.mjs && node --import tsx scripts/check-component-release.mjs",
     "test:component-release": "node --import tsx --test scripts/component-release.test.mjs",
     "codepen:verify": "node --import tsx scripts/codepen.mjs",
+    "test:blocks": "node --import tsx --test scripts/blocks/*.test.mjs",
     "test:mcp": "node --test scripts/gooselabs-mcp.test.mjs",
     "validate:nav": "tsx scripts/validate-navigation.ts",
     "prepare": "husky",

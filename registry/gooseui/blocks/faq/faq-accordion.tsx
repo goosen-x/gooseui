@@ -1,8 +1,6 @@
-"use client"
-
-import { Plus } from "lucide-react"
-import * as React from "react"
+import { useId } from "react"
 import { cn } from "@/lib/utils"
+import { DetailsAccordionItem } from "@/registry/gooseui/ui/details-accordion"
 
 const demoFaqs = [
   {
@@ -47,101 +45,29 @@ interface FAQAccordionProps {
   className?: string
 }
 
-function FAQItemComponent({
-  index,
-  question,
-  answer,
-  isOpen,
-  onToggle,
-}: {
-  index: number
-  question: string
-  answer: string
-  isOpen: boolean
-  onToggle: () => void
-}) {
-  return (
-    <div className="group rounded-2xl border border-border/50 border-dashed p-2 transition-all hover:border-border">
-      <div className="overflow-hidden rounded-xl border border-border/50 bg-muted/30">
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-label="Show more"
-          className="relative flex w-full items-center justify-between gap-4 p-5 text-left transition-colors cursor-pointer"
-          onClick={onToggle}
-        >
-          <div className="flex flex-1 items-center gap-4">
-            <span
-              className={cn(
-                "font-mono text-3xl sm:text-4xl font-bold transition-colors duration-300",
-                isOpen ? "text-primary/70" : "text-muted-foreground/30",
-              )}
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3 className="flex-1 font-medium text-foreground/80 text-base tracking-tight sm:text-lg">
-              {question}
-            </h3>
-          </div>
-          <div
-            className={cn(
-              "flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
-              isOpen
-                ? "bg-primary/70 text-primary-foreground"
-                : "bg-muted/50 group-hover:bg-muted",
-            )}
-          >
-            <Plus
-              className={cn(
-                "h-4 w-4 transition-transform duration-300",
-                isOpen
-                  ? "rotate-45 text-primary-foreground"
-                  : "text-muted-foreground",
-              )}
-              aria-hidden="true"
-            />
-          </div>
-        </button>
-        <div
-          className={cn(
-            "grid transition-all duration-300 ease-in-out",
-            isOpen
-              ? "grid-rows-[1fr] opacity-100"
-              : "grid-rows-[0fr] opacity-0",
-          )}
-        >
-          <div className="overflow-hidden">
-            <p className="px-5 pb-5 pl-[4.5rem] text-sm text-muted-foreground">
-              {answer}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
+/** Numbered questions. Native details, so it works without JavaScript. */
 export function FAQAccordion({
   items = demoFaqs,
   className,
 }: FAQAccordionProps) {
-  const [openIndex, setOpenIndex] = React.useState<number | null>(0)
-
-  const handleToggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
+  const name = useId()
   return (
     <div className={cn("mx-auto max-w-4xl space-y-3", className)}>
       {items.map((item, index) => (
-        <FAQItemComponent
+        <DetailsAccordionItem
           key={item.question}
-          index={index}
-          question={item.question}
-          answer={item.answer}
-          isOpen={openIndex === index}
-          onToggle={() => handleToggle(index)}
-        />
+          variant="framed"
+          name={name}
+          defaultOpen={index === 0}
+          marker={
+            <span className="text-muted-foreground group-open:text-primary">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          }
+          title={<h3 className="font-medium">{item.question}</h3>}
+        >
+          <p className="max-w-[68ch] text-base text-pretty">{item.answer}</p>
+        </DetailsAccordionItem>
       ))}
     </div>
   )

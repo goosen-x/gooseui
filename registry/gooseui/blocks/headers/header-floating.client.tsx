@@ -5,6 +5,23 @@ import { cn } from "@/lib/utils"
 import { BurgerButton } from "@/registry/gooseui/ui/burger-button"
 import { NavigationMenu } from "@/registry/gooseui/ui/navigation-menu"
 
+// Keep the full bar at the top and leave room for every control when compact.
+export function HeaderFloatingRoot(props: React.ComponentProps<"header">) {
+  const ref = React.useRef<HTMLElement>(null)
+  React.useEffect(() => {
+    const header = ref.current
+    if (!header) return
+    const update = () => {
+      if (window.scrollY > 80) header.setAttribute("data-compact", "")
+      else if (window.scrollY < 32) header.removeAttribute("data-compact")
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+  return <header {...props} ref={ref} />
+}
+
 /**
  * Desktop navigation of HeaderFloating: a NavigationMenu that also closes its
  * panel when a link inside it is clicked. Links come from the server as plain
@@ -110,6 +127,7 @@ export function HeaderFloatingMenu({
       />
       <div
         ref={panel}
+        onSubmit={() => setOpen(false)}
         id={panelId}
         inert={!open}
         data-state={open ? "open" : "closed"}

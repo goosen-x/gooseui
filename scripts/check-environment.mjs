@@ -24,6 +24,10 @@ for (const path of ["/docs/blocks", "/docs/blocks/hero", "/ru/docs/blocks/all-he
 }
 const shot = await check("/blocks/header-sources/pixeltool-d.jpg", preview ? 200 : 404)
 await shot.body?.cancel()
+const photo = await check("/blocks/presets/coffee/cup.webp", preview ? 200 : 404)
+await photo.body?.cancel()
+await check("/ru/sections-lab", preview ? 200 : 404)
+await check("/ru/clinic-lab", preview ? 200 : 404)
 const gallery = await (await check("/ru/docs/pages", preview ? 200 : 404)).text()
 for (const slug of ["shop", "dental", "bistro", "photo", "saas"]) {
   const route = "/examples/" + slug

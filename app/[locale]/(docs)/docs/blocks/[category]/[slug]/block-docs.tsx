@@ -1442,6 +1442,629 @@ export default function Pricing() {
 
 /* -------------------------------------------------------------------------- */
 
+const SECTIONS: Record<
+  string,
+  { name: string; file: string; props: string; note: Dict<string> }
+> = {
+  "hero-cover": {
+    name: "HeroCover",
+    file: "hero/hero-cover",
+    props: `image={{ src: "/shop.webp", alt: "Coffee shop interior" }}
+  title="Coffee roasted next door"
+  action={{ label: "See the menu", href: "#menu" }}`,
+    note: {
+      en: "Dark photos work best. The gradient keeps the text readable on bright ones.",
+      ru: "Лучше подходят тёмные снимки. На светлых текст поддерживает градиент.",
+    },
+  },
+  "price-list": {
+    name: "PriceList",
+    file: "prices/price-list",
+    props: `title="Menu"
+  groups={[{
+    id: "filter",
+    title: "Filter",
+    items: [{ id: "v60", name: "V60", prices: [{ label: "300 ml", value: "$5" }] }],
+  }]}`,
+    note: {
+      en: "All groups are visible at once. Tabs appear when the list has more than 24 rows, or set view yourself.",
+      ru: "Все разделы видны сразу. Вкладки появляются, когда строк больше 24. Режим можно задать через view.",
+    },
+  },
+  "hero-centered": {
+    name: "HeroCentered",
+    file: "hero/hero-centered",
+    props: `title="Invoices without spreadsheets"
+  action={{ label: "Start for free", href: "#start" }}
+  image={{ src: "/screen.webp", alt: "List of invoices" }}`,
+    note: {
+      en: "Use a wide screenshot, 2:1 or close to it. On phones its left part stays visible.",
+      ru: "Лучше всего подходит широкий скриншот, примерно 2:1. На телефоне видна его левая часть.",
+    },
+  },
+  "feature-list": {
+    name: "FeatureList",
+    file: "features/feature-list",
+    props: `items={[{
+    id: "time",
+    icon: Clock,
+    title: "We arrive on time",
+    description: "You choose a two-hour window.",
+  }]}`,
+    note: {
+      en: "icon takes any lucide-react icon and may be left out.",
+      ru: "В icon передайте любую иконку lucide-react. Её можно не указывать.",
+    },
+  },
+  "feature-bento": {
+    name: "FeatureBento",
+    file: "features/feature-bento",
+    props: `items={[
+    { id: "wheel", title: "Two hours at the wheel", image: { src: "/wheel.webp", alt: "Potter's wheel" } },
+    { id: "group", title: "Six people in a group" },
+    { id: "glaze", title: "Your own glaze" },
+  ]}`,
+    note: {
+      en: "Pass three to six items. The first one is always wide, so give it a photo.",
+      ru: "Передайте от трёх до шести пунктов. Первый всегда широкий, ему нужно фото.",
+    },
+  },
+  steps: {
+    name: "Steps",
+    file: "content/steps",
+    props: `items={[
+    { id: "ask", title: "Leave a request", time: "2 minutes" },
+    { id: "clean", title: "Get a clean home", time: "3 hours" },
+  ]}`,
+    note: {
+      en: "Up to four steps stand in a row. A longer list goes down next to the title.",
+      ru: "До четырёх шагов встают в ряд. Длинный список идёт столбцом рядом с заголовком.",
+    },
+  },
+  "key-numbers": {
+    name: "KeyNumbers",
+    file: "content/key-numbers",
+    props: `items={[
+    { id: "group", value: "6", label: "people in a group" },
+    { id: "time", value: "2 h", label: "at the wheel" },
+  ]}`,
+    note: {
+      en: "Use note to say where the numbers come from.",
+      ru: "В note можно указать, откуда взяты цифры.",
+    },
+  },
+  "faq-split": {
+    name: "FaqSplit",
+    file: "content/faq-split",
+    props: `items={[{
+    question: "Can I move the visit?",
+    answer: "Yes, if you tell us a day before.",
+  }]}`,
+    note: {
+      en: "Built on native details, so it opens without JavaScript.",
+      ru: "Работает на нативном details и открывается без JavaScript.",
+    },
+  },
+  "logo-row": {
+    name: "LogoRow",
+    file: "marketing/logo-row",
+    props: `title="Our clients"
+  items={[{ id: "north", name: "Northwind", image: "/logos/northwind.svg" }]}`,
+    note: {
+      en: "Without image the name is shown as text.",
+      ru: "Если image не задан, название выводится текстом.",
+    },
+  },
+  plans: {
+    name: "Plans",
+    file: "prices/plans",
+    props: `items={[{
+    id: "deep",
+    name: "Deep",
+    price: "$120",
+    features: ["Kitchen", "Windows"],
+    featured: true,
+    action: { label: "Choose", href: "#contacts" },
+  }]}`,
+    note: {
+      en: "The price is ready text. For monthly and yearly subscriptions use Pricing Table.",
+      ru: "Цена передаётся готовым текстом. Для подписок с оплатой за месяц или год есть Pricing Table.",
+    },
+  },
+  "contact-form": {
+    name: "ContactForm",
+    file: "contacts/contact-form",
+    props: `endpoint="https://example.com/api/request"
+  fields={{ name: "Name", phone: "Phone" }}
+  consent="I agree to the processing of my personal data"`,
+    note: {
+      en: "The form sends FormData by POST and expects a 2xx answer. Without endpoint it only checks the fields.",
+      ru: "Форма отправляет FormData методом POST и ждёт ответ 2xx. Без endpoint она только проверяет поля.",
+    },
+  },
+  "team-grid": {
+    name: "TeamGrid",
+    file: "team/team-grid",
+    props: `people={[{
+    id: "anna",
+    name: "Anna Reed",
+    role: "Dentist",
+    action: { label: "Book a visit", href: "#contacts" },
+  }]}`,
+    note: {
+      en: "Add image to a person to show a photo. Without photos the cards become compact.",
+      ru: "Чтобы показать фото, добавьте человеку image. Если фото нет ни у кого, карточки становятся компактнее.",
+    },
+  },
+  locations: {
+    name: "Locations",
+    file: "contacts/locations",
+    props: `places={[{
+    id: "center",
+    name: "Old Town",
+    address: "12 Baker Street",
+    timeZone: "Europe/London",
+    hours: [{ days: [1, 2, 3, 4, 5], open: "08:00", close: "21:00" }],
+  }]}`,
+    note: {
+      en: "The status uses the time zone of the place and understands hours after midnight.",
+      ru: "Статус считается по часовому поясу адреса. Работа после полуночи тоже учитывается.",
+    },
+  },
+  story: {
+    name: "Story",
+    file: "content/story",
+    props: `title="We roast twice a week"
+  paragraphs={["The roast date is on every bag."]}
+  image={{ src: "/beans.webp", alt: "Roasted coffee beans" }}`,
+    note: {
+      en: "Set reverse to put the photo on the left. On phones the text always goes first.",
+      ru: "С reverse фото встаёт слева. На телефоне первым всегда идёт текст.",
+    },
+  },
+  "photo-gallery": {
+    name: "PhotoGallery",
+    file: "content/photo-gallery",
+    props: `title="Inside"
+  photos={[{ src: "/room.webp", alt: "Coffee shop interior" }]}`,
+    note: {
+      en: "The mosaic shows up to five photos. The rest open in the viewer.",
+      ru: "В мозаике до пяти фото. Остальные открываются в просмотре.",
+    },
+  },
+  "reviews-grid": {
+    name: "ReviewsGrid",
+    file: "reviews/reviews-grid",
+    props: `reviews={[{
+    id: "first",
+    author: "Customer name",
+    text: "The original text of the review",
+    rating: 5,
+    source: { label: "Google Maps", href: "https://…" },
+  }]}`,
+    note: {
+      en: "source is required. Paste the original text and link to the page where it was published.",
+      ru: "Поле source обязательно. Вставьте исходный текст и ссылку на страницу, где он опубликован.",
+    },
+  },
+  "hero-signup": {
+    name: "HeroSignup",
+    file: "hero/hero-signup",
+    props: `title="Clay classes for beginners"
+  signup={{ submit: "Tell me first", endpoint: "https://example.com/api/signup" }}`,
+    note: {
+      en: "The form sends email by POST. Without endpoint it only checks the address.",
+      ru: "Форма отправляет поле email методом POST. Без endpoint она только проверяет адрес.",
+    },
+  },
+  "hero-wide": {
+    name: "HeroWide",
+    file: "hero/hero-wide",
+    props: `title="Coffee roasted next door"
+  image={{ src: "/room.webp", alt: "Coffee shop interior" }}
+  action={{ label: "See the menu", href: "#menu" }}`,
+    note: {
+      en: "The photo is cropped to 5:2 on wide screens and to 4:3 on phones.",
+      ru: "На широком экране фото обрезается до 5:2, на телефоне до 4:3.",
+    },
+  },
+  "feature-split": {
+    name: "FeatureSplit",
+    file: "features/feature-split",
+    props: `items={[{ id: "time", icon: Clock, title: "We arrive on time" }]}`,
+    note: {
+      en: "Suits four reasons and more: the title stays beside them while the page scrolls.",
+      ru: "Подходит для четырёх пунктов и больше: заголовок остаётся рядом при прокрутке.",
+    },
+  },
+  "feature-photo": {
+    name: "FeaturePhoto",
+    file: "features/feature-photo",
+    props: `image={{ src: "/wheel.webp", alt: "Potter's wheel" }}
+  items={[{ id: "group", icon: UsersRound, title: "Six people in a group" }]}`,
+    note: {
+      en: "The photo turns into a 4:5 portrait on wide screens.",
+      ru: "На широком экране фото становится вертикальным, 4:5.",
+    },
+  },
+  "feature-table": {
+    name: "FeatureTable",
+    file: "features/feature-table",
+    props: `items={[{ id: "price", icon: FileText, title: "One price" }]}`,
+    note: {
+      en: "Rows are full with three, four, six, eight, nine or twelve items.",
+      ru: "Ряды заполняются целиком, если пунктов три, четыре, шесть, восемь, девять или двенадцать.",
+    },
+  },
+  "step-cards": {
+    name: "StepCards",
+    file: "content/step-cards",
+    props: `items={[
+    { id: "ask", title: "Leave a request", time: "2 minutes" },
+    { id: "clean", title: "Get a clean home", time: "3 hours" },
+  ]}`,
+    note: {
+      en: "The number comes from the order of items.",
+      ru: "Номер берётся из порядка в items.",
+    },
+  },
+  "step-timeline": {
+    name: "StepTimeline",
+    file: "content/step-timeline",
+    props: `items={[
+    { id: "meet", time: "10:00", title: "We meet at the gate" },
+    { id: "lunch", time: "13:00", title: "Lunch by the lake" },
+  ]}`,
+    note: {
+      en: "time takes any short text: 10:00, Day 2 or May.",
+      ru: "В time подойдёт любой короткий текст: 10:00, «День 2» или «Май».",
+    },
+  },
+  "numbers-panel": {
+    name: "NumbersPanel",
+    file: "content/numbers-panel",
+    props: `items={[{ id: "group", value: "6", label: "people in a group" }]}`,
+    note: {
+      en: "On phones the number and its caption share one row.",
+      ru: "На телефоне цифра и подпись стоят в одной строке.",
+    },
+  },
+  "numbers-beside": {
+    name: "NumbersBeside",
+    file: "content/numbers-beside",
+    props: `title="A small studio"
+  items={[{ id: "group", value: "6", label: "people in a group" }]}`,
+    note: {
+      en: "Two and four numbers stand in pairs, three go in a column.",
+      ru: "Две и четыре цифры встают парами, три идут столбцом.",
+    },
+  },
+  "logo-grid": {
+    name: "LogoGrid",
+    file: "marketing/logo-grid",
+    props: `items={[{ id: "north", name: "Northwind", image: "/logos/northwind.svg" }]}`,
+    note: {
+      en: "Without image the name is shown as text.",
+      ru: "Если image не задан, название выводится текстом.",
+    },
+  },
+  "logo-marquee": {
+    name: "LogoMarquee",
+    file: "marketing/logo-marquee",
+    props: `items={[{ id: "north", name: "Northwind", image: "/logos/northwind.svg" }]}`,
+    note: {
+      en: "With reduced motion the logos stand still and wrap to the next line.",
+      ru: "Если в системе отключена анимация, логотипы стоят на месте и переносятся на новую строку.",
+    },
+  },
+  "plan-picker": {
+    name: "PlanPicker",
+    file: "prices/plan-picker",
+    props: `items={[{
+    id: "deep",
+    name: "Deep",
+    price: "$120",
+    features: ["Kitchen", "Windows"],
+    action: { label: "Choose", href: "#contacts" },
+  }]}`,
+    note: {
+      en: "The featured plan is chosen at the start. Arrow keys switch plans.",
+      ru: "Сначала выбран пакет с featured. Пакеты можно переключать стрелками.",
+    },
+  },
+  "plan-rows": {
+    name: "PlanRows",
+    file: "prices/plan-rows",
+    props: `items={[{
+    id: "deep",
+    name: "Deep",
+    price: "$120",
+    features: ["Kitchen", "Windows"],
+    action: { label: "Choose", href: "#contacts" },
+  }]}`,
+    note: {
+      en: "Works well when packages have long lists of different length.",
+      ru: "Удобно, когда у пакетов длинные списки разной длины.",
+    },
+  },
+  "price-cards": {
+    name: "PriceCards",
+    file: "prices/price-cards",
+    props: `groups={[{
+    id: "coffee",
+    title: "Coffee",
+    items: [{ id: "latte", name: "Latte", image: { src: "/latte.webp", alt: "Latte" }, prices: [{ value: "$4.20" }] }],
+  }]}`,
+    note: {
+      en: "On phones the photo becomes small and stands to the left of the text.",
+      ru: "На телефоне фото становится маленьким и встаёт слева от текста.",
+    },
+  },
+  "price-table": {
+    name: "PriceTable",
+    file: "prices/price-table",
+    props: `groups={[{
+    id: "home",
+    title: "Home cleaning",
+    items: [{ id: "deep", name: "Deep", prices: [{ label: "1 room", value: "$120" }, { label: "2 rooms", value: "$150" }] }],
+  }]}`,
+    note: {
+      en: "Columns are made from price labels. Prices with the same label share a column.",
+      ru: "Столбцы собираются из label у цен. Цены с одинаковым label попадают в один столбец.",
+    },
+  },
+  "faq-columns": {
+    name: "FaqColumns",
+    file: "faq/faq-columns",
+    props: `items={[{
+    question: "Can I move the visit?",
+    answer: "Yes, if you tell us a day before.",
+  }]}`,
+    note: {
+      en: "Use it when answers take one or two sentences.",
+      ru: "Подходит, когда ответ занимает одно-два предложения.",
+    },
+  },
+  "faq-cards": {
+    name: "FaqCards",
+    file: "faq/faq-cards",
+    props: `items={[{
+    question: "Can I move the visit?",
+    answer: "Yes, if you tell us a day before.",
+  }]}`,
+    note: {
+      en: "Built on native details. One answer stays open at a time.",
+      ru: "Работает на нативном details. Открыт только один ответ.",
+    },
+  },
+  "contact-cards": {
+    name: "ContactCards",
+    file: "contacts/contact-cards",
+    props: `details={[
+    { id: "phone", kind: "phone", label: "+1 202 555 0147", href: "tel:+12025550147" },
+    { id: "address", kind: "address", label: "12 Baker Street" },
+  ]}`,
+    note: {
+      en: "The whole card is a link when href is set.",
+      ru: "Если задан href, ссылкой становится вся карточка.",
+    },
+  },
+  "contact-photo": {
+    name: "ContactPhoto",
+    file: "contacts/contact-photo",
+    props: `image={{ src: "/studio.webp", alt: "Pottery studio" }}
+  endpoint="https://example.com/api/request"`,
+    note: {
+      en: "The form works the same way as Contact Form. The photo is darkened, so any will do.",
+      ru: "Форма работает так же, как Contact Form. Фото затемняется, поэтому подойдёт любое.",
+    },
+  },
+  "location-list": {
+    name: "LocationList",
+    file: "contacts/location-list",
+    props: `places={[{
+    id: "center",
+    name: "Old Town",
+    address: "12 Baker Street",
+    timeZone: "Europe/London",
+    hours: [{ days: [1, 2, 3, 4, 5], open: "08:00", close: "21:00" }],
+  }]}`,
+    note: {
+      en: "Suits four addresses and more. The status uses the time zone of the place.",
+      ru: "Подходит для четырёх адресов и больше. Статус считается по часовому поясу адреса.",
+    },
+  },
+  "location-map": {
+    name: "LocationMap",
+    file: "contacts/location-map",
+    props: `places={[{
+    id: "center",
+    name: "Old Town",
+    address: "12 Baker Street",
+    timeZone: "Europe/London",
+    hours: [{ days: [1, 2, 3, 4, 5], open: "08:00", close: "21:00" }],
+    mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=…",
+  }]}`,
+    note: {
+      en: "The map loads only after a click. In mapEmbed pass a page made for frames, for example from the Yandex Maps widget builder.",
+      ru: "Карта загружается только после нажатия. В mapEmbed передайте адрес для вставки, например из конструктора Яндекс Карт.",
+    },
+  },
+  "team-list": {
+    name: "TeamList",
+    file: "team/team-list",
+    props: `people={[{
+    id: "anna",
+    name: "Anna Reed",
+    role: "Dentist",
+    action: { label: "Book a visit", href: "#contacts" },
+  }]}`,
+    note: {
+      en: "Photos are small circles, so any portrait works.",
+      ru: "Фото показаны маленькими кругами, подойдёт любой портрет.",
+    },
+  },
+  "team-portraits": {
+    name: "TeamPortraits",
+    file: "team/team-portraits",
+    props: `people={[{
+    id: "anna",
+    name: "Anna Reed",
+    role: "Dentist",
+    image: { src: "/anna.webp", alt: "" },
+  }]}`,
+    note: {
+      en: "Use vertical photos, 4:5 or close to it.",
+      ru: "Лучше брать вертикальные фото, примерно 4:5.",
+    },
+  },
+  "review-slider": {
+    name: "ReviewSlider",
+    file: "reviews/review-slider",
+    props: `reviews={[{
+    id: "first",
+    author: "Customer name",
+    text: "The original text of the review",
+    source: { label: "Google Maps", href: "https://…" },
+  }]}`,
+    note: {
+      en: "source is required. One review is shown without arrows.",
+      ru: "Поле source обязательно. Если отзыв один, стрелок не будет.",
+    },
+  },
+  "review-columns": {
+    name: "ReviewColumns",
+    file: "reviews/review-columns",
+    props: `reviews={[{
+    id: "first",
+    author: "Customer name",
+    text: "The original text of the review",
+    source: { label: "Google Maps", href: "https://…" },
+  }]}`,
+    note: {
+      en: "source is required. Reviews read from top to bottom, column by column.",
+      ru: "Поле source обязательно. Отзывы читаются сверху вниз, колонка за колонкой.",
+    },
+  },
+  "story-wide": {
+    name: "StoryWide",
+    file: "content/story-wide",
+    props: `title="We roast twice a week"
+  paragraphs={["The roast date is on every bag."]}
+  image={{ src: "/machine.webp", alt: "Espresso machine" }}`,
+    note: {
+      en: "The photo is cropped to 5:2 on wide screens.",
+      ru: "На широком экране фото обрезается до 5:2.",
+    },
+  },
+  "story-panel": {
+    name: "StoryPanel",
+    file: "content/story-panel",
+    props: `title="We roast twice a week"
+  paragraphs={["The roast date is on every bag."]}
+  image={{ src: "/filter.webp", alt: "Paper filter" }}`,
+    note: {
+      en: "Set reverse to put the photo on the left.",
+      ru: "С reverse фото встаёт слева.",
+    },
+  },
+  "gallery-captions": {
+    name: "GalleryCaptions",
+    file: "content/gallery-captions",
+    props: `photos={[{ src: "/bowl.webp", alt: "Blue bowl", caption: "Blue bowl, 2026" }]}`,
+    note: {
+      en: "Good for finished works. A photo opens in the viewer.",
+      ru: "Подходит для выполненных работ. Фото открывается в просмотре.",
+    },
+  },
+  "gallery-strip": {
+    name: "GalleryStrip",
+    file: "content/gallery-strip",
+    props: `photos={[{ src: "/room.webp", alt: "Coffee shop interior" }]}`,
+    note: {
+      en: "Vertical and horizontal photos keep their proportions.",
+      ru: "Вертикальные и горизонтальные снимки сохраняют пропорции.",
+    },
+  },
+  "cta-bar": {
+    name: "CtaBar",
+    file: "marketing/cta-bar",
+    props: `title="Not sure which beans to take?"
+  action={{ label: "Ask a barista", href: "#contacts" }}`,
+    note: {
+      en: "Put it in the middle of a long page. Use Call to Action at the end.",
+      ru: "Ставьте в середину длинной страницы. Для конца есть Call to Action.",
+    },
+  },
+  "cta-signup": {
+    name: "CtaSignup",
+    file: "marketing/cta-signup",
+    props: `title="New beans every month"
+  signup={{ submit: "Subscribe", endpoint: "https://example.com/api/signup" }}`,
+    note: {
+      en: "The form sends email by POST. Without endpoint it only checks the address.",
+      ru: "Форма отправляет поле email методом POST. Без endpoint она только проверяет адрес.",
+    },
+  },
+  "footer-contacts": {
+    name: "FooterContacts",
+    file: "footers/footer-contacts",
+    props: `brand="Coffee"
+  contacts={[{ label: "+1 202 555 0147", href: "tel:+12025550147" }]}
+  address="12 Baker Street"`,
+    note: {
+      en: "Made for a local business, where people look for the phone first.",
+      ru: "Сделан для местного бизнеса, где первым делом ищут телефон.",
+    },
+  },
+  "footer-line": {
+    name: "FooterLine",
+    file: "footers/footer-line",
+    props: `brand="Coffee"
+  links={[{ label: "Menu", href: "#menu" }]}`,
+    note: {
+      en: "Up to five links fit in one line.",
+      ru: "В одну строку помещается до пяти ссылок.",
+    },
+  },
+  "call-to-action": {
+    name: "CallToAction",
+    file: "marketing/call-to-action",
+    props: `title="Take the beans home"
+  action={{ label: "Choose a shop", href: "#locations" }}`,
+    note: {
+      en: "Colors come from primary and primary-foreground of your theme.",
+      ru: "Цвета берутся из primary и primary-foreground вашей темы.",
+    },
+  },
+}
+
+function SectionDocs({ slug, locale }: { slug: string; locale: Locale }) {
+  const l = labels[locale]
+  const { name, file, props, note } = SECTIONS[slug]
+  return (
+    <>
+      <div className="space-y-4">
+        <h2 id="installation" className={h2}>
+          {l.installation}
+        </h2>
+        <InstallCommand packageName={`@gooseui/${slug}`} />
+      </div>
+      <div className="space-y-4">
+        <h2 id="usage" className={h2}>
+          {l.usage}
+        </h2>
+        <p>{note[locale]}</p>
+        <CodeBlock>{`import { ${name} } from "@/components/blocks/${file}"
+
+<${name}
+  ${props}
+/>`}</CodeBlock>
+      </div>
+    </>
+  )
+}
+
 const DOCS: Record<string, (props: { locale: Locale }) => ReactNode> = {
   "navigation-menu": NavigationMenuDocs,
   "header-mega-menu": MegaMenuDocs,
@@ -1452,6 +2075,8 @@ const DOCS: Record<string, (props: { locale: Locale }) => ReactNode> = {
 
 /** Описание блока: установка, использование, примеры и пропсы. Null, если для блока его нет. */
 export function BlockDocs({ slug, locale }: { slug: string; locale: Locale }) {
+  if (Object.hasOwn(SECTIONS, slug))
+    return <SectionDocs slug={slug} locale={locale} />
   const Docs = DOCS[slug]
   if (!Docs) return null
   return <Docs locale={locale} />

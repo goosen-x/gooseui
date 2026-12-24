@@ -1,8 +1,13 @@
 "use client"
 
-import { Menu, X } from "lucide-react"
+import { ChevronDown, Menu, X } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/registry/gooseui/ui/dropdown-menu"
 import {
   Sheet,
   SheetClose,
@@ -54,6 +59,7 @@ export function HeaderShopMenu({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
+        id={sheetId + "-trigger"}
         aria-label={labels.open}
         aria-haspopup="dialog"
         aria-controls={sheetId}
@@ -63,9 +69,23 @@ export function HeaderShopMenu({
       </SheetTrigger>
       <SheetContent
         id={sheetId}
+        onClose={(event) => {
+          // WebKit can move focus back inside the exiting dialog after Escape.
+          const dialog = event.currentTarget
+          const doc = dialog.ownerDocument
+          if (
+            !dialog.open &&
+            (doc.activeElement === doc.body ||
+              dialog.contains(doc.activeElement))
+          )
+            doc
+              .getElementById(sheetId + "-trigger")
+              ?.focus({ preventScroll: true })
+        }}
         side="left"
         showCloseButton={false}
         className="w-[85vw] max-w-sm gap-0 border-y-0 border-l-0 border-r-2 border-foreground bg-background p-0 sm:max-w-sm"
+        onSubmit={() => setOpen(false)}
         onClick={(event) => {
           // Server-rendered links close the sheet on navigation
           if (event.target instanceof Element && event.target.closest("a"))
@@ -88,5 +108,32 @@ export function HeaderShopMenu({
         {footer}
       </SheetContent>
     </Sheet>
+  )
+}
+
+export function HeaderShopServices({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="inline-flex min-h-9 cursor-pointer items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-[0.15em] hover:text-[var(--header-accent)] focus-visible:ring-2 focus-visible:ring-ring">
+        {label}
+        <ChevronDown aria-hidden="true" className="size-4" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        className="min-w-48"
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a"))
+            event.currentTarget.hidePopover()
+        }}
+      >
+        {children}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

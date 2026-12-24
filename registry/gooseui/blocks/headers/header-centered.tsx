@@ -39,6 +39,9 @@ export interface HeaderCenteredLabels {
 }
 
 export interface HeaderCenteredProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
+  homeHref?: string
   /** Two-part wordmark, the second part takes the accent color. */
   brand?: [string, string]
   /** Replaces the default logo mark. */
@@ -154,6 +157,8 @@ function LogoMark() {
  * Server component; the theme toggle and the sheet are a small client island.
  */
 export function HeaderCentered({
+  actions,
+  homeHref = "/",
   brand = ["Mind", "Quest"],
   logo,
   links = DEFAULT_LINKS,
@@ -248,17 +253,24 @@ export function HeaderCentered({
           />
         </>
       )}
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr]">
+      <div
+        className={cn(
+          "mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6",
+          actions
+            ? "lg:grid lg:grid-cols-[minmax(min-content,1fr)_minmax(0,auto)_minmax(min-content,1fr)]"
+            : "md:grid md:grid-cols-[1fr_auto_1fr]",
+        )}
+      >
         {renderLink({
-          href: "/",
+          href: homeHref,
           className: cn(
-            "group flex cursor-pointer items-center gap-2.5 justify-self-start rounded-md text-xl font-bold text-foreground",
+            "group flex min-w-0 cursor-pointer items-center gap-2.5 justify-self-start rounded-md text-xl font-bold text-foreground",
             focusRing,
           ),
           children: (
             <>
               {logo ?? <LogoMark />}
-              <span>
+              <span className="truncate">
                 {brand[0]}
                 <span className="text-(--header-accent)">{brand[1]}</span>
               </span>
@@ -269,7 +281,10 @@ export function HeaderCentered({
 
         <nav
           aria-label={labels.navigation}
-          className="hidden items-center gap-1 md:flex"
+          className={cn(
+            "hidden min-w-0 flex-wrap items-center gap-1 py-2",
+            actions ? "lg:flex" : "md:flex",
+          )}
         >
           {links.map((link) => {
             const active = link.href === activeHref
@@ -293,10 +308,15 @@ export function HeaderCentered({
         </nav>
 
         <div className="justify-self-end">
-          <HeaderCenteredControls
-            labels={{ openMenu: labels.openMenu, menuTitle: labels.menuTitle }}
-            sheetContent={sheetContent}
-          />
+          {actions ?? (
+            <HeaderCenteredControls
+              labels={{
+                openMenu: labels.openMenu,
+                menuTitle: labels.menuTitle,
+              }}
+              sheetContent={sheetContent}
+            />
+          )}
         </div>
       </div>
     </header>

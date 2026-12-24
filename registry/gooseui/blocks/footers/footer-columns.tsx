@@ -1,5 +1,6 @@
-import { Github, Linkedin, Twitter } from "lucide-react"
+import { Github, Linkedin, type LucideIcon, Twitter } from "lucide-react"
 import Link from "next/link"
+import { type ReactNode, useId } from "react"
 
 // Computed at build time, avoids hydration mismatch
 const CURRENT_YEAR = 2026
@@ -49,78 +50,108 @@ const socialLinks = [
   { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
 ]
 
-export function FooterColumns() {
+type FooterLink = { label: string; href: string }
+export type FooterColumnsProps = {
+  brand?: string
+  homeHref?: string
+  logo?: ReactNode
+  description?: string
+  columns?: { title: string; links: FooterLink[] }[]
+  socials?: (FooterLink & { icon: LucideIcon })[]
+  note?: ReactNode
+  /** Links next to the note */
+  legal?: FooterLink[]
+}
+
+const legalLinks = [
+  { label: "Privacy Policy", href: "#privacy" },
+  { label: "Terms of Service", href: "#terms" },
+]
+
+export function FooterColumns({
+  brand = "Brand",
+  homeHref = "/",
+  logo,
+  description = "Building the future of web development with beautiful, accessible components.",
+  columns = Object.values(footerLinks),
+  socials = socialLinks,
+  note = `© ${CURRENT_YEAR} ${brand}, Inc. All rights reserved.`,
+  legal = legalLinks,
+}: FooterColumnsProps = {}) {
+  const id = useId()
   return (
     <footer className="border-t bg-background">
       <div className="container px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
-                B
-              </div>
-              <span className="font-bold text-xl">Brand</span>
+            <Link href={homeHref} className="flex items-center space-x-2">
+              {logo ?? (
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
+                  {brand[0]}
+                </div>
+              )}
+              <span className="font-bold text-xl">{brand}</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
-              Building the future of web development with beautiful, accessible
-              components.
+              {description}
             </p>
-            <div className="mt-6 flex items-center gap-4">
-              {socialLinks.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <social.icon className="h-5 w-5" />
-                  <span className="sr-only">{social.label}</span>
-                </Link>
-              ))}
-            </div>
+            {socials.length > 0 && (
+              <div className="-ms-2 mt-4 flex items-center gap-1">
+                {socials.map((social) => (
+                  <Link
+                    key={social.label}
+                    href={social.href}
+                    className="grid size-9 cursor-pointer place-items-center text-muted-foreground transition-colors hover:text-foreground"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <social.icon aria-hidden="true" className="h-5 w-5" />
+                    <span className="sr-only">{social.label}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Link Columns */}
-          {Object.values(footerLinks).map((section) => (
-            <div key={section.title}>
-              <h3 className="font-semibold text-sm">{section.title}</h3>
-              <ul className="mt-4 space-y-3">
+          {columns.map((section, index) => (
+            <nav key={section.title} aria-labelledby={`${id}${index}`}>
+              <p id={`${id}${index}`} className="text-sm font-semibold">
+                {section.title}
+              </p>
+              <ul className="mt-3 space-y-1">
                 {section.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      className="inline-block cursor-pointer py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
-          <p className="text-sm text-muted-foreground">
-            &copy; {CURRENT_YEAR} Brand, Inc. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <Link
-              href="#privacy"
-              className="hover:text-foreground cursor-pointer"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="#terms"
-              className="hover:text-foreground cursor-pointer"
-            >
-              Terms of Service
-            </Link>
-          </div>
+          <p className="text-sm text-muted-foreground">{note}</p>
+          {legal.length > 0 && (
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              {legal.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="inline-block cursor-pointer py-1 hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>

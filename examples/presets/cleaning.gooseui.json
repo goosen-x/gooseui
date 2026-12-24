@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "orange",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Порядок — уборка квартир в Москве",
+      "description": "Уберём квартиру за один визит. Цена зависит от числа комнат и известна до выезда.",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-16",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-02",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "why",
+          "variant": "benefits-05",
+          "version": 1,
+          "contentId": "why"
+        },
+        {
+          "id": "plans",
+          "variant": "plans-03",
+          "version": 1,
+          "contentId": "plans",
+          "tone": "muted"
+        },
+        {
+          "id": "steps",
+          "variant": "steps-02",
+          "version": 1,
+          "contentId": "steps"
+        },
+        {
+          "id": "home",
+          "variant": "story-01",
+          "version": 1,
+          "contentId": "home",
+          "tone": "muted"
+        },
+        {
+          "id": "extra",
+          "variant": "prices-01",
+          "version": 1,
+          "contentId": "extra"
+        },
+        {
+          "id": "faq",
+          "variant": "faq-02",
+          "version": 1,
+          "contentId": "faq",
+          "tone": "muted"
+        },
+        {
+          "id": "contacts",
+          "variant": "contact-01",
+          "version": 1,
+          "contentId": "contacts"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-02",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Порядок",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "why-link",
+          "label": "Почему мы",
+          "target": {
+            "sectionId": "why"
+          }
+        },
+        {
+          "id": "plans-link",
+          "label": "Цены",
+          "target": {
+            "sectionId": "plans"
+          }
+        },
+        {
+          "id": "steps-link",
+          "label": "Как заказать",
+          "target": {
+            "sectionId": "steps"
+          }
+        },
+        {
+          "id": "extra-link",
+          "label": "Отдельные работы",
+          "target": {
+            "sectionId": "extra"
+          }
+        },
+        {
+          "id": "faq-link",
+          "label": "Вопросы",
+          "target": {
+            "sectionId": "faq"
+          }
+        }
+      ],
+      "phone": {
+        "label": "+7 (000) 000-00-00",
+        "href": "tel:+70000000000"
+      },
+      "cta": {
+        "label": "Заказать",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "start": {
+      "eyebrow": "Москва в пределах МКАД",
+      "title": "Уберём квартиру, пока вы заняты",
+      "description": "Приедем со своими средствами и техникой. Цену назовём заранее, оплата после проверки.",
+      "images": [
+        {
+          "src": "/blocks/presets/cleaning/kitchen.webp",
+          "alt": "Чистая белая кухня с барной стойкой"
+        },
+        {
+          "src": "/blocks/presets/cleaning/sofa.webp",
+          "alt": "Гостиная с красным диваном и столиками"
+        },
+        {
+          "src": "/blocks/presets/cleaning/bedroom.webp",
+          "alt": "Светлая спальня с длинными шторами"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "time",
+          "text": "От 3 часов"
+        },
+        {
+          "icon": "calendar",
+          "text": "Без выходных"
+        },
+        {
+          "icon": "shield",
+          "text": "Вещи застрахованы"
+        }
+      ],
+      "action": {
+        "label": "Заказать уборку",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "why": {
+      "title": "Почему с нами спокойно",
+      "items": [
+        {
+          "id": "price",
+          "icon": "document",
+          "title": "Цена не меняется",
+          "description": "Она зависит от числа комнат. Доплат на месте не бывает."
+        },
+        {
+          "id": "same",
+          "icon": "people",
+          "title": "Приезжает один и тот же человек",
+          "description": "Если уборка понравилась, закрепим клинера за вами."
+        },
+        {
+          "id": "pay",
+          "icon": "money",
+          "title": "Оплата после уборки",
+          "description": "Сначала проверьте комнаты по списку, потом платите."
+        },
+        {
+          "id": "own",
+          "icon": "truck",
+          "title": "Всё привозим с собой",
+          "description": "Пылесос, средства и тряпки. От вас нужны только вода и розетка."
+        },
+        {
+          "id": "safe",
+          "icon": "shield",
+          "title": "Отвечаем за вещи",
+          "description": "Если что-то сломаем, оплатим ремонт или замену."
+        },
+        {
+          "id": "pets",
+          "icon": "heart",
+          "title": "Помним о детях и животных",
+          "description": "Скажите об этом в заявке, возьмём средства без резкого запаха."
+        }
+      ]
+    },
+    "plans": {
+      "title": "Цены на уборку",
+      "description": "Для однокомнатной квартиры. Каждая следующая комната стоит 900 ₽.",
+      "items": [
+        {
+          "id": "regular",
+          "name": "Поддерживающая",
+          "price": "3 900 ₽",
+          "description": "Когда в целом чисто, но руки не доходят.",
+          "features": [
+            "Пыль и полы во всех комнатах",
+            "Кухня снаружи",
+            "Ванная и туалет",
+            "Зеркала"
+          ],
+          "action": {
+            "label": "Выбрать",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "deep",
+          "name": "Генеральная",
+          "price": "8 900 ₽",
+          "description": "Каждый угол, раз или два в год.",
+          "features": [
+            "Всё из поддерживающей",
+            "Духовка и холодильник внутри",
+            "Плитка и швы",
+            "Двери и плинтусы"
+          ],
+          "badge": "Чаще выбирают",
+          "featured": true,
+          "action": {
+            "label": "Выбрать",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "repair",
+          "name": "После ремонта",
+          "price": "12 900 ₽",
+          "description": "Снимем строительную пыль и следы краски.",
+          "features": [
+            "Всё из генеральной",
+            "Окна и рамы",
+            "Следы клея и затирки",
+            "Вынос мусора"
+          ],
+          "action": {
+            "label": "Выбрать",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        }
+      ]
+    },
+    "steps": {
+      "title": "Как заказать",
+      "items": [
+        {
+          "id": "ask",
+          "title": "Оставьте заявку",
+          "description": "Нужны телефон, адрес и число комнат.",
+          "time": "2 минуты"
+        },
+        {
+          "id": "agree",
+          "title": "Договоримся о времени",
+          "description": "Перезвоним и назовём точную цену.",
+          "time": "В течение часа"
+        },
+        {
+          "id": "clean",
+          "title": "Уберём квартиру",
+          "description": "Можно остаться дома или передать ключи.",
+          "time": "От 3 часов"
+        },
+        {
+          "id": "check",
+          "title": "Проверьте и оплатите",
+          "description": "Если что-то пропустили, исправим сразу.",
+          "time": "10 минут"
+        }
+      ]
+    },
+    "home": {
+      "title": "Без перестановок и сюрпризов",
+      "paragraphs": [
+        "Перед началом клинер пройдёт по комнатам вместе с вами. Покажите, что можно двигать, а что лучше не трогать.",
+        "После уборки вещи останутся на своих местах. Мы ничего не выбрасываем без вашего согласия."
+      ],
+      "points": [
+        "Договор и чек",
+        "Список работ на бумаге",
+        "Повторный выезд бесплатно, если остались замечания"
+      ],
+      "image": {
+        "src": "/blocks/presets/cleaning/bedroom.webp",
+        "alt": "Светлая спальня с длинными шторами"
+      },
+      "reverse": true
+    },
+    "extra": {
+      "title": "Отдельные работы",
+      "groups": [
+        {
+          "id": "kitchen",
+          "title": "Кухня",
+          "items": [
+            {
+              "id": "oven",
+              "name": "Духовка внутри",
+              "prices": [
+                {
+                  "value": "700 ₽"
+                }
+              ]
+            },
+            {
+              "id": "fridge",
+              "name": "Холодильник внутри",
+              "description": "Разморозьте его заранее",
+              "prices": [
+                {
+                  "value": "800 ₽"
+                }
+              ]
+            },
+            {
+              "id": "hood",
+              "name": "Вытяжка",
+              "prices": [
+                {
+                  "value": "600 ₽"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rooms",
+          "title": "Комнаты",
+          "items": [
+            {
+              "id": "window",
+              "name": "Окно",
+              "description": "Стёкла и рама с двух сторон",
+              "prices": [
+                {
+                  "label": "одна створка",
+                  "value": "450 ₽"
+                }
+              ]
+            },
+            {
+              "id": "balcony",
+              "name": "Балкон",
+              "prices": [
+                {
+                  "value": "1 200 ₽"
+                }
+              ]
+            },
+            {
+              "id": "iron",
+              "name": "Глажка",
+              "prices": [
+                {
+                  "label": "1 час",
+                  "value": "600 ₽"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "Вопросы",
+      "description": "Не нашли ответ? Позвоните или напишите в форме.",
+      "action": {
+        "label": "Позвонить",
+        "target": {
+          "href": "tel:+70000000000"
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "question": "Нужно ли быть дома?",
+          "answer": "Только в начале и в конце. Ключи можно оставить консьержу или передать клинеру лично."
+        },
+        {
+          "id": "q2",
+          "question": "Можно перенести уборку?",
+          "answer": "Да, бесплатно, если предупредить за день."
+        },
+        {
+          "id": "q3",
+          "question": "Вы работаете в праздники?",
+          "answer": "Да, кроме 1 января. Цена в праздники такая же."
+        },
+        {
+          "id": "q4",
+          "question": "Сколько длится уборка?",
+          "answer": "Однокомнатную квартиру убираем около трёх часов. На генеральную уборку нужно от пяти до восьми часов."
+        }
+      ]
+    },
+    "contacts": {
+      "title": "Закажите уборку",
+      "description": "Перезвоним в течение часа, с девяти до девяти.",
+      "name": "Имя",
+      "topic": "Какая уборка нужна",
+      "message": "Адрес и число комнат",
+      "submit": "Отправить заявку",
+      "details": [
+        {
+          "id": "phone",
+          "kind": "phone",
+          "label": "+7 (000) 000-00-00",
+          "href": "tel:+70000000000"
+        },
+        {
+          "id": "email",
+          "kind": "email",
+          "label": "hello@example.com",
+          "href": "mailto:hello@example.com"
+        },
+        {
+          "id": "time",
+          "kind": "time",
+          "label": "Каждый день, 9:00–21:00"
+        }
+      ],
+      "consent": {
+        "text": "Согласен на обработку персональных данных"
+      },
+      "delivery": "demo"
+    },
+    "bottom": {
+      "description": "Уборка квартир в Москве.",
+      "note": "Демонстрационный сайт. Компания и цены вымышлены."
+    }
+  }
+}

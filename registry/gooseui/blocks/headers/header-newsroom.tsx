@@ -140,6 +140,8 @@ export interface HeaderNewsroomConsentLinks {
 }
 
 export interface HeaderNewsroomProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
   /** Brand name shown as `first ■ second`. */
   brand?: [string, string]
   /** Replaces the text brand mark in the bar and in the mobile menu. */
@@ -1025,6 +1027,7 @@ function SubscribeForm({
  * drawer from the mobile menu) and a mobile menu sheet.
  */
 export function HeaderNewsroom({
+  actions,
   brand = DEFAULT_BRAND,
   logo,
   homeHref = "/",
@@ -1315,11 +1318,11 @@ export function HeaderNewsroom({
     logo ?? (
       <span
         className={cn(
-          "flex items-center gap-2 font-black uppercase tracking-[-0.02em] whitespace-nowrap text-foreground",
+          "flex min-w-0 items-center gap-2 font-black uppercase tracking-[-0.02em] whitespace-nowrap text-foreground",
           small ? "text-[1.125rem] leading-6" : "text-[1.25rem] leading-7",
         )}
       >
-        {brand[0]}
+        <span className="truncate">{brand[0]}</span>
         <span
           aria-hidden="true"
           className={cn(
@@ -1327,14 +1330,17 @@ export function HeaderNewsroom({
             small ? "size-2.5" : "size-3",
           )}
         />
-        {brand[1]}
+        <span className="truncate">{brand[1]}</span>
       </span>
     )
 
   const homeLink = (small?: boolean) =>
     renderLink({
       href: homeHref,
-      className: cn("flex items-center rounded-sm cursor-pointer", focusRing),
+      className: cn(
+        "flex min-w-0 items-center rounded-sm cursor-pointer",
+        focusRing,
+      ),
       children: (
         <>
           <span className="sr-only">{labels.home}</span>
@@ -1342,6 +1348,39 @@ export function HeaderNewsroom({
         </>
       ),
     })
+
+  const barLink =
+    "inline-flex h-9 w-max cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-[var(--header-accent)] motion-reduce:transition-none"
+
+  if (actions)
+    return (
+      <header
+        style={vars}
+        className={cn(
+          "sticky top-0 z-50 border-b border-foreground/10 bg-background/80 backdrop-blur-md",
+          className,
+        )}
+      >
+        <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-8 lg:px-12 lg:py-4">
+          {homeLink()}
+          <nav
+            aria-label={labels.navigation}
+            className="hidden min-w-0 flex-1 flex-wrap justify-center gap-1 lg:flex"
+          >
+            {featuredLinks.map((link) => (
+              <React.Fragment key={link.href + link.label}>
+                {renderLink({
+                  href: link.href,
+                  className: barLink,
+                  children: link.label,
+                })}
+              </React.Fragment>
+            ))}
+          </nav>
+          {actions}
+        </div>
+      </header>
+    )
 
   /* ---------------------------- Desktop panels ---------------------------- */
 
@@ -1500,9 +1539,6 @@ export function HeaderNewsroom({
       </li>
     )
   }
-
-  const barLink =
-    "inline-flex h-9 w-max cursor-pointer items-center rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-[var(--header-accent)] motion-reduce:transition-none"
 
   const iconButton = cn(
     "flex cursor-pointer items-center justify-center rounded-full border border-foreground/15 p-2 text-foreground transition-colors duration-300 ease-in-out hover:border-[var(--header-accent)]/40 hover:text-[var(--header-accent)] motion-reduce:transition-none",
