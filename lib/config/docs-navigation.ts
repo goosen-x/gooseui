@@ -895,6 +895,28 @@ const rawNavigation: NavSection[] = [
       },
       // I
       {
+        slug: "infinite-grid",
+        title: "Infinite Grid",
+        description: {
+          en: "Drag a grid of pictures or cards in any direction. The items repeat, so the grid has no edge.",
+          ru: "Сетка картинок или карточек, которую можно тянуть в любую сторону. Элементы повторяются, поэтому края у неё нет.",
+        },
+        href: "/docs/components/infinite-grid",
+        category: "Media",
+        isNew: true,
+        keywords: [
+          "canvas",
+          "drag",
+          "pan",
+          "gallery",
+          "endless",
+          "3d",
+          "сетка",
+          "бесконечная",
+        ],
+        icon: Grid3x3,
+      },
+      {
         slug: "input",
         title: "Input",
         href: "/docs/components/input",

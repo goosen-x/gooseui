@@ -1309,6 +1309,48 @@
           "target": "components/blocks/headers/header-cobrand.client.tsx"
         }
       ]
+    },
+    {
+      "name": "infinite-grid",
+      "type": "registry:ui",
+      "title": "Infinite Grid",
+      "description": "Drag a grid of pictures or cards in any direction. The items repeat, so the grid has no edge.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/infinite-grid.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/lib/infinite-pan.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "infinite-grid-css",
+      "type": "registry:ui",
+      "title": "Infinite Grid (CSS Modules)",
+      "description": "Drag a grid of pictures or cards in any direction. The items repeat, so the grid has no edge.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/infinite-grid/infinite-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/infinite-grid/infinite-grid.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/infinite-grid/infinite-grid.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/infinite-grid/infinite-grid.module.css"
+        },
+        {
+          "path": "registry/gooseui/lib/infinite-pan.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

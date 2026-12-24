@@ -307,6 +307,38 @@ async function exercise(page, slug) {
       await wait('[data-slot="category-hero"][data-value="read"]')
       break
     }
+    case "infinite-grid": {
+      const grid = page.locator('[data-slot="infinite-grid"]')
+      const stage = grid.locator(":scope > [aria-hidden=true]")
+      const offset = () =>
+        stage.evaluate((el) => getComputedStyle(el).translate.split(" ").map(Number.parseFloat))
+      const cell = await stage.locator(":scope > div").first().evaluate((el) => Number.parseFloat(getComputedStyle(el).width))
+      await grid.focus()
+      await page.keyboard.press("ArrowRight")
+      await page.waitForTimeout(2500)
+      assert(Math.abs((await offset())[0] + cell) < 1, "arrow moves by one cell")
+      // A drag over a link moves the grid and does not open the link.
+      const box = await grid.boundingBox()
+      const x = box.x + box.width / 2
+      const y = box.y + box.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x - 300, y - 60, { steps: 8 })
+      await page.waitForTimeout(120)
+      await page.mouse.up()
+      assert(Math.abs((await offset())[0] + cell + 300) < 1, "drag follows the pointer")
+      assert.equal(new URL(page.url()).hash, "", "drag must not open a link")
+      const covered = await stage.locator(":scope > div").evaluateAll((all) => {
+        const r = all.map((el) => el.getBoundingClientRect())
+        return [Math.min(...r.map((b) => b.left)), Math.max(...r.map((b) => b.right))]
+      })
+      assert(covered[0] <= box.x && covered[1] >= box.x + box.width, "cells cover the grid")
+      await grid.locator("li a").nth(3).focus()
+      await page.waitForTimeout(2500)
+      const centred = await stage.locator("[data-active]").boundingBox()
+      assert(Math.abs(centred.x + centred.width / 2 - x) < 2, "focused item moves to the centre")
+      break
+    }
     case "3d-decorations":
       await wait('picture[data-shape="trefoil"] img')
       break

@@ -7,6 +7,15 @@ export const examples = {
       { id: "listen", label: "Listen", title: "Audio", description: "Read by authors.", count: 6 },
     ]} />`,
   ],
+  "infinite-grid": [
+    "InfiniteGrid",
+    `<InfiniteGrid items={["trefoil", "wave", "links", "star", "knot", "curl", "bloom"].map((name) => ({
+      id: name,
+      label: name,
+      href: "#" + name,
+      content: <img src={"https://skillquiz.ru/images/figures/" + name + "-still.webp"} alt="" />,
+    }))} />`,
+  ],
   "3d-decorations": ["Decoration3D", `<Decoration3D shape="trefoil" />`],
   empty: [
     "Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyIcon, EmptyMedia",

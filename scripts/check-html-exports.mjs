@@ -218,6 +218,23 @@ const INTERACTIONS = {
     await page.waitForSelector('.goose-category-hero h2:has-text("Emotions")', { timeout: 3000 })
     assert.equal(await next.getAttribute("aria-pressed"), "true")
   },
+  async "infinite-grid"(page) {
+    const grid = page.locator(".goose-infinite-grid")
+    const offset = () =>
+      page.locator(".goose-infinite-grid__stage").evaluate((el) => getComputedStyle(el).translate.split(" ").map(Number.parseFloat))
+    const cell = await page.locator(".goose-infinite-grid__cell").first().evaluate((el) => Number.parseFloat(getComputedStyle(el).width))
+    await grid.focus()
+    await page.keyboard.press("ArrowDown")
+    await page.waitForTimeout(2500)
+    assert(Math.abs((await offset())[1] + cell) < 1, "arrow moves by one cell")
+    const box = await grid.boundingBox()
+    await page.mouse.move(box.x + 200, box.y + 100)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 20, box.y + 100, { steps: 6 })
+    await page.waitForTimeout(120)
+    await page.mouse.up()
+    assert(Math.abs((await offset())[0] + 180) < 1, "drag follows the pointer")
+  },
   async "3d-decorations"(page) {
     assert.equal(await page.locator(".goose-decorations picture").count(), 10)
   },
