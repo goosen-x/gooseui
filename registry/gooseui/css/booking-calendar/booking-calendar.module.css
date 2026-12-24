@@ -29,6 +29,11 @@ input.srOnly {
   cursor: pointer;
 }
 
+/* The hidden radio sits at the top of the grid: keep the whole grid in view on focus */
+.dayRadio {
+  scroll-margin-block-end: 24rem;
+}
+
 /* Months */
 .month {
   display: none;

@@ -340,7 +340,7 @@ function BookingCalendar({
                         aria-label={label}
                         aria-current={today ? "date" : undefined}
                         defaultChecked={key === defaultDate}
-                        className="gbc-di sr-only"
+                        className="gbc-di sr-only scroll-mb-96"
                       />
                       <label
                         htmlFor={id}
