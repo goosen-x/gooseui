@@ -7,6 +7,9 @@ import {
   RecordActions,
 } from "@/registry/gooseui/blocks/hero/hero-classic"
 import { HeroSplit } from "@/registry/gooseui/blocks/hero/hero-split"
+import "./hero-demos.css"
+import "@/registry/gooseui/blocks/hero/hero-classic.css"
+import "@/registry/gooseui/blocks/hero/hero-split.css"
 
 function DemoFont({ children }: { children: ReactNode }) {
   return <div className="hero-demo">{children}</div>
