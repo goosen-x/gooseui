@@ -63,11 +63,6 @@
   cursor: pointer;
 }
 
-/* The hidden radio sits at the top of the grid: keep the whole grid in view on focus */
-.goose-booking-calendar__day-radio {
-  scroll-margin-block-end: 24rem;
-}
-
 /* Months */
 .goose-booking-calendar__month {
   display: none;
