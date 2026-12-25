@@ -168,7 +168,9 @@ export function Hero() {
                 className="sm:h-11 sm:px-8"
                 asChild
               >
-                <Link href="/docs">{t.getStarted}</Link>
+                <Link href="/docs" prefetch="auto">
+                  {t.getStarted}
+                </Link>
               </Button>
               <Button
                 squircle

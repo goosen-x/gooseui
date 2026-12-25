@@ -78,6 +78,7 @@ export function HeaderTwoTierPromo({
   const [hidden, setHidden] = React.useState(false)
 
   React.useEffect(() => {
+    if (hidden) return
     try {
       if (storageKey && localStorage.getItem(storageKey) === "true")
         setHidden(true)
@@ -85,17 +86,22 @@ export function HeaderTwoTierPromo({
       // Storage can be blocked: the bar then shows again on the next visit
     }
     const start = Date.now()
-    setDeadline(endsAt ?? start + DEMO_DURATION)
+    const end = endsAt ?? start + DEMO_DURATION
+    setDeadline(end)
     let timer = 0
     const tick = () => {
       const current = Date.now()
       setNow(current)
       // Align ticks with the wall clock second
-      timer = window.setTimeout(tick, 1000 - (current % 1000))
+      if (current < end)
+        timer = window.setTimeout(
+          tick,
+          Math.min(end - current, 1000 - (current % 1000)),
+        )
     }
     tick()
     return () => window.clearTimeout(timer)
-  }, [endsAt, storageKey])
+  }, [endsAt, storageKey, hidden])
 
   const remaining = deadline !== null && now !== null ? deadline - now : null
   if (hidden || (remaining !== null && remaining <= 0)) return null
@@ -272,6 +278,7 @@ export function HeaderTwoTierMenu({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
+        id={sheetId + "-trigger"}
         aria-label={labels.open}
         aria-haspopup="dialog"
         aria-controls={sheetId}
@@ -296,9 +303,23 @@ export function HeaderTwoTierMenu({
       </SheetTrigger>
       <SheetContent
         id={sheetId}
+        onClose={(event) => {
+          // WebKit can move focus back inside the exiting dialog after Escape.
+          const dialog = event.currentTarget
+          const doc = dialog.ownerDocument
+          if (
+            !dialog.open &&
+            (doc.activeElement === doc.body ||
+              dialog.contains(doc.activeElement))
+          )
+            doc
+              .getElementById(sheetId + "-trigger")
+              ?.focus({ preventScroll: true })
+        }}
         side="right"
         showCloseButton={false}
         className="w-[88vw] max-w-sm gap-0 border-y-0 border-r-0 bg-background p-0 sm:max-w-sm"
+        onSubmit={() => setOpen(false)}
         onClick={(event) => {
           // Server-rendered links close the sheet on navigation
           if (event.target instanceof Element && event.target.closest("a"))

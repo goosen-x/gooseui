@@ -1,6 +1,7 @@
 /**
  * HTML-версии компонентов и эффектов для формата «HTML» в документации, CodePen и llms.txt.
- * Пишет components/docs/html-snippets.generated.ts. `pnpm html:check` (в CI) падает, если файл устарел.
+ * Пишет components/docs/html-snippets.generated.ts и public/tokens.css (цвета всех HTML-версий одним
+ * файлом, гайд /docs/frameworks/html-vite). `pnpm html:check` (в CI) падает, если они устарели.
  *
  * HTML-формат один: самостоятельные HTML + CSS + (если без него никак) vanilla JS. Источник —
  * только scripts/html-plain/<slug>.html, <slug>.css и необязательный <slug>.js, написанные руками:
@@ -21,6 +22,9 @@ import { lintPlain, PLAIN_DIR, plainSource, themeTokens, undefinedTokens } from 
 
 const GLOBALS = readFileSync(resolve(process.cwd(), "app/globals.css"), "utf8")
 const published = new Set(registry.items.map(({ name }) => name))
+
+const TOKENS_NOTE = `GooseUI colors for the HTML versions of the components. Light theme in :root, dark theme in .dark (class="dark" on <html>).
+   Import this file after the CSS of the components: https://gooseui.pro/docs/frameworks/html-vite`
 
 /** Слаги экспортов: по одному на пару <slug>.html + <slug>.css. Лишний файл без пары — ошибка. */
 function exportSlugs() {
@@ -70,6 +74,7 @@ function portabilityProblems(html: string, js = "") {
 function main() {
   const { slugs, problems } = exportSlugs()
   const snippets: Record<string, HtmlSnippet> = {}
+  const allSources: string[] = []
   for (const slug of slugs) {
     const source = plainSource(slug)
     const issues = [...lintPlain(slug, source), ...portabilityProblems(source.html, source.js)]
@@ -79,6 +84,7 @@ function main() {
     // docs preview) paints with them, otherwise the dark theme sits on a light canvas.
     const tokenSources = `var(--background) var(--foreground)\n${source.css}\n${source.html}\n${source.js ?? ""}`
     const css = `${themeTokens(GLOBALS, tokenSources)}\n\n${source.css}`
+    allSources.push(tokenSources)
     issues.push(...undefinedTokens(css, source))
     problems.push(...issues.map((p) => `${slug}: ${p}`))
     snippets[slug] = {
@@ -95,23 +101,29 @@ function main() {
     process.exit(1)
   }
 
-  const out = resolve(process.cwd(), "components/docs/html-snippets.generated.ts")
-  const text =
+  const snippetsText =
     `// Сгенерировано scripts/generate-html-snippets.tsx (pnpm html:build) из scripts/html-plain. Руками не править.\n` +
     `import type { HtmlSnippet } from "./html-snippet"\n\n` +
     `export const HTML_SNIPPETS: Record<string, HtmlSnippet> = ${JSON.stringify(snippets, null, 2)}\n`
+  const outputs = {
+    "components/docs/html-snippets.generated.ts": snippetsText,
+    "public/tokens.css": `${themeTokens(GLOBALS, allSources.join("\n"), TOKENS_NOTE)}\n`,
+  }
 
   if (process.argv.includes("--check")) {
-    const current = existsSync(out) ? readFileSync(out, "utf8") : ""
-    if (current !== text) {
-      console.error("html-snippets.generated.ts устарел: поменялся scripts/html-plain, токены или модуль. Запусти pnpm html:build и закоммить результат.")
+    const stale = Object.entries(outputs).filter(([file, text]) => {
+      const path = resolve(process.cwd(), file)
+      return !existsSync(path) || readFileSync(path, "utf8") !== text
+    })
+    if (stale.length) {
+      console.error(`${stale.map(([file]) => file).join(", ")}: устарело, поменялся scripts/html-plain, токены или модуль. Запусти pnpm html:build и закоммить результат.`)
       process.exit(1)
     }
-    console.log(`html-snippets: актуальны (${slugs.length})`)
+    console.log(`html-snippets и tokens.css: актуальны (${slugs.length})`)
     return
   }
-  writeFileSync(out, text)
-  console.log(`html-snippets: ${slugs.length} → ${out}`)
+  for (const [file, text] of Object.entries(outputs)) writeFileSync(resolve(process.cwd(), file), text)
+  console.log(`html-snippets: ${slugs.length} → ${Object.keys(outputs).join(", ")}`)
 }
 
 main()

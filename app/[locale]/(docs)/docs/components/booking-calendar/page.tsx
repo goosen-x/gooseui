@@ -1,3 +1,4 @@
+import { connection } from "next/server"
 import { setRequestLocale } from "next-intl/server"
 import { BrowserSupport } from "@/components/docs/browser-support"
 import { CodeBlock } from "@/components/docs/code-block"
@@ -220,6 +221,8 @@ const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
 export default async function BookingCalendarPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  // The demos start from today, a prerendered page would show an old month
+  await connection()
   const t = content[locale as Locale]
 
   const toc = [

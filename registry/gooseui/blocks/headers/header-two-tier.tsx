@@ -11,6 +11,8 @@ import {
   Mail,
   Phone,
   Search,
+  ShoppingCart,
+  UserRound,
 } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
@@ -79,6 +81,7 @@ export interface HeaderTwoTierLinkProps {
 export interface HeaderTwoTierLabels {
   home: string
   nav: string
+  cart: string
   search: string
   call: string
   signIn: string
@@ -106,12 +109,14 @@ export interface HeaderTwoTierProps {
   /** Partner or accreditation mark next to the logo (from 1280px). `null` hides it */
   partner?: HeaderTwoTierPartner | null
   /** Search form action and field name */
-  searchAction?: string
+  searchAction?: string | null
   searchName?: string
   /** Email link (from 1280px and in the mobile menu). `null` hides it */
   email?: string | null
-  callHref?: string
-  signInHref?: string
+  callHref?: string | null
+  signInHref?: string | null
+  cta?: HeaderTwoTierLink | null
+  cartHref?: string | null
   /** Categories of the course catalog panel */
   catalog?: HeaderTwoTierCatalogCategory[]
   nav?: HeaderTwoTierNavItem[]
@@ -136,6 +141,7 @@ export interface HeaderTwoTierProps {
 const DEFAULT_LABELS: HeaderTwoTierLabels = {
   home: "Home page",
   nav: "Main",
+  cart: "Cart",
   search: "Search",
   call: "Call us",
   signIn: "Sign in",
@@ -311,7 +317,7 @@ function CatalogIcon() {
 
 function SchoolLogo({ brand, compact }: { brand: string; compact?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex min-w-0 items-center gap-2.5">
       <span
         aria-hidden="true"
         className={cn(
@@ -321,7 +327,7 @@ function SchoolLogo({ brand, compact }: { brand: string; compact?: boolean }) {
       >
         <Landmark className="size-6" strokeWidth={1.6} />
       </span>
-      <span className="max-w-[6.5rem] text-[0.8125rem] leading-[1.1] font-medium text-foreground">
+      <span className="min-w-0 max-w-[6.5rem] wrap-anywhere text-[0.8125rem] leading-[1.1] font-medium text-foreground">
         {brand}
       </span>
     </span>
@@ -354,6 +360,8 @@ export function HeaderTwoTier({
   email = "hello@northfield.example",
   callHref = "tel:+15550100200",
   signInHref = "#sign-in",
+  cta,
+  cartHref,
   catalog = DEFAULT_CATALOG,
   nav = DEFAULT_NAV,
   activeHref,
@@ -384,7 +392,7 @@ export function HeaderTwoTier({
     renderLink({
       href: homeHref,
       "aria-label": `${brand}, ${labels.home}`,
-      className: cn("flex shrink-0 cursor-pointer rounded-sm", focusRing),
+      className: cn("flex min-w-0 cursor-pointer rounded-sm", focusRing),
       children: logo ?? <SchoolLogo brand={brand} compact={compact} />,
     })
 
@@ -406,26 +414,27 @@ export function HeaderTwoTier({
     </span>
   )
 
-  const searchForm = (className?: string) => (
-    <form
-      role="search"
-      action={searchAction}
-      className={cn("relative", className)}
-    >
-      <Search
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[var(--header-accent)]"
-      />
-      <input
-        type="search"
-        name={searchName}
-        placeholder={labels.search}
-        aria-label={labels.search}
-        autoComplete="off"
-        className={searchInput}
-      />
-    </form>
-  )
+  const searchForm = (className?: string) =>
+    searchAction && (
+      <form
+        role="search"
+        action={searchAction}
+        className={cn("relative", className)}
+      >
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[var(--header-accent)]"
+        />
+        <input
+          type="search"
+          name={searchName}
+          placeholder={labels.search}
+          aria-label={labels.search}
+          autoComplete="off"
+          className={searchInput}
+        />
+      </form>
+    )
 
   const megaCategories: MegaMenuCategory[] = catalog.map((category) => ({
     id: category.id,
@@ -452,7 +461,7 @@ export function HeaderTwoTier({
   /* ------------------------------ Mobile sheet ----------------------------- */
 
   const sheetRow =
-    "flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[0.9375rem] text-foreground transition-colors hover:bg-accent"
+    "flex w-full wrap-anywhere cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[0.9375rem] text-foreground transition-colors hover:bg-accent"
   const sheetSummary = cn(
     sheetRow,
     "list-none [&::-webkit-details-marker]:hidden",
@@ -469,9 +478,23 @@ export function HeaderTwoTier({
     />
   )
 
+  const actionLink = (mobile: boolean) =>
+    cta &&
+    renderLink({
+      href: cta.href,
+      className: cn(
+        accentButton,
+        "h-auto min-h-10 whitespace-normal wrap-anywhere text-center py-1",
+        mobile ? "w-full" : "hidden max-w-52 lg:inline-flex",
+        focusRing,
+      ),
+      children: cta.label,
+    })
+
   const sheetBody = (
     <div className="flex flex-col gap-5 p-4">
       {searchForm()}
+      {actionLink(true)}
 
       {catalog.length > 0 && (
         <section aria-label={labels.catalog} className="flex flex-col">
@@ -576,27 +599,34 @@ export function HeaderTwoTier({
         )}
       </nav>
 
-      <section
-        aria-label={labels.contacts}
-        className="flex flex-col gap-3 border-t pt-4"
-      >
-        {email && (
-          <a
-            href={`mailto:${email}`}
-            className={cn(
-              "inline-flex cursor-pointer items-center gap-2 rounded-sm px-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
-              focusRing,
-            )}
-          >
-            <Mail aria-hidden="true" className="size-4" />
-            {email}
-          </a>
-        )}
-        <a href={callHref} className={cn(accentButton, "w-full", focusRing)}>
-          <Phone aria-hidden="true" className="size-4" />
-          {labels.call}
-        </a>
-      </section>
+      {(email || callHref) && (
+        <section
+          aria-label={labels.contacts}
+          className="flex flex-col gap-3 border-t pt-4"
+        >
+          {email && (
+            <a
+              href={`mailto:${email}`}
+              className={cn(
+                "inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-sm px-3 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                focusRing,
+              )}
+            >
+              <Mail aria-hidden="true" className="size-4" />
+              {email}
+            </a>
+          )}
+          {callHref && (
+            <a
+              href={callHref}
+              className={cn(accentButton, "w-full", focusRing)}
+            >
+              <Phone aria-hidden="true" className="size-4" />
+              {labels.call}
+            </a>
+          )}
+        </section>
+      )}
     </div>
   )
 
@@ -647,7 +677,7 @@ export function HeaderTwoTier({
       <div className="mx-auto max-w-[90rem] px-4 lg:px-8">
         {/* Row 1: logo, partner, search, contacts */}
         <div className="flex min-h-[4.5rem] items-center gap-3 py-3 lg:gap-8 lg:py-6">
-          <div className="flex shrink-0 items-center gap-8">
+          <div className="flex min-w-0 items-center gap-8">
             {homeLink()}
             {partnerMark && (
               <span className="hidden xl:block">
@@ -668,7 +698,12 @@ export function HeaderTwoTier({
 
           {searchForm("mx-auto hidden max-w-[27rem] flex-1 lg:block")}
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 lg:gap-6">
+          <div
+            className={cn(
+              "ml-auto flex shrink-0 items-center gap-2 lg:gap-6",
+              searchAction && "lg:ml-0",
+            )}
+          >
             {email && (
               <a
                 href={`mailto:${email}`}
@@ -680,25 +715,59 @@ export function HeaderTwoTier({
                 {email}
               </a>
             )}
-            <a
-              href={callHref}
-              className={cn(
-                accentButton,
-                "hidden h-9 rounded-lg lg:inline-flex",
-                focusRing,
-              )}
-            >
-              {labels.call}
-            </a>
-            {renderLink({
-              href: signInHref,
-              className: cn(
-                accentButton,
-                "lg:h-9 lg:rounded-lg lg:border lg:border-border lg:bg-background lg:text-foreground lg:shadow-xs lg:hover:bg-accent lg:hover:brightness-100 lg:dark:bg-input/30",
-                focusRing,
-              ),
-              children: labels.signIn,
-            })}
+            {callHref && (
+              <a
+                href={callHref}
+                className={cn(
+                  accentButton,
+                  "hidden h-9 rounded-lg lg:inline-flex",
+                  focusRing,
+                )}
+              >
+                {labels.call}
+              </a>
+            )}
+            {actionLink(false)}
+            {cartHref &&
+              renderLink({
+                href: cartHref,
+                "aria-label": labels.cart,
+                className: cn(
+                  "inline-flex size-10 cursor-pointer items-center justify-center rounded-lg hover:bg-accent",
+                  focusRing,
+                ),
+                children: (
+                  <ShoppingCart aria-hidden="true" className="size-5" />
+                ),
+              })}
+            {signInHref &&
+              renderLink({
+                href: signInHref,
+                className: cn(
+                  accentButton,
+                  "h-auto min-h-10 py-1 lg:min-h-9 lg:rounded-lg lg:border lg:border-border lg:bg-background lg:text-foreground lg:shadow-xs lg:hover:bg-accent lg:hover:brightness-100 lg:dark:bg-input/30",
+                  cartHref && "max-lg:size-10 max-lg:px-0",
+                  focusRing,
+                ),
+                children: (
+                  <>
+                    {cartHref && (
+                      <UserRound
+                        aria-hidden="true"
+                        className="size-5 lg:hidden"
+                      />
+                    )}
+                    <span
+                      className={cn(
+                        cartHref && "max-lg:sr-only",
+                        "max-w-[30vw] wrap-anywhere whitespace-normal text-center leading-tight lg:max-w-[14rem]",
+                      )}
+                    >
+                      {labels.signIn}
+                    </span>
+                  </>
+                ),
+              })}
             <HeaderTwoTierMenu
               labels={{
                 open: labels.openMenu,
@@ -714,7 +783,7 @@ export function HeaderTwoTier({
         </div>
 
         {/* Row 2: catalog and navigation. The catalog panel spans the row */}
-        <div className="relative hidden h-14 grid-cols-[1fr_auto_1fr] items-center lg:grid">
+        <div className="relative hidden min-h-14 grid-cols-[1fr_auto_1fr] items-center lg:grid">
           {catalog.length > 0 ? (
             <MegaMenu
               categories={megaCategories}
@@ -740,7 +809,10 @@ export function HeaderTwoTier({
             <span />
           )}
 
-          <nav aria-label={labels.nav} className="flex items-center gap-1">
+          <nav
+            aria-label={labels.nav}
+            className="flex flex-wrap items-center justify-center gap-1"
+          >
             {nav.map((item) =>
               item.items?.length ? (
                 <HeaderTwoTierDropdown
@@ -768,7 +840,7 @@ export function HeaderTwoTier({
                     href: item.href ?? "#",
                     "aria-current": current(item.href),
                     className: cn(
-                      "inline-flex h-10 cursor-pointer items-center rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-accent aria-[current=page]:font-semibold",
+                      "inline-flex min-h-10 max-w-48 wrap-anywhere cursor-pointer items-center rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-accent aria-[current=page]:font-semibold",
                       focusRing,
                     ),
                     children: item.label,

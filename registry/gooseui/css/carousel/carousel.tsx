@@ -311,6 +311,8 @@ interface CarouselThumbnailsProps
   images: CarouselThumbnail[]
   /** Where the strip sits. "left" and "right" lay the strip out vertically */
   position?: "bottom" | "left" | "right"
+  /** Accessible name of the strip */
+  label?: string
   /** Accessible name of a thumbnail link */
   slideLabel?: (index: number) => string
   /** Set by Carousel */
@@ -324,6 +326,7 @@ function CarouselThumbnails({
   className,
   images,
   position = "bottom",
+  label = "Choose slide",
   slideLabel = (index) => `Go to slide ${index}`,
   count = 0,
   baseId = "",
@@ -341,7 +344,7 @@ function CarouselThumbnails({
       <div
         data-carousel-strip
         role="group"
-        aria-label="Choose slide"
+        aria-label={label}
         className={styles.strip}
       >
         {images.slice(0, count).map((image, index) => (

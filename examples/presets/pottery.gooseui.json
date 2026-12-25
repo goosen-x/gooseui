@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "cobalt",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Круг — гончарная мастерская в Москве",
+      "description": "Занятия на гончарном круге для начинающих. Группы до шести человек, материалы включены.",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-14",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-15",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "numbers",
+          "variant": "numbers-02",
+          "version": 1,
+          "contentId": "numbers"
+        },
+        {
+          "id": "class",
+          "variant": "benefits-02",
+          "version": 1,
+          "contentId": "class"
+        },
+        {
+          "id": "prices",
+          "variant": "plans-01",
+          "version": 1,
+          "contentId": "prices",
+          "tone": "muted"
+        },
+        {
+          "id": "path",
+          "variant": "steps-03",
+          "version": 1,
+          "contentId": "path"
+        },
+        {
+          "id": "about",
+          "variant": "story-02",
+          "version": 1,
+          "contentId": "about",
+          "tone": "muted"
+        },
+        {
+          "id": "place",
+          "variant": "locations-01",
+          "version": 1,
+          "contentId": "place"
+        },
+        {
+          "id": "faq",
+          "variant": "faq-04",
+          "version": 1,
+          "contentId": "faq",
+          "tone": "muted"
+        },
+        {
+          "id": "contacts",
+          "variant": "contact-03",
+          "version": 1,
+          "contentId": "contacts"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-01",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Круг",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "class-link",
+          "label": "Занятие",
+          "target": {
+            "sectionId": "class"
+          }
+        },
+        {
+          "id": "prices-link",
+          "label": "Цены",
+          "target": {
+            "sectionId": "prices"
+          }
+        },
+        {
+          "id": "path-link",
+          "label": "Путь миски",
+          "target": {
+            "sectionId": "path"
+          }
+        },
+        {
+          "id": "place-link",
+          "label": "Адрес",
+          "target": {
+            "sectionId": "place"
+          }
+        }
+      ],
+      "cta": {
+        "label": "Записаться",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "start": {
+      "title": "Сделайте свою первую миску",
+      "description": "Два часа за гончарным кругом. Опыт не нужен, глину и фартук дадим.",
+      "images": [
+        {
+          "src": "/blocks/presets/pottery/wheel.webp",
+          "alt": "Руки формуют глину на гончарном круге"
+        }
+      ],
+      "action": {
+        "label": "Записаться",
+        "target": {
+          "sectionId": "contacts"
+        }
+      },
+      "secondary": {
+        "label": "Посмотреть цены",
+        "target": {
+          "sectionId": "prices"
+        }
+      }
+    },
+    "numbers": {
+      "items": [
+        {
+          "id": "group",
+          "value": "6",
+          "label": "человек в группе, не больше"
+        },
+        {
+          "id": "time",
+          "value": "2 часа",
+          "label": "длится одно занятие"
+        },
+        {
+          "id": "ready",
+          "value": "14 дней",
+          "label": "сохнет и обжигается посуда"
+        }
+      ]
+    },
+    "class": {
+      "title": "Что будет на занятии",
+      "items": [
+        {
+          "id": "hands",
+          "title": "Начнём с комка глины",
+          "description": "Мастер покажет, как её размять, поставить по центру и поднять стенки. Дальше пробуете сами.",
+          "image": {
+            "src": "/blocks/presets/pottery/hands.webp",
+            "alt": "Руки разминают глину на столе"
+          }
+        },
+        {
+          "id": "help",
+          "icon": "people",
+          "title": "Мастер рядом",
+          "description": "Если стенка поплыла, поможем выправить. Испорченный кусок можно взять заново."
+        },
+        {
+          "id": "shape",
+          "icon": "cup",
+          "title": "Миска, чашка или ваза",
+          "description": "Форму выбираете вы. Для первого раза проще всего миска."
+        },
+        {
+          "id": "glaze",
+          "title": "Свой цвет глазури",
+          "description": "Посмотрите образцы и отметьте понравившийся. Покроем изделие после первого обжига.",
+          "image": {
+            "src": "/blocks/presets/pottery/glaze.webp",
+            "alt": "Керамические бутылки с зелёной и голубой глазурью"
+          }
+        }
+      ]
+    },
+    "prices": {
+      "title": "Цены",
+      "description": "Глина, глазурь, обжиг и фартук уже включены.",
+      "items": [
+        {
+          "id": "first",
+          "name": "Пробное занятие",
+          "price": "2 900 ₽",
+          "unit": "за человека",
+          "features": [
+            "2 часа за кругом",
+            "Одно готовое изделие"
+          ],
+          "action": {
+            "label": "Записаться",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "course",
+          "name": "Четыре занятия",
+          "price": "9 900 ₽",
+          "unit": "за человека",
+          "features": [
+            "По 2 часа раз в неделю",
+            "До шести изделий",
+            "Занятие можно перенести"
+          ],
+          "badge": "Выгоднее на 1 700 ₽",
+          "featured": true,
+          "action": {
+            "label": "Записаться",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        },
+        {
+          "id": "gift",
+          "name": "Подарок на двоих",
+          "price": "5 500 ₽",
+          "unit": "за двоих",
+          "features": [
+            "Соседние круги",
+            "Два готовых изделия",
+            "Сертификат на полгода"
+          ],
+          "action": {
+            "label": "Подарить",
+            "target": {
+              "sectionId": "contacts"
+            }
+          }
+        }
+      ]
+    },
+    "path": {
+      "title": "Путь миски",
+      "description": "После занятия работа продолжается без вас. Когда всё будет готово, напишем.",
+      "items": [
+        {
+          "id": "shape",
+          "title": "Форма",
+          "description": "Вы вытягиваете миску на круге.",
+          "time": "2 часа"
+        },
+        {
+          "id": "dry",
+          "title": "Сушка",
+          "description": "Глина медленно сохнет на полке, чтобы не потрескалась.",
+          "time": "7 дней"
+        },
+        {
+          "id": "first",
+          "title": "Первый обжиг",
+          "description": "Изделие становится твёрдым и впитывает глазурь.",
+          "time": "3 дня"
+        },
+        {
+          "id": "glaze",
+          "title": "Глазурь",
+          "description": "Покрываем миску цветом, который вы выбрали.",
+          "time": "1 день"
+        },
+        {
+          "id": "second",
+          "title": "Второй обжиг",
+          "description": "Глазурь плавится и становится гладкой. После этого из миски можно есть.",
+          "time": "3 дня"
+        }
+      ]
+    },
+    "about": {
+      "title": "Небольшая мастерская во дворе",
+      "paragraphs": [
+        "У нас шесть кругов, две печи и длинный стол для лепки. В группу не берём больше людей, чем кругов.",
+        "Можно прийти посмотреть до записи. Чай есть всегда."
+      ],
+      "image": {
+        "src": "/blocks/presets/pottery/pots.webp",
+        "alt": "Глиняные горшки и крышки разной формы"
+      }
+    },
+    "place": {
+      "title": "Где мы",
+      "places": [
+        {
+          "id": "yard",
+          "name": "Мастерская",
+          "address": "Москва, Примерный переулок, 8",
+          "note": "Вход со двора, синяя дверь.",
+          "hours": [
+            {
+              "days": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "open": "12:00",
+              "close": "21:00"
+            },
+            {
+              "days": [
+                6,
+                7
+              ],
+              "open": "10:00",
+              "close": "20:00"
+            }
+          ],
+          "timeZone": "Europe/Moscow",
+          "phone": {
+            "label": "+7 (000) 000-00-00",
+            "href": "tel:+70000000000"
+          },
+          "mapHref": "https://yandex.ru/maps/213/moscow/"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Вопросы",
+      "items": [
+        {
+          "id": "q1",
+          "question": "Можно прийти с ребёнком?",
+          "answer": "Да, с восьми лет. До двенадцати лет нужен взрослый рядом."
+        },
+        {
+          "id": "q2",
+          "question": "Что надеть?",
+          "answer": "Удобную одежду, которую не жалко. Фартук дадим. Длинные ногти будут мешать."
+        },
+        {
+          "id": "q3",
+          "question": "А если ничего не получится?",
+          "answer": "Мастер поможет довести работу до конца. Без миски с первого занятия почти никто не уходит."
+        },
+        {
+          "id": "q4",
+          "question": "Готовую посуду можно мыть в машине?",
+          "answer": "Да, и ставить в микроволновку тоже. Глазурь пищевая."
+        }
+      ]
+    },
+    "contacts": {
+      "title": "Запишитесь на занятие",
+      "description": "Напишем и предложим ближайшие даты.",
+      "name": "Имя",
+      "topic": "Что выбрали",
+      "message": "Удобные дни",
+      "submit": "Записаться",
+      "details": [
+        {
+          "id": "phone",
+          "kind": "phone",
+          "label": "+7 (000) 000-00-00",
+          "href": "tel:+70000000000"
+        },
+        {
+          "id": "address",
+          "kind": "address",
+          "label": "Москва, Примерный переулок, 8"
+        }
+      ],
+      "consent": {
+        "text": "Согласен на обработку персональных данных"
+      },
+      "delivery": "demo",
+      "image": {
+        "src": "/blocks/presets/pottery/glaze.webp",
+        "alt": "Ряды ваз с глазурью"
+      }
+    },
+    "bottom": {
+      "description": "Гончарная мастерская для начинающих.",
+      "note": "Демонстрационный сайт. Компания и цены вымышлены."
+    }
+  }
+}

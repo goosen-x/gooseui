@@ -76,6 +76,7 @@ const en = {
     iconSize: "Size of the default chevron icon",
     children: "Custom button content instead of the chevron",
     variant: "Indicator style",
+    label: "Accessible name of the strip",
     slideLabel: "Accessible name of each dot or thumbnail link",
     images:
       "One entry per slide: src, alt and an optional smaller thumbnail image",
@@ -169,6 +170,7 @@ const content: Dict<typeof en> = {
       iconSize: "Размер стандартной иконки-шеврона",
       children: "Своё содержимое кнопки вместо шеврона",
       variant: "Стиль индикатора",
+      label: "Доступное имя ленты",
       slideLabel: "Доступное имя каждой точки или миниатюры",
       images:
         "По записи на каждый слайд: src, alt и необязательная уменьшенная картинка thumbnail",
@@ -543,6 +545,7 @@ export default function Example() {
                 '"bottom"',
                 t.p.position,
               ],
+              ["label", "string", '"Choose slide"', t.p.label],
               [
                 "slideLabel",
                 "(index: number) => string",

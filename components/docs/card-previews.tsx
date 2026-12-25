@@ -54,6 +54,7 @@ const SLUGS = [
   "hover-card",
   "hover-scroll-screenshot",
   "image-viewer",
+  "infinite-grid",
   "input-group",
   "install-command",
   "item",

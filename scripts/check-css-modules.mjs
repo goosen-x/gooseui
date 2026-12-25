@@ -7,6 +7,7 @@
 // checks the registry files, the CodePen payload file and both previews without Next.
 //   node scripts/check-css-modules.mjs [--drafts] [URL] [slug ...]
 //   node scripts/check-css-modules.mjs --static [--drafts] [slug ...]
+// SHARD=2/3 checks a part of the modules, see scripts/shard.mjs.
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { createServer } from "node:http"
@@ -14,6 +15,7 @@ import { extname, join, normalize } from "node:path"
 import { createRequire } from "node:module"
 import { chromium } from "playwright-core"
 import { examples } from "./css-module-examples.mjs"
+import { inParallel, shard } from "./shard.mjs"
 
 const argv = process.argv.slice(2)
 const staticMode = argv.includes("--static")
@@ -305,6 +307,38 @@ async function exercise(page, slug) {
       await wait('[data-slot="category-hero"][data-value="listen"]')
       await page.keyboard.press("ArrowLeft")
       await wait('[data-slot="category-hero"][data-value="read"]')
+      break
+    }
+    case "infinite-grid": {
+      const grid = page.locator('[data-slot="infinite-grid"]')
+      const stage = grid.locator(":scope > [aria-hidden=true]")
+      const offset = () =>
+        stage.evaluate((el) => getComputedStyle(el).translate.split(" ").map(Number.parseFloat))
+      const cell = await stage.locator(":scope > div").first().evaluate((el) => Number.parseFloat(getComputedStyle(el).width))
+      await grid.focus()
+      await page.keyboard.press("ArrowRight")
+      await page.waitForTimeout(2500)
+      assert(Math.abs((await offset())[0] + cell) < 1, "arrow moves by one cell")
+      // A drag over a link moves the grid and does not open the link.
+      const box = await grid.boundingBox()
+      const x = box.x + box.width / 2
+      const y = box.y + box.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x - 300, y - 60, { steps: 8 })
+      await page.waitForTimeout(120)
+      await page.mouse.up()
+      assert(Math.abs((await offset())[0] + cell + 300) < 1, "drag follows the pointer")
+      assert.equal(new URL(page.url()).hash, "", "drag must not open a link")
+      const covered = await stage.locator(":scope > div").evaluateAll((all) => {
+        const r = all.map((el) => el.getBoundingClientRect())
+        return [Math.min(...r.map((b) => b.left)), Math.max(...r.map((b) => b.right))]
+      })
+      assert(covered[0] <= box.x && covered[1] >= box.x + box.width, "cells cover the grid")
+      await grid.locator("li a").nth(3).focus()
+      await page.waitForTimeout(2500)
+      const centred = await stage.locator("[data-active]").boundingBox()
+      assert(Math.abs(centred.x + centred.width / 2 - x) < 2, "focused item moves to the centre")
       break
     }
     case "3d-decorations":
@@ -1194,19 +1228,19 @@ try {
     )
     assert.deepEqual(untested, [], "Published CSS Modules without an example")
   }
-  console.log(`Checking ${slugs.length} ${draftMode ? "draft" : "published"} CSS Modules`)
-  for (let i = 0; i < slugs.length; i += 2) {
-    await Promise.all(
-      slugs.slice(i, i + 2).map(async (slug, j) => {
-        try {
-          await check(slug, i + j)
-        } catch (error) {
-          failures.push(slug)
-          console.error("FAIL", slug, error.message.slice(0, 1200))
-        }
-      }),
-    )
-  }
+  const part = shard(slugs)
+  console.log(`Checking ${part.length} of ${slugs.length} ${draftMode ? "draft" : "published"} CSS Modules`)
+  const queue = part.values()
+  await inParallel(async () => {
+    for (const slug of queue) {
+      try {
+        await check(slug, slugs.indexOf(slug))
+      } catch (error) {
+        failures.push(slug)
+        console.error("FAIL", slug, error.message.slice(0, 1200))
+      }
+    }
+  })
 } finally {
   await browser.close()
   server?.close()

@@ -51,6 +51,9 @@ export interface HeaderAnnouncementLabels
 }
 
 export interface HeaderAnnouncementProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
+  homeHref?: string
   /** Brand name next to the logo mark. */
   brand?: string
   /** Replaces the default logo mark. */
@@ -244,6 +247,8 @@ function LogoMark() {
  * the menu and the sheet live in a small client island.
  */
 export function HeaderAnnouncement({
+  actions,
+  homeHref = "/",
   brand = "Toolbench",
   logo,
   links = DEFAULT_LINKS,
@@ -267,15 +272,15 @@ export function HeaderAnnouncement({
   } as React.CSSProperties
 
   const logoLink = renderLink({
-    href: "/",
+    href: homeHref,
     className: cn(
-      "group flex cursor-pointer items-center gap-2 rounded-md text-xl font-bold text-foreground transition-colors hover:text-foreground/80",
+      "group flex min-w-0 cursor-pointer items-center gap-2 rounded-md text-xl font-bold text-foreground transition-colors hover:text-foreground/80",
       focusRing,
     ),
     children: (
       <>
         {logo ?? <LogoMark />}
-        <span>{brand}</span>
+        <span className="truncate">{brand}</span>
         <span className="sr-only">{labels.home}</span>
       </>
     ),
@@ -400,24 +405,26 @@ export function HeaderAnnouncement({
           className,
         )}
       >
-        <div className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {logoLink}
 
           <nav
             aria-label={labels.navigation}
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden min-w-0 flex-wrap items-center gap-1 py-2 lg:flex"
           >
             {navLinks}
           </nav>
 
-          <HeaderAnnouncementActions
-            labels={labels}
-            searchItems={searchEntries}
-            favorites={menuItems(favorites, true)}
-            recent={menuItems(recent, false)}
-            sheetLogo={logoLink}
-            sheetLinks={sheetLinks}
-          />
+          {actions ?? (
+            <HeaderAnnouncementActions
+              labels={labels}
+              searchItems={searchEntries}
+              favorites={menuItems(favorites, true)}
+              recent={menuItems(recent, false)}
+              sheetLogo={logoLink}
+              sheetLinks={sheetLinks}
+            />
+          )}
         </div>
       </header>
     </>

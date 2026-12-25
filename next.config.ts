@@ -44,9 +44,36 @@ const nextConfig: NextConfig = {
 
   // Optimize output
   output: "standalone",
+  // The image has its own copy of public. Pages that read files from it would put a second one into standalone
+  outputFileTracingExcludes: { "/**": ["./public/**/*"] },
+
+  // On GitHub a parallel job checks the types, and the deploy waits for it
+  typescript: { ignoreBuildErrors: process.env.SKIP_TYPE_CHECK === "1" },
 
   // Reduce response headers
   poweredByHeader: false,
+
+  // Pictures of the Pokémon grid on preview
+  images: {
+    remotePatterns: BLOCKS_ENABLED
+      ? [
+          {
+            protocol: "https",
+            hostname: "raw.githubusercontent.com",
+            pathname: "/PokeAPI/sprites/master/sprites/pokemon/other/home/**",
+          },
+        ]
+      : [],
+  },
+
+  // There is no CDN: a browser keeps the page and asks every time whether it has changed.
+  // With the default s-maxage Safari shows the previous version once after a release
+  async headers() {
+    return ["/", "/ru", "/docs/:path*", "/ru/docs/:path*"].map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: "no-cache" }],
+    }))
+  },
 
   // Async Autocomplete was renamed to Searchbar
   // Thumbnail Gallery was merged into Carousel (CarouselThumbnails);
@@ -269,6 +296,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // Reduce build time
     optimizePackageImports: ["lucide-react"],
+    // On GitHub every build starts from scratch, a cache for the next one would only be thrown away
+    turbopackFileSystemCacheForBuild: !process.env.CI,
   },
 }
 

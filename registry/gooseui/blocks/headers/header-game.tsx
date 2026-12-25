@@ -55,6 +55,8 @@ export interface HeaderGameLabels {
 }
 
 export interface HeaderGameProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
   /** Wordmark next to the mark */
   brand?: string
   /** Replaces the default mascot mark */
@@ -211,6 +213,7 @@ function Coin({ className }: { className?: string }) {
  * (Invoker Commands), so the header ships no JavaScript of its own.
  */
 export function HeaderGame({
+  actions,
   brand = "hoot arcade",
   logo,
   homeHref = "/",
@@ -279,7 +282,8 @@ export function HeaderGame({
                   className={cn(
                     "truncate text-[1.1875rem] font-extrabold tracking-[-0.015em] text-foreground [font-family:ui-rounded,system-ui,sans-serif]",
                     // The wordmark makes room for the pills on narrow screens
-                    back ? "max-[27rem]:hidden" : "max-[23.5rem]:hidden",
+                    !actions &&
+                      (back ? "max-[27rem]:hidden" : "max-[23.5rem]:hidden"),
                   )}
                 >
                   {brand}
@@ -289,151 +293,155 @@ export function HeaderGame({
           })}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <span
-            className={cn(pill, hideStreak && "invisible")}
-            aria-hidden={hideStreak || undefined}
-          >
-            <Flame
-              aria-hidden="true"
-              className="size-[1.125em] fill-[var(--header-streak)] text-[var(--header-streak)]"
-            />
-            <span className="sr-only">{labels.streak}:</span>
-            {streak}
-          </span>
-
-          <Drawer>
-            <DrawerTrigger
-              aria-label={`${labels.coins}: ${coins}. ${labels.openCoins}`}
-              className={cn(
-                pill,
-                "cursor-pointer transition-colors hover:bg-card active:translate-y-px motion-reduce:transition-none",
-                focusRing,
-              )}
+        {actions ?? (
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span
+              className={cn(pill, hideStreak && "invisible")}
+              aria-hidden={hideStreak || undefined}
             >
-              <Coin />
-              {coins}
-            </DrawerTrigger>
-            <DrawerContent className="sm:mx-auto sm:max-w-md sm:rounded-t-3xl">
-              <DrawerClose
-                aria-label={labels.close}
+              <Flame
+                aria-hidden="true"
+                className="size-[1.125em] fill-[var(--header-streak)] text-[var(--header-streak)]"
+              />
+              <span className="sr-only">{labels.streak}:</span>
+              {streak}
+            </span>
+
+            <Drawer>
+              <DrawerTrigger
+                aria-label={`${labels.coins}: ${coins}. ${labels.openCoins}`}
                 className={cn(
-                  "absolute top-3 right-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                  pill,
+                  "cursor-pointer transition-colors hover:bg-card active:translate-y-px motion-reduce:transition-none",
                   focusRing,
                 )}
               >
-                <X aria-hidden="true" className="size-5" />
-              </DrawerClose>
+                <Coin />
+                {coins}
+              </DrawerTrigger>
+              <DrawerContent className="sm:mx-auto sm:max-w-md sm:rounded-t-3xl">
+                <DrawerClose
+                  aria-label={labels.close}
+                  className={cn(
+                    "absolute top-3 right-3 inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    focusRing,
+                  )}
+                >
+                  <X aria-hidden="true" className="size-5" />
+                </DrawerClose>
 
-              <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-                <div className="flex flex-col items-center gap-2 text-center">
-                  <DrawerTitle className="flex items-center gap-2 text-4xl font-black tabular-nums">
-                    <span className="sr-only">{labels.balance}:</span>
-                    <Coin />
-                    {coins}
-                  </DrawerTitle>
-                  <DrawerDescription className="max-w-xs text-balance">
-                    {labels.description}
-                  </DrawerDescription>
-                </div>
-
-                <div className="flex flex-col gap-2 rounded-2xl border-2 border-border bg-muted/50 p-4">
-                  <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="text-muted-foreground">
-                      {labels.earnedToday}
-                    </span>
-                    <b className="font-black tabular-nums">
-                      {earnedToday} {labels.of} {dailyCap}
-                    </b>
+                <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+                  <div className="flex flex-col items-center gap-2 text-center">
+                    <DrawerTitle className="flex items-center gap-2 text-4xl font-black tabular-nums">
+                      <span className="sr-only">{labels.balance}:</span>
+                      <Coin />
+                      {coins}
+                    </DrawerTitle>
+                    <DrawerDescription className="max-w-xs text-balance">
+                      {labels.description}
+                    </DrawerDescription>
                   </div>
-                  <div
-                    role="progressbar"
-                    aria-label={labels.earnedToday}
-                    aria-valuemin={0}
-                    aria-valuemax={dailyCap}
-                    aria-valuenow={earnedToday}
-                    className="h-3 overflow-hidden rounded-full bg-background"
-                  >
+
+                  <div className="flex flex-col gap-2 rounded-2xl border-2 border-border bg-muted/50 p-4">
+                    <div className="flex items-center justify-between gap-3 text-sm">
+                      <span className="text-muted-foreground">
+                        {labels.earnedToday}
+                      </span>
+                      <b className="font-black tabular-nums">
+                        {earnedToday} {labels.of} {dailyCap}
+                      </b>
+                    </div>
                     <div
-                      className="h-full rounded-full bg-[var(--header-accent)]"
-                      style={{ width: `${progress}%` }}
-                    />
+                      role="progressbar"
+                      aria-label={labels.earnedToday}
+                      aria-valuemin={0}
+                      aria-valuemax={dailyCap}
+                      aria-valuenow={earnedToday}
+                      className="h-3 overflow-hidden rounded-full bg-background"
+                    >
+                      <div
+                        className="h-full rounded-full bg-[var(--header-accent)]"
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {left > 0
+                        ? labels.leftToday.replace("{n}", String(left))
+                        : labels.capReached}
+                    </p>
                   </div>
-                  <p className="text-xs text-muted-foreground">
-                    {left > 0
-                      ? labels.leftToday.replace("{n}", String(left))
-                      : labels.capReached}
-                  </p>
-                </div>
 
-                {ways.length > 0 && (
-                  <section className="flex flex-col gap-1">
-                    <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
-                      {labels.howToEarn}
-                    </h3>
-                    <ul className="divide-y divide-border">
-                      {ways.map((way) => (
-                        <li
-                          key={way.label}
-                          className="flex items-center justify-between gap-3 py-1.5 text-sm"
-                        >
-                          <span>{way.label}</span>
-                          <b className="inline-flex shrink-0 items-center gap-1 font-black tabular-nums">
-                            +{way.reward}
-                            <Coin />
-                          </b>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-
-                {history.length > 0 && (
-                  <section className="flex flex-col gap-1">
-                    <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
-                      {labels.history}
-                    </h3>
-                    <ul className="divide-y divide-border">
-                      {history.map((item) => (
-                        <li
-                          key={item.id}
-                          className="flex items-center justify-between gap-3 py-1.5 text-sm"
-                        >
-                          <span className="flex min-w-0 flex-col">
-                            <span className="truncate">{item.label}</span>
-                            {item.time && (
-                              <span className="text-xs text-muted-foreground">
-                                {item.time}
-                              </span>
-                            )}
-                          </span>
-                          <b
-                            className={cn(
-                              "shrink-0 font-black tabular-nums",
-                              item.amount < 0 && "text-muted-foreground",
-                            )}
+                  {ways.length > 0 && (
+                    <section className="flex flex-col gap-1">
+                      <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
+                        {labels.howToEarn}
+                      </h3>
+                      <ul className="divide-y divide-border">
+                        {ways.map((way) => (
+                          <li
+                            key={way.label}
+                            className="flex items-center justify-between gap-3 py-1.5 text-sm"
                           >
-                            {item.amount > 0 ? `+${item.amount}` : item.amount}
-                          </b>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
+                            <span>{way.label}</span>
+                            <b className="inline-flex shrink-0 items-center gap-1 font-black tabular-nums">
+                              +{way.reward}
+                              <Coin />
+                            </b>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
 
-                {cta &&
-                  renderLink({
-                    href: cta.href,
-                    className: cn(
-                      "inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-2xl border-b-4 border-[color-mix(in_oklab,var(--header-accent)_72%,black)] bg-[var(--header-accent)] text-base font-black text-[var(--header-accent-foreground)] transition-[filter,translate] hover:brightness-105 active:translate-y-px motion-reduce:transition-none",
-                      focusRing,
-                    ),
-                    children: cta.label,
-                  })}
-              </div>
-            </DrawerContent>
-          </Drawer>
-        </div>
+                  {history.length > 0 && (
+                    <section className="flex flex-col gap-1">
+                      <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">
+                        {labels.history}
+                      </h3>
+                      <ul className="divide-y divide-border">
+                        {history.map((item) => (
+                          <li
+                            key={item.id}
+                            className="flex items-center justify-between gap-3 py-1.5 text-sm"
+                          >
+                            <span className="flex min-w-0 flex-col">
+                              <span className="truncate">{item.label}</span>
+                              {item.time && (
+                                <span className="text-xs text-muted-foreground">
+                                  {item.time}
+                                </span>
+                              )}
+                            </span>
+                            <b
+                              className={cn(
+                                "shrink-0 font-black tabular-nums",
+                                item.amount < 0 && "text-muted-foreground",
+                              )}
+                            >
+                              {item.amount > 0
+                                ? `+${item.amount}`
+                                : item.amount}
+                            </b>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {cta &&
+                    renderLink({
+                      href: cta.href,
+                      className: cn(
+                        "inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-2xl border-b-4 border-[color-mix(in_oklab,var(--header-accent)_72%,black)] bg-[var(--header-accent)] text-base font-black text-[var(--header-accent-foreground)] transition-[filter,translate] hover:brightness-105 active:translate-y-px motion-reduce:transition-none",
+                        focusRing,
+                      ),
+                      children: cta.label,
+                    })}
+                </div>
+              </DrawerContent>
+            </Drawer>
+          </div>
+        )}
       </div>
     </header>
   )

@@ -12,18 +12,24 @@ import {
   Building2,
   CircleHelp,
   FormInput,
+  Images,
   KeyRound,
   LayoutDashboard,
   LogIn,
+  MapPin,
   Megaphone,
+  MessageSquareQuote,
   PanelBottom,
   PanelTop,
+  ReceiptText,
   Rocket,
   ShoppingCart,
   TableProperties,
   TrendingUp,
+  UsersRound,
   Wallet,
 } from "lucide-react"
+import { BLOCKS_ENABLED } from "../config/features"
 import type { CategoryMetadata } from "./declarations"
 import {
   countAvailableBlocksInCategory,
@@ -118,6 +124,56 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     icon: LayoutDashboard,
     hasCharts: true,
   },
+  // Draft categories. Remove the condition when their first block is accepted.
+  ...(BLOCKS_ENABLED
+    ? [
+        {
+          id: "prices",
+          name: { en: "Prices", ru: "Цены" },
+          description: {
+            en: "Packages, menus and price lists",
+            ru: "Пакеты, меню и прайс-листы",
+          },
+          icon: ReceiptText,
+        },
+        {
+          id: "team",
+          name: { en: "Team", ru: "Команда" },
+          description: {
+            en: "People with roles and booking links",
+            ru: "Люди, роли и запись на приём",
+          },
+          icon: UsersRound,
+        },
+        {
+          id: "contacts",
+          name: { en: "Contacts", ru: "Контакты" },
+          description: {
+            en: "Request forms, addresses and opening hours",
+            ru: "Формы заявки, адреса и часы работы",
+          },
+          icon: MapPin,
+        },
+        {
+          id: "content",
+          name: { en: "Content", ru: "Содержание" },
+          description: {
+            en: "Benefits, steps, questions, text and photos",
+            ru: "Преимущества, шаги, вопросы, текст и фото",
+          },
+          icon: Images,
+        },
+        {
+          id: "reviews",
+          name: { en: "Reviews", ru: "Отзывы" },
+          description: {
+            en: "Reviews with a link to the original",
+            ru: "Отзывы со ссылкой на оригинал",
+          },
+          icon: MessageSquareQuote,
+        },
+      ]
+    : []),
   {
     id: "web3",
     name: { en: "Web3", ru: "Web3" },

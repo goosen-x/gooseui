@@ -1,18 +1,16 @@
-import { Suspense } from "react"
 import { DocsHeaderNav } from "@/components/docs-header-nav"
 import { GitHubStars } from "@/components/github-stars"
-import { GitHubStarsSkeleton } from "@/components/github-stars-skeleton"
 import { HeaderNav } from "@/components/site/header-nav"
 import { LanguageSwitcher } from "@/components/site/language-switcher"
 import { MobileNav } from "@/components/site/mobile-nav"
 import { SiteSearch } from "@/components/site/site-search"
 import { Link } from "@/i18n/navigation"
 import { siteConfig } from "@/lib/config/navigation"
+import { getGitHubStars } from "@/lib/github"
 
-const starsClassName =
-  "hidden shrink-0 sm:flex lg:max-xl:min-w-0 lg:max-xl:[&>span:first-of-type]:hidden"
+export async function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
+  const stars = await getGitHubStars("goosen-x", "gooseui")
 
-export function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
   return (
     <header className="sticky top-0 z-50 w-full overflow-hidden border-b bg-background [-webkit-backdrop-filter:blur(12px)_saturate(1.5)] [backdrop-filter:blur(12px)_saturate(1.5)] supports-[backdrop-filter]:bg-background/90 supports-[-webkit-backdrop-filter]:bg-background/90">
       {/* Main header row */}
@@ -41,15 +39,12 @@ export function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
           <div className="hidden lg:flex">
             <SiteSearch />
           </div>
-          <Suspense
-            fallback={<GitHubStarsSkeleton className={starsClassName} />}
-          >
-            <GitHubStars
-              owner="goosen-x"
-              repo="gooseui"
-              className={starsClassName}
-            />
-          </Suspense>
+          <GitHubStars
+            owner="goosen-x"
+            repo="gooseui"
+            initialStars={stars}
+            className="hidden shrink-0 sm:flex lg:max-xl:min-w-0 lg:max-xl:[&>span:first-of-type]:hidden"
+          />
           <LanguageSwitcher className="hidden lg:inline-flex" />
           <MobileNav pagesEnabled={pagesEnabled} />
         </div>

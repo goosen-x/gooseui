@@ -125,6 +125,8 @@ const INTRO = `# GooseUI
 - Setup instructions for agents: ${SITE}/setup.md
 - Installation: ${SITE}/docs/installation
 - CLI: ${SITE}/docs/cli
+- Plain HTML with Vite, step by step: ${SITE}/docs/frameworks/html-vite
+- Color tokens for the HTML versions (light and dark): ${SITE}/tokens.css
 - Registry index (shadcn format): ${SITE}/r/registry.json
 - Everything in one file: ${SITE}/llms-full.txt`
 

@@ -1,0 +1,98 @@
+.root {
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 32rem;
+  max-block-size: 80svh;
+  overflow: clip;
+  border-radius: calc(var(--radius) + 0.25rem);
+  color: var(--foreground);
+  background: var(--muted);
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 0.1875rem var(--ring);
+  }
+
+  &[data-dragging],
+  &[data-dragging] .item {
+    cursor: grabbing;
+  }
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stage {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  will-change: translate;
+}
+
+.cell {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  box-sizing: border-box;
+  inline-size: var(--cell);
+  block-size: var(--cell);
+  padding: calc(var(--cell) * 0.12);
+  place-items: center;
+  translate: calc((var(--column) - 0.5) * var(--cell))
+    calc((var(--row) - 0.5) * var(--cell));
+}
+
+.item {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  place-items: center;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    opacity 0.5s ease-out,
+    scale 0.5s ease-out;
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  &[data-active] {
+    outline: 0.125rem solid var(--ring);
+    outline-offset: 0.25rem;
+  }
+
+  &[href] {
+    cursor: pointer;
+  }
+
+  &[href]:hover {
+    scale: 1.1;
+  }
+
+  & > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

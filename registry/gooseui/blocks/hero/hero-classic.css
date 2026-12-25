@@ -1,0 +1,72 @@
+.classic-hero {
+  container: classic / inline-size;
+  max-inline-size: 85rem;
+  margin-inline: auto;
+}
+.classic-hero-layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 41% 55%;
+  gap: 4%;
+  padding: clamp(3rem, 7cqi, 6rem) 6cqi;
+}
+.classic-hero h1 {
+  margin-block: .875rem 1rem;
+  font-size: clamp(3.25rem, 7.6cqi, 6.25rem);
+  font-weight: 600;
+  line-height: .88;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.classic-record {
+  --paper: color-mix(in oklab, var(--primary) 62%, white);
+  --ink: color-mix(in oklab, var(--primary) 16%, black);
+  position: relative;
+  inline-size: 94%;
+  aspect-ratio: 1.54;
+  rotate: -6deg;
+  filter: drop-shadow(0 1.25rem 1rem rgb(0 0 0 / .2));
+}
+.classic-sleeve {
+  position: relative;
+  block-size: 100%;
+  aspect-ratio: 1;
+  background: var(--paper) url("/demo/hero-classic/quiet-waves.webp") center / cover;
+  background-blend-mode: luminosity;
+  border-radius: .2rem;
+  box-shadow: .35rem 0 .75rem rgb(0 0 0 / .32);
+}
+.classic-vinyl {
+  position: absolute;
+  inset-block: 2%;
+  inset-inline-end: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent, rgb(255 255 255 / .1) .09rem, transparent .19rem),
+    repeating-conic-gradient(from 6deg, #121212, #303030 33deg, #656565 54deg, #222 76deg, #080808 108deg, #121212 180deg);
+  box-shadow: inset 0 0 0 .1rem #444, inset 0 0 0 .45rem #111;
+}
+.classic-vinyl::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--ink) 4%, var(--paper) 5% 55%, var(--ink) 56% 57%, var(--paper) 58%);
+  box-shadow: 0 0 0 .5rem #181818;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .classic-vinyl { transition: translate .65s cubic-bezier(.22,1,.36,1), rotate .8s ease-out }
+  .classic-hero-layout:has(button:focus-visible) .classic-vinyl { translate: 9%; rotate: 28deg }
+  @media (hover: hover) {
+    .classic-hero-layout:has(.classic-record:hover,button:hover) .classic-vinyl { translate: 9%; rotate: 28deg }
+  }
+}
+@container classic (width < 47rem) {
+  .classic-hero-layout { grid-template-columns: 1fr; gap: 3rem; padding-block: 2.5rem 3.75rem }
+  .classic-hero h1 { margin-block: .75rem; font-size: clamp(2.5rem, 13cqi, 5rem) }
+  .classic-record { inline-size: min(91%, 26rem); justify-self: center }
+  .classic-copy { display: grid; justify-items: center; text-align: center }
+  .classic-copy > div { justify-content: center }
+}

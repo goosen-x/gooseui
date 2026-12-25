@@ -22,7 +22,6 @@ import { pick } from "@/i18n/dict"
 import { usePathname } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { BLOCK_CATEGORIES } from "@/lib/config/blocks-categories"
-import { countBlocksInCategory } from "@/lib/config/blocks-registry"
 import {
   docsNavigation,
   filterDraftItems,
@@ -68,8 +67,13 @@ const content: Dict<typeof en> = {
 
 export function DocsSidebar({
   pagesEnabled,
+  blockCounts,
   ...props
-}: React.ComponentProps<typeof Sidebar> & { pagesEnabled: boolean }) {
+}: React.ComponentProps<typeof Sidebar> & {
+  pagesEnabled: boolean
+  /** Blocks per category, counted on the server: the list of blocks is large */
+  blockCounts: Record<string, number>
+}) {
   const pathname = usePathname()
   const locale = useLocale() as Locale
   const t = content[locale]
@@ -133,7 +137,7 @@ export function DocsSidebar({
         {activeView === "components" ? (
           <ComponentsNav pathname={pathname} />
         ) : activeView === "blocks" ? (
-          <BlocksNav pathname={pathname} />
+          <BlocksNav pathname={pathname} counts={blockCounts} />
         ) : (
           <SidebarGroup>
             <SidebarMenu className="gap-1">
@@ -267,7 +271,13 @@ function ComponentsNav({ pathname }: { pathname: string }) {
   )
 }
 
-function BlocksNav({ pathname }: { pathname: string }) {
+function BlocksNav({
+  pathname,
+  counts,
+}: {
+  pathname: string
+  counts: Record<string, number>
+}) {
   const locale = useLocale()
   const t = content[locale as Locale]
   const isCategoryActive = BLOCK_CATEGORIES.some(
@@ -305,7 +315,6 @@ function BlocksNav({ pathname }: { pathname: string }) {
               <SidebarMenuSub className="ml-0 border-l-0 px-1.5">
                 {BLOCK_CATEGORIES.map((category) => {
                   const Icon = category.icon
-                  const blockCount = countBlocksInCategory(category.slug)
                   const isActive = pathname === `/docs/blocks/${category.slug}`
 
                   return (
@@ -328,7 +337,7 @@ function BlocksNav({ pathname }: { pathname: string }) {
                             </Badge>
                           ) : (
                             <span className="text-xs text-muted-foreground">
-                              {blockCount}
+                              {counts[category.slug]}
                             </span>
                           )}
                         </DocsLink>

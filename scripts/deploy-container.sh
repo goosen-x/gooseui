@@ -2,8 +2,8 @@
 set -eu
 
 case "$GOOSE_DEPLOY_ENV:$TAG" in
-  preview:preview-*) name=gooseui-preview; port=3016 ;;
-  production:[0-9a-f]*) name=gooseui; port=3006 ;;
+  preview:preview-*) name=gooseui-preview; port=3016; tags='^preview-' ;;
+  production:[0-9a-f]*) name=gooseui; port=3006; tags='^[0-9a-f]{40}$' ;;
   *) echo "Unexpected deployment target or image tag" >&2; exit 1 ;;
 esac
 test "$IMAGE" = ghcr.io/goosen-x/gooseui
@@ -48,9 +48,16 @@ start_site() {
     -p "127.0.0.1:$port:3006" "$1"
 }
 
+# The three newest images of this environment stay for a manual rollback, older ones only fill the disk
+remove_old_images() {
+  docker images "$IMAGE" --format '{{.Tag}}' | grep -E "$tags" | tail -n +4 |
+    xargs -r -I{} docker rmi "$IMAGE:{}" >/dev/null 2>&1 || true
+}
+
 if start_site "$IMAGE:$TAG"; then
   for attempt in $(seq 1 25); do
     if healthy; then
+      remove_old_images
       echo "Deployed $name at $TAG"
       exit 0
     fi

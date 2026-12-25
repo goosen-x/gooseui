@@ -25,7 +25,7 @@ export function DocsHeaderNav() {
     (segment) => !["en", "ru"].includes(segment),
   )
 
-  const breadcrumbs = filteredSegments.map((segment, index) => {
+  const trail = filteredSegments.map((segment, index) => {
     const href = "/" + filteredSegments.slice(0, index + 1).join("/")
     const isLast = index === filteredSegments.length - 1
     const example =
@@ -38,6 +38,8 @@ export function DocsHeaderNav() {
 
     return { href, name, isLast }
   })
+  // The folder of the framework guides has no page of its own yet
+  const breadcrumbs = trail.filter(({ href }) => href !== "/docs/frameworks")
 
   return (
     <Breadcrumb>

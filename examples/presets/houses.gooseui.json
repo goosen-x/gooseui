@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "forest",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Дом у леса — строительство домов",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-01",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-02",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "projects",
+          "variant": "composition-01",
+          "version": 1,
+          "contentId": "projects"
+        },
+        {
+          "id": "packages",
+          "variant": "composition-01",
+          "version": 1,
+          "contentId": "packages"
+        },
+        {
+          "id": "materials",
+          "variant": "composition-01",
+          "version": 1,
+          "contentId": "materials"
+        },
+        {
+          "id": "steps",
+          "variant": "composition-01",
+          "version": 1,
+          "contentId": "steps"
+        },
+        {
+          "id": "faq",
+          "variant": "faq-01",
+          "version": 1,
+          "contentId": "faq"
+        },
+        {
+          "id": "contacts",
+          "variant": "contact-01",
+          "version": 1,
+          "contentId": "contacts"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-01",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Дом у леса",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "projects-link",
+          "label": "Проекты",
+          "target": {
+            "sectionId": "projects"
+          }
+        },
+        {
+          "id": "packages-link",
+          "label": "Комплектации",
+          "target": {
+            "sectionId": "packages"
+          }
+        },
+        {
+          "id": "materials-link",
+          "label": "Материалы",
+          "target": {
+            "sectionId": "materials"
+          }
+        },
+        {
+          "id": "steps-link",
+          "label": "Как строим",
+          "target": {
+            "sectionId": "steps"
+          }
+        },
+        {
+          "id": "faq-link",
+          "label": "Вопросы",
+          "target": {
+            "sectionId": "faq"
+          }
+        }
+      ],
+      "phone": {
+        "label": "+7 (000) 000-00-00",
+        "href": "tel:+70000000000"
+      },
+      "cta": {
+        "label": "Рассчитать дом",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "start": {
+      "eyebrow": "Москва и область",
+      "title": "Построим дом для жизни за городом",
+      "description": "Помогаем выбрать проект, готовим участок и строим. Состав работ и цена записаны в договоре.",
+      "images": [
+        {
+          "src": "/demo/hero-split/cabin.webp",
+          "alt": "Деревянный дом с террасой в лесу"
+        },
+        {
+          "src": "/demo/hero-split/interior.webp",
+          "alt": "Гостиная с камином и окнами в лес"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "area",
+          "text": "86–186 м²"
+        },
+        {
+          "icon": "bed",
+          "text": "2–4 спальни"
+        },
+        {
+          "icon": "time",
+          "text": "От 4 месяцев"
+        }
+      ],
+      "action": {
+        "label": "Рассчитать дом",
+        "target": {
+          "sectionId": "contacts"
+        }
+      }
+    },
+    "projects": {
+      "version": 1,
+      "id": "projects",
+      "title": "Проекты домов",
+      "intent": "pricing",
+      "attributes": [
+        {
+          "id": "area",
+          "label": "Площадь"
+        },
+        {
+          "id": "floors",
+          "label": "Этажи"
+        },
+        {
+          "id": "rooms",
+          "label": "Спальни"
+        },
+        {
+          "id": "term",
+          "label": "Срок"
+        },
+        {
+          "id": "foundation",
+          "label": "Фундамент"
+        }
+      ],
+      "items": [
+        {
+          "id": "opushka",
+          "title": "Опушка",
+          "price": "от 6,2 млн ₽",
+          "image": {
+            "src": "/blocks/presets/houses/opushka.svg",
+            "alt": "Схема фасада: одноэтажный дом"
+          },
+          "values": {
+            "area": {
+              "state": "known",
+              "text": "86 м²"
+            },
+            "floors": {
+              "state": "known",
+              "text": "1"
+            },
+            "rooms": {
+              "state": "known",
+              "text": "2"
+            },
+            "term": {
+              "state": "known",
+              "text": "4 месяца"
+            },
+            "foundation": {
+              "state": "known",
+              "text": "Свайно-ростверковый"
+            }
+          },
+          "action": {
+            "id": "ask-opushka",
+            "label": "Обсудить проект",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "bereg",
+          "title": "Берег",
+          "price": "от 8,9 млн ₽",
+          "image": {
+            "src": "/blocks/presets/houses/bereg.svg",
+            "alt": "Схема фасада: дом с мансардой"
+          },
+          "values": {
+            "area": {
+              "state": "known",
+              "text": "124 м²"
+            },
+            "floors": {
+              "state": "known",
+              "text": "1,5"
+            },
+            "rooms": {
+              "state": "known",
+              "text": "3"
+            },
+            "term": {
+              "state": "known",
+              "text": "6 месяцев"
+            },
+            "foundation": {
+              "state": "known",
+              "text": "Свайно-ростверковый"
+            }
+          },
+          "action": {
+            "id": "ask-bereg",
+            "label": "Обсудить проект",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "usadba",
+          "title": "Усадьба",
+          "price": "от 13,4 млн ₽",
+          "image": {
+            "src": "/blocks/presets/houses/usadba.svg",
+            "alt": "Схема фасада: двухэтажный дом"
+          },
+          "values": {
+            "area": {
+              "state": "known",
+              "text": "186 м²"
+            },
+            "floors": {
+              "state": "known",
+              "text": "2"
+            },
+            "rooms": {
+              "state": "known",
+              "text": "4"
+            },
+            "term": {
+              "state": "known",
+              "text": "8 месяцев"
+            },
+            "foundation": {
+              "state": "known",
+              "text": "Свайно-ростверковый"
+            }
+          },
+          "action": {
+            "id": "ask-usadba",
+            "label": "Обсудить проект",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "lug",
+          "title": "Луг",
+          "price": "от 7,4 млн ₽",
+          "image": {
+            "src": "/blocks/presets/houses/lug.svg",
+            "alt": "Схема фасада: одноэтажный дом"
+          },
+          "values": {
+            "area": {
+              "state": "known",
+              "text": "102 м²"
+            },
+            "floors": {
+              "state": "known",
+              "text": "1"
+            },
+            "rooms": {
+              "state": "known",
+              "text": "3"
+            },
+            "term": {
+              "state": "known",
+              "text": "5 месяцев"
+            },
+            "foundation": {
+              "state": "known",
+              "text": "Свайно-ростверковый"
+            }
+          },
+          "action": {
+            "id": "ask-lug",
+            "label": "Обсудить проект",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "sosny",
+          "title": "Сосны",
+          "price": "от 10,6 млн ₽",
+          "image": {
+            "src": "/blocks/presets/houses/sosny.svg",
+            "alt": "Схема фасада: двухэтажный дом"
+          },
+          "values": {
+            "area": {
+              "state": "known",
+              "text": "148 м²"
+            },
+            "floors": {
+              "state": "known",
+              "text": "2"
+            },
+            "rooms": {
+              "state": "known",
+              "text": "4"
+            },
+            "term": {
+              "state": "known",
+              "text": "7 месяцев"
+            },
+            "foundation": {
+              "state": "known",
+              "text": "Свайно-ростверковый"
+            }
+          },
+          "action": {
+            "id": "ask-sosny",
+            "label": "Обсудить проект",
+            "sectionId": "contacts"
+          }
+        },
+        {
+          "id": "ozero",
+          "title": "Озеро",
+          "price": "от 9,7 млн ₽",
+          "image": {
+            "src": "/blocks/presets/houses/ozero.svg",
+            "alt": "Схема фасада: дом с мансардой"
+          },
+          "values": {
+            "area": {
+              "state": "known",
+              "text": "136 м²"
+            },
+            "floors": {
+              "state": "known",
+              "text": "1,5"
+            },
+            "rooms": {
+              "state": "known",
+              "text": "3"
+            },
+            "term": {
+              "state": "known",
+              "text": "6 месяцев"
+            },
+            "foundation": {
+              "state": "known",
+              "text": "Свайно-ростверковый"
+            }
+          },
+          "action": {
+            "id": "ask-ozero",
+            "label": "Обсудить проект",
+            "sectionId": "contacts"
+          }
+        }
+      ]
+    },
+    "packages": {
+      "version": 1,
+      "id": "packages",
+      "title": "Что входит в цену",
+      "intent": "comparison",
+      "attributes": [
+        {
+          "id": "foundation",
+          "label": "Фундамент"
+        },
+        {
+          "id": "walls",
+          "label": "Стены и кровля"
+        },
+        {
+          "id": "windows",
+          "label": "Окна и входная дверь"
+        },
+        {
+          "id": "warm",
+          "label": "Утепление"
+        },
+        {
+          "id": "utilities",
+          "label": "Электрика, вода, отопление"
+        },
+        {
+          "id": "finish",
+          "label": "Чистовая отделка"
+        },
+        {
+          "id": "plumbing",
+          "label": "Сантехника"
+        }
+      ],
+      "items": [
+        {
+          "id": "box",
+          "title": "Коробка",
+          "price": "от 45 000 ₽/м²",
+          "values": {
+            "foundation": {
+              "state": "yes"
+            },
+            "walls": {
+              "state": "yes"
+            },
+            "windows": {
+              "state": "no"
+            },
+            "warm": {
+              "state": "no"
+            },
+            "utilities": {
+              "state": "no"
+            },
+            "finish": {
+              "state": "no"
+            },
+            "plumbing": {
+              "state": "no"
+            }
+          }
+        },
+        {
+          "id": "contour",
+          "title": "Тёплый контур",
+          "price": "от 72 000 ₽/м²",
+          "values": {
+            "foundation": {
+              "state": "yes"
+            },
+            "walls": {
+              "state": "yes"
+            },
+            "windows": {
+              "state": "yes"
+            },
+            "warm": {
+              "state": "yes"
+            },
+            "utilities": {
+              "state": "known",
+              "text": "Вводы в дом"
+            },
+            "finish": {
+              "state": "no"
+            },
+            "plumbing": {
+              "state": "no"
+            }
+          }
+        },
+        {
+          "id": "turnkey",
+          "title": "Под ключ",
+          "price": "от 105 000 ₽/м²",
+          "values": {
+            "foundation": {
+              "state": "yes"
+            },
+            "walls": {
+              "state": "yes"
+            },
+            "windows": {
+              "state": "yes"
+            },
+            "warm": {
+              "state": "yes"
+            },
+            "utilities": {
+              "state": "known",
+              "text": "Полная разводка"
+            },
+            "finish": {
+              "state": "yes"
+            },
+            "plumbing": {
+              "state": "yes"
+            }
+          }
+        }
+      ]
+    },
+    "materials": {
+      "version": 1,
+      "id": "materials",
+      "title": "Из чего строим",
+      "intent": "parallel",
+      "items": [
+        {
+          "id": "frame",
+          "title": "Каркас",
+          "description": "Лёгкие стены с утеплителем внутри. Дом быстро прогревается, подходит для небольших участков."
+        },
+        {
+          "id": "block",
+          "title": "Газобетон",
+          "description": "Каменный дом для постоянной жизни. Снаружи нужен фасад, внутри штукатурка."
+        },
+        {
+          "id": "timber",
+          "title": "Клееный брус",
+          "description": "Деревянные стены без внутренней отделки. Брус требует ухода раз в несколько лет."
+        }
+      ]
+    },
+    "steps": {
+      "version": 1,
+      "id": "steps",
+      "title": "Как строим",
+      "intent": "sequence",
+      "items": [
+        {
+          "id": "visit",
+          "title": "Смотрим участок",
+          "description": "Проверяем подъезд, уклон и грунт, отмечаем коммуникации."
+        },
+        {
+          "id": "estimate",
+          "title": "Считаем смету",
+          "description": "Подбираем проект и комплектацию, фиксируем состав работ."
+        },
+        {
+          "id": "contract",
+          "title": "Подписываем договор",
+          "description": "В договоре указаны этапы, сроки и порядок оплаты."
+        },
+        {
+          "id": "base",
+          "title": "Делаем фундамент",
+          "description": "Готовим площадку, основание и вводы."
+        },
+        {
+          "id": "build",
+          "title": "Собираем дом",
+          "description": "Стены, кровля, окна, инженерия и отделка по выбранной комплектации."
+        },
+        {
+          "id": "handover",
+          "title": "Передаём дом",
+          "description": "Проходим по дому вместе с вами и закрываем замечания."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Вопросы",
+      "items": [
+        {
+          "id": "change",
+          "question": "Можно изменить готовый проект?",
+          "answer": "Да. Можно подвинуть перегородки, поменять окна или добавить террасу. После изменений пересчитаем смету."
+        },
+        {
+          "id": "plot",
+          "question": "Что нужно от участка?",
+          "answer": "Подъезд для техники и место для материалов. Уклон и грунт проверяем на первом выезде."
+        },
+        {
+          "id": "payment",
+          "question": "Когда нужно платить?",
+          "answer": "Оплата разбита по этапам. Суммы и условия указаны в договоре."
+        },
+        {
+          "id": "winter",
+          "question": "Строите зимой?",
+          "answer": "Каркас и брус собираем круглый год. Для газобетона и фундамента срок зависит от погоды."
+        }
+      ]
+    },
+    "contacts": {
+      "title": "Рассчитаем ваш дом",
+      "description": "Оставьте телефон и пару слов об участке.",
+      "topic": "Проект",
+      "message": "Где участок",
+      "submit": "Рассчитать дом",
+      "delivery": "demo"
+    },
+    "bottom": {
+      "description": "Строительство домов в Москве и области.",
+      "note": "Демонстрационный сайт. Компания и цены вымышлены."
+    }
+  }
+}

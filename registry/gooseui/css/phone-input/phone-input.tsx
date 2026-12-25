@@ -438,7 +438,8 @@ function PhoneInput({
     if (next instanceof Node && event.currentTarget.contains(next)) return
     // The search field is removed when the list closes, that is not a blur
     if (!next && listRef.current?.contains(event.target as Node)) return
-    setTouched(true)
+    // Passing by an empty field is not a mistake yet, submitting it is
+    if (state.national) setTouched(true)
   }
 
   const fieldRef = React.useRef<HTMLDivElement>(null)
@@ -559,6 +560,20 @@ function PhoneInput({
       setActive(Math.max(ordered.indexOf(country), 0))
     }
   }
+
+  // The form gets the E.164 number only when it collects its data. A hidden input would keep
+  // the whole number in the page, where session recorders such as Yandex Webvisor read it.
+  const e164 = toE164(country, state.national)
+  React.useEffect(() => {
+    const input = inputRef.current
+    const form = input?.form
+    if (!name || !input || !form) return
+    const addNumber = (event: FormDataEvent) => {
+      if (!input.matches(":disabled")) event.formData.append(name, e164)
+    }
+    form.addEventListener("formdata", addNumber)
+    return () => form.removeEventListener("formdata", addNumber)
+  }, [name, e164])
 
   const pick = (next: PhoneCountry) => {
     listRef.current?.hidePopover()
@@ -749,13 +764,6 @@ function PhoneInput({
             </>
           )}
         </div>
-        {name && (
-          <input
-            type="hidden"
-            name={name}
-            value={toE164(country, state.national)}
-          />
-        )}
       </div>
       <div aria-live="polite">
         {message && (

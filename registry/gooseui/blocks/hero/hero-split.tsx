@@ -1,143 +1,160 @@
-"use client"
-
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight, BedDouble, Flame, MapPin, UsersRound } from "lucide-react"
+import { type ComponentType, type SVGProps, useId } from "react"
 import { Button } from "@/registry/gooseui/ui/button"
+import {
+  Carousel,
+  CarouselCounter,
+  CarouselItem,
+  CarouselThumbnails,
+} from "@/registry/gooseui/ui/carousel"
 
-const features = [
-  "Lightning fast performance",
-  "Built-in accessibility",
-  "Fully customizable",
-  "Free updates forever",
-]
+const cabin = {
+  location: "Lake Ladoga, Karelia",
+  title: "House in",
+  accent: "the pines",
+  description:
+    "Follow the forest path to the lake at sunrise. Spend the evening by the fire, watching the light fade through the pines.",
+  photos: [
+    {
+      src: "/demo/hero-split/cabin.webp",
+      alt: "The cabin and its terrace in the pines",
+    },
+    {
+      src: "/demo/hero-split/interior.webp",
+      alt: "The fireside lounge overlooking the forest",
+    },
+    {
+      src: "/demo/hero-split/lake.webp",
+      alt: "A rowboat at the jetty on Lake Ladoga",
+    },
+  ],
+  guests: "2 guests",
+  beds: "1 bedroom",
+  amenity: "Fireplace",
+  action: "Check availability",
+}
 
-export function HeroSplit() {
+export type HeroSplitFact = {
+  icon: ComponentType<SVGProps<SVGSVGElement>>
+  text: string
+}
+
+export function HeroSplit({
+  content,
+}: {
+  content?: Partial<typeof cabin> & {
+    /** Accessible name of the photo strip */
+    photosLabel?: string
+    /** Link of the main action. Without it the action is a plain button */
+    actionHref?: string
+    /** Replaces the guests, beds and amenity row. Pass [] to hide it */
+    facts?: HeroSplitFact[]
+  }
+} = {}) {
+  const id = useId()
+  const data = { ...cabin, ...content }
+  const facts: HeroSplitFact[] = data.facts ?? [
+    { icon: UsersRound, text: data.guests },
+    { icon: BedDouble, text: data.beds },
+    { icon: Flame, text: data.amenity },
+  ]
+  const action = (
+    <>
+      {data.action}
+      <ArrowRight
+        aria-hidden="true"
+        className="size-5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover/book:translate-x-1"
+      />
+    </>
+  )
+
+  const location = data.location && (
+    <p className="flex items-center gap-2 text-sm font-medium">
+      <MapPin aria-hidden="true" className="size-4 shrink-0" />
+      {data.location}
+    </p>
+  )
+
   return (
-    <section className="relative min-h-[600px] flex">
-      {/* Left Side - Content */}
-      <div className="flex w-full flex-col justify-center px-6 py-16 md:w-1/2 md:px-12 lg:px-24">
-        <div className="mx-auto max-w-xl space-y-8">
-          {/* Eyebrow */}
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-            Introducing v2.0
-          </p>
-
-          {/* Headline */}
-          <div className="space-y-4">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl">
-              The future of web development is here
-            </h1>
-            <p className="text-lg text-muted-foreground lg:text-xl">
-              Build stunning websites in minutes, not months. Our platform gives
-              you everything you need to launch your next big idea.
-            </p>
-          </div>
-
-          {/* Feature List */}
-          <ul className="space-y-3">
-            {features.map((feature) => (
-              <li key={feature} className="flex items-center gap-3">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <Check className="h-3.5 w-3.5 text-primary" />
-                </div>
-                <span className="text-muted-foreground">{feature}</span>
-              </li>
+    <section
+      aria-labelledby={id}
+      className="split-hero bg-card text-card-foreground"
+    >
+      <div className="split-layout">
+        {data.photos.length > 0 && (
+          <Carousel
+            className="split-gallery"
+            aria-label={data.location || data.title}
+          >
+            {data.photos.map(({ src, alt }) => (
+              <CarouselItem key={src}>
+                <img
+                  className="size-full object-cover object-[50%_27%] motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-out motion-safe:hover:scale-[1.035]"
+                  src={src}
+                  alt={alt}
+                  draggable={false}
+                />
+              </CarouselItem>
             ))}
-          </ul>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col gap-4 sm:flex-row">
-            <Button size="lg" className="cursor-pointer group">
-              Start Building
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button size="lg" variant="ghost" className="cursor-pointer">
-              View Documentation
-            </Button>
-          </div>
-
-          {/* Trust Badge */}
-          <div className="flex items-center gap-4 border-t pt-8">
-            <div className="flex items-center gap-1">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <svg
-                  key={star}
-                  className="h-5 w-5 fill-yellow-400 text-yellow-400"
-                  viewBox="0 0 20 20"
+            <div className="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-black/60 to-transparent p-[var(--gallery-inset)] pb-12 text-white">
+              {location}
+            </div>
+            <CarouselThumbnails
+              images={data.photos}
+              label={data.photosLabel ?? "Choose a photo"}
+              slideLabel={(n) => data.photos[n - 1].alt}
+              className="split-thumbs"
+            />
+            {data.photos.length > 1 && (
+              <CarouselCounter className="split-count" />
+            )}
+          </Carousel>
+        )}
+        <div className="split-copy flex min-w-0 flex-col justify-center">
+          {data.photos.length === 0 && location}
+          <h1
+            id={id}
+            className="text-[clamp(2rem,4.8cqi,4.5rem)] leading-[1.02] font-semibold tracking-[-.045em] text-balance wrap-anywhere"
+          >
+            {data.title} {data.accent}
+          </h1>
+          {facts.length > 0 && (
+            <ul className="mt-5 grid auto-cols-fr grid-flow-col divide-x border-y py-4 text-center text-sm">
+              {facts.map(({ icon: Icon, text }) => (
+                <li
+                  key={text}
+                  className="flex min-w-0 flex-col items-center gap-2 px-1 wrap-anywhere"
                 >
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
+                  <Icon
+                    className="size-5 text-primary"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  {text}
+                </li>
               ))}
-            </div>
-            <p className="text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">4.9/5</span> from
-              1,200+ reviews
+            </ul>
+          )}
+          {data.description && (
+            <p className="mt-5 text-[clamp(1rem,1.35cqi,1.1875rem)] leading-[1.45] text-pretty text-muted-foreground">
+              {data.description}
             </p>
-          </div>
+          )}
+          {data.action && (
+            <Button
+              type={data.actionHref ? undefined : "button"}
+              asChild={!!data.actionHref}
+              size="lg"
+              className="group/book mt-6 h-auto min-h-12 w-full justify-between gap-3 text-base whitespace-normal has-[>svg]:px-5 motion-reduce:transition-none motion-reduce:scale-100"
+            >
+              {data.actionHref ? (
+                <a href={data.actionHref}>{action}</a>
+              ) : (
+                action
+              )}
+            </Button>
+          )}
         </div>
-      </div>
-
-      {/* Right Side - Image */}
-      <div className="hidden md:block md:w-1/2 relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-primary/10 to-primary/20" />
-
-        {/* Placeholder image area */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative w-full max-w-2xl aspect-[4/3] mx-8">
-            {/* Mock browser window */}
-            <div className="relative rounded-xl border bg-background shadow-2xl overflow-hidden">
-              {/* Browser header */}
-              <div className="flex items-center gap-2 border-b bg-muted/50 px-4 py-3">
-                <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-green-500/80" />
-                </div>
-                <div className="flex-1 mx-4">
-                  <div className="h-6 rounded-md bg-muted flex items-center px-3">
-                    <span className="text-xs text-muted-foreground">
-                      https://yoursite.com
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Browser content */}
-              <div className="aspect-video bg-gradient-to-br from-muted/50 to-muted p-8">
-                <div className="h-full rounded-lg border border-dashed border-muted-foreground/20 flex items-center justify-center">
-                  <div className="text-center space-y-2">
-                    <div className="h-12 w-12 mx-auto rounded-lg bg-primary/10 flex items-center justify-center">
-                      <span className="text-xl font-bold text-primary">✦</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Your product screenshot
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating elements */}
-            <div className="absolute -bottom-6 -left-6 rounded-lg border bg-background p-4 shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <Check className="h-5 w-5 text-green-500" />
-                </div>
-                <div>
-                  <p className="font-semibold">Deployed!</p>
-                  <p className="text-xs text-muted-foreground">2 seconds ago</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E")`,
-          }}
-        />
       </div>
     </section>
   )

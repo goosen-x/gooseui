@@ -272,6 +272,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/image-viewer/card-preview"),
     { ssr: false },
   ),
+  "infinite-grid": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/infinite-grid/card-preview"
+      ),
+    { ssr: false },
+  ),
   "input-group": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/input-group/card-preview"),

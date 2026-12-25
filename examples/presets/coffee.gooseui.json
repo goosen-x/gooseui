@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "cherry",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Вишня — кофейня в Москве",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-14",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-15",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "menu",
+          "variant": "prices-01",
+          "version": 1,
+          "contentId": "menu"
+        },
+        {
+          "id": "beans",
+          "variant": "story-03",
+          "version": 1,
+          "contentId": "beans"
+        },
+        {
+          "id": "inside",
+          "variant": "gallery-03",
+          "version": 1,
+          "contentId": "inside"
+        },
+        {
+          "id": "places",
+          "variant": "locations-02",
+          "version": 1,
+          "contentId": "places"
+        },
+        {
+          "id": "home",
+          "variant": "cta-01",
+          "version": 1,
+          "contentId": "home"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-04",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Вишня",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "menu-link",
+          "label": "Меню",
+          "target": {
+            "sectionId": "menu"
+          }
+        },
+        {
+          "id": "beans-link",
+          "label": "Зёрна",
+          "target": {
+            "sectionId": "beans"
+          }
+        },
+        {
+          "id": "inside-link",
+          "label": "Внутри",
+          "target": {
+            "sectionId": "inside"
+          }
+        },
+        {
+          "id": "places-link",
+          "label": "Адреса",
+          "target": {
+            "sectionId": "places"
+          }
+        }
+      ],
+      "cta": {
+        "label": "Где выпить кофе",
+        "target": {
+          "sectionId": "places"
+        }
+      }
+    },
+    "start": {
+      "eyebrow": "Кофейня на Покровке и у Чистых прудов",
+      "title": "Кофе и вишнёвый пирог",
+      "description": "Варим эспрессо и фильтр, печём каждое утро. Завтраки до полудня.",
+      "images": [
+        {
+          "src": "/blocks/presets/coffee/cover.webp",
+          "alt": "Эспрессо льётся из кофемашины в белую чашку"
+        }
+      ],
+      "facts": [
+        {
+          "icon": "time",
+          "text": "По будням с 8 утра"
+        },
+        {
+          "icon": "people",
+          "text": "Можно с собакой"
+        },
+        {
+          "icon": "place",
+          "text": "Две кофейни в центре"
+        }
+      ],
+      "action": {
+        "label": "Открыть меню",
+        "target": {
+          "sectionId": "menu"
+        }
+      },
+      "secondary": {
+        "label": "Как добраться",
+        "target": {
+          "sectionId": "places"
+        }
+      }
+    },
+    "menu": {
+      "title": "Меню",
+      "groups": [
+        {
+          "id": "milk",
+          "title": "С молоком",
+          "items": [
+            {
+              "id": "cappuccino",
+              "name": "Капучино",
+              "prices": [
+                {
+                  "label": "250 мл",
+                  "value": "260 ₽"
+                },
+                {
+                  "label": "350 мл",
+                  "value": "310 ₽"
+                }
+              ]
+            },
+            {
+              "id": "flat",
+              "name": "Флэт уайт",
+              "description": "Двойной эспрессо и тонкий слой молока",
+              "prices": [
+                {
+                  "label": "200 мл",
+                  "value": "290 ₽"
+                }
+              ]
+            },
+            {
+              "id": "latte",
+              "name": "Латте",
+              "prices": [
+                {
+                  "label": "350 мл",
+                  "value": "320 ₽"
+                }
+              ]
+            },
+            {
+              "id": "raf",
+              "name": "Раф с вишней",
+              "description": "На сливках, с домашним вишнёвым сиропом",
+              "prices": [
+                {
+                  "label": "300 мл",
+                  "value": "360 ₽"
+                }
+              ],
+              "tag": "Наш любимый"
+            }
+          ],
+          "note": "На овсяном или кокосовом молоке +60 ₽."
+        },
+        {
+          "id": "black",
+          "title": "Чёрный",
+          "items": [
+            {
+              "id": "espresso",
+              "name": "Эспрессо",
+              "prices": [
+                {
+                  "label": "35 мл",
+                  "value": "180 ₽"
+                }
+              ]
+            },
+            {
+              "id": "americano",
+              "name": "Американо",
+              "prices": [
+                {
+                  "label": "200 мл",
+                  "value": "200 ₽"
+                }
+              ]
+            },
+            {
+              "id": "batch",
+              "name": "Фильтр",
+              "prices": [
+                {
+                  "label": "250 мл",
+                  "value": "220 ₽"
+                },
+                {
+                  "label": "400 мл",
+                  "value": "280 ₽"
+                }
+              ]
+            },
+            {
+              "id": "v60",
+              "name": "Воронка V60",
+              "description": "Варим вручную, около четырёх минут",
+              "prices": [
+                {
+                  "label": "300 мл",
+                  "value": "340 ₽"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tea",
+          "title": "Не кофе",
+          "items": [
+            {
+              "id": "cocoa",
+              "name": "Какао",
+              "prices": [
+                {
+                  "label": "300 мл",
+                  "value": "290 ₽"
+                }
+              ]
+            },
+            {
+              "id": "tea-black",
+              "name": "Чай с вишней и чабрецом",
+              "prices": [
+                {
+                  "label": "500 мл",
+                  "value": "320 ₽"
+                }
+              ]
+            },
+            {
+              "id": "tonic",
+              "name": "Вишнёвый тоник",
+              "description": "Холодный, без кофеина",
+              "prices": [
+                {
+                  "label": "300 мл",
+                  "value": "330 ₽"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bakery",
+          "title": "Выпечка",
+          "items": [
+            {
+              "id": "pie",
+              "name": "Вишнёвый пирог",
+              "description": "Песочное тесто, вишня без косточек",
+              "prices": [
+                {
+                  "value": "320 ₽"
+                }
+              ]
+            },
+            {
+              "id": "croissant",
+              "name": "Круассан",
+              "prices": [
+                {
+                  "value": "190 ₽"
+                }
+              ]
+            },
+            {
+              "id": "almond",
+              "name": "Миндальный круассан",
+              "prices": [
+                {
+                  "value": "270 ₽"
+                }
+              ]
+            },
+            {
+              "id": "bun",
+              "name": "Булочка с кардамоном",
+              "prices": [
+                {
+                  "value": "210 ₽"
+                }
+              ]
+            }
+          ],
+          "note": "Горячая выпечка с восьми до одиннадцати утра."
+        }
+      ],
+      "note": "Про аллергены спросите бариста, мы покажем состав."
+    },
+    "beans": {
+      "title": "Обжариваем сами, дважды в неделю",
+      "paragraphs": [
+        "Зелёное зерно покупаем небольшими партиями. Жарим по вторникам и пятницам, потом даём кофе отдохнуть несколько дней.",
+        "Дата обжарки стоит на каждой пачке. Дома кофе лучше выпить за полтора месяца."
+      ],
+      "points": [
+        "Пачки по 250 г и 1 кг",
+        "Смелем под турку, воронку или эспрессо",
+        "Запишем рецепт на пачке"
+      ],
+      "image": {
+        "src": "/blocks/presets/coffee/beans.webp",
+        "alt": "Обжаренные кофейные зёрна крупным планом"
+      },
+      "reverse": true
+    },
+    "inside": {
+      "title": "Внутри",
+      "photos": [
+        {
+          "src": "/blocks/presets/coffee/cup.webp",
+          "alt": "Капучино с печеньем на столе у окна"
+        },
+        {
+          "src": "/blocks/presets/coffee/cake.webp",
+          "alt": "Круассаны на тёмной тарелке"
+        },
+        {
+          "src": "/blocks/presets/coffee/filter.webp",
+          "alt": "Кофе заваривают через воронку"
+        },
+        {
+          "src": "/blocks/presets/coffee/latte.webp",
+          "alt": "Латте с рисунком на пенке"
+        },
+        {
+          "src": "/blocks/presets/coffee/machine.webp",
+          "alt": "Эспрессо льётся в белую чашку"
+        }
+      ]
+    },
+    "places": {
+      "title": "Две кофейни",
+      "places": [
+        {
+          "id": "pokrovka",
+          "name": "На Покровке",
+          "address": "Москва, Покровка, вымышленный дом 100",
+          "note": "Вход со двора, рядом с аркой.",
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "open": "08:00",
+              "close": "22:00"
+            },
+            {
+              "days": [
+                6,
+                7
+              ],
+              "open": "09:00",
+              "close": "23:00"
+            }
+          ],
+          "timeZone": "Europe/Moscow",
+          "phone": {
+            "label": "+7 (000) 000-00-00",
+            "href": "tel:+70000000000"
+          },
+          "mapHref": "https://yandex.ru/maps/213/moscow/"
+        },
+        {
+          "id": "ponds",
+          "name": "У Чистых прудов",
+          "address": "Москва, Чистопрудный бульвар, вымышленный дом 200",
+          "note": "Летом открыта веранда.",
+          "hours": [
+            {
+              "days": [
+                1,
+                2,
+                3,
+                4,
+                7
+              ],
+              "open": "09:00",
+              "close": "23:00"
+            },
+            {
+              "days": [
+                5,
+                6
+              ],
+              "open": "09:00",
+              "close": "02:00"
+            }
+          ],
+          "timeZone": "Europe/Moscow",
+          "phone": {
+            "label": "+7 (000) 000-00-00",
+            "href": "tel:+70000000000"
+          },
+          "mapHref": "https://yandex.ru/maps/213/moscow/"
+        }
+      ]
+    },
+    "home": {
+      "title": "Кофе домой",
+      "description": "Зайдите за пачкой зёрен. Поможем выбрать и смелем под ваш способ заваривания.",
+      "action": {
+        "label": "Выбрать кофейню",
+        "target": {
+          "sectionId": "places"
+        }
+      },
+      "secondary": {
+        "label": "Как мы обжариваем",
+        "target": {
+          "sectionId": "beans"
+        }
+      },
+      "image": {
+        "src": "/blocks/presets/coffee/latte.webp",
+        "alt": "Латте с рисунком на пенке"
+      }
+    },
+    "bottom": {
+      "description": "Кофе своей обжарки и домашняя выпечка.",
+      "phone": {
+        "label": "+7 (000) 000-00-00",
+        "href": "tel:+70000000000"
+      },
+      "note": "Демонстрационный сайт. Кофейня, адреса и цены вымышлены.",
+      "hours": "По будням с 8 утра, в выходные с 9"
+    }
+  }
+}

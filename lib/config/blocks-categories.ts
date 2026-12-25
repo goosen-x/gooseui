@@ -11,17 +11,23 @@ import {
   Bot,
   FormInput,
   Grid3X3,
+  Images,
   KeyRound,
   LayoutDashboard,
+  MapPin,
   Megaphone,
+  MessageSquareQuote,
   PanelBottom,
   PanelTop,
+  ReceiptText,
   Rocket,
   ShoppingCart,
   TableProperties,
+  UsersRound,
   Wallet,
 } from "lucide-react"
 import type { Localized } from "@/i18n/dict"
+import { BLOCKS_ENABLED } from "./features"
 
 export interface BlockCategory {
   /** URL slug (e.g., "web3", "marketing") */
@@ -42,6 +48,61 @@ export interface BlockCategory {
  * All block categories
  */
 export const BLOCK_CATEGORIES: BlockCategory[] = [
+  // Drafts stay out of the production pages and the sitemap.
+  ...(BLOCKS_ENABLED
+    ? [
+        {
+          slug: "prices",
+          name: { en: "Prices", ru: "Цены" },
+          description: {
+            en: "Packages, menus and price lists",
+            ru: "Пакеты, меню и прайс-листы",
+          },
+          icon: ReceiptText,
+          count: 0,
+        },
+        {
+          slug: "team",
+          name: { en: "Team", ru: "Команда" },
+          description: {
+            en: "People with roles and booking links",
+            ru: "Люди, роли и запись на приём",
+          },
+          icon: UsersRound,
+          count: 0,
+        },
+        {
+          slug: "contacts",
+          name: { en: "Contacts", ru: "Контакты" },
+          description: {
+            en: "Request forms, addresses and opening hours",
+            ru: "Формы заявки, адреса и часы работы",
+          },
+          icon: MapPin,
+          count: 0,
+        },
+        {
+          slug: "content",
+          name: { en: "Content", ru: "Содержание" },
+          description: {
+            en: "Benefits, steps, questions, text and photos",
+            ru: "Преимущества, шаги, вопросы, текст и фото",
+          },
+          icon: Images,
+          count: 0,
+        },
+        {
+          slug: "reviews",
+          name: { en: "Reviews", ru: "Отзывы" },
+          description: {
+            en: "Reviews with a link to the original",
+            ru: "Отзывы со ссылкой на оригинал",
+          },
+          icon: MessageSquareQuote,
+          count: 0,
+        },
+      ]
+    : []),
   {
     slug: "web3",
     name: { en: "Web3", ru: "Web3" },

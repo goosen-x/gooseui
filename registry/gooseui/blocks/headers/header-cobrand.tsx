@@ -26,6 +26,9 @@ export interface HeaderCobrandLabels {
 }
 
 export interface HeaderCobrandProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
+  homeHref?: string
   /** Partner or institution mark, left of the divider. */
   partnerLogo?: React.ReactNode
   /** Product wordmark, right of the divider. */
@@ -170,6 +173,8 @@ function DefaultProductLogo() {
  * close it without JavaScript); a tiny island closes it after a link click.
  */
 export function HeaderCobrand({
+  actions,
+  homeHref = "/",
   partnerLogo,
   productLogo,
   links = DEFAULT_LINKS,
@@ -230,9 +235,9 @@ export function HeaderCobrand({
       </style>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3">
         {renderLink({
-          href: "/",
+          href: homeHref,
           className: cn(
-            "flex min-h-10 shrink-0 cursor-pointer items-center gap-3 rounded-md",
+            "flex min-h-10 min-w-0 cursor-pointer items-center gap-3 rounded-md",
             focusRing,
           ),
           children: (
@@ -250,7 +255,7 @@ export function HeaderCobrand({
 
         <nav
           aria-label={labels.navigation}
-          className="hidden items-center gap-6 text-sm lg:flex"
+          className="hidden min-w-0 flex-wrap items-center gap-x-6 gap-y-2 text-sm lg:flex"
         >
           {links.map((link) => {
             const active = link.href === activeHref
@@ -270,77 +275,86 @@ export function HeaderCobrand({
           })}
         </nav>
 
-        <div className="flex items-center gap-5 text-sm">
-          <div className="hidden items-center gap-5 sm:flex">
-            {secondaryLinks.map((link) => (
-              <React.Fragment key={link.href}>
-                {renderLink({
-                  href: link.href,
+        {actions ?? (
+          <div className="flex items-center gap-5 text-sm">
+            <div className="hidden items-center gap-5 sm:flex">
+              {secondaryLinks.map((link) => (
+                <React.Fragment key={link.href}>
+                  {renderLink({
+                    href: link.href,
+                    className: quietLink,
+                    children: link.label,
+                  })}
+                </React.Fragment>
+              ))}
+              {signIn &&
+                renderLink({
+                  href: signIn.href,
                   className: quietLink,
-                  children: link.label,
+                  children: signIn.label,
                 })}
-              </React.Fragment>
-            ))}
-            {signIn &&
-              renderLink({
-                href: signIn.href,
-                className: quietLink,
-                children: signIn.label,
-              })}
-            {cta &&
-              renderLink({
-                href: cta.href,
-                className: cn(ctaClass, "px-5 py-2.5", focusRing),
-                children: cta.label,
-              })}
+              {cta &&
+                renderLink({
+                  href: cta.href,
+                  className: cn(ctaClass, "px-5 py-2.5", focusRing),
+                  children: cta.label,
+                })}
+            </div>
+
+            <BurgerButton
+              popoverTarget={menuId}
+              appearance="ghost"
+              labels={{ menu: labels.menu }}
+              className="-mr-2 lg:hidden"
+            />
           </div>
-
-          <BurgerButton
-            popoverTarget={menuId}
-            appearance="ghost"
-            labels={{ menu: labels.menu }}
-            className="-mr-2 lg:hidden"
-          />
-        </div>
+        )}
       </div>
 
-      <div
-        id={menuId}
-        popover="auto"
-        className="gooseui-header-cobrand-menu border-b bg-background text-foreground shadow-lg lg:hidden"
-        style={{ positionAnchor: anchorName } as React.CSSProperties}
-      >
-        <div className="mx-auto max-w-6xl px-4 pb-6 sm:pb-3">
-          <nav aria-label={labels.navigation} className="flex flex-col">
-            {links.map((link) => menuRow(link, link.href === activeHref))}
-            {mobileLinks.map((link) => menuRow(link, link.href === activeHref))}
-            {/* Already in the bar from 640px */}
-            {secondaryLinks.map((link) =>
-              menuRow(link, link.href === activeHref, "sm:hidden"),
-            )}
-          </nav>
-          {cta &&
-            renderLink({
-              href: cta.href,
-              className: cn(
-                ctaClass,
-                "mt-4 flex h-11 w-full items-center justify-center text-[0.9375rem] sm:hidden",
-                focusRing,
-              ),
-              children: cta.label,
-            })}
-          {signIn &&
-            renderLink({
-              href: signIn.href,
-              className: cn(
-                "mx-auto mt-3 flex w-fit cursor-pointer rounded-sm px-2 py-1.5 text-[0.9375rem] text-foreground transition-colors hover:text-(--header-accent) sm:hidden",
-                focusRing,
-              ),
-              children: signIn.label,
-            })}
-        </div>
-      </div>
-      <HeaderCobrandMenuCloser menuId={menuId} />
+      {!actions && (
+        <>
+          {" "}
+          <div
+            id={menuId}
+            popover="auto"
+            className="gooseui-header-cobrand-menu border-b bg-background text-foreground shadow-lg lg:hidden"
+            style={{ positionAnchor: anchorName } as React.CSSProperties}
+          >
+            <div className="mx-auto max-w-6xl px-4 pb-6 sm:pb-3">
+              <nav aria-label={labels.navigation} className="flex flex-col">
+                {links.map((link) => menuRow(link, link.href === activeHref))}
+                {mobileLinks.map((link) =>
+                  menuRow(link, link.href === activeHref),
+                )}
+                {/* Already in the bar from 640px */}
+                {secondaryLinks.map((link) =>
+                  menuRow(link, link.href === activeHref, "sm:hidden"),
+                )}
+              </nav>
+              {cta &&
+                renderLink({
+                  href: cta.href,
+                  className: cn(
+                    ctaClass,
+                    "mt-4 flex h-11 w-full items-center justify-center text-[0.9375rem] sm:hidden",
+                    focusRing,
+                  ),
+                  children: cta.label,
+                })}
+              {signIn &&
+                renderLink({
+                  href: signIn.href,
+                  className: cn(
+                    "mx-auto mt-3 flex w-fit cursor-pointer rounded-sm px-2 py-1.5 text-[0.9375rem] text-foreground transition-colors hover:text-(--header-accent) sm:hidden",
+                    focusRing,
+                  ),
+                  children: signIn.label,
+                })}
+            </div>
+          </div>
+          <HeaderCobrandMenuCloser menuId={menuId} />
+        </>
+      )}
     </header>
   )
 }

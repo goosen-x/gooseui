@@ -7,19 +7,73 @@
 
 import type { ComponentType } from "react"
 import { HeaderMorphingDemo } from "@/components/blocks/block-demos"
+// ===== HERO =====
+import { HeroClassicDemo, HeroSplitDemo } from "@/components/blocks/hero-demos"
 import { NavigationMenuDemo } from "@/components/blocks/navigation-menu-demo"
 import { PricingTableDemo } from "@/components/blocks/pricing-table-demo"
+import {
+  CallToActionDemo,
+  ContactFormDemo,
+  FaqSplitDemo,
+  FeatureBentoDemo,
+  FeatureListDemo,
+  HeroCenteredDemo,
+  HeroCoverDemo,
+  KeyNumbersDemo,
+  LocationsDemo,
+  LogoRowDemo,
+  PhotoGalleryDemo,
+  PlansDemo,
+  PriceListDemo,
+  ReviewsGridDemo,
+  StepsDemo,
+  StoryDemo,
+} from "@/components/blocks/section-demos"
+import {
+  ContactCardsDemo,
+  ContactPhotoDemo,
+  CtaBarDemo,
+  CtaSignupDemo,
+  FaqAccordionDemo,
+  FaqCardsDemo,
+  FaqColumnsDemo,
+  FeaturePhotoDemo,
+  FeatureSplitDemo,
+  FeatureTableDemo,
+  FooterColumnsDemo,
+  FooterContactsDemo,
+  FooterLineDemo,
+  FooterNewsletterDemo,
+  FooterSimpleDemo,
+  GalleryCaptionsDemo,
+  GalleryStripDemo,
+  HeroSignupDemo,
+  HeroWideDemo,
+  LocationListDemo,
+  LocationMapDemo,
+  LogoGridDemo,
+  LogoMarqueeDemo,
+  NumbersBesideDemo,
+  NumbersPanelDemo,
+  PlanPickerDemo,
+  PlanRowsDemo,
+  PriceCardsDemo,
+  PriceTableDemo,
+  ReviewColumnsDemo,
+  ReviewSliderDemo,
+  StepCardsDemo,
+  StepTimelineDemo,
+  StoryPanelDemo,
+  StoryWideDemo,
+  TeamGridDemo,
+  TeamListDemo,
+  TeamPortraitsDemo,
+} from "@/components/blocks/section-variants"
 // ===== BRANDS =====
 import {
   BrandsCarousel,
   BrandsCarouselDouble,
 } from "@/registry/gooseui/blocks/brands/brands-carousel"
-// ===== FAQ =====
-import { FAQAccordion } from "@/registry/gooseui/blocks/faq/faq-accordion"
-import { FooterColumns } from "@/registry/gooseui/blocks/footers/footer-columns"
-import { FooterNewsletter } from "@/registry/gooseui/blocks/footers/footer-newsletter"
-// ===== FOOTERS =====
-import { FooterSimple } from "@/registry/gooseui/blocks/footers/footer-simple"
 import { HeaderAnnouncement } from "@/registry/gooseui/blocks/headers/header-announcement"
 import { HeaderAuth } from "@/registry/gooseui/blocks/headers/header-auth"
 import { HeaderCapsule } from "@/registry/gooseui/blocks/headers/header-capsule"
@@ -36,9 +90,6 @@ import { HeaderShop } from "@/registry/gooseui/blocks/headers/header-shop"
 import { HeaderSimple } from "@/registry/gooseui/blocks/headers/header-simple"
 import { HeaderTwoTier } from "@/registry/gooseui/blocks/headers/header-two-tier"
 import { HeaderWithCta } from "@/registry/gooseui/blocks/headers/header-with-cta"
-// ===== HERO =====
-import { HeroClassic } from "@/registry/gooseui/blocks/hero/hero-classic"
-import { HeroSplit } from "@/registry/gooseui/blocks/hero/hero-split"
 // ===== SERVICES =====
 import {
   ServicesGrid,
@@ -77,24 +128,76 @@ export const blocksComponents: Record<string, ComponentType> = {
   "marketing-02": PricingTableDemo,
 
   // Footers
-  "footer-01": FooterSimple,
-  "footer-02": FooterColumns,
-  "footer-03": FooterNewsletter,
+  "footer-01": FooterSimpleDemo,
+  "footer-02": FooterColumnsDemo,
+  "footer-03": FooterNewsletterDemo,
 
   // Hero
-  "hero-01": HeroClassic,
-  "hero-02": HeroSplit,
+  "hero-16": HeroCenteredDemo,
+  "hero-15": HeroCoverDemo,
+  "hero-01": HeroClassicDemo,
+  "hero-02": HeroSplitDemo,
 
   // Brands
   "brands-01": BrandsCarousel,
   "brands-02": BrandsCarouselDouble,
+
+  // Site sections
+  "prices-01": PriceListDemo,
+  "benefits-01": FeatureListDemo,
+  "benefits-02": FeatureBentoDemo,
+  "steps-01": StepsDemo,
+  "numbers-01": KeyNumbersDemo,
+  "faq-02": FaqSplitDemo,
+  "logos-01": LogoRowDemo,
+  "plans-01": PlansDemo,
+  "contact-01": ContactFormDemo,
+  "team-01": TeamGridDemo,
+  "locations-01": LocationsDemo,
+  "story-01": StoryDemo,
+  "gallery-01": PhotoGalleryDemo,
+  "reviews-01": ReviewsGridDemo,
+  "cta-01": CallToActionDemo,
+  "hero-17": HeroSignupDemo,
+  "hero-18": HeroWideDemo,
+  "benefits-03": FeatureSplitDemo,
+  "benefits-04": FeaturePhotoDemo,
+  "benefits-05": FeatureTableDemo,
+  "steps-02": StepCardsDemo,
+  "steps-03": StepTimelineDemo,
+  "numbers-02": NumbersPanelDemo,
+  "numbers-03": NumbersBesideDemo,
+  "logos-02": LogoGridDemo,
+  "logos-03": LogoMarqueeDemo,
+  "plans-02": PlanPickerDemo,
+  "plans-03": PlanRowsDemo,
+  "prices-02": PriceCardsDemo,
+  "prices-03": PriceTableDemo,
+  "faq-03": FaqColumnsDemo,
+  "faq-04": FaqCardsDemo,
+  "contact-02": ContactCardsDemo,
+  "contact-03": ContactPhotoDemo,
+  "locations-02": LocationListDemo,
+  "locations-03": LocationMapDemo,
+  "team-02": TeamListDemo,
+  "team-03": TeamPortraitsDemo,
+  "reviews-02": ReviewSliderDemo,
+  "reviews-03": ReviewColumnsDemo,
+  "story-02": StoryWideDemo,
+  "story-03": StoryPanelDemo,
+  "gallery-02": GalleryCaptionsDemo,
+  "gallery-03": GalleryStripDemo,
+  "cta-02": CtaBarDemo,
+  "cta-03": CtaSignupDemo,
+  "footer-04": FooterContactsDemo,
+  "footer-05": FooterLineDemo,
 
   // Services
   "services-01": ServicesMarquee,
   "services-02": ServicesGrid,
 
   // FAQ
-  "faq-01": FAQAccordion,
+  "faq-01": FaqAccordionDemo,
 }
 
 /**

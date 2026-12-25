@@ -1,0 +1,58 @@
+.goose-infinite-grid {
+  --cell: clamp(7rem, 16cqi, 13rem);
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 32rem;
+  max-block-size: 80svh;
+  overflow: auto;
+  border-radius: calc(var(--radius) + .25rem);
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--foreground);
+  background: var(--muted);
+}
+.goose-infinite-grid:focus-visible { outline: .1875rem solid var(--ring); outline-offset: -.1875rem; }
+/* The script builds the endless grid. Without it the list below stays a plain gallery. */
+.goose-infinite-grid[data-ready] { overflow: clip; cursor: grab; touch-action: none; user-select: none; }
+.goose-infinite-grid[data-dragging] { cursor: grabbing; }
+.goose-infinite-grid__help { margin: 0; padding: 1rem; }
+.goose-infinite-grid__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--cell));
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.goose-infinite-grid__list > li, .goose-infinite-grid__cell {
+  display: grid;
+  box-sizing: border-box;
+  inline-size: var(--cell);
+  block-size: var(--cell);
+  padding: calc(var(--cell) * .12);
+  place-items: center;
+}
+.goose-infinite-grid img { display: block; inline-size: 100%; block-size: 100%; min-block-size: 0; object-fit: contain; }
+.goose-infinite-grid[data-ready] :is(.goose-infinite-grid__help, .goose-infinite-grid__list) {
+  position: absolute;
+  inline-size: .0625rem;
+  block-size: .0625rem;
+  margin: -.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.goose-infinite-grid__stage { position: absolute; inset: 50% auto auto 50%; will-change: translate; }
+.goose-infinite-grid__cell {
+  position: absolute;
+  inset: 0 auto auto 0;
+  translate: calc((var(--column) - .5) * var(--cell)) calc((var(--row) - .5) * var(--cell));
+}
+.goose-infinite-grid__cell > * { transition: opacity .5s ease-out, scale .5s ease-out; }
+@starting-style {
+  .goose-infinite-grid__cell > * { opacity: 0; scale: .5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goose-infinite-grid__cell > * { transition: none; }
+}

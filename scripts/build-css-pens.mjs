@@ -108,7 +108,7 @@ function assertBrowserSafe(slug, js, metafile) {
 }
 
 const built = { published: 0, drafts: 0 }
-for (const slug of only.length ? only : Object.keys(examples)) {
+async function buildPen(slug) {
   const name = slug + "-css"
   const kind = kinds.find((k) =>
     registries[k].items.some((item) => item.name === name),
@@ -118,7 +118,7 @@ for (const slug of only.length ? only : Object.keys(examples)) {
     registries.drafts.items.some((item) => item.name === name)
   )
     throw new Error(`${name} is both in registry.json and registry.drafts.json`)
-  if (!kind) continue
+  if (!kind) return
   const entry = registries[kind].items.find((item) => item.name === name)
   const outDir = registries[kind].dir
   mkdirSync(outDir, { recursive: true })
@@ -184,6 +184,7 @@ createRoot(document.getElementById("example")).render(<Example />)`
   )
   built[kind]++
 }
+await Promise.all((only.length ? only : Object.keys(examples)).map(buildPen))
 console.log(
   `CSS Modules pens: ${built.published} published → public/r, ${built.drafts} drafts → public/r-drafts`,
 )

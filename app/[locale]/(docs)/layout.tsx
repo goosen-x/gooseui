@@ -9,8 +9,18 @@ import {
 } from "@/components/site/theme-toolbar-icons"
 import { ThemeCustomizerToolbar } from "@/components/theme-customizer"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import { BLOCK_CATEGORIES } from "@/lib/config/blocks-categories"
+import { countBlocksInCategory } from "@/lib/config/blocks-registry"
+import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { getLocalPagesHost } from "@/lib/local-pages"
 import { ScrollToTopText } from "@/registry/gooseui/ui/scroll-to-top"
+
+const blockCounts = Object.fromEntries(
+  (BLOCKS_ENABLED ? BLOCK_CATEGORIES : []).map(({ slug }) => [
+    slug,
+    countBlocksInCategory(slug),
+  ]),
+)
 
 const ReviewPanel =
   process.env.NODE_ENV === "development"
@@ -30,7 +40,7 @@ export default async function DocsLayout({
 
   return (
     <SidebarProvider>
-      <DocsSidebar pagesEnabled={pagesEnabled} />
+      <DocsSidebar pagesEnabled={pagesEnabled} blockCounts={blockCounts} />
       <SidebarInset>
         <DocsHeader pagesEnabled={pagesEnabled} />
         <div

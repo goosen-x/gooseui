@@ -1,0 +1,28 @@
+{
+  "slug": "infinite-grid",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/infinite-grid.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/lib/infinite-pan.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "features": [
+    "starting-style",
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Drag a grid of pictures or cards in any direction. The items repeat, so the grid has no edge.",
+    "ru": "Сетка картинок или карточек, которую можно тянуть в любую сторону. Элементы повторяются, поэтому края у неё нет."
+  }
+}

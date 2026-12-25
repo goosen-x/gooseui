@@ -30,6 +30,23 @@ function mergeProps(slotProps: AnyProps, childProps: AnyProps): AnyProps {
   return merged
 }
 
+// A child passed from a Server Component to a Client Component can arrive as a lazy
+// reference. It is not an element until its payload resolves.
+function isLazy(
+  node: unknown,
+): node is { _payload: PromiseLike<React.ReactNode> } {
+  if (typeof node !== "object" || node === null || !("_payload" in node))
+    return false
+  const payload = node._payload
+  return (
+    "$$typeof" in node &&
+    node.$$typeof === Symbol.for("react.lazy") &&
+    typeof payload === "object" &&
+    payload !== null &&
+    "then" in payload
+  )
+}
+
 /**
  * Renders its only child with the Slot's props merged in (the `asChild` pattern).
  * Handlers are chained (child first), `style` and `className` are combined.
@@ -42,10 +59,13 @@ export function Slot({
   children?: React.ReactNode
   ref?: React.Ref<HTMLElement>
 }) {
-  if (!React.isValidElement(children)) {
-    return React.Children.count(children) > 1 ? React.Children.only(null) : null
+  const node = isLazy(children)
+    ? React.use(children._payload as Promise<React.ReactNode>)
+    : children
+  if (!React.isValidElement(node)) {
+    return React.Children.count(node) > 1 ? React.Children.only(null) : null
   }
-  const child = children as React.ReactElement<AnyProps> & {
+  const child = node as React.ReactElement<AnyProps> & {
     props: AnyProps & { ref?: React.Ref<HTMLElement> }
   }
   const childRef = child.props.ref

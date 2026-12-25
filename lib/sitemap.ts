@@ -46,6 +46,11 @@ function collectEntries(): SitemapEntry[] {
     { path: "", changeFrequency: "weekly", priority: 1 },
     { path: "/docs/installation", changeFrequency: "monthly", priority: 0.9 },
     { path: "/docs/cli", changeFrequency: "monthly", priority: 0.7 },
+    {
+      path: "/docs/frameworks/html-vite",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ]
   if (BLOCKS_ENABLED) {
     entries.push({

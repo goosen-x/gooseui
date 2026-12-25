@@ -48,6 +48,9 @@ export interface HeaderDocsLabels extends HeaderDocsActionsLabels {
 }
 
 export interface HeaderDocsProps {
+  /** Replace the example controls, including the mobile menu. */
+  actions?: React.ReactNode
+  homeHref?: string
   /** Name next to the logo mark. */
   brand?: string
   /** Replaces the default logo mark. */
@@ -248,6 +251,8 @@ const focusRing =
  * the sheet live in a client island.
  */
 export function HeaderDocs({
+  actions,
+  homeHref = "/",
   brand = "Acme UI",
   logo,
   links = DEFAULT_LINKS,
@@ -267,9 +272,9 @@ export function HeaderDocs({
   const labels = { ...DEFAULT_LABELS, ...labelsProp }
 
   const logoLink = renderLink({
-    href: "/",
+    href: homeHref,
     className: cn(
-      "flex cursor-pointer items-center gap-2 rounded-md",
+      "flex min-w-0 cursor-pointer items-center gap-2 rounded-md",
       focusRing,
     ),
     children: (
@@ -282,7 +287,7 @@ export function HeaderDocs({
             {brand.charAt(0)}
           </span>
         )}
-        <span className="font-bold">{brand}</span>
+        <span className="truncate font-bold">{brand}</span>
         <span className="sr-only">{labels.home}</span>
       </>
     ),
@@ -371,51 +376,53 @@ export function HeaderDocs({
         className,
       )}
     >
-      <div className="mx-auto flex h-14 max-w-screen-2xl items-center px-4 md:px-8">
+      <div className="mx-auto flex min-h-14 max-w-screen-2xl items-center gap-4 px-4 md:px-8">
         {logoLink}
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
+        <div className="ms-auto flex min-w-0 items-center justify-end gap-4">
           <nav
             aria-label={labels.navigation}
-            className="hidden items-center gap-6 text-sm font-medium lg:flex"
+            className="hidden min-w-0 flex-wrap items-center gap-x-6 gap-y-2 py-2 text-sm font-medium lg:flex"
           >
             {barLinks}
           </nav>
-          <HeaderDocsActions
-            labels={labels}
-            searchItems={searchItems.map((item) => ({
-              id: item.href,
-              ...item,
-            }))}
-            popular={popular}
-            nextLanguageHref={nextLanguage?.href}
-            githubUrl={githubUrl}
-            stars={
-              github ? (
-                <GitHubStars
-                  owner={github.owner}
-                  repo={github.repo}
-                  initialStars={stars}
-                  className="hidden shrink-0 rounded-md border-transparent bg-transparent px-2 sm:inline-flex"
-                />
-              ) : null
-            }
-            languageSwitcher={switcher("button", "hidden lg:inline-flex")}
-            sheetLogo={logoLink}
-            sheetLinks={sheetLinks}
-            sheetLanguageSwitcher={switcher("select", "")}
-            sheetSections={sheetSections}
-            sheetFooter={
-              github ? (
-                <GitHubStars
-                  owner={github.owner}
-                  repo={github.repo}
-                  initialStars={stars}
-                  className="sm:hidden"
-                />
-              ) : null
-            }
-            onNavigate={onNavigate}
-          />
+          {actions ?? (
+            <HeaderDocsActions
+              labels={labels}
+              searchItems={searchItems.map((item) => ({
+                id: item.href,
+                ...item,
+              }))}
+              popular={popular}
+              nextLanguageHref={nextLanguage?.href}
+              githubUrl={githubUrl}
+              stars={
+                github ? (
+                  <GitHubStars
+                    owner={github.owner}
+                    repo={github.repo}
+                    initialStars={stars}
+                    className="hidden shrink-0 rounded-md border-transparent bg-transparent px-2 sm:inline-flex"
+                  />
+                ) : null
+              }
+              languageSwitcher={switcher("button", "hidden lg:inline-flex")}
+              sheetLogo={logoLink}
+              sheetLinks={sheetLinks}
+              sheetLanguageSwitcher={switcher("select", "")}
+              sheetSections={sheetSections}
+              sheetFooter={
+                github ? (
+                  <GitHubStars
+                    owner={github.owner}
+                    repo={github.repo}
+                    initialStars={stars}
+                    className="sm:hidden"
+                  />
+                ) : null
+              }
+              onNavigate={onNavigate}
+            />
+          )}
         </div>
       </div>
     </header>

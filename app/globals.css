@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "./fonts.css";
 
+/* Not part of the site, their class names must not get into its stylesheet */
+@source not "../docs";
+@source not "../examples";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
