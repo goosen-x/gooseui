@@ -1,18 +1,14 @@
-/**
- * Fetch GitHub repository stars with caching
- * Cache is revalidated every hour
- */
-export async function getGitHubStars(
-  owner: string,
-  repo: string,
-): Promise<number | null> {
+import { unstable_cache } from "next/cache"
+
+const pending = new Map<string, Promise<number | null>>()
+
+async function fetchStars(repo: string): Promise<number | null> {
   try {
-    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
       headers: {
         Accept: "application/vnd.github.v3+json",
       },
-      // Cache for 1 hour (3600 seconds)
-      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(3000),
     })
 
     if (!res.ok) return null
@@ -23,3 +19,20 @@ export async function getGitHubStars(
     return null
   }
 }
+
+/**
+ * Stars of a GitHub repository, asked for once an hour. The header of every page
+ * needs them, so a missing answer is cached as well: the browser then asks itself.
+ */
+export const getGitHubStars = unstable_cache(
+  (owner: string, repo: string) => {
+    const name = `${owner}/${repo}`
+    // A build renders many pages at once, they share one request: GitHub allows 60 an hour
+    const request =
+      pending.get(name) ?? fetchStars(name).finally(() => pending.delete(name))
+    pending.set(name, request)
+    return request
+  },
+  ["github-stars"],
+  { revalidate: 3600 },
+)

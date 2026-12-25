@@ -42,6 +42,7 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Не трогаем API, служебные файлы Next, JSON реестра shadcn (/r/*), превью блоков в iframe, картинки для соцсетей (у них нет языка) и файлы с расширением
-  matcher: ["/((?!api|_next|_vercel|examples(?:/|$)|r/|review(?:/|$)|blocks/preview|opengraph-image|twitter-image|.*\\..*).*)"],
+  // Не трогаем API, служебные файлы Next, JSON реестра shadcn (/r/*), превью блоков в iframe, картинки для соцсетей (у них нет языка) и файлы с расширением.
+  // Точка считается только в последней части адреса: иначе /index.php/docs доходит до страницы с языком "index.php" и отвечает 500
+  matcher: ["/((?!api|_next|_vercel|examples(?:/|$)|r/|review(?:/|$)|blocks/preview|opengraph-image|twitter-image|.*\\.[^/]*$).*)"],
 }

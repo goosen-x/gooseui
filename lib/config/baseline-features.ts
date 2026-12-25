@@ -9,6 +9,7 @@
  * @see https://web.dev/baseline
  */
 
+import { unstable_cache } from "next/cache"
 import { type BaselineFeature, getBaselineStatus } from "@/lib/baseline"
 
 /** Local Baseline data for the features used by the overlay documentation. */
@@ -29,10 +30,35 @@ const overlayFeatures = new Map<string, BaselineFeature>([
   ],
 ])
 
+/**
+ * Docs pages are prerendered, and the uncached request of getBaselineStatus would
+ * turn them into dynamic ones. A failed request (no name) is thrown, not cached:
+ * the page then keeps the previous answer.
+ */
+const cachedBaselineStatus = unstable_cache(
+  async (featureId: string) => {
+    const feature = await getBaselineStatus(featureId)
+    if (!feature.name) throw new Error(`No Baseline data for ${featureId}`)
+    return feature
+  },
+  ["docs-baseline-status"],
+  { revalidate: 24 * 3600 },
+)
+
+/** Without a previous answer the page asks again in a minute, not in a day. */
+const noBaselineData = unstable_cache(
+  async (): Promise<BaselineFeature> => ({ status: "no_data" }),
+  ["docs-baseline-no-data"],
+  { revalidate: 60 },
+)
+
 export async function getDocsBaselineStatus(
   featureId: string,
 ): Promise<BaselineFeature> {
-  return overlayFeatures.get(featureId) ?? getBaselineStatus(featureId)
+  return (
+    overlayFeatures.get(featureId) ??
+    cachedBaselineStatus(featureId).catch(() => noBaselineData())
+  )
 }
 
 export const COMPONENT_BASELINE_FEATURES: Record<string, string[]> = {

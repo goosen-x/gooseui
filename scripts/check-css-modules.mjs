@@ -7,6 +7,7 @@
 // checks the registry files, the CodePen payload file and both previews without Next.
 //   node scripts/check-css-modules.mjs [--drafts] [URL] [slug ...]
 //   node scripts/check-css-modules.mjs --static [--drafts] [slug ...]
+// SHARD=2/3 checks a part of the modules, see scripts/shard.mjs.
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { createServer } from "node:http"
@@ -14,6 +15,7 @@ import { extname, join, normalize } from "node:path"
 import { createRequire } from "node:module"
 import { chromium } from "playwright-core"
 import { examples } from "./css-module-examples.mjs"
+import { inParallel, shard } from "./shard.mjs"
 
 const argv = process.argv.slice(2)
 const staticMode = argv.includes("--static")
@@ -1226,19 +1228,19 @@ try {
     )
     assert.deepEqual(untested, [], "Published CSS Modules without an example")
   }
-  console.log(`Checking ${slugs.length} ${draftMode ? "draft" : "published"} CSS Modules`)
-  for (let i = 0; i < slugs.length; i += 2) {
-    await Promise.all(
-      slugs.slice(i, i + 2).map(async (slug, j) => {
-        try {
-          await check(slug, i + j)
-        } catch (error) {
-          failures.push(slug)
-          console.error("FAIL", slug, error.message.slice(0, 1200))
-        }
-      }),
-    )
-  }
+  const part = shard(slugs)
+  console.log(`Checking ${part.length} of ${slugs.length} ${draftMode ? "draft" : "published"} CSS Modules`)
+  const queue = part.values()
+  await inParallel(async () => {
+    for (const slug of queue) {
+      try {
+        await check(slug, slugs.indexOf(slug))
+      } catch (error) {
+        failures.push(slug)
+        console.error("FAIL", slug, error.message.slice(0, 1200))
+      }
+    }
+  })
 } finally {
   await browser.close()
   server?.close()

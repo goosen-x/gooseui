@@ -18,12 +18,81 @@ env:
   GOOSE_DEPLOY_ENV: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'production' }}
   SITE_URL: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://preview.gooseui.pro' || 'https://gooseui.pro' }}
   TAG: ${{ github.ref == 'refs/heads/dev' && format('preview-{0}', github.sha) || github.sha }}
+  LATEST: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'latest' }}
   IMAGE: ghcr.io/goosen-x/gooseui
+  NEXT_TELEMETRY_DISABLED: 1
 
+# The checks and the build run side by side, the deploy waits for all of them
 jobs:
+  check:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      # The build skips the type check, typegen adds the route types that only a build has
+      - run: pnpm exec next typegen
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm check:browser
+
+      # public/r is what the shadcn CLI downloads, rebuild it from the sources
+      - run: pnpm registry:build
+      - run: pnpm check:components
+      - run: pnpm test:component-release
+      - run: pnpm test:mcp
+
+  browser:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Parts of the component list, together they cover all of it (scripts/shard.mjs)
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build
+      - name: Test standalone HTML and CSS Modules in Chrome
+        env:
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          test -x "$CHROME_PATH"
+          pnpm test:html-exports &
+          html_pid=$!
+          pnpm test:css-modules --static &
+          css_pid=$!
+          wait "$html_pid"
+          wait "$css_pid"
+
   build:
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
@@ -36,59 +105,77 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm check:browser
-
-      # public/r is what the shadcn CLI downloads, rebuild it from the sources
       - run: pnpm registry:build
-      - run: pnpm check:components
-      - run: pnpm test:component-release
-      - name: Test standalone HTML and CSS Modules in Chrome
-        run: |
-          export CHROME_PATH="$(command -v google-chrome)"
-          test -x "$CHROME_PATH"
-          pnpm test:html-exports &
-          html_pid=$!
-          pnpm test:css-modules --static &
-          css_pid=$!
-          wait "$html_pid"
-          wait "$css_pid"
-      - run: pnpm test:mcp
 
       - name: Build isolated landing pages
         if: env.GOOSE_DEPLOY_ENV == 'preview' || github.event_name == 'pull_request'
         run: pnpm build:pages
 
-      - uses: docker/setup-buildx-action@v4
+      # Example sites, block photos and screenshots of our sites for /docs/blocks/all-headers
+      - name: Keep preview-only files out of production
+        run: |
+          if [ "$GOOSE_DEPLOY_ENV" = preview ]; then
+            test -f public/examples/shop.html
+          else
+            rm -rf public/examples public/blocks/header-sources public/blocks/presets public/demo/hero-classic public/demo/hero-split public/fonts/golos-*
+          fi
 
-      - uses: docker/login-action@v4
+      # The Baseline API is slow, its answers are valid for a day: most builds do not have to wait for it
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache/fetch-cache
+          key: api-answers-${{ github.run_id }}
+          restore-keys: api-answers-
+
+      # Without "pnpm build": registry:build has just made the CodePen files
+      - run: pnpm exec next build
+        env:
+          NEXT_PUBLIC_DEPLOY_ENV: ${{ env.GOOSE_DEPLOY_ENV }}
+          NEXT_PUBLIC_BASE_URL: ${{ env.SITE_URL }}
+          NEXT_PUBLIC_APP_URL: ${{ env.SITE_URL }}
+          SKIP_TYPE_CHECK: 1
+
+      # The server answers 500 for files it may not read
+      - run: chmod -R a+rX public .next/static
+
+      # Unchanged layers come from the previous image: they are not pushed, and the server does not download them
+      - run: docker build --cache-from type=registry,ref=$IMAGE:$LATEST --cache-to type=inline -t $IMAGE:$TAG .
+
+      - name: The image starts and answers
+        run: |
+          docker run -d --name site -p 3006:3006 $IMAGE:$TAG
+          for i in $(seq 100); do curl -sf -o /dev/null http://127.0.0.1:3006/ && break; sleep 0.25; done
+          answers() {
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3006$1" || true)
+            echo "$code $1"
+            test "$code" = "$2" || { docker logs site; exit 1; }
+          }
+          preview_only=$([ "$GOOSE_DEPLOY_ENV" = preview ] && echo 200 || echo 404)
+          answers / 200
+          answers /ru/docs/components/button 200
+          answers /docs/components/booking-calendar 200
+          answers /r/button.json 200
+          answers /llms.txt 200
+          answers '/_next/image?url=%2Fdemo%2Finfinite-grid%2Fcar.webp&w=384&q=75' 200
+          answers /ru/docs/pages $preview_only
+          answers /examples/shop $preview_only
+
+      - name: Push the image
         if: github.event_name != 'pull_request'
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: docker/build-push-action@v7
-        with:
-          context: .
-          platforms: linux/amd64
-          push: ${{ github.event_name != 'pull_request' }}
-          build-args: |
-            DEPLOY_ENV=${{ env.GOOSE_DEPLOY_ENV }}
-            SITE_URL=${{ env.SITE_URL }}
-          tags: |
-            ${{ env.IMAGE }}:${{ env.TAG }}
-            ${{ env.IMAGE }}:${{ env.GOOSE_DEPLOY_ENV == 'preview' && 'preview' || 'latest' }}
-          cache-from: type=gha,scope=gooseui-${{ env.GOOSE_DEPLOY_ENV }}
-          cache-to: type=gha,mode=max,scope=gooseui-${{ env.GOOSE_DEPLOY_ENV }}
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push -q $IMAGE:$TAG
+          docker tag $IMAGE:$TAG $IMAGE:$LATEST
+          docker push -q $IMAGE:$LATEST
 
   deploy:
-    needs: build
+    needs: [check, browser, build]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
     environment:
@@ -102,7 +189,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Deploy the commit and roll back on failed health checks
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@v1.2.5
         env:
           GHCR_USER: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -112,9 +199,6 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           envs: GOOSE_DEPLOY_ENV,IMAGE,TAG,GHCR_USER,GHCR_TOKEN
           script_path: scripts/deploy-container.sh
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
       - run: node scripts/check-deploy.mjs "$SITE_URL"
       - run: node scripts/check-mcp-http.mjs "$SITE_URL"
       - run: node scripts/check-environment.mjs "$SITE_URL" "$GOOSE_DEPLOY_ENV"
