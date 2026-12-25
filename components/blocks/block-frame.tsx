@@ -16,6 +16,34 @@ const MIN_HEIGHT: Record<FrameDevice, number> = {
   mobile: 640,
 }
 
+// Frames load one by one: the first one fills the browser cache with scripts and
+// styles, the rest take them from there. All at once they ask for the same files
+// many times over and run into the request limit of the server.
+const queue: (() => void)[] = []
+let loading = false
+
+function next() {
+  const start = queue.shift()
+  loading = Boolean(start)
+  start?.()
+}
+
+/** Runs `start` when the frames before it have loaded. Call the result when done. */
+function enqueue(start: () => void) {
+  let state: "waiting" | "loading" | "done" = "waiting"
+  const run = () => {
+    state = "loading"
+    start()
+  }
+  queue.push(run)
+  if (!loading) next()
+  return () => {
+    if (state === "waiting") queue.splice(queue.indexOf(run), 1)
+    if (state === "loading") next()
+    state = "done"
+  }
+}
+
 /** Element ref and its current width in px, 0 before the first measurement */
 export function useElementWidth() {
   const ref = useRef<HTMLDivElement>(null)
@@ -51,6 +79,27 @@ export function BlockFrame({
   height: number
 }) {
   const [ref, available] = useElementWidth()
+  const [started, setStarted] = useState(false)
+  const release = useRef<() => void>(undefined)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        release.current = enqueue(() => setStarted(true))
+      },
+      { rootMargin: "300px" },
+    )
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      release.current?.()
+    }
+  }, [ref])
+
   // On a phone the desktop version would shrink to unreadable
   const current = available > 0 && available < 560 ? "mobile" : device
   const width = WIDTH[current]
@@ -66,18 +115,20 @@ export function BlockFrame({
           height: Math.ceil(frameHeight * scale) + 2,
         }}
       >
-        <iframe
-          title={title}
-          src={`/blocks/preview/${blockId}`}
-          loading="lazy"
-          className="absolute top-0 left-0 border-0"
-          style={{
-            width,
-            height: frameHeight,
-            transform: `scale(${scale})`,
-            transformOrigin: "0 0",
-          }}
-        />
+        {started && (
+          <iframe
+            title={title}
+            src={`/blocks/preview/${blockId}`}
+            onLoad={() => release.current?.()}
+            className="absolute top-0 left-0 border-0"
+            style={{
+              width,
+              height: frameHeight,
+              transform: `scale(${scale})`,
+              transformOrigin: "0 0",
+            }}
+          />
+        )}
       </div>
     </div>
   )
