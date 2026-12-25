@@ -398,32 +398,40 @@ const DEFAULT_CATEGORIES: HeaderNewsroomCategory[] = [
       },
     ],
   },
-]
+].map((category) => ({
+  ...category,
+  // Example links stay on the page
+  href: `#${category.slug}`,
+  articles: category.articles.map((article) => ({
+    ...article,
+    href: `#${category.slug}/${article.slug}`,
+  })),
+}))
 
 const DEFAULT_FEATURED: HeaderNewsroomLink[] = [
-  { label: "Special projects", href: "/special" },
-  { label: "Video", href: "/video" },
+  { label: "Special projects", href: "#special" },
+  { label: "Video", href: "#video" },
 ]
 
 const DEFAULT_FORMATS: HeaderNewsroomLink[] = [
-  { label: "News", href: "/news" },
-  { label: "Longreads", href: "/longreads" },
-  { label: "Interviews", href: "/interview" },
-  { label: "Video", href: "/video" },
-  { label: "Special projects", href: "/special" },
+  { label: "News", href: "#news" },
+  { label: "Longreads", href: "#longreads" },
+  { label: "Interviews", href: "#interview" },
+  { label: "Video", href: "#video" },
+  { label: "Special projects", href: "#special" },
 ]
 
 const DEFAULT_MORE: HeaderNewsroomLink[] = [
-  { label: "Useful materials", href: "/useful" },
-  { label: "Tools", href: "/tools" },
-  { label: "All sections", href: "/all-sections" },
+  { label: "Useful materials", href: "#useful" },
+  { label: "Tools", href: "#tools" },
+  { label: "All sections", href: "#all-sections" },
 ]
 
 const DEFAULT_BRAND: [string, string] = ["Ledger", "Daily"]
 
 const DEFAULT_CONSENT_LINKS: HeaderNewsroomConsentLinks = {
-  marketing: "/legal/newsletter",
-  privacy: "/legal/privacy",
+  marketing: "#legal/newsletter",
+  privacy: "#legal/privacy",
 }
 
 const defaultRenderLink = ({ children, ...props }: HeaderNewsroomLinkProps) => (

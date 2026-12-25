@@ -73,28 +73,28 @@ const DEFAULT_LABELS: HeaderCenteredLabels = {
 }
 
 const DEFAULT_LINKS: HeaderCenteredLink[] = [
-  { label: "All tests", href: "/tests" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "All tests", href: "#tests" },
+  { label: "Blog", href: "#blog" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ]
 
 const DEFAULT_CATEGORIES: HeaderCenteredLink[] = [
-  { label: "Personality", href: "/tests/personality", icon: <Brain /> },
+  { label: "Personality", href: "#tests/personality", icon: <Brain /> },
   {
     label: "Emotions and stress",
-    href: "/tests/emotions",
+    href: "#tests/emotions",
     icon: <HeartPulse />,
   },
-  { label: "Relationships", href: "/tests/relationships", icon: <Users /> },
-  { label: "Career and work", href: "/tests/career", icon: <Briefcase /> },
+  { label: "Relationships", href: "#tests/relationships", icon: <Users /> },
+  { label: "Career and work", href: "#tests/career", icon: <Briefcase /> },
   {
     label: "Thinking and learning",
-    href: "/tests/thinking",
+    href: "#tests/thinking",
     icon: <Lightbulb />,
   },
-  { label: "Productivity", href: "/tests/productivity", icon: <Timer /> },
-  { label: "Money", href: "/tests/money", icon: <Wallet /> },
+  { label: "Productivity", href: "#tests/productivity", icon: <Timer /> },
+  { label: "Money", href: "#tests/money", icon: <Wallet /> },
 ]
 
 const defaultRenderLink = ({ children, ...props }: HeaderCenteredLinkProps) => (

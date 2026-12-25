@@ -104,77 +104,77 @@ const DEFAULT_LABELS: HeaderAnnouncementLabels = {
 
 const DEFAULT_LINKS: HeaderAnnouncementLink[] = [
   { label: "Home", href: "/" },
-  { label: "Tools", href: "/tools" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Tools", href: "#tools" },
+  { label: "Blog", href: "#blog" },
+  { label: "Contact", href: "#contact" },
 ]
 
 const DEFAULT_ANNOUNCEMENT: HeaderAnnouncementMessage = {
   prefix: "Tool of the month:",
   text: "Color palette generator",
-  href: "/tools/color-palette",
+  href: "#tools/color-palette",
   icon: <Palette />,
 }
 
 const DEFAULT_SEARCH_ITEMS: HeaderAnnouncementSearchItem[] = [
   {
     label: "Color palette generator",
-    href: "/tools/color-palette",
+    href: "#tools/color-palette",
     description: "Harmonious palettes from one color",
     group: "Design",
   },
   {
     label: "Gradient builder",
-    href: "/tools/gradient",
+    href: "#tools/gradient",
     description: "Linear and radial CSS gradients",
     group: "Design",
   },
   {
     label: "Favicon generator",
-    href: "/tools/favicon",
+    href: "#tools/favicon",
     description: "All icon sizes from one image",
     group: "Design",
   },
   {
     label: "Image compressor",
-    href: "/tools/image-compressor",
+    href: "#tools/image-compressor",
     description: "Smaller JPG, PNG and WebP files",
     group: "Images",
     keywords: ["resize", "optimize"],
   },
   {
     label: "Background remover",
-    href: "/tools/background-remover",
+    href: "#tools/background-remover",
     description: "Cut out the subject in one click",
     group: "Images",
   },
   {
     label: "Word counter",
-    href: "/tools/word-counter",
+    href: "#tools/word-counter",
     description: "Words, characters and reading time",
     group: "Text",
   },
   {
     label: "Case converter",
-    href: "/tools/case-converter",
+    href: "#tools/case-converter",
     description: "UPPER, lower, Title and camelCase",
     group: "Text",
   },
   {
     label: "JSON formatter",
-    href: "/tools/json-formatter",
+    href: "#tools/json-formatter",
     description: "Pretty-print and validate JSON",
     group: "Developers",
   },
   {
     label: "QR code generator",
-    href: "/tools/qr-code",
+    href: "#tools/qr-code",
     description: "QR codes for links, Wi-Fi and text",
     group: "Utilities",
   },
   {
     label: "Password generator",
-    href: "/tools/password",
+    href: "#tools/password",
     description: "Strong random passwords",
     group: "Utilities",
     keywords: ["security"],
@@ -182,13 +182,13 @@ const DEFAULT_SEARCH_ITEMS: HeaderAnnouncementSearchItem[] = [
 ]
 
 const DEFAULT_FAVORITES: HeaderAnnouncementLink[] = [
-  { label: "Color palette generator", href: "/tools/color-palette" },
-  { label: "JSON formatter", href: "/tools/json-formatter" },
+  { label: "Color palette generator", href: "#tools/color-palette" },
+  { label: "JSON formatter", href: "#tools/json-formatter" },
 ]
 
 const DEFAULT_RECENT: HeaderAnnouncementLink[] = [
-  { label: "QR code generator", href: "/tools/qr-code" },
-  { label: "Word counter", href: "/tools/word-counter" },
+  { label: "QR code generator", href: "#tools/qr-code" },
+  { label: "Word counter", href: "#tools/word-counter" },
 ]
 
 const defaultRenderLink = ({

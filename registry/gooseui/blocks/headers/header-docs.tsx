@@ -111,9 +111,9 @@ const DEFAULT_LABELS: HeaderDocsLabels = {
 }
 
 const DEFAULT_LINKS: HeaderDocsLink[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Components", href: "/docs/components" },
-  { label: "Blocks", href: "/blocks" },
+  { label: "Docs", href: "#docs" },
+  { label: "Components", href: "#docs/components" },
+  { label: "Blocks", href: "#blocks" },
 ]
 
 const iconClass = "size-4 text-muted-foreground"
@@ -121,14 +121,14 @@ const iconClass = "size-4 text-muted-foreground"
 const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   {
     title: "Introduction",
-    href: "/docs",
+    href: "#docs",
     description: "What the library is and how it works",
     category: "Pages",
     icon: <FileText className={iconClass} />,
   },
   {
     title: "Installation",
-    href: "/docs/installation",
+    href: "#docs/installation",
     description: "Add components with the CLI",
     category: "Pages",
     keywords: ["setup", "cli"],
@@ -136,7 +136,7 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Theming",
-    href: "/docs/theming",
+    href: "#docs/theming",
     description: "Colors, radius and dark mode",
     category: "Pages",
     keywords: ["tokens", "dark"],
@@ -144,14 +144,14 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Button",
-    href: "/docs/components/button",
+    href: "#docs/components/button",
     description: "Actions in forms, dialogs and toolbars",
     category: "Components",
     icon: <Component className={iconClass} />,
   },
   {
     title: "Dialog",
-    href: "/docs/components/dialog",
+    href: "#docs/components/dialog",
     description: "Modal window on the native dialog element",
     category: "Components",
     keywords: ["modal"],
@@ -159,14 +159,14 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Tabs",
-    href: "/docs/components/tabs",
+    href: "#docs/components/tabs",
     description: "Switch between related panels",
     category: "Components",
     icon: <Component className={iconClass} />,
   },
   {
     title: "Carousel",
-    href: "/docs/components/carousel",
+    href: "#docs/components/carousel",
     description: "Scroll-snap slides with arrows",
     category: "Components",
     keywords: ["slider"],
@@ -174,7 +174,7 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Search panel",
-    href: "/docs/components/search-panel",
+    href: "#docs/components/search-panel",
     description: "Instant search and a command palette",
     category: "Components",
     keywords: ["command", "palette"],
@@ -182,14 +182,14 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "useMediaQuery",
-    href: "/docs/hooks/use-media-query",
+    href: "#docs/hooks/use-media-query",
     description: "Match a CSS media query in React",
     category: "Hooks",
     icon: <SquareFunction className={iconClass} />,
   },
   {
     title: "useCopyToClipboard",
-    href: "/docs/hooks/use-copy-to-clipboard",
+    href: "#docs/hooks/use-copy-to-clipboard",
     description: "Copy text and show feedback",
     category: "Hooks",
     keywords: ["clipboard"],
@@ -198,34 +198,34 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
 ]
 
 const DEFAULT_POPULAR = [
-  "/docs/components/button",
-  "/docs/components/dialog",
-  "/docs/components/tabs",
-  "/docs/components/search-panel",
+  "#docs/components/button",
+  "#docs/components/dialog",
+  "#docs/components/tabs",
+  "#docs/components/search-panel",
 ]
 
 const DEFAULT_LANGUAGES: LanguageOption[] = [
-  { code: "en", label: "English", href: "/en" },
-  { code: "de", label: "Deutsch", href: "/de" },
-  { code: "es", label: "Español", href: "/es" },
+  { code: "en", label: "English", href: "#en" },
+  { code: "de", label: "Deutsch", href: "#de" },
+  { code: "es", label: "Español", href: "#es" },
 ]
 
 const DEFAULT_SECTIONS: HeaderDocsSection[] = [
   {
     title: "Getting started",
     links: [
-      { label: "Introduction", href: "/docs" },
-      { label: "Installation", href: "/docs/installation" },
-      { label: "Theming", href: "/docs/theming" },
+      { label: "Introduction", href: "#docs" },
+      { label: "Installation", href: "#docs/installation" },
+      { label: "Theming", href: "#docs/theming" },
     ],
   },
   {
     title: "Components",
     links: [
-      { label: "Button", href: "/docs/components/button" },
-      { label: "Dialog", href: "/docs/components/dialog" },
-      { label: "Tabs", href: "/docs/components/tabs" },
-      { label: "Search panel", href: "/docs/components/search-panel" },
+      { label: "Button", href: "#docs/components/button" },
+      { label: "Dialog", href: "#docs/components/dialog" },
+      { label: "Tabs", href: "#docs/components/tabs" },
+      { label: "Search panel", href: "#docs/components/search-panel" },
     ],
   },
 ]

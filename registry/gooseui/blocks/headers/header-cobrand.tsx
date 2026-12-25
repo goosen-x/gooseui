@@ -62,25 +62,25 @@ const DEFAULT_LABELS: HeaderCobrandLabels = {
 }
 
 const DEFAULT_LINKS: HeaderCobrandLink[] = [
-  { label: "About", href: "/about" },
-  { label: "How it works", href: "/how" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "FAQ", href: "/faq" },
+  { label: "About", href: "#about" },
+  { label: "How it works", href: "#how" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
 ]
 
 const DEFAULT_SECONDARY: HeaderCobrandLink[] = [
-  { label: "For specialists", href: "/specialists" },
+  { label: "For specialists", href: "#specialists" },
 ]
 
 const DEFAULT_MOBILE_LINKS: HeaderCobrandLink[] = [
-  { label: "Our therapists", href: "/therapists" },
+  { label: "Our therapists", href: "#therapists" },
 ]
 
-const DEFAULT_SIGN_IN: HeaderCobrandLink = { label: "Sign in", href: "/login" }
+const DEFAULT_SIGN_IN: HeaderCobrandLink = { label: "Sign in", href: "#login" }
 
 const DEFAULT_CTA: HeaderCobrandLink = {
   label: "Find a therapist",
-  href: "/start",
+  href: "#start",
 }
 
 const defaultRenderLink = ({ children, ...props }: HeaderCobrandLinkProps) => (
