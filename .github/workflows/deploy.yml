@@ -162,6 +162,7 @@ jobs:
           answers /llms.txt 200
           answers '/_next/image?url=%2Fdemo%2Finfinite-grid%2Fcar.webp&w=384&q=75' 200
           answers /ru/docs/pages $preview_only
+          answers /ru/docs/icons $preview_only
           answers /examples/shop $preview_only
 
       - name: Push the image

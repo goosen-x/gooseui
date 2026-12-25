@@ -8,6 +8,7 @@ import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
+import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
@@ -55,7 +56,8 @@ const en = {
   learn: "Learn more",
   galleryTitle: "All icons",
   galleryText:
-    "EmptyIcon takes any icon from AnimatedIcon (installed with Empty), the six below are picked for common empty states. offline is an alias of wifi-off. Each loop starts and ends in the rest pose, and with reduced motion the icon stays in that pose. The whole set is on the",
+    "EmptyIcon takes any icon from AnimatedIcon (installed with Empty), the six below are picked for common empty states. offline is an alias of wifi-off. Each loop starts and ends in the rest pose, and with reduced motion the icon stays in that pose.",
+  gallerySet: "The whole set is on the",
   galleryLink: "icons page",
   iconLabels: {
     folder: "folder: the front wall falls open and shuts again",
@@ -126,7 +128,8 @@ const content: Dict<typeof en> = {
     learn: "Подробнее",
     galleryTitle: "Все иконки",
     galleryText:
-      "EmptyIcon принимает любую иконку из AnimatedIcon (ставится вместе с Empty), шесть ниже подобраны для частых пустых состояний. offline это псевдоним wifi-off. Каждый цикл начинается и заканчивается в позе покоя, а при «уменьшить движение» иконка в ней и остаётся. Весь набор на",
+      "EmptyIcon принимает любую иконку из AnimatedIcon (ставится вместе с Empty), шесть ниже подобраны для частых пустых состояний. offline это псевдоним wifi-off. Каждый цикл начинается и заканчивается в позе покоя, а при «уменьшить движение» иконка в ней и остаётся.",
+    gallerySet: "Весь набор на",
     galleryLink: "странице иконок",
     iconLabels: {
       folder: "folder: передняя стенка откидывается и закрывается",
@@ -362,14 +365,20 @@ export default function Example() {
             <div>
               <h3 className="mb-3 text-lg font-medium">{t.galleryTitle}</h3>
               <p className="mb-4 text-sm text-muted-foreground">
-                {t.galleryText}{" "}
-                <Link
-                  href="/docs/icons"
-                  className="underline underline-offset-4 hover:text-foreground"
-                >
-                  {t.galleryLink}
-                </Link>
-                .
+                {t.galleryText}
+                {BLOCKS_ENABLED && (
+                  <>
+                    {" "}
+                    {t.gallerySet}{" "}
+                    <Link
+                      href="/docs/icons"
+                      className="underline underline-offset-4 hover:text-foreground"
+                    >
+                      {t.galleryLink}
+                    </Link>
+                    .
+                  </>
+                )}
               </p>
               <ul className="grid grid-cols-2 gap-3 rounded-lg bg-muted/30 p-4 sm:grid-cols-3">
                 {emptyIconNames.map((name) => (

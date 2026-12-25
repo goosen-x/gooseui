@@ -132,6 +132,7 @@ import {
 } from "lucide-react"
 import { type Localized, pick } from "@/i18n/dict"
 import { BLOCK_CATEGORIES } from "@/lib/config/blocks-categories"
+import { PREVIEW } from "@/lib/config/features"
 
 /** Group of nav items inside a section (sidebar subheadings, catalog sections) */
 export interface NavGroup<Id extends string = string> {
@@ -200,7 +201,9 @@ export interface NavItem {
   isNew?: boolean
   /** Mark as draft (hidden in production) */
   isDraft?: boolean
-  /** Section still in development: the dev sidebar shows a reminder badge */
+  /** Show this draft on preview too. Its page has to be open there as well */
+  onPreview?: boolean
+  /** Section still in development: the sidebar shows a reminder badge */
   inDevelopment?: boolean
   /** Mark as coming soon (shown but disabled) */
   isComingSoon?: boolean
@@ -3069,7 +3072,7 @@ const rawNavigation: NavSection[] = [
     items: [
       {
         slug: "animated-icons",
-        title: { en: "Animated icons", ru: "Анимированные иконки" },
+        title: { en: "Animated icons", ru: "Анимированные" },
         href: "/docs/icons",
         description: {
           en: "Line icons animated with CSS only",
@@ -3078,6 +3081,7 @@ const rawNavigation: NavSection[] = [
         icon: Shapes,
         isNew: true,
         isDraft: true,
+        onPreview: true,
         inDevelopment: true,
         keywords: ["icons", "animated", "lucide", "svg"],
       },
@@ -3149,7 +3153,8 @@ export function getSlugTitle(slug: string): Localized {
 }
 
 /**
- * Filter out draft items in production and remove empty sections
+ * Filter out draft items in production and remove empty sections.
+ * Preview keeps the drafts marked with onPreview.
  */
 export function filterDraftItems(sections: NavSection[]): NavSection[] {
   const isDev = process.env.NODE_ENV === "development"
@@ -3158,7 +3163,9 @@ export function filterDraftItems(sections: NavSection[]): NavSection[] {
   return sections
     .map((section) => ({
       ...section,
-      items: section.items.filter((item) => !item.isDraft),
+      items: section.items.filter(
+        (item) => !item.isDraft || (PREVIEW && item.onPreview),
+      ),
     }))
     .filter((section) => section.items.length > 0)
 }
