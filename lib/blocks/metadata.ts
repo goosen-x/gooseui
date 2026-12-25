@@ -428,6 +428,42 @@ export const blocksMetadata: BlockMetadata[] = [
 
   // ===== HERO SECTIONS =====
   {
+    id: "dashboard-02",
+    name: "Collection List",
+    category: "dashboard",
+    description: {
+      en: "List of records built from the description of a collection: search, filters, columns, sorting, pages and bulk editing.",
+      ru: "Список записей по описанию раздела: поиск, фильтры, столбцы, сортировка, страницы и правка нескольких записей сразу.",
+    },
+    isNew: true,
+    type: "file" as const,
+    iframeHeight: 0,
+  },
+  {
+    id: "dashboard-03",
+    name: "Record Form",
+    category: "dashboard",
+    description: {
+      en: "Edit form built from the same description: tabs, groups, rows, drafts and a clear choice when two people edit at once.",
+      ru: "Форма правки по тому же описанию: вкладки, группы, строки, черновики и понятный выбор, если запись правят двое.",
+    },
+    isNew: true,
+    type: "file" as const,
+    iframeHeight: 0,
+  },
+  {
+    id: "dashboard-04",
+    name: "Record Versions",
+    category: "dashboard",
+    description: {
+      en: "Versions of a record: the list, a comparison by fields and restoring.",
+      ru: "Версии записи: список, сравнение по полям и возврат.",
+    },
+    isNew: true,
+    type: "file" as const,
+    iframeHeight: 0,
+  },
+  {
     id: "hero-15",
     name: "Hero Cover",
     category: "hero",

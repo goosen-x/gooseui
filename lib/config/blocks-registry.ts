@@ -696,6 +696,39 @@ export const BLOCK_ITEMS: BlockItem[] = [
     isNew: true,
   },
   {
+    slug: "collection-list",
+    blockId: "dashboard-02",
+    name: "Collection List",
+    category: "dashboard",
+    description: {
+      en: "List of records built from the description of a collection: search, filters, columns, sorting, pages and bulk editing.",
+      ru: "Список записей по описанию раздела: поиск, фильтры, столбцы, сортировка, страницы и правка нескольких записей сразу.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "record-form",
+    blockId: "dashboard-03",
+    name: "Record Form",
+    category: "dashboard",
+    description: {
+      en: "Edit form built from the same description: tabs, groups, rows, drafts and a clear choice when two people edit at once.",
+      ru: "Форма правки по тому же описанию: вкладки, группы, строки, черновики и понятный выбор, если запись правят двое.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "record-versions",
+    blockId: "dashboard-04",
+    name: "Record Versions",
+    category: "dashboard",
+    description: {
+      en: "Versions of a record: the list, a comparison by fields and restoring.",
+      ru: "Версии записи: список, сравнение по полям и возврат.",
+    },
+    isNew: true,
+  },
+  {
     slug: "hero-centered",
     blockId: "hero-16",
     name: "Hero Centered",

@@ -1,0 +1,24 @@
+<form class="goose-filter-builder" aria-label="Filters">
+  <div class="goose-filter-builder__groups">
+    <fieldset class="goose-filter-builder__group">
+      <legend class="goose-filter-builder__legend">Where</legend>
+      <div class="goose-filter-builder__condition">
+        <span class="goose-filter-builder__joint">Where</span>
+        <select class="goose-filter-builder__control goose-filter-builder__field" aria-label="Field">
+          <option value="title" data-type="text">Title</option>
+          <option value="price" data-type="number" selected>Price</option>
+          <option value="added" data-type="date">Added</option>
+          <option value="status" data-type="select" data-options="Draft|Published|Sold">Status</option>
+        </select>
+        <button class="goose-filter-builder__remove" type="button" aria-label="Remove condition"><svg class="goose-filter-builder__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <select class="goose-filter-builder__control goose-filter-builder__operator" aria-label="Condition">
+          <option value="gte">is at least</option>
+        </select>
+        <div class="goose-filter-builder__value"><input class="goose-filter-builder__control" aria-label="Value" inputmode="decimal" value="100"></div>
+      </div>
+      <button class="goose-filter-builder__add" type="button" data-add="condition"><svg class="goose-filter-builder__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Condition</button>
+    </fieldset>
+  </div>
+  <button class="goose-filter-builder__add goose-filter-builder__add--group" type="button" data-add="group"><svg class="goose-filter-builder__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Or another group</button>
+  <output class="goose-filter-builder__result"></output>
+</form>

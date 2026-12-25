@@ -6,6 +6,11 @@
  */
 
 import type { ComponentType } from "react"
+import {
+  CollectionListDemo,
+  RecordFormDemo,
+  RecordVersionsDemo,
+} from "@/components/blocks/admin-demo"
 import { HeaderMorphingDemo } from "@/components/blocks/block-demos"
 // ===== HERO =====
 import { HeroClassicDemo, HeroSplitDemo } from "@/components/blocks/hero-demos"
@@ -137,6 +142,11 @@ export const blocksComponents: Record<string, ComponentType> = {
   "hero-15": HeroCoverDemo,
   "hero-01": HeroClassicDemo,
   "hero-02": HeroSplitDemo,
+
+  // Admin
+  "dashboard-02": CollectionListDemo,
+  "dashboard-03": RecordFormDemo,
+  "dashboard-04": RecordVersionsDemo,
 
   // Brands
   "brands-01": BrandsCarousel,

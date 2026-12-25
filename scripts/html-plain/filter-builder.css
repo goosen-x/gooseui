@@ -1,0 +1,195 @@
+/* GooseUI Filter Builder: conditions on native selects and inputs. A condition is one line on
+   a wide screen and a small card on a phone. Groups are fieldsets joined by "or". */
+.goose-filter-builder {
+  display: grid;
+  gap: 0.75rem;
+  inline-size: min(100%, 44rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.goose-filter-builder__groups {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.goose-filter-builder__group {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The second and later groups start with a line that says "or" */
+.goose-filter-builder__legend {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-filter-builder__group + .goose-filter-builder__group .goose-filter-builder__legend {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: 0.75rem;
+  overflow: visible;
+  clip-path: none;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.goose-filter-builder__group + .goose-filter-builder__group .goose-filter-builder__legend::before,
+.goose-filter-builder__group + .goose-filter-builder__group .goose-filter-builder__legend::after {
+  content: "";
+  flex: 1;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-filter-builder__condition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.25rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+}
+
+.goose-filter-builder__joint {
+  display: none;
+  color: var(--muted-foreground);
+  line-height: 2.25rem;
+  text-align: end;
+}
+
+.goose-filter-builder__control {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 2.25rem;
+  padding-inline: 0.625rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+}
+
+select.goose-filter-builder__control {
+  cursor: pointer;
+}
+
+.goose-filter-builder__field {
+  font-weight: 500;
+}
+
+.goose-filter-builder__control:focus-visible,
+.goose-filter-builder__remove:focus-visible,
+.goose-filter-builder__add:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-filter-builder__operator,
+.goose-filter-builder__value {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.goose-filter-builder__remove {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.goose-filter-builder__add {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-filter-builder__add--group {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.goose-filter-builder__add:hover,
+.goose-filter-builder__remove:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-filter-builder__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.goose-filter-builder__result {
+  display: block;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 40rem) {
+  .goose-filter-builder__condition {
+    grid-template-columns:
+      4rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr)
+      2.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .goose-filter-builder__joint {
+    display: block;
+  }
+
+  .goose-filter-builder__operator,
+  .goose-filter-builder__value {
+    grid-column: auto;
+  }
+
+  .goose-filter-builder__remove {
+    order: 1;
+  }
+
+  .goose-filter-builder__add {
+    margin-inline-start: 4rem;
+  }
+
+  .goose-filter-builder__add--group {
+    margin-inline-start: 0;
+  }
+}

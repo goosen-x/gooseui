@@ -67,6 +67,8 @@ const en = {
   pCaption: "Accessible name of the table",
   pShowCaption: "Show the caption under the table",
   pDefaultSorting: "Order applied on the server",
+  pSortHref:
+    "Address of the same list with another sorting. Headers become links and the rows keep the order of data: for lists the server sorts and pages",
   pSelectable: "Add a checkbox column",
   pDefaultSelected: "Rows checked on first render",
   pSelectName: "Form field name of the row checkboxes",
@@ -252,6 +254,8 @@ const content: Dict<typeof en> = {
     pCaption: "Доступное имя таблицы",
     pShowCaption: "Показать подпись под таблицей",
     pDefaultSorting: "Порядок, который применяется на сервере",
+    pSortHref:
+      "Адрес того же списка с другой сортировкой. Заголовки становятся ссылками, а строки остаются в порядке data. Нужно, когда список сортирует и делит на страницы сервер",
     pSelectable: "Добавить колонку с чекбоксами",
     pDefaultSelected: "Строки, отмеченные при первой отрисовке",
     pSelectName: "Имя поля формы у чекбоксов строк",
@@ -626,6 +630,7 @@ export default async function DataTablePage({ params }: Props) {
       "null",
       t.pDefaultSorting,
     ],
+    ["sortHref", "(sorting: DataTableSorting) => string", "-", t.pSortHref],
     ["selectable", "boolean", "false", t.pSelectable],
     ["defaultSelectedIds", "string[]", "-", t.pDefaultSelected],
     ["selectName", "string", '"selected"', t.pSelectName],

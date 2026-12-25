@@ -4,6 +4,11 @@ import { CodeBlock } from "@/components/docs/code-block"
 import { InstallCommand } from "@/components/docs/install-command"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import {
+  CollectionListDocs,
+  RecordFormDocs,
+  RecordVersionsDocs,
+} from "./admin-docs"
 import { NavigationMenuDocs } from "./navigation-menu-docs"
 
 type Row = [name: string, type: string, def: string, description: string]
@@ -2223,6 +2228,9 @@ const DOCS: Record<string, (props: { locale: Locale }) => ReactNode> = {
   "header-morphing": MorphingDocs,
   "tap-coin": TapCoinDocs,
   "pricing-table": PricingTableDocs,
+  "collection-list": CollectionListDocs,
+  "record-form": RecordFormDocs,
+  "record-versions": RecordVersionsDocs,
 }
 
 /** Описание блока: установка, использование, примеры и пропсы. Null, если для блока его нет. */

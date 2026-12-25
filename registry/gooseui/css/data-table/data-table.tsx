@@ -68,6 +68,11 @@ export type DataTableProps<T> = Omit<
 
   /** Sorting applied on the server; headers cycle ascending, descending, none */
   defaultSorting?: DataTableSorting
+  /**
+   * Address of the same list with another sorting. The headers become links,
+   * the rows stay in the order of `data`: use it when the server sorts.
+   */
+  sortHref?: (sorting: DataTableSorting) => string
 
   /** Add a checkbox column */
   selectable?: boolean
@@ -217,6 +222,7 @@ function DataTable<T>({
   caption,
   showCaption = false,
   defaultSorting = null,
+  sortHref,
   selectable = false,
   defaultSelectedIds,
   selectName = "selected",
@@ -277,7 +283,7 @@ function DataTable<T>({
   const sortColumn = defaultSorting
     ? columns.find((c) => c.id === defaultSorting.columnId && c.sortable)
     : undefined
-  if (sortColumn && defaultSorting) {
+  if (sortColumn && defaultSorting && !sortHref) {
     const sign = defaultSorting.direction === "asc" ? 1 : -1
     rows.sort(
       (a, b) =>
@@ -327,7 +333,7 @@ function DataTable<T>({
       {...props}
     >
       <DataTableController
-        defaultSorting={sortColumn ? defaultSorting : null}
+        defaultSorting={sortColumn && !sortHref ? defaultSorting : null}
         pageSize={paginated ? pageSize : 0}
         rangeTemplate={labels.range}
         rowCount={total}
@@ -417,7 +423,7 @@ function DataTable<T>({
                         scope="col"
                         data-column={column.id}
                         data-sort-type={
-                          column.sortable
+                          column.sortable && !sortHref
                             ? numericSort.has(column.id)
                               ? "number"
                               : "text"
@@ -433,12 +439,30 @@ function DataTable<T>({
                             : undefined
                         }
                         data-align={ALIGN[align]}
-                        data-sortable={column.sortable ? "" : undefined}
+                        data-sortable={
+                          column.sortable && !sortHref ? "" : undefined
+                        }
                         className={styles.head}
                         style={widthStyle(column)}
                         {...pinProps(index)}
                       >
-                        {column.sortable ? (
+                        {column.sortable && sortHref ? (
+                          <a
+                            href={sortHref(
+                              direction === "desc"
+                                ? null
+                                : {
+                                    columnId: column.id,
+                                    direction: direction ? "desc" : "asc",
+                                  },
+                            )}
+                            data-align={ALIGN[align]}
+                            className={styles.sortButton}
+                          >
+                            {column.header}
+                            <SortIcons />
+                          </a>
+                        ) : column.sortable ? (
                           <button
                             type="button"
                             data-sort-column={column.id}
