@@ -101,8 +101,8 @@ export type CollectionListProps = {
   /** Content of an empty list without filters */
   emptyState?: React.ReactNode
   loadSuggestions?: (path: string) => Promise<string[]>
-  /** Finds every record that fits the filters, for "Select all" */
-  loadTargets?: () => Promise<RecordTarget[]>
+  /** Finds every record that fits the filters, for "Select all". Or says why it cannot */
+  loadTargets?: () => Promise<RecordTarget[] | { ok: false; message: string }>
   /** Saves one set of values for all selected records. Turns on bulk editing */
   onBulkSave?: (targets: RecordTarget[], values: Rec) => Promise<BulkResult>
   /** Question to ask before these values are saved for `count` records */
@@ -199,8 +199,15 @@ export function CollectionList({
           // rest every further attempt would be refused as well
           if (everything && loadTargets) {
             const ids = new Set(everything.map((target) => target.id))
-            const fresh = (await loadTargets()).filter(({ id }) => ids.has(id))
-            if (fresh.length) setAll({ scope, targets: fresh })
+            const found = await loadTargets()
+            const fresh = Array.isArray(found)
+              ? found.filter(({ id }) => ids.has(id))
+              : []
+            // Unless the person has picked something else in the meantime
+            if (fresh.length)
+              setAll((now) =>
+                now?.targets === everything ? { scope, targets: fresh } : now,
+              )
           }
           return
         }
@@ -364,7 +371,9 @@ export function CollectionList({
               onClick={() =>
                 startTransition(async () => {
                   try {
-                    setAll({ scope, targets: await loadTargets() })
+                    const found = await loadTargets()
+                    if (Array.isArray(found)) setAll({ scope, targets: found })
+                    else toast.error(found.message)
                   } catch {
                     toast.error(labels.failed)
                   }
@@ -539,14 +548,16 @@ function ColumnPicker({
 }) {
   const { roles, labels } = useAdmin()
   const fields = columnFields(collection, roles)
-  // Quick clicks build on each other. The address follows with a delay
-  const [chosen, setChosen] = React.useState(value)
+  // Quick clicks build on each other: the address follows with a delay
+  const [sent, setSent] = React.useState<readonly string[] | null>(null)
+  if (sent && sent.join() === value.join()) setSent(null)
+  const chosen = sent ?? value
   const apply = (next: string[]) => {
-    setChosen(next)
+    setSent(next)
     onApply(next)
   }
   return (
-    <Popover onOpenChange={(open) => open && setChosen(value)}>
+    <Popover>
       <PopoverTrigger asChild>
         <Button type="button" variant="outline">
           <Columns3 />

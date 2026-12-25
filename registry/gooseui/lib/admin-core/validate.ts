@@ -134,21 +134,23 @@ function groupSchema(
       return [field.name, field.required ? schema : schema.optional()]
     }),
   )
-  return z
-    .strictObject(shape, "invalid_group")
-    .superRefine((value, context) => {
-      for (const [from, to] of ascending) {
-        const low = (value as Rec)[from]
-        const high = (value as Rec)[to]
-        if (low === undefined || high === undefined) continue
-        if ((high as number | string) < (low as number | string))
-          context.addIssue({
-            code: "custom",
-            message: "wrong_order",
-            path: [to],
-          })
-      }
-    })
+  return ascending.reduce<z.ZodType>(
+    (schema, [from, to]) =>
+      schema.refine(
+        (value) => {
+          const { [from]: low, [to]: high } = value as Rec
+          if (typeof low !== typeof high) return true
+          return !((high as number | string) < (low as number | string))
+        },
+        {
+          error: "wrong_order",
+          path: [to],
+          // Also next to other problems of the group, or they would hide this one
+          when: ({ value }) => typeof value === "object" && value !== null,
+        },
+      ),
+    z.strictObject(shape, "invalid_group"),
+  )
 }
 
 const join = (...parts: PropertyKey[]) => parts.map(String).join(".")

@@ -306,12 +306,16 @@ function Combobox(props: ComboboxProps) {
     node.togglePopover(open)
   }, [open])
 
-  // Typing moves the active option to the first match, or to the recased text
+  // Typing moves the active option to the same text, else to the first match.
+  // A recased text has none of its own yet, only the row that adds it
   React.useEffect(() => {
     if (!query) return
-    if (!isRecased(query)) setActive(step(-1, 1))
-    else if (showCustom) setActive(rows.length - 1)
-    else setActive(rows.findIndex((r) => labelOf(r.value) === query))
+    const same = rows.findIndex(
+      (r) => !r.disabled && labelOf(r.value) === query,
+    )
+    if (same >= 0 || !isRecased(query))
+      setActive(same >= 0 ? same : step(-1, 1))
+    else setActive(showCustom ? rows.length - 1 : -1)
   }, [query])
 
   React.useEffect(() => {
@@ -382,7 +386,9 @@ function Combobox(props: ComboboxProps) {
     if (!dirty) return
     setDirty(false)
     const trimmed = text.trim()
-    const match = options.find((o) => matches(o, trimmed) && !o.disabled)
+    const match =
+      options.find((o) => o.label === trimmed && !o.disabled) ??
+      options.find((o) => matches(o, trimmed) && !o.disabled)
     if (trimmed === "") {
       if (selected.length) commit([])
     } else if (match) {
