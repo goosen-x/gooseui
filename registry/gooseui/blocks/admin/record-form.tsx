@@ -231,6 +231,8 @@ export function RecordForm({
       roles,
     )
     if (!check.ok) {
+      // Saving from the conflict dialog ends here too, it would cover the list
+      setConflict(null)
       showIssues(check.issues)
       return
     }

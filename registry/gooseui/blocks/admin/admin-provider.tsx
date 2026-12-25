@@ -20,6 +20,8 @@ type AdminContext = {
   labels: AdminLabels
   /** Opens a page of the admin. Asks first when there are unsaved changes, unless they were just `saved` */
   navigate: (href: string, options?: { saved?: boolean }) => void
+  /** Leaves in another way, for example signs out. Asks first when there are unsaved changes */
+  leave: (go: () => void) => void
   /** Keeps the person on the page until the changes are saved or dropped */
   guard: (id: string, dirty: boolean) => void
 }
@@ -95,14 +97,18 @@ export function AdminProvider({
     if (on) dirty.current.add(id)
     else dirty.current.delete(id)
   }, [])
+  const leave = React.useCallback((go: () => void) => {
+    if (dirty.current.size) setLeaving(() => go)
+    else go()
+  }, [])
   const navigate = React.useCallback<AdminContext["navigate"]>(
     (href, options) => {
       const go = () =>
         open.current ? open.current(href) : window.location.assign(href)
-      if (dirty.current.size && !options?.saved) setLeaving(() => go)
-      else go()
+      if (options?.saved) go()
+      else leave(go)
     },
-    [],
+    [leave],
   )
 
   React.useEffect(() => {
@@ -146,8 +152,8 @@ export function AdminProvider({
   }, [basePath, navigate])
 
   const value = React.useMemo(
-    () => ({ roles, locale, timeZone, labels, navigate, guard }),
-    [roles, locale, timeZone, labels, navigate, guard],
+    () => ({ roles, locale, timeZone, labels, navigate, leave, guard }),
+    [roles, locale, timeZone, labels, navigate, leave, guard],
   )
 
   return (

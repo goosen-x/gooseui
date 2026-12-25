@@ -11,7 +11,7 @@ import {
 } from "./schema"
 
 /**
- * Brings a value from a form to the stored shape: unknown parts are left out,
+ * Brings a value from a form to the stored shape: empty parts are left out,
  * single-line texts lose spaces around them, typed numbers become numbers. A
  * text that is not a number stays as it is, so validation can point at it.
  * Nothing is filled in.
@@ -27,7 +27,9 @@ export function cleanValue(field: DataField, value: unknown): unknown {
   if (field.type === "group") {
     if (typeof value !== "object" || Array.isArray(value)) return value
     const group = cleanRow(field.fields, value as Rec)
-    if (isUnknown(group)) return undefined
+    // Keys the description does not know do not make a cleared group filled in
+    if (field.fields.every((inner) => isUnknown(group[inner.name])))
+      return undefined
     for (const inner of field.fields)
       if (inner.blank !== undefined && group[inner.name] === undefined)
         group[inner.name] = inner.blank
@@ -104,7 +106,8 @@ export function fieldSchema(field: DataField): z.ZodType {
               field.partial
                 ? /^\d{4}(-\d{2}(-\d{2})?)?$/
                 : /^\d{4}-\d{2}-\d{2}$/,
-              "invalid_date",
+              // Said once: the next check would find the same date wrong again
+              { error: "invalid_date", abort: true },
             )
             .refine(isDate, "invalid_date")
     case "group":
@@ -187,6 +190,35 @@ export function checkValue(
   }
   const { error } = schema.safeParse(value)
   return error ? toIssues(error, path) : []
+}
+
+/**
+ * Problems that a new value adds. What was stored before, for example by a
+ * script, stays as it is and does not block a change next to it. Rows may have
+ * moved, so a problem is recognised by its place without row numbers and by the
+ * value there.
+ */
+export function newIssues(
+  field: DataField,
+  before: unknown,
+  after: unknown,
+): Issue[] {
+  const keyed = (value: unknown) =>
+    checkValue(field, value).map((issue) => {
+      const place = issue.path.replace(/\.\d+(?=\.|$)/g, ".")
+      const found = getPath({ [field.name]: value }, issue.path)
+      return { issue, key: JSON.stringify([issue.code, place, found]) }
+    })
+  const old = keyed(before).map((item) => item.key)
+  return keyed(after)
+    .filter(({ issue, key }) => {
+      const at = old.indexOf(key)
+      // The order of two numbers is wrong because of either of them
+      if (at < 0 || issue.code === "wrong_order") return true
+      old.splice(at, 1)
+      return false
+    })
+    .map((item) => item.issue)
 }
 
 /** Fields a record still lacks before it can be published */

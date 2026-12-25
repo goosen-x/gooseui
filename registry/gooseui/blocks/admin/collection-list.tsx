@@ -159,9 +159,15 @@ export function CollectionList({
     path + queryString(collection, { ...query, page: 1, ...change })
   const selectable = Boolean(onBulkSave || bulkActions)
 
-  const [everything, setEverything] = React.useState<RecordTarget[] | null>(
-    null,
-  )
+  // "All" means all records under this search and these filters. Under other
+  // ones it is another list, also when the answer comes after the change
+  const scope = JSON.stringify([query.search, query.where])
+  const [all, setAll] = React.useState<{
+    scope: string
+    targets: RecordTarget[]
+  } | null>(null)
+  if (all && all.scope !== scope) setAll(null)
+  const everything = all?.scope === scope ? all.targets : null
   const [selected, setSelected] = React.useState<string[]>([])
   const [selectionKey, setSelectionKey] = React.useState(0)
   const [pending, startTransition] = React.useTransition()
@@ -177,7 +183,7 @@ export function CollectionList({
     everything ??
     rows.filter((row) => selected.includes(String(row.id))).map(targetOf)
   const clear = () => {
-    setEverything(null)
+    setAll(null)
     setSelected([])
     // The boxes live in the table, a new key brings back the empty ones
     setSelectionKey((key) => key + 1)
@@ -189,6 +195,13 @@ export function CollectionList({
         const result = await change(targets)
         if (!result.ok) {
           toast.error(result.message)
+          // The page updates only its own rows. With the old revisions of the
+          // rest every further attempt would be refused as well
+          if (everything && loadTargets) {
+            const ids = new Set(everything.map((target) => target.id))
+            const fresh = (await loadTargets()).filter(({ id }) => ids.has(id))
+            if (fresh.length) setAll({ scope, targets: fresh })
+          }
           return
         }
         toast.success(
@@ -351,7 +364,7 @@ export function CollectionList({
               onClick={() =>
                 startTransition(async () => {
                   try {
-                    setEverything(await loadTargets())
+                    setAll({ scope, targets: await loadTargets() })
                   } catch {
                     toast.error(labels.failed)
                   }
@@ -398,7 +411,7 @@ export function CollectionList({
         selectable={selectable}
         defaultSelectedIds={selected}
         onSelectionChange={(ids) => {
-          setEverything(null)
+          setAll(null)
           setSelected(ids)
         }}
         defaultSorting={
@@ -526,8 +539,14 @@ function ColumnPicker({
 }) {
   const { roles, labels } = useAdmin()
   const fields = columnFields(collection, roles)
+  // Quick clicks build on each other. The address follows with a delay
+  const [chosen, setChosen] = React.useState(value)
+  const apply = (next: string[]) => {
+    setChosen(next)
+    onApply(next)
+  }
   return (
-    <Popover>
+    <Popover onOpenChange={(open) => open && setChosen(value)}>
       <PopoverTrigger asChild>
         <Button type="button" variant="outline">
           <Columns3 />
@@ -541,21 +560,21 @@ function ColumnPicker({
       >
         <ul className="flex flex-col gap-3">
           {fields.map((field) => {
-            const on = value.includes(field.name)
+            const on = chosen.includes(field.name)
             return (
               <li key={field.name}>
                 <Checkbox
                   size="sm"
                   label={field.label}
                   checked={on}
-                  disabled={on && value.length === 1}
+                  disabled={on && chosen.length === 1}
                   onChange={() =>
-                    onApply(
+                    apply(
                       // A new column takes its place in the order of the description
                       fields
                         .map((item) => item.name)
                         .filter((name) =>
-                          name === field.name ? !on : value.includes(name),
+                          name === field.name ? !on : chosen.includes(name),
                         ),
                     )
                   }
@@ -569,7 +588,7 @@ function ColumnPicker({
           variant="ghost"
           size="sm"
           className="mt-3"
-          onClick={() => onApply([...collection.defaultColumns])}
+          onClick={() => apply([...collection.defaultColumns])}
         >
           {labels.columnsReset}
         </Button>

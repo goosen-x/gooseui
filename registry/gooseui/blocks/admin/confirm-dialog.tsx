@@ -30,7 +30,7 @@ export type ConfirmDialogProps = {
   onConfirm: () => void
 }
 
-/** Question with two answers. The dialog keeps its text while it closes */
+/** Question with two answers. Keeps its text while it closes, answers once */
 export function ConfirmDialog({
   open,
   onOpenChange,
@@ -58,7 +58,10 @@ export function ConfirmDialog({
             type="button"
             variant={question?.destructive ? "destructive" : "default"}
             disabled={pending}
-            onClick={onConfirm}
+            // While the dialog fades out its buttons still take clicks
+            onClick={() => {
+              if (open) onConfirm()
+            }}
           >
             {pending ? <Spinner aria-hidden="true" /> : null}
             {question?.action}

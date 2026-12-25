@@ -9,7 +9,7 @@ import {
   type Roles,
   sameValue,
 } from "./schema"
-import { checkValue, cleanValue, missingFields } from "./validate"
+import { cleanValue, missingFields, newIssues } from "./validate"
 
 export type Change =
   /** New values by field name. `null` or an empty text puts a field back to "not known yet" */
@@ -140,8 +140,12 @@ export function applyChange(
   const publish = change.type === "set" && change.publish === true && wasDraft
   if (publish) delete next[draftField]
 
-  for (const field of touched)
-    issues.push(...checkValue(field, next[field.name]))
+  // An old version was accepted once, so its values come back as they were
+  if (change.type === "set")
+    for (const field of touched) {
+      const before = cleanValue(field, record[field.name])
+      issues.push(...newIssues(field, before, next[field.name]))
+    }
   // A draft may have gaps. A published record must not get new ones, but an
   // old gap elsewhere does not block an unrelated change.
   const published = !wasDraft || publish
