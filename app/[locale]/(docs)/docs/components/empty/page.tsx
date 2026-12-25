@@ -8,7 +8,7 @@ import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
@@ -366,7 +366,7 @@ export default function Example() {
               <h3 className="mb-3 text-lg font-medium">{t.galleryTitle}</h3>
               <p className="mb-4 text-sm text-muted-foreground">
                 {t.galleryText}
-                {BLOCKS_ENABLED && (
+                {LABS_ENABLED && (
                   <>
                     {" "}
                     {t.gallerySet}{" "}

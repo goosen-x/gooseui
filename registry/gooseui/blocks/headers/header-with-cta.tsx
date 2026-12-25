@@ -4,6 +4,7 @@ import { ArrowRight, Menu, X } from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Button } from "@/registry/gooseui/ui/button"
 
 const navItems = [
@@ -21,10 +22,8 @@ export function HeaderWithCta() {
       <div className="container px-4 sm:px-6 lg:px-8 flex h-16 items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-primary/80 text-primary-foreground font-bold">
-            B
-          </div>
-          <span className="font-bold text-xl">Brand</span>
+          <DemoLogo className="size-7" />
+          <span className="font-bold text-xl">Arkelmo</span>
         </Link>
 
         {/* Desktop Navigation */}

@@ -11,6 +11,7 @@ import {
 import Link from "next/link"
 import { useLocale } from "next-intl"
 import * as React from "react"
+import { BlockFrame, type FrameDevice } from "@/components/blocks/block-frame"
 import { DemoLinkGuard } from "@/components/blocks/demo-link-guard"
 import { CodeBlock } from "@/components/docs/code-block"
 import { DocsLink } from "@/components/docs/docs-link"
@@ -18,7 +19,7 @@ import { useCopyToast } from "@/hooks/use-copy-toast"
 import { type Dict, pick } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import type { BlockMetadata } from "@/lib/blocks"
-import { getBlockComponent } from "@/lib/blocks"
+import { getBlockComponent } from "@/lib/blocks/components"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -74,6 +75,12 @@ const content: Dict<typeof en> = {
 }
 
 type ViewSize = "100%" | "60%" | "30%"
+
+const DEVICE: Record<ViewSize, FrameDevice> = {
+  "100%": "desktop",
+  "60%": "tablet",
+  "30%": "mobile",
+}
 
 interface BlockProps {
   block: BlockMetadata
@@ -236,26 +243,35 @@ export function Block({
 
         {/* Preview */}
         <TabsContent value="preview" className="mt-4">
-          <div
-            className="mx-auto overflow-hidden rounded-lg border bg-background transition-all duration-300"
-            style={{ width: size }}
-          >
-            {BlockComponent ? (
-              <DemoLinkGuard
-                className="w-full overflow-hidden"
-                style={{ minHeight: block.iframeHeight || 200 }}
-              >
-                <BlockComponent />
-              </DemoLinkGuard>
-            ) : (
-              <div
-                className="flex items-center justify-center bg-muted/50"
-                style={{ minHeight: block.iframeHeight || 200 }}
-              >
-                <p className="text-muted-foreground">{t.noPreview}</p>
-              </div>
-            )}
-          </div>
+          {BlockComponent && block.category === "headers" ? (
+            <BlockFrame
+              blockId={block.id}
+              title={`${block.name}: ${t.preview}`}
+              device={DEVICE[size]}
+              height={block.iframeHeight || 400}
+            />
+          ) : (
+            <div
+              className="mx-auto overflow-hidden rounded-lg border bg-background transition-all duration-300"
+              style={{ width: size }}
+            >
+              {BlockComponent ? (
+                <DemoLinkGuard
+                  className="w-full overflow-hidden"
+                  style={{ minHeight: block.iframeHeight || 200 }}
+                >
+                  <BlockComponent />
+                </DemoLinkGuard>
+              ) : (
+                <div
+                  className="flex items-center justify-center bg-muted/50"
+                  style={{ minHeight: block.iframeHeight || 200 }}
+                >
+                  <p className="text-muted-foreground">{t.noPreview}</p>
+                </div>
+              )}
+            </div>
+          )}
         </TabsContent>
 
         {/* Code */}

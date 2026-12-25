@@ -36,8 +36,8 @@ export function HoverCardDemo({
             <p className="font-medium">Alex Morgan</p>
             <p className="text-sm text-muted-foreground">
               {ru
-                ? "Продуктовый дизайнер в Goose Labs. Делает сложные интерфейсы понятнее."
-                : "Product designer at Goose Labs. Makes complex interfaces easier to use."}
+                ? "Продуктовый дизайнер в Arkelmo. Делает сложные интерфейсы понятнее."
+                : "Product designer at Arkelmo. Makes complex interfaces easier to use."}
             </p>
             <a
               id="profile-details"

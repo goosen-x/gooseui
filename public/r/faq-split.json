@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-split",
+  "title": "FAQ Split",
+  "description": "Questions next to the title and a button for those who need more.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/details-accordion"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/content/faq-split.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\nimport { DetailsAccordion } from \"@/registry/gooseui/ui/details-accordion\"\n\nexport type FaqSplitProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: { question: string; answer: string }[]\n  /** For those who did not find an answer */\n  action?: { label: string; href: string }\n  className?: string\n}\n\nconst demo = [\n  {\n    question: \"Do I have to be at home?\",\n    answer:\n      \"Only at the start and at the end. You can also leave the keys with the concierge.\",\n  },\n  {\n    question: \"Do you bring your own supplies?\",\n    answer: \"Yes, both the detergents and the vacuum cleaner.\",\n  },\n  {\n    question: \"Can I move the visit?\",\n    answer: \"Yes, free of charge, if you tell us a day before.\",\n  },\n]\n\n/** Questions beside the title. Native details, so it works without JavaScript. */\nexport function FaqSplit({\n  title = \"Questions\",\n  description,\n  items = demo,\n  action,\n  className,\n}: FaqSplitProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      <div className=\"grid gap-x-16 gap-y-8 @4xl:grid-cols-[2fr_3fr]\">\n        <div>\n          {title && (\n            <h2\n              id={id}\n              className=\"text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n            >\n              {title}\n            </h2>\n          )}\n          {description && (\n            <p className=\"mt-6 max-w-[44ch] text-lg text-pretty text-muted-foreground\">\n              {description}\n            </p>\n          )}\n          {action && (\n            <Button asChild variant=\"outline\" size=\"lg\" className=\"mt-6\">\n              <a href={action.href}>{action.label}</a>\n            </Button>\n          )}\n        </div>\n        <DetailsAccordion\n          items={items.map(({ question, answer }) => ({\n            title: <h3 className=\"text-lg leading-snug\">{question}</h3>,\n            content: answer,\n          }))}\n        />\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/content/faq-split.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,6 +1,7 @@
 import { Github, Linkedin, type LucideIcon, Twitter } from "lucide-react"
 import Link from "next/link"
 import { type ReactNode, useId } from "react"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 
 // Computed at build time, avoids hydration mismatch
 const CURRENT_YEAR = 2026
@@ -69,7 +70,7 @@ const legalLinks = [
 ]
 
 export function FooterColumns({
-  brand = "Brand",
+  brand = "Arkelmo",
   homeHref = "/",
   logo,
   description = "Building the future of web development with beautiful, accessible components.",
@@ -86,11 +87,7 @@ export function FooterColumns({
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link href={homeHref} className="flex items-center space-x-2">
-              {logo ?? (
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold">
-                  {brand[0]}
-                </div>
-              )}
+              {logo ?? <DemoLogo />}
               <span className="font-bold text-xl">{brand}</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">

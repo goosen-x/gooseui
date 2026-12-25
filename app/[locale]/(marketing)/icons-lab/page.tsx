@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server"
 import { DocsPage } from "@/components/docs/docs-page"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 import { cn } from "@/lib/utils"
 import {
   AnimatedIcon,
@@ -162,7 +162,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function IconsLabPage({ params }: Props) {
-  if (!BLOCKS_ENABLED) notFound()
+  if (!LABS_ENABLED) notFound()
   const { locale } = await params
   setRequestLocale(locale)
   const t = content[locale as Locale]

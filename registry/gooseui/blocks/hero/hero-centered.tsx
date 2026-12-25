@@ -26,7 +26,7 @@ export function HeroCentered({
   secondary = { label: "How it works", href: "#steps" },
   facts = [],
   image = {
-    src: "/blocks/presets/app/invoices.webp",
+    src: "/blocks/presets/invoices/en.webp",
     alt: "List of invoices with their payment status",
   },
   className,

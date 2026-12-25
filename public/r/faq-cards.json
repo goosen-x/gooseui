@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-cards",
+  "title": "FAQ Cards",
+  "description": "Centered questions, each in its own card.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/details-accordion"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/faq/faq-cards.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\nimport { DetailsAccordionItem } from \"@/registry/gooseui/ui/details-accordion\"\n\nexport type FaqCardsProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: { question: string; answer: string }[]\n  /** For those who did not find an answer */\n  action?: { label: string; href: string }\n  className?: string\n}\n\nconst demo = [\n  {\n    question: \"Do I have to be at home?\",\n    answer:\n      \"Only at the start and at the end. You can also leave the keys with the concierge.\",\n  },\n  {\n    question: \"Do you bring your own supplies?\",\n    answer: \"Yes, both the detergents and the vacuum cleaner.\",\n  },\n  {\n    question: \"Can I move the visit?\",\n    answer: \"Yes, free of charge, if you tell us a day before.\",\n  },\n  {\n    question: \"How do I pay?\",\n    answer: \"By card or in cash after you have checked the work.\",\n  },\n]\n\n/** Centered questions, each in its own card. One stays open at a time. */\nexport function FaqCards({\n  title = \"Questions\",\n  description,\n  items = demo,\n  action,\n  className,\n}: FaqCardsProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container mx-auto max-w-3xl\", className)}\n    >\n      <div className=\"text-center\">\n        {title && (\n          <h2\n            id={id}\n            className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n          >\n            {title}\n          </h2>\n        )}\n        {description && (\n          <p className=\"mx-auto mb-10 max-w-[52ch] text-lg text-pretty text-muted-foreground\">\n            {description}\n          </p>\n        )}\n      </div>\n      <div className=\"grid gap-3\">\n        {items.map(({ question, answer }, index) => (\n          <DetailsAccordionItem\n            key={question}\n            variant=\"card\"\n            name={id}\n            title={<h3 className=\"text-lg leading-snug\">{question}</h3>}\n            defaultOpen={index === 0}\n          >\n            <p className=\"max-w-[64ch] text-base text-pretty\">{answer}</p>\n          </DetailsAccordionItem>\n        ))}\n      </div>\n      {action && (\n        <div className=\"mt-8 text-center\">\n          <Button asChild size=\"lg\" variant=\"outline\">\n            <a href={action.href}>{action.label}</a>\n          </Button>\n        </div>\n      )}\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/faq/faq-cards.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

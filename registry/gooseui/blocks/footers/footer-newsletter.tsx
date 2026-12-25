@@ -3,6 +3,7 @@
 import { Github, Linkedin, type LucideIcon, Twitter } from "lucide-react"
 import Link from "next/link"
 import { type ReactNode, useId } from "react"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   SignupForm,
   type SignupFormProps,
@@ -44,7 +45,7 @@ export type FooterNewsletterProps = {
 }
 
 export function FooterNewsletter({
-  brand = "Brand",
+  brand = "Arkelmo",
   title = "Stay up to date",
   description = "Get notified about new features, updates, and tips. No spam, unsubscribe at any time.",
   signup,
@@ -103,12 +104,7 @@ export function FooterNewsletter({
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 md:flex-row">
           <div className="flex items-center gap-2">
-            <div
-              aria-hidden="true"
-              className="flex size-6 items-center justify-center rounded bg-primary text-xs font-bold text-primary-foreground"
-            >
-              {brand[0]}
-            </div>
+            <DemoLogo className="size-6" />
             <span className="font-semibold">{brand}</span>
           </div>
           <p className="text-center text-sm text-muted-foreground">{note}</p>

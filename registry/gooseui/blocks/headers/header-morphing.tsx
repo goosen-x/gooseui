@@ -1,4 +1,5 @@
 import type * as React from "react"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
   MorphingHeader,
@@ -18,7 +19,7 @@ export interface HeaderMorphingLink {
 export interface HeaderMorphingProps {
   /** Brand name next to the logo. */
   brand?: string
-  /** Custom logo (svg, img, text). By default a mark with the brand's first letter. */
+  /** Custom logo (svg, img, text). By default the logo of the example company. */
   logo?: React.ReactNode
   /** @deprecated Use `logo`. Logo image URL. */
   logoSrc?: string
@@ -61,7 +62,7 @@ const defaultRenderLink: NonNullable<HeaderMorphingProps["renderLink"]> = ({
  * animations in Chromium, a small scroll listener with transitions elsewhere.
  */
 export function HeaderMorphing({
-  brand = "Brand",
+  brand = "Arkelmo",
   logo,
   logoSrc,
   links = DEFAULT_LINKS,
@@ -89,16 +90,8 @@ export function HeaderMorphing({
               {logoSrc ? (
                 <MorphingLogo src={logoSrc} fullSize={48} compactSize={32} />
               ) : (
-                <MorphingLogo
-                  fullSize={48}
-                  compactSize={32}
-                  className={
-                    logo
-                      ? undefined
-                      : "rounded-lg bg-primary text-primary-foreground"
-                  }
-                >
-                  {logo ?? brand.charAt(0).toUpperCase()}
+                <MorphingLogo fullSize={48} compactSize={32}>
+                  {logo ?? <DemoLogo className="size-full p-[12%]" />}
                 </MorphingLogo>
               )}
               <span className="font-semibold">{brand}</span>

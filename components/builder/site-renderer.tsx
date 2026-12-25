@@ -371,8 +371,16 @@ export function SiteRenderer({
     const shared = {
       brand: header.brand.name,
       homeHref,
-      logo: header.brand.logo && (
+      // Without a picture a site gets its own letter, not the logo of the examples
+      logo: header.brand.logo ? (
         <img className={s.logo} src={header.brand.logo.src} alt="" />
+      ) : (
+        <span
+          aria-hidden
+          className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary font-bold text-primary-foreground"
+        >
+          {header.brand.name[0]}
+        </span>
       ),
       note: data.note,
       legal: data.legal?.map(toLink) ?? [],

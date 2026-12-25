@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 
 type FooterLink = { label: string; href: string }
 export type FooterLineProps = {
@@ -45,9 +46,9 @@ function Links({
 
 /** The smallest footer: a name, a few links and a phone in one line. */
 export function FooterLine({
-  brand = "Brand",
+  brand = "Arkelmo",
   homeHref = "/",
-  logo,
+  logo = <DemoLogo className="size-6" />,
   links = [
     { label: "Menu", href: "#menu" },
     { label: "About us", href: "#about" },

@@ -3140,6 +3140,8 @@ export function getSlugTitle(slug: string): Localized {
       : item.title
   }
 
+  if (slug === "blocks") return { en: "Blocks", ru: "Блоки" }
+
   // Block categories (e.g. "e-commerce", "ai") have their own names
   const category = BLOCK_CATEGORIES.find((c) => c.slug === slug)
   if (category) return category.name

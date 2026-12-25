@@ -184,6 +184,16 @@ createRoot(document.getElementById("example")).render(<Example />)`
   )
   built[kind]++
 }
+// Example pictures live on the site, so an installed block must ask the site for them.
+if (kinds.includes("published"))
+  for (const { name } of registries.published.items) {
+    const path = resolve("public/r", name + ".json")
+    if (!existsSync(path)) continue
+    const text = readFileSync(path, "utf8")
+    const absolute = text.replaceAll('\\"/blocks/presets/', '\\"https://gooseui.pro/blocks/presets/')
+    if (absolute !== text) writeFileSync(path, absolute)
+  }
+
 await Promise.all((only.length ? only : Object.keys(examples)).map(buildPen))
 console.log(
   `CSS Modules pens: ${built.published} published → public/r, ${built.drafts} drafts → public/r-drafts`,

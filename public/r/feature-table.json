@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-table",
+  "title": "Feature Table",
+  "description": "Many short benefits in one frame with thin lines.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/features/feature-table.tsx",
+      "content": "import {\n  Clock,\n  FileText,\n  Leaf,\n  type LucideIcon,\n  ShieldCheck,\n  Truck,\n  Wallet,\n} from \"lucide-react\"\nimport { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type FeatureTableProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: {\n    id: string\n    icon?: LucideIcon\n    title: string\n    description?: string\n  }[]\n  className?: string\n}\n\nconst demo = [\n  {\n    id: \"time\",\n    icon: Clock,\n    title: \"On time\",\n    description: \"We arrive within a two-hour window.\",\n  },\n  {\n    id: \"price\",\n    icon: FileText,\n    title: \"One price\",\n    description: \"It is known before we start.\",\n  },\n  {\n    id: \"safe\",\n    icon: ShieldCheck,\n    title: \"Insurance\",\n    description: \"We pay for anything we break.\",\n  },\n  {\n    id: \"eco\",\n    icon: Leaf,\n    title: \"Mild supplies\",\n    description: \"Safe for children and pets.\",\n  },\n  {\n    id: \"own\",\n    icon: Truck,\n    title: \"Our equipment\",\n    description: \"Vacuum, mops and cloths come with us.\",\n  },\n  {\n    id: \"pay\",\n    icon: Wallet,\n    title: \"Pay later\",\n    description: \"By card or in cash after the work.\",\n  },\n]\n\n/** Many short reasons in one frame, split by thin lines. */\nexport function FeatureTable({\n  title = \"What is included\",\n  description,\n  items = demo,\n  className,\n}: FeatureTableProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n        >\n          {title}\n        </h2>\n      )}\n      {description && (\n        <p className=\"mb-10 max-w-2xl text-lg text-pretty text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      <div className=\"overflow-hidden rounded-xl border bg-card text-card-foreground\">\n        <ul\n          className={cn(\n            // Each cell draws its own lines, the outer ones are cut off.\n            \"-m-px grid *:-ms-px *:-mt-px *:border @2xl:grid-cols-2\",\n            items.length % 4 === 0\n              ? \"@5xl:grid-cols-4\"\n              : items.length > 2 && \"@4xl:grid-cols-3\",\n          )}\n        >\n          {items.map(({ id, icon: Icon, title, description }) => (\n            <li\n              key={id}\n              className=\"flex gap-4 p-5 @2xl:block @2xl:p-6 @4xl:p-8\"\n            >\n              {Icon && (\n                <Icon\n                  aria-hidden=\"true\"\n                  strokeWidth={1.5}\n                  className=\"size-6 shrink-0 text-primary @2xl:mb-5\"\n                />\n              )}\n              <div>\n                <h3 className=\"text-lg leading-snug font-semibold text-balance\">\n                  {title}\n                </h3>\n                {description && (\n                  <p className=\"mt-1.5 text-pretty text-muted-foreground\">\n                    {description}\n                  </p>\n                )}\n              </div>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/features/feature-table.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

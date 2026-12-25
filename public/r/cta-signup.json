@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-signup",
+  "title": "CTA Signup",
+  "description": "Panel that collects e-mail addresses.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/checkbox",
+    "@gooseui/input"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/marketing/cta-signup.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport {\n  SignupForm,\n  type SignupFormProps,\n} from \"@/registry/gooseui/blocks/contacts/signup-form\"\n\nexport type CtaSignupProps = {\n  title?: ReactNode\n  description?: ReactNode\n  /** Label, button, consent and the address that receives the e-mail */\n  signup?: SignupFormProps\n  className?: string\n}\n\n/** Collects an e-mail for a newsletter or a launch. */\nexport function CtaSignup({\n  title = \"New beans every month\",\n  description = \"One letter with what we roast and how to brew it.\",\n  signup,\n  className,\n}: CtaSignupProps = {}) {\n  const id = useId()\n  return (\n    <section aria-labelledby={id} className={cn(\"@container\", className)}>\n      <div className=\"grid items-center gap-x-16 gap-y-8 rounded-xl bg-primary/8 p-7 @4xl:grid-cols-2 @4xl:p-12\">\n        <div>\n          <h2\n            id={id}\n            className=\"mb-6 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n          >\n            {title}\n          </h2>\n          {description && (\n            <p className=\"max-w-[48ch] text-lg text-pretty\">{description}</p>\n          )}\n        </div>\n        <SignupForm {...signup} />\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/marketing/cta-signup.tsx"
+    },
+    {
+      "path": "registry/gooseui/blocks/contacts/signup-form.tsx",
+      "content": "\"use client\"\n\nimport { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { useRequest } from \"@/registry/gooseui/blocks/contacts/use-request\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\nimport { Checkbox } from \"@/registry/gooseui/ui/checkbox\"\nimport { Input } from \"@/registry/gooseui/ui/input\"\n\nexport type SignupFormProps = {\n  label?: string\n  submit?: string\n  /** Shown with a required checkbox */\n  consent?: ReactNode\n  /** Receives `email` by POST. Without it the form only checks the field */\n  endpoint?: string\n  labels?: Partial<typeof defaultLabels>\n  className?: string\n}\n\nconst defaultLabels = {\n  sending: \"Sending…\",\n  sent: \"Thank you. We will write to you.\",\n  failed: \"The address was not sent. Try again.\",\n  demo: \"This is a demo. The address is not sent.\",\n  checked: \"The address is valid. Sending is off in the demo.\",\n}\n\n/** One e-mail field with a button. */\nexport function SignupForm({\n  label = \"E-mail\",\n  submit = \"Subscribe\",\n  consent,\n  endpoint,\n  labels,\n  className,\n}: SignupFormProps = {}) {\n  const id = useId()\n  const { status, form } = useRequest(endpoint)\n  const t = { ...defaultLabels, ...labels }\n  const message = { idle: endpoint ? \"\" : t.demo, ...t }[status]\n  return (\n    <form {...form} className={cn(\"@container\", className)}>\n      <label htmlFor={id} className=\"mb-2 block text-sm font-medium\">\n        {label}\n      </label>\n      <div className=\"grid gap-3 @sm:grid-cols-[1fr_auto]\">\n        <Input\n          id={id}\n          name=\"email\"\n          type=\"email\"\n          autoComplete=\"email\"\n          required\n          className=\"h-10 bg-background\"\n        />\n        <Button\n          type=\"submit\"\n          size=\"lg\"\n          aria-disabled={status === \"sending\" || undefined}\n        >\n          {status === \"sending\" ? t.sending : submit}\n        </Button>\n      </div>\n      {consent && (\n        <div className=\"mt-4 flex items-start gap-3 text-sm\">\n          <Checkbox\n            id={`${id}consent`}\n            name=\"consent\"\n            required\n            size=\"sm\"\n            className=\"mt-0.5\"\n            aria-labelledby={`${id}consent-text`}\n          />\n          <label htmlFor={`${id}consent`} id={`${id}consent-text`}>\n            {consent}\n          </label>\n        </div>\n      )}\n      <p\n        role=\"status\"\n        className={cn(\n          \"mt-3 text-sm empty:hidden\",\n          status === \"idle\" && \"text-foreground/75\",\n          status === \"failed\" && \"font-medium text-destructive\",\n        )}\n      >\n        {message}\n      </p>\n    </form>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/contacts/signup-form.tsx"
+    },
+    {
+      "path": "registry/gooseui/blocks/contacts/use-request.ts",
+      "content": "\"use client\"\n\nimport { type FormEvent, useState } from \"react\"\n\nexport type RequestStatus = \"idle\" | \"sending\" | \"sent\" | \"failed\" | \"checked\"\n\n/** Sends a form by POST. Without an endpoint the form only checks its fields. */\nexport function useRequest(endpoint?: string, onSent?: () => void) {\n  const [status, setStatus] = useState<RequestStatus>(\"idle\")\n\n  async function onSubmit(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    if (status === \"sending\") return\n    if (!endpoint) {\n      setStatus(\"checked\")\n      return\n    }\n    const form = event.currentTarget\n    const body = new FormData(form)\n    setStatus(\"sending\")\n    try {\n      const response = await fetch(endpoint, {\n        method: \"POST\",\n        headers: { Accept: \"application/json\" },\n        body,\n      })\n      if (!response.ok) throw new Error(String(response.status))\n      form.reset()\n      onSent?.()\n      setStatus(\"sent\")\n    } catch {\n      // The fields stay filled in, so nothing has to be typed again.\n      setStatus(\"failed\")\n    }\n  }\n  return {\n    status,\n    form: {\n      onSubmit,\n      onChange: () => {\n        if (status !== \"sending\") setStatus(\"idle\")\n      },\n    },\n  }\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/contacts/use-request.ts"
+    }
+  ],
+  "type": "registry:block"
+}

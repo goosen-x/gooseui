@@ -1,20 +1,20 @@
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
-import { BLOCKS_ENABLED, PREVIEW } from "./lib/config/features"
+import { LABS_ENABLED, PREVIEW } from "./lib/config/features"
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts")
 
-// Pages moved from Components/Effects to Blocks.
-// While the blocks section is off (production), send the old URLs to the
-// catalog of the source section instead of a 404 page. Follows BLOCKS_ENABLED.
+// Pages moved from Components/Effects to Blocks. A block that is still a draft
+// has no page in production: its old URL leads to the catalog instead of a 404.
 const movedToBlocks = (
   slug: string,
   block: string,
   category = "headers",
   from: "components" | "effects" = "components",
+  draft = false,
 ) => {
   const destination = (prefix: string) =>
-    BLOCKS_ENABLED
+    LABS_ENABLED || !draft
       ? `${prefix}/docs/blocks/${category}/${block}`
       : `${prefix}/docs/${from}`
   return [
@@ -55,7 +55,7 @@ const nextConfig: NextConfig = {
 
   // Pictures of the Pokémon grid on preview
   images: {
-    remotePatterns: BLOCKS_ENABLED
+    remotePatterns: LABS_ENABLED
       ? [
           {
             protocol: "https",
@@ -286,10 +286,10 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...movedToBlocks("mega-menu", "header-mega-menu"),
-      ...movedToBlocks("navigation-menu", "navigation-menu"),
+      ...movedToBlocks("navigation-menu", "navigation-menu", "headers", "components", true),
       ...movedToBlocks("morphing-header", "header-morphing"),
       ...movedToBlocks("tap-coin", "tap-coin", "web3", "effects"),
-      ...movedToBlocks("pricing-table", "pricing-table", "marketing"),
+      ...movedToBlocks("pricing-table", "pricing-table", "marketing", "components", true),
     ]
   },
 

@@ -37,7 +37,8 @@ const en = {
   to: "To",
   invalidEmail: (tag: string) => `“${tag}” is not a valid email address`,
   recipients: (n: number) => `${n} recipient${n === 1 ? "" : "s"}.`,
-  pasteHint: "Try pasting “dev@acme.com; ops@acme.com, not-an-email”.",
+  pasteHint:
+    "Try pasting “dev@arkelmo.example; ops@arkelmo.example, not-an-email”.",
   topics: "Article topics",
   topicsPlaceholder: "Add a topic",
   save: "Save topics",
@@ -65,7 +66,8 @@ const content: Dict<typeof en> = {
             : "получателей"
       return `${n} ${word}.`
     },
-    pasteHint: "Вставьте «dev@acme.com; ops@acme.com, not-an-email».",
+    pasteHint:
+      "Вставьте «dev@arkelmo.example; ops@arkelmo.example, not-an-email».",
     topics: "Темы статьи",
     topicsPlaceholder: "Добавьте тему",
     save: "Сохранить темы",
@@ -106,7 +108,7 @@ export function TagInputDemo() {
 export function TagInputEmailDemo() {
   const t = useContent()
   const [recipients, setRecipients] = React.useState([
-    "maria.lopez@northwind.io",
+    "maria.lopez@arkelmo.example",
   ])
   return (
     <div className="w-full max-w-md space-y-2 px-4">

@@ -273,13 +273,13 @@ const items = [
   {
     quote: "We shipped the redesign two weeks early.",
     author: "Tom Becker",
-    role: "Product manager, Quietbyte",
+    role: "Product manager",
     avatar: "/avatars/tom-becker.webp",
   },
   {
     quote: "Support answered faster than our own team chat.",
     author: "Priya Nair",
-    role: "Founder, Little Orbit",
+    role: "Founder",
     avatar: "/avatars/priya-nair.webp",
   },
 ]
