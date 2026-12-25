@@ -165,7 +165,7 @@ export function HeaderFloating({
   signIn,
   cartHref,
   searchAction,
-  ctaHref = "#brief",
+  ctaHref = "#start",
   accentColor,
   accentForeground,
   band = true,

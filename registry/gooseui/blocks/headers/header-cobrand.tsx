@@ -30,7 +30,7 @@ export interface HeaderCobrandProps {
   /** Replace the example controls, including the mobile menu. */
   actions?: React.ReactNode
   homeHref?: string
-  /** Partner or institution mark, left of the divider. */
+  /** Company logo, left of the divider. */
   partnerLogo?: React.ReactNode
   /** Product wordmark, right of the divider. */
   productLogo?: React.ReactNode

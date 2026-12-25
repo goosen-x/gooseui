@@ -52,6 +52,11 @@
           "target": "components/blocks/headers/header-navigation-menu.tsx"
         },
         {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        },
+        {
           "path": "registry/gooseui/ui/navigation-menu.tsx",
           "type": "registry:ui"
         }

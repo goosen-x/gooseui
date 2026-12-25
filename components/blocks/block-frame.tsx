@@ -9,8 +9,12 @@ const WIDTH: Record<FrameDevice, number> = {
   tablet: 768,
   mobile: 390,
 }
-/** A phone menu needs the height of a phone screen */
-const MOBILE_HEIGHT = 640
+/** An open menu needs more height than the header in the preview */
+const MIN_HEIGHT: Record<FrameDevice, number> = {
+  desktop: 0,
+  tablet: 480,
+  mobile: 640,
+}
 
 /** Element ref and its current width in px, 0 before the first measurement */
 export function useElementWidth() {
@@ -48,10 +52,9 @@ export function BlockFrame({
 }) {
   const [ref, available] = useElementWidth()
   // On a phone the desktop version would shrink to unreadable
-  const current = available > 0 && available < 640 ? "mobile" : device
+  const current = available > 0 && available < 560 ? "mobile" : device
   const width = WIDTH[current]
-  const frameHeight =
-    current === "mobile" ? Math.max(height, MOBILE_HEIGHT) : height
+  const frameHeight = Math.max(height, MIN_HEIGHT[current])
   const scale = available > 0 ? Math.min(1, available / width) : 1
 
   return (

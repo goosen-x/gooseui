@@ -1,17 +1,26 @@
 import {
-  Brain,
-  Clock,
-  Compass,
-  Dna,
-  Heart,
-  Target,
-  Wallet,
-  Waves,
+  Camera,
+  CookingPot,
+  Hammer,
+  Languages,
+  Leaf,
+  Music,
+  Palette,
+  Pencil,
 } from "lucide-react"
 import { Decoration3D } from "@/registry/gooseui/ui/3d-decorations"
 import { CategoryHero } from "@/registry/gooseui/ui/category-hero"
 
-const icons = [Compass, Dna, Waves, Heart, Target, Brain, Clock, Wallet]
+const icons = [
+  Palette,
+  Pencil,
+  Camera,
+  Music,
+  CookingPot,
+  Languages,
+  Leaf,
+  Hammer,
+]
 const topics = [
   {
     id: "all",
@@ -19,94 +28,94 @@ const topics = [
     count: 34,
     shape: "spiral",
     color: "#FFBE00",
-    title: ["All tests", "Все тесты"],
+    title: ["All courses", "Все курсы"],
     description: [
-      "Explore 34 tests on personality, emotions, work and money. Each includes a chart and practical advice.",
-      "34 теста о личности, эмоциях, отношениях, работе и деньгах. Каждый заканчивается разбором с диаграммой и советами.",
+      "34 short courses for evenings and weekends. Each one ends with a finished piece of your own.",
+      "34 коротких курса на вечер и выходные. В конце каждого у вас остаётся готовая работа.",
     ],
   },
   {
-    id: "personality",
-    label: ["Personality", "Личность"],
+    id: "drawing",
+    label: ["Drawing", "Рисование"],
     count: 3,
     shape: "trefoil",
     color: "#C9B6FF",
-    title: ["Personality and character", "Личность и характер"],
+    title: ["Drawing and sketching", "Рисование и скетчинг"],
     description: [
-      "See how temperament, introversion and extraversion shape everyday decisions.",
-      "Узнайте, как темперамент и черты личности влияют на повседневные решения.",
+      "Start with a pencil and simple shapes, finish with a city sketch in ink.",
+      "Начните с карандаша и простых форм, закончите городским скетчем тушью.",
     ],
   },
   {
-    id: "emotions",
-    label: ["Emotions", "Эмоции"],
+    id: "photography",
+    label: ["Photography", "Фотография"],
     count: 8,
     shape: "wave",
     color: "#9ADCFF",
-    title: ["Emotions and stress", "Эмоции и стресс"],
+    title: ["Photography", "Фотография"],
     description: [
-      "Check your stress level and learn how you recover after a difficult day.",
-      "Оцените уровень стресса и узнайте, что помогает вам восстановиться после трудного дня.",
+      "Light, framing and editing. Any camera will do, the one in your phone too.",
+      "Свет, кадр и обработка. Подойдёт любая камера, в том числе в телефоне.",
     ],
   },
   {
-    id: "relationships",
-    label: ["Relationships", "Отношения"],
+    id: "music",
+    label: ["Music", "Музыка"],
     count: 5,
     shape: "links",
     color: "#FFB0CF",
-    title: ["Relationships", "Отношения и общение"],
+    title: ["Music and sound", "Музыка и звук"],
     description: [
-      "Discover how you form attachments, express affection and handle disagreements.",
-      "Разберитесь, как вы сближаетесь с людьми, выражаете чувства и решаете конфликты.",
+      "Learn five chords, record a melody and mix your first track at home.",
+      "Выучите пять аккордов, запишите мелодию и сведите первый трек дома.",
     ],
   },
   {
-    id: "career",
-    label: ["Career", "Карьера"],
+    id: "cooking",
+    label: ["Cooking", "Кулинария"],
     count: 5,
     shape: "star",
     color: "#FFBE00",
-    title: ["Career and work", "Карьера и работа"],
+    title: ["Cooking at home", "Домашняя кухня"],
     description: [
-      "Explore what motivates you at work and how you lead a team.",
-      "Что вас мотивирует в работе и как вы принимаете решения в команде?",
+      "Bread, soups and dinners in half an hour from what is already in the fridge.",
+      "Хлеб, супы и ужины за полчаса из того, что уже есть в холодильнике.",
     ],
   },
   {
-    id: "thinking",
-    label: ["Thinking", "Мышление"],
+    id: "languages",
+    label: ["Languages", "Языки"],
     count: 5,
     shape: "knot",
     color: "#9CE6C3",
-    title: ["Thinking and learning", "Мышление и обучение"],
+    title: ["Languages for travel", "Языки для поездок"],
     description: [
-      "Explore how you learn new skills, remember information and make choices.",
-      "Узнайте, как вы учитесь, запоминаете новое и выбираете между несколькими вариантами.",
+      "Order a coffee, ask the way and keep a short conversation going.",
+      "Закажите кофе, спросите дорогу и поддержите короткий разговор.",
     ],
   },
   {
-    id: "habits",
-    label: ["Habits", "Привычки"],
+    id: "garden",
+    label: ["Garden", "Сад"],
     count: 5,
     shape: "infinity",
     color: "#FF9E7D",
-    title: ["Productivity and habits", "Продуктивность и привычки"],
+    title: ["Garden and plants", "Сад и растения"],
     description: [
-      "Find your most productive hours and see where your time and energy go.",
-      "Определите свой хронотип и узнайте, куда уходят время и силы в течение дня.",
+      "Herbs on a windowsill, a balcony in bloom and a calendar for the whole year.",
+      "Зелень на подоконнике, цветущий балкон и календарь работ на весь год.",
     ],
   },
   {
-    id: "finance",
-    label: ["Finance", "Финансы"],
+    id: "crafts",
+    label: ["Crafts", "Ремёсла"],
     count: 3,
     shape: "curl",
     color: "#CBE56B",
-    title: ["Money and finance", "Деньги и финансы"],
+    title: ["Crafts and repairs", "Ремёсла и ремонт"],
     description: [
-      "Check your financial knowledge, attitude to risk and emergency savings.",
-      "Оцените свою финансовую грамотность, отношение к риску и размер подушки безопасности.",
+      "Sew on a pocket, fix a chair and build a shelf that stays level.",
+      "Пришейте карман, почините стул и соберите ровную полку.",
     ],
   },
 ] as const
@@ -133,7 +142,7 @@ export function CategoryHeroDemo({ ru = false }: { ru?: boolean }) {
   const language = ru ? 1 : 0
   return (
     <CategoryHero
-      label={ru ? "Разделы тестов" : "Test categories"}
+      label={ru ? "Разделы курсов" : "Course categories"}
       items={topics.map((item, index) => ({
         id: item.id,
         label: item.label[language],

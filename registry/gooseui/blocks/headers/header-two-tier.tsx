@@ -46,7 +46,7 @@ export interface HeaderTwoTierNavItem {
 export interface HeaderTwoTierCatalogCategory {
   id: string
   label: string
-  /** "All programs" link of the category */
+  /** Link to the whole category at the end of its list */
   href?: string
   icon?: React.ReactNode
   links: HeaderTwoTierLink[]
@@ -85,7 +85,7 @@ export interface HeaderTwoTierLabels {
   call: string
   signIn: string
   catalog: string
-  allPrograms: string
+  viewAll: string
   contacts: string
   openMenu: string
   closeMenu: string
@@ -100,12 +100,12 @@ export interface HeaderTwoTierLabels {
 }
 
 export interface HeaderTwoTierProps {
-  /** Wraps into up to three lines next to the mark */
+  /** Name next to the mark, up to two lines */
   brand?: string
-  /** Replaces the default square mark */
+  /** Replaces the default mark */
   logo?: React.ReactNode
   homeHref?: string
-  /** Partner or accreditation mark next to the logo (from 1280px). None by default */
+  /** Second logo next to yours (from 1280px). None by default */
   partner?: HeaderTwoTierPartner | null
   /** Search form action and field name */
   searchAction?: string | null
@@ -145,7 +145,7 @@ const DEFAULT_LABELS: HeaderTwoTierLabels = {
   call: "Call us",
   signIn: "Sign in",
   catalog: "Course catalog",
-  allPrograms: "All courses",
+  viewAll: "All courses",
   contacts: "Contacts",
   openMenu: "Open menu",
   closeMenu: "Close menu",
@@ -214,7 +214,7 @@ const DEFAULT_CATALOG: HeaderTwoTierCatalogCategory[] = [
   },
   {
     id: "photo",
-    label: "Photo and video",
+    label: "Photography",
     href: "#photo",
     icon: <Camera />,
     links: [
@@ -291,7 +291,7 @@ function CatalogIcon() {
 /* -------------------------------------------------------------------------- */
 
 /**
- * Two-row header of an education site: a promo bar with a countdown, a top
+ * Two-row header with a catalog: a promo bar with a countdown, a top
  * row with the logo, a partner mark, search and contacts, and a second row
  * with a wide course catalog panel and dropdown navigation. Below 1024px it
  * collapses into the logo, an accent "Sign in" and a burger that opens a sheet
@@ -345,10 +345,12 @@ export function HeaderTwoTier({
       href: homeHref,
       "aria-label": `${brand}, ${labels.home}`,
       className: cn("flex min-w-0 cursor-pointer rounded-sm", focusRing),
-      children: logo ?? (
+      children: (
         <span className="flex min-w-0 items-center gap-2.5">
-          <DemoLogo className={compact ? "size-8" : "size-8 lg:size-9"} />
-          <span className="truncate text-lg font-semibold tracking-tight text-foreground lg:text-xl">
+          {logo ?? (
+            <DemoLogo className={compact ? "size-8" : "size-8 lg:size-9"} />
+          )}
+          <span className="line-clamp-2 text-lg leading-tight font-semibold tracking-tight text-foreground lg:text-xl lg:leading-tight">
             {brand}
           </span>
         </span>
@@ -410,7 +412,7 @@ export function HeaderTwoTier({
         ),
         children: (
           <>
-            {labels.allPrograms}
+            {labels.viewAll}
             <ArrowRight aria-hidden="true" className="size-3.5" />
           </>
         ),
@@ -498,7 +500,7 @@ export function HeaderTwoTier({
                           ),
                           children: (
                             <>
-                              {labels.allPrograms}
+                              {labels.viewAll}
                               <ArrowRight
                                 aria-hidden="true"
                                 className="size-3.5"

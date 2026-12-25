@@ -54,8 +54,6 @@ export interface HeaderCenteredProps {
   fade?: boolean
   /** Accent for the wordmark, the logo and the active link. Defaults to --primary. */
   accentColor?: string
-  /** Color of the logo glyph on the accent. Defaults to --primary-foreground. */
-  accentForeground?: string
   labels?: Partial<HeaderCenteredLabels>
   className?: string
   /** Render links with your router's link component. */
@@ -126,7 +124,6 @@ export function HeaderCentered({
   categories = DEFAULT_CATEGORIES,
   fade = true,
   accentColor,
-  accentForeground,
   labels: labelsProp,
   className,
   renderLink = defaultRenderLink,
@@ -134,8 +131,6 @@ export function HeaderCentered({
   const labels = { ...DEFAULT_LABELS, ...labelsProp }
   const vars = {
     "--header-accent": accentColor ?? "var(--primary)",
-    "--header-accent-foreground":
-      accentForeground ?? "var(--primary-foreground)",
   } as React.CSSProperties
 
   const sheetContent = (

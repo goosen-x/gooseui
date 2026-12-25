@@ -48,7 +48,7 @@ export interface HeaderPortfolioProps {
   activeHref?: string
   /** Optional trail after the wordmark, e.g. Projects / Case. The last item is the current page. */
   breadcrumbs?: HeaderPortfolioLink[]
-  /** File behind the "Download CV" button. */
+  /** File behind the download button, e.g. a CV or a portfolio. */
   cvHref?: string
   /** Suggested file name for the download. */
   cvFileName?: string
@@ -77,7 +77,7 @@ const DEFAULT_LABELS: HeaderPortfolioLabels = {
   home: "Home",
   navigation: "Main",
   breadcrumb: "Breadcrumb",
-  downloadCv: "Download CV",
+  downloadCv: "Download portfolio",
   language: "Language",
   theme: "Theme",
   menu: "Menu",
@@ -85,10 +85,9 @@ const DEFAULT_LABELS: HeaderPortfolioLabels = {
 }
 
 const DEFAULT_LINKS: HeaderPortfolioLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Notes", href: "#notes" },
   { label: "Contact", href: "#contact" },
 ]
 
@@ -130,7 +129,7 @@ export function HeaderPortfolio({
   brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
-  activeHref = "#home",
+  activeHref = "#work",
   breadcrumbs = [],
   cvHref = "/cv.pdf",
   cvFileName,

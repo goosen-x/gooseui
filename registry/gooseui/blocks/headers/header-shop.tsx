@@ -41,7 +41,7 @@ export interface HeaderShopLabels {
 export interface HeaderShopProps {
   /** Brand in the logo and in the top row of the mobile menu */
   brand?: string
-  /** Replaces the default logo */
+  /** Replaces the default mark */
   logo?: React.ReactNode
   homeHref?: string
   links?: HeaderShopLink[]
@@ -263,17 +263,15 @@ export function HeaderShop({
               href: homeHref,
               "aria-label": `${brand}, ${labels.home}`,
               className: cn(
-                "flex min-w-0 cursor-pointer items-center rounded-md px-1 text-foreground",
+                "flex min-w-0 cursor-pointer items-center gap-2.5 rounded-md px-1 text-foreground",
                 focusRing,
               ),
               children: (
                 <>
-                  {logo ?? <DemoLogo className="me-2.5 size-8" />}
-                  {!logo && (
-                    <span className="truncate text-xl font-bold tracking-tight">
-                      {brand}
-                    </span>
-                  )}
+                  {logo ?? <DemoLogo className="size-8" />}
+                  <span className="truncate text-xl font-bold tracking-tight">
+                    {brand}
+                  </span>
                 </>
               ),
             })}

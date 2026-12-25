@@ -27,7 +27,10 @@ export async function getBlockCode(id: string): Promise<string | null> {
     const fullPath = path.join(process.cwd(), REGISTRY_PATH, filePath)
 
     if (fs.existsSync(fullPath)) {
-      return fs.readFileSync(fullPath, "utf-8")
+      // Example pictures live on this site: copied code must point at it
+      return fs
+        .readFileSync(fullPath, "utf-8")
+        .replaceAll('"/blocks/presets/', '"https://gooseui.pro/blocks/presets/')
     }
 
     return null

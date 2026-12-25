@@ -26,7 +26,7 @@ const en = {
   working: (name: string) =>
     `We're working on ${name.toLowerCase()} blocks. Stay tuned!`,
   empty: "No blocks in this category yet.",
-  allHeaders: "All headers side by side with their sites",
+  allHeaders: "All headers on one page",
 }
 
 const content: Dict<typeof en> = {
@@ -39,7 +39,7 @@ const content: Dict<typeof en> = {
     working: (name) =>
       `Мы работаем над блоками «${name}». Следите за новостями!`,
     empty: "В этой категории пока нет блоков.",
-    allHeaders: "Все хедеры рядом с сайтами",
+    allHeaders: "Все хедеры на одной странице",
   },
 }
 

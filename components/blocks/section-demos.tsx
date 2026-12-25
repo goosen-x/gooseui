@@ -278,7 +278,7 @@ export function HeroCenteredDemo() {
       action={{ label: "Начать бесплатно", href: "#start" }}
       secondary={{ label: "Как это работает", href: "#steps" }}
       image={{
-        src: "/blocks/presets/app/invoices.webp",
+        src: "/blocks/presets/invoices/ru.webp",
         alt: "Список счетов и статусы оплаты",
       }}
     />

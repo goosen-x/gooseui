@@ -54,7 +54,7 @@ export interface HeaderCapsuleLabels {
 export interface HeaderCapsuleProps {
   /** Wordmark. Wraps word by word on narrow screens. */
   brand?: string
-  /** Replaces the mark on a keycap. */
+  /** Replaces the default mark. */
   logo?: React.ReactNode
   /** Section links. They collapse into the burger below 1280px. */
   links?: HeaderCapsuleLink[]
@@ -67,7 +67,7 @@ export interface HeaderCapsuleProps {
   /** Switches in the settings popover. Plain checkboxes, read them with a form or on the client. */
   options?: HeaderCapsuleOption[]
   labels?: Partial<HeaderCapsuleLabels>
-  /** Accent of the sign-in button, the active link and the keycap legends. Default: `var(--primary)`. */
+  /** Accent of the sign-in button, the active link and the logo. Default: `var(--primary)`. */
   accentColor?: string
   /** Text colour on the accent. Default: `var(--primary-foreground)`. */
   accentForeground?: string
@@ -108,27 +108,11 @@ const defaultRenderLink = ({ children, ...props }: HeaderCapsuleLinkProps) => (
   <a {...props}>{children}</a>
 )
 
-// Keycap: a body with inner shading and a face shifted up and left, as on a
-// real keyboard. Colours come from tokens; shadows are plain black alpha like
-// Tailwind's shadow utilities. On hover the key sinks a little.
 const STYLES = `
 [data-slot=header-capsule]{--ghc-accent-text:var(--header-accent)}
 .dark [data-slot=header-capsule]{--ghc-accent-text:color-mix(in oklab,var(--header-accent) 62%,var(--background))}
-.ghc-key{position:relative;display:block;flex:none;width:2.4rem;height:2.4rem;border-radius:.55rem;
-  background:linear-gradient(180deg,var(--muted),color-mix(in oklab,var(--muted) 78%,var(--muted-foreground)));
-  box-shadow:inset -.4rem 0 .4rem rgb(0 0 0/.15),inset 0 -.4rem .4rem rgb(0 0 0/.25),0 0 0 .1rem rgb(0 0 0/.6),.25rem .5rem .75rem rgb(0 0 0/.3);
-  transition:transform .12s ease-in-out,box-shadow .12s ease-in}
-.ghc-cap{position:absolute;inset:.12rem .4rem .45rem .16rem;border-radius:.45rem;
-  background:linear-gradient(90deg,var(--background),var(--muted));
-  border-top:.0625rem solid rgb(0 0 0/.35);box-shadow:.35rem .2rem .35rem rgb(0 0 0/.15);
-  transition:inset .12s ease-in-out}
-:is(a,button):is(:hover,:active)>.ghc-key,button.ghc-key:is(:hover,:active){transform:translateY(.1rem);
-  box-shadow:inset -.2rem 0 .2rem rgb(0 0 0/.1),inset 0 -.2rem .2rem rgb(0 0 0/.15),0 0 0 .1rem rgb(0 0 0/.45),.15rem .3rem .5rem rgb(0 0 0/.25)}
-button.ghc-key:active{transform:translateY(.18rem)}
-:is(a,button):is(:hover,:active)>.ghc-key .ghc-cap,button.ghc-key:is(:hover,:active) .ghc-cap{inset:.2rem .36rem .36rem .2rem}
 [data-slot=popover-content][data-header-capsule-menu]{width:anchor-size(width);max-width:none}
 @media (min-width:48rem){[data-slot=popover-content][data-header-capsule-menu]{--popover-offset:.375rem!important}}
-@media (prefers-reduced-motion:reduce){.ghc-key,.ghc-cap{transition:none}}
 `
 
 const focusRing =
@@ -140,8 +124,8 @@ const focusRing =
 
 /**
  * Inverted capsule header for apps with many sections: dark in the light
- * theme and light in the dark one. A keycap logo, section links centred, an
- * accent "Sign in" button and a keycap that opens a settings popover.
+ * theme and light in the dark one. A logo, section links centred, an accent
+ * "Sign in" button and a round button that opens a settings popover.
  *
  * Server component. The settings popover and the mobile menu use the native
  * Popover API (Escape and outside clicks close them); client islands only wire
@@ -170,14 +154,6 @@ export function HeaderCapsule({
     "--header-accent-foreground":
       accentForeground ?? "var(--primary-foreground)",
   } as React.CSSProperties
-
-  const mark = logo ?? (
-    <span aria-hidden="true" className="ghc-key">
-      <span className="ghc-cap">
-        <DemoLogo className="absolute inset-0 m-auto size-4.5" />
-      </span>
-    </span>
-  )
 
   const linkClass = (active: boolean, mobile?: boolean) =>
     cn(
@@ -237,13 +213,11 @@ export function HeaderCapsule({
       <PopoverTrigger
         aria-label={labels.settings}
         className={cn(
-          "ghc-key rounded-[0.55rem] text-(--header-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-foreground",
+          "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-background/10 transition-colors hover:bg-background/20 motion-reduce:transition-none",
           focusRing,
         )}
       >
-        <span className="ghc-cap grid place-items-center">
-          <Settings aria-hidden="true" className="size-[1.15rem]" />
-        </span>
+        <Settings aria-hidden="true" className="size-[1.15rem]" />
       </PopoverTrigger>
       <PopoverContent
         align="end"
@@ -304,7 +278,7 @@ export function HeaderCapsule({
               ),
               children: (
                 <>
-                  {mark}
+                  {logo ?? <DemoLogo />}
                   <span className="max-sm:w-min">{brand}</span>
                   <span className="sr-only">{labels.home}</span>
                 </>

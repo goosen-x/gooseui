@@ -229,7 +229,7 @@ export default async function Page({ params }: Props) {
     <a href="/people/alex">Alex Morgan</a>
   </HoverCardTrigger>
   <HoverCardContent>
-    <p>Product designer at Goose Labs.</p>
+    <p>Product designer at Arkelmo.</p>
     <a href="/people/alex">View profile</a>
   </HoverCardContent>
 </HoverCard>`}

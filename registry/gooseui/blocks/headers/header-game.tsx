@@ -76,7 +76,7 @@ export interface HeaderGameProps {
   ways?: HeaderGameWay[]
   /** Recent coin history in the drawer */
   history?: HeaderGameHistoryItem[]
-  /** Button at the bottom of the drawer, e.g. a shop of characters */
+  /** Button at the bottom of the drawer, e.g. a link to the shop */
   cta?: { href: string; label: string } | null
   labels?: Partial<HeaderGameLabels>
   /** Accent for the logo, the coin and the progress bar. Defaults to --primary */
@@ -127,7 +127,7 @@ const defaultRenderLink = ({ children, ...props }: HeaderGameLinkProps) => (
 const focusRing =
   "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
 
-// Chunky rounded pill, as on the game screens
+// Chunky rounded pill
 const pill =
   "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border-2 border-border bg-muted px-3 text-[1.0625rem] leading-none font-black tabular-nums text-foreground max-[23.5rem]:px-2"
 

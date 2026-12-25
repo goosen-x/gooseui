@@ -305,6 +305,7 @@ function MegaMenuDocs({ locale }: { locale: Locale }) {
         <h2 id="usage" className={h2}>
           {l.usage}
         </h2>
+        <p>{demoBrand[locale]}</p>
         <CodeBlock>{`import { HeaderMegaMenu } from "@/components/blocks/headers/header-mega-menu"
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -657,6 +658,7 @@ function MorphingDocs({ locale }: { locale: Locale }) {
         <h2 id="usage" className={h2}>
           {l.usage}
         </h2>
+        <p>{demoBrand[locale]}</p>
         <CodeBlock>{`import { HeaderMorphing } from "@/components/blocks/headers/header-morphing"
 
 <HeaderMorphing
@@ -1487,7 +1489,7 @@ const SECTIONS: Record<
     props: `brand="Arkelmo"
   links={[{ label: "Work", href: "#work" }]}
   services={[{ title: "Product design", href: "#design" }]}
-  ctaHref="#brief"`,
+  ctaHref="#start"`,
     note: {
       en: "The bar shrinks on scroll. An empty services list removes the dropdown.",
       ru: "При прокрутке панель сжимается. С пустым services выпадающего списка не будет.",

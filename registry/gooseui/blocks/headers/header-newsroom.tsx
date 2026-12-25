@@ -145,7 +145,7 @@ export interface HeaderNewsroomProps {
   actions?: React.ReactNode
   /** Name of the publication next to the logo. */
   brand?: string
-  /** Replaces the text brand mark in the bar and in the mobile menu. */
+  /** Replaces the default mark in the bar and in the mobile menu. */
   logo?: React.ReactNode
   homeHref?: string
   categories?: HeaderNewsroomCategory[]
@@ -203,18 +203,17 @@ const DEFAULT_LABELS: Labels = {
   searchEmptyDescription:
     "No stories match \u201c{query}\u201d. Try rephrasing or searching for other keywords.",
   searchResults: "{count} results",
-  subscribeTitle:
-    "The week's top stories in your inbox. By subscribing you agree to receive the newsletter",
+  subscribeTitle: "One letter a week with the stories worth reading",
   emailLabel: "Email",
   emailPlaceholder: "Your email",
   emailRequired: "Enter your email",
   emailInvalid: "Invalid email format",
   subscribeSubmit: "Subscribe",
   subscribing: "Subscribing...",
-  consentBefore: "I agree to receive",
-  consentMarketing: "marketing emails",
-  consentBetween: "and to the",
-  consentPrivacy: "processing of personal data",
+  consentBefore: "Send me",
+  consentMarketing: "the weekly letter",
+  consentBetween: "under the terms of the",
+  consentPrivacy: "privacy policy",
   subscribeSuccessTitle: "You're subscribed",
   subscribeSuccessDescription: "Emails will be sent to {email}",
   subscribeError: "Could not subscribe. Please try again.",
@@ -1257,18 +1256,17 @@ export function HeaderNewsroom({
   const current = (href: string) =>
     activeHref === href ? ("page" as const) : undefined
 
-  const brandMark = (small?: boolean) =>
-    logo ?? (
-      <span
-        className={cn(
-          "flex min-w-0 items-center gap-2 font-bold tracking-tight whitespace-nowrap text-foreground",
-          small ? "text-lg" : "text-xl",
-        )}
-      >
-        <DemoLogo className={small ? "size-6" : "size-7"} />
-        <span className="truncate">{brand}</span>
-      </span>
-    )
+  const brandMark = (small?: boolean) => (
+    <span
+      className={cn(
+        "flex min-w-0 items-center gap-2 font-bold tracking-tight whitespace-nowrap text-foreground",
+        small ? "text-lg" : "text-xl",
+      )}
+    >
+      {logo ?? <DemoLogo className={small ? "size-6" : "size-7"} />}
+      <span className="truncate">{brand}</span>
+    </span>
+  )
 
   const homeLink = (small?: boolean) =>
     renderLink({

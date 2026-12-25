@@ -79,14 +79,18 @@ export interface HeaderMagazineLabels {
 export interface HeaderMagazineProps {
   /** Name of the publication next to the logo. */
   brand?: string
+  /** Replaces the default mark. */
+  logo?: React.ReactNode
   categories?: HeaderMagazineCategory[]
   /** Plain links in the desktop bar, between categories and formats. */
   featuredLinks?: HeaderMagazineLink[]
   formatLinks?: HeaderMagazineLink[]
   moreLinks?: HeaderMagazineLink[]
   labels?: Partial<HeaderMagazineLabels>
-  /** Accent color for the brand mark and the subscribe button. */
+  /** Accent color for the brand mark, the subscribe button and hovered links. */
   brandColor?: string
+  /** Text color on the subscribe button. */
+  brandForeground?: string
   onSubscribe?: () => void
   /** Render links with your router's link component. */
   renderLink?: (props: HeaderMagazineLinkProps) => React.ReactNode
@@ -185,8 +189,6 @@ const DEFAULT_MORE: HeaderMagazineLink[] = [
   { label: "Archive", href: "/archive" },
 ]
 
-const DEFAULT_BRAND_COLOR = "var(--primary)"
-
 const defaultRenderLink = ({ children, ...props }: HeaderMagazineLinkProps) => (
   <a {...props}>{children}</a>
 )
@@ -197,12 +199,14 @@ const defaultRenderLink = ({ children, ...props }: HeaderMagazineLinkProps) => (
 
 export function HeaderMagazine({
   brand = "Arkelmo",
+  logo,
   categories = DEFAULT_CATEGORIES,
   featuredLinks = DEFAULT_FEATURED,
   formatLinks = DEFAULT_FORMATS,
   moreLinks = DEFAULT_MORE,
   labels: labelsProp,
-  brandColor = DEFAULT_BRAND_COLOR,
+  brandColor = "var(--primary)",
+  brandForeground = "var(--primary-foreground)",
   onSubscribe,
   renderLink = defaultRenderLink,
 }: HeaderMagazineProps) {
@@ -229,9 +233,8 @@ export function HeaderMagazine({
         "flex items-center gap-2 font-bold tracking-tight text-foreground",
         small ? "text-lg" : "text-xl",
       )}
-      style={{ "--header-accent": brandColor } as React.CSSProperties}
     >
-      <DemoLogo className={small ? "size-6" : "size-7"} />
+      {logo ?? <DemoLogo className={small ? "size-6" : "size-7"} />}
       {brand}
     </span>
   )
@@ -260,9 +263,13 @@ export function HeaderMagazine({
     "inline-flex h-9 w-max cursor-pointer items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50"
 
   const iconButton =
-    "cursor-pointer flex items-center justify-center p-2 rounded-full border border-foreground/15 text-foreground transition-colors duration-300 ease-in-out hover:border-[#00dd53]/40 hover:text-[#00dd53]/70"
+    "cursor-pointer flex items-center justify-center p-2 rounded-full border border-foreground/15 text-foreground transition-colors duration-300 ease-in-out hover:border-(--header-accent)/40 hover:text-(--header-accent)"
 
-  const subscribeStyle = { backgroundColor: brandColor }
+  const accent = { "--header-accent": brandColor } as React.CSSProperties
+  const subscribeStyle = {
+    backgroundColor: brandColor,
+    color: brandForeground,
+  }
 
   const simpleMenu = (title: string, links: HeaderMagazineLink[]) => (
     <DropdownMenu>
@@ -304,7 +311,7 @@ export function HeaderMagazine({
       {renderLink({
         href,
         className:
-          "flex items-center px-4 py-3 text-[1rem] leading-5 tracking-[-0.01em] text-foreground cursor-pointer hover:bg-foreground/5 hover:text-[#00dd53] transition-colors",
+          "flex items-center px-4 py-3 text-[1rem] leading-5 tracking-[-0.01em] text-foreground cursor-pointer hover:bg-foreground/5 hover:text-(--header-accent) transition-colors",
         children: label,
       })}
     </SheetClose>
@@ -312,7 +319,10 @@ export function HeaderMagazine({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-foreground/10 backdrop-blur-md bg-background/80">
+      <header
+        style={accent}
+        className="sticky top-0 z-50 border-b border-foreground/10 backdrop-blur-md bg-background/80"
+      >
         <div className="flex items-center justify-between px-4 py-3 md:px-8 lg:px-12 lg:py-4">
           {renderLink({
             href: "/",
@@ -378,7 +388,7 @@ export function HeaderMagazine({
 
             <button
               type="button"
-              className="hidden md:block px-4 py-3 lg:py-4 text-[0.6875rem] leading-4 tracking-[-0.01em] whitespace-nowrap font-bold text-black rounded-[0.375rem] transition-[filter] duration-300 hover:brightness-95 cursor-pointer"
+              className="hidden md:block px-4 py-3 lg:py-4 text-[0.6875rem] leading-4 tracking-[-0.01em] whitespace-nowrap font-bold rounded-[0.375rem] transition-[filter] duration-300 hover:brightness-95 cursor-pointer"
               style={subscribeStyle}
               onClick={onSubscribe}
             >
@@ -387,7 +397,7 @@ export function HeaderMagazine({
 
             <button
               type="button"
-              className="min-[1240px]:hidden cursor-pointer text-foreground transition-colors duration-300 ease-in-out hover:text-[#00dd53]/70"
+              className="min-[1240px]:hidden cursor-pointer text-foreground transition-colors duration-300 ease-in-out hover:text-(--header-accent)"
               onClick={() => setMenuOpen(true)}
               aria-label={labels.openMenu}
               aria-expanded={menuOpen}
@@ -404,6 +414,7 @@ export function HeaderMagazine({
           side="right"
           showCloseButton={false}
           className="min-[1240px]:hidden w-[85vw] max-w-sm gap-0"
+          style={accent}
         >
           <SheetTitle className="sr-only">{labels.menuTitle}</SheetTitle>
 
@@ -449,7 +460,7 @@ export function HeaderMagazine({
           <div className="p-4 border-t border-foreground/10">
             <button
               type="button"
-              className="cursor-pointer w-full rounded-[0.375rem] px-4 py-4 text-[0.75rem] leading-4 tracking-[-0.01em] uppercase font-bold text-black"
+              className="cursor-pointer w-full rounded-[0.375rem] px-4 py-4 text-[0.75rem] leading-4 tracking-[-0.01em] uppercase font-bold"
               style={subscribeStyle}
               onClick={onSubscribe}
             >

@@ -389,8 +389,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-capsule",
     name: "Capsule Header",
     description: {
-      en: "Inverted capsule header for apps with many sections, a sign-in button and a settings key",
-      ru: "Инвертированный хедер-капсула для приложений с большим числом разделов, кнопкой входа и клавишей настроек",
+      en: "Inverted capsule header for apps with many sections, a sign-in button and settings",
+      ru: "Инвертированный хедер-капсула для приложений с большим числом разделов, кнопками входа и настроек",
     },
     category: "headers",
     isNew: true,

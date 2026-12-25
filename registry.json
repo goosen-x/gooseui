@@ -7327,7 +7327,7 @@
       "name": "header-capsule",
       "type": "registry:block",
       "title": "Capsule Header",
-      "description": "Inverted capsule header for apps with many sections, a sign-in button and a settings key.",
+      "description": "Inverted capsule header for apps with many sections, a sign-in button and settings.",
       "dependencies": [
         "lucide-react",
         "next-themes"

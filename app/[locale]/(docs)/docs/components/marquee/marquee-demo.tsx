@@ -1,53 +1,24 @@
 import { useLocale } from "next-intl"
-import type { ReactNode } from "react"
 import type { Locale } from "@/i18n/routing"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Marquee } from "@/registry/gooseui/ui/marquee"
 
-// Made-up brands drawn with simple shapes
-const brands: { name: string; shape: ReactNode }[] = [
-  { name: "Orbitly", shape: <circle cx="12" cy="12" r="9" /> },
-  {
-    name: "Squarely",
-    shape: <rect x="3" y="3" width="18" height="18" rx="4" />,
-  },
-  { name: "Trigon", shape: <path d="M12 3 L21 20 H3 Z" /> },
-  { name: "Hexwork", shape: <path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z" /> },
-  {
-    name: "Starfold",
-    shape: (
-      <path d="M12 2 L14.6 8.6 L21.5 9 L16.2 13.4 L18 20.2 L12 16.4 L6 20.2 L7.8 13.4 L2.5 9 L9.4 8.6 Z" />
-    ),
-  },
-  {
-    name: "Pillbox",
-    shape: <rect x="2" y="7" width="20" height="10" rx="5" />,
-  },
-  { name: "Diamondo", shape: <path d="M12 2 L22 12 L12 22 L2 12 Z" /> },
-  {
-    name: "Ringside",
-    shape: (
-      <circle
-        cx="12"
-        cy="12"
-        r="8"
-        fill="none"
-        strokeWidth="3"
-        stroke="currentColor"
-      />
-    ),
-  },
+// Products of an invented company
+const products = [
+  "Studio",
+  "Cloud",
+  "Pay",
+  "Maps",
+  "Care",
+  "Labs",
+  "Mail",
+  "Notes",
 ]
 
-function Brand({ name, shape }: { name: string; shape: ReactNode }) {
+function Product({ name }: { name: string }) {
   return (
     <div className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
-      <svg
-        viewBox="0 0 24 24"
-        className="size-6 fill-current"
-        aria-hidden="true"
-      >
-        {shape}
-      </svg>
+      <DemoLogo className="size-6" />
       <span className="text-lg font-semibold tracking-tight whitespace-nowrap">
         {name}
       </span>
@@ -58,8 +29,8 @@ function Brand({ name, shape }: { name: string; shape: ReactNode }) {
 export function MarqueeDemo() {
   return (
     <Marquee className="w-full" pauseOnHover>
-      {brands.map((b) => (
-        <Brand key={b.name} {...b} />
+      {products.map((name) => (
+        <Product key={name} name={name} />
       ))}
     </Marquee>
   )
@@ -69,22 +40,22 @@ export function MarqueeRowsDemo() {
   return (
     <div className="flex w-full flex-col gap-4">
       <Marquee duration={12} repeat={4} gap={16}>
-        {brands.slice(0, 4).map((b) => (
+        {products.slice(0, 4).map((name) => (
           <span
-            key={b.name}
+            key={name}
             className="rounded-full border bg-background px-4 py-1.5 text-sm"
           >
-            {b.name}
+            {name}
           </span>
         ))}
       </Marquee>
       <Marquee duration={8} repeat={4} gap={16} reverse>
-        {brands.slice(4).map((b) => (
+        {products.slice(4).map((name) => (
           <span
-            key={b.name}
+            key={name}
             className="rounded-full border bg-background px-4 py-1.5 text-sm"
           >
-            {b.name}
+            {name}
           </span>
         ))}
       </Marquee>
@@ -128,8 +99,8 @@ export function MarqueeVerticalDemo() {
 export function MarqueeShortDemo() {
   return (
     <Marquee className="w-full" duration={8} repeat={8} gap={48}>
-      {brands.slice(0, 2).map((b) => (
-        <Brand key={b.name} {...b} />
+      {products.slice(0, 2).map((name) => (
+        <Product key={name} name={name} />
       ))}
     </Marquee>
   )
