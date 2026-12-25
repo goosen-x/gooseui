@@ -41,7 +41,7 @@ const en = {
     "The first argument of onValueChange is the number in E.164: a plus, the country code and digits with no spaces. The empty field gives an empty string. isValid says whether the number is complete.",
   formTitle: "Validation in a form",
   formText:
-    "An unfinished number turns into an error once focus leaves the field: the border goes red and the text appears under it. The browser also blocks the submit with the same message. With name set the E.164 value goes into a hidden input.",
+    "An unfinished number turns into an error once focus leaves the field: the border goes red and the text appears under it. The browser also blocks the submit with the same message. With name set the form gets the E.164 value on submit. There is no hidden input: session recorders such as Yandex Webvisor read hidden fields in full.",
   props: "Props",
   headers: {
     prop: "Prop",
@@ -67,7 +67,7 @@ const en = {
     validate:
       "Built-in check: the error under the field after focus leaves an unfinished number. false turns it off",
     locale: "BCP 47 tag, country names are translated with Intl.DisplayNames",
-    name: "Name of the hidden input with the E.164 value",
+    name: "Form field name, the E.164 value is added when the form is submitted",
     inputClassName: "Classes for the inner text input",
     className: "Classes for the outer frame",
   },
@@ -127,7 +127,7 @@ const content: Dict<typeof en> = {
       "Первый аргумент onValueChange — номер в формате E.164: плюс, код страны и цифры без пробелов. Пустое поле даёт пустую строку. isValid показывает, полный ли номер.",
     formTitle: "Проверка в форме",
     formText:
-      "Неполный номер становится ошибкой, когда фокус уходит из поля: рамка краснеет, под ней появляется текст. Браузер тоже не даст отправить форму и покажет то же сообщение. Если задать name, значение E.164 попадёт в скрытый input.",
+      "Неполный номер становится ошибкой, когда фокус уходит из поля: рамка краснеет, под ней появляется текст. Браузер тоже не даст отправить форму и покажет то же сообщение. Если задать name, форма получит номер в E.164 при отправке. Скрытого поля нет: запись посещений, например Вебвизор Метрики, читает скрытые поля целиком.",
     props: "Пропсы",
     headers: {
       prop: "Проп",
@@ -153,7 +153,7 @@ const content: Dict<typeof en> = {
       validate:
         "Встроенная проверка: ошибка под полем после ухода из неполного номера. false отключает её",
       locale: "Тег BCP 47, названия стран переводятся через Intl.DisplayNames",
-      name: "Имя скрытого input со значением E.164",
+      name: "Имя поля в форме, номер в E.164 добавляется при отправке",
       inputClassName: "Классы для внутреннего текстового поля",
       className: "Классы для внешней рамки",
     },

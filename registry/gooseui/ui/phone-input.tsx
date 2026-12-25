@@ -595,6 +595,20 @@ function PhoneInput({
     }
   }
 
+  // The form gets the E.164 number only when it collects its data. A hidden input would keep
+  // the whole number in the page, where session recorders such as Yandex Webvisor read it.
+  const e164 = toE164(country, state.national)
+  React.useEffect(() => {
+    const input = inputRef.current
+    const form = input?.form
+    if (!name || !input || !form) return
+    const addNumber = (event: FormDataEvent) => {
+      if (!input.matches(":disabled")) event.formData.append(name, e164)
+    }
+    form.addEventListener("formdata", addNumber)
+    return () => form.removeEventListener("formdata", addNumber)
+  }, [name, e164])
+
   const pick = (next: PhoneCountry) => {
     listRef.current?.hidePopover()
     commit(next, state.national, state.national.length)
@@ -807,13 +821,6 @@ function PhoneInput({
             </>
           )}
         </div>
-        {name && (
-          <input
-            type="hidden"
-            name={name}
-            value={toE164(country, state.national)}
-          />
-        )}
       </div>
       <div aria-live="polite">
         {message && (
