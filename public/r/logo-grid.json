@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-grid",
+  "title": "Logo Grid",
+  "description": "Logos in equal cells split by thin lines.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/marketing/logo-grid.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type LogoGridProps = {\n  title?: ReactNode\n  /** Without a picture the name is shown as text */\n  items?: { id: string; name: string; image?: string; href?: string }[]\n  className?: string\n}\n\nconst demo = [\n  { id: \"north\", name: \"Northwind\" },\n  { id: \"halden\", name: \"Halden & Co\" },\n  { id: \"lumen\", name: \"Lumen\" },\n  { id: \"fjord\", name: \"Fjord Studio\" },\n  { id: \"acorn\", name: \"Acorn\" },\n  { id: \"pine\", name: \"Pine & Oak\" },\n]\n\nfunction Logo({ name, image }: { name: string; image?: string }) {\n  return image ? (\n    <img\n      src={image}\n      alt={name}\n      loading=\"lazy\"\n      className=\"h-8 w-auto max-w-40 object-contain\"\n    />\n  ) : (\n    <span className=\"text-xl font-semibold tracking-tight\">{name}</span>\n  )\n}\n\n// Full rows for the usual counts.\nconst columns: Record<number, string> = {\n  4: \"@3xl:grid-cols-4\",\n  5: \"@3xl:grid-cols-5\",\n  8: \"@3xl:grid-cols-4\",\n  10: \"@3xl:grid-cols-5\",\n  12: \"@3xl:grid-cols-4\",\n}\n\n/** Logos in equal cells split by thin lines. */\nexport function LogoGrid({\n  title = \"We work with\",\n  items = demo,\n  className,\n}: LogoGridProps = {}) {\n  const id = useId()\n  const cell =\n    \"flex min-h-24 w-full items-center justify-center p-5 text-center @3xl:min-h-32\"\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <p\n          id={id}\n          className=\"mb-8 text-center text-lg text-balance text-muted-foreground\"\n        >\n          {title}\n        </p>\n      )}\n      <div className=\"overflow-hidden rounded-xl border\">\n        <ul\n          className={cn(\n            // Each cell draws its own lines, the outer ones are cut off.\n            \"-m-px grid grid-cols-2 *:-ms-px *:-mt-px *:border\",\n            columns[items.length] ?? \"@3xl:grid-cols-3\",\n          )}\n        >\n          {items.map(({ id, href, ...logo }) => (\n            <li\n              key={id}\n              className=\"min-w-0 odd:last:col-span-2 @3xl:odd:last:col-span-1\"\n            >\n              {href ? (\n                <a\n                  href={href}\n                  className={cn(\n                    cell,\n                    \"transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring\",\n                  )}\n                >\n                  <Logo {...logo} />\n                </a>\n              ) : (\n                <div className={cell}>\n                  <Logo {...logo} />\n                </div>\n              )}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/marketing/logo-grid.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -11,7 +11,6 @@ import { Terminal as TerminalAnimated } from "@/components/animate-ui/icons/term
 import type { Dict, Localized } from "@/i18n/dict"
 import { pick } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
 
 const features = [
   {
@@ -105,72 +104,68 @@ export function Features() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {features
-            .filter(
-              (feature) => BLOCKS_ENABLED || feature.icon !== BlocksAnimated,
+          {features.map((feature) => {
+            const Icon = feature.icon
+            const isAnimated = "animated" in feature && feature.animated
+
+            const cardContent = (
+              <div className="flex gap-4 sm:block">
+                <div className="shrink-0 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 sm:mb-4">
+                  {isAnimated ? (
+                    <Icon size={24} className="text-primary" />
+                  ) : (
+                    <Icon className="h-6 w-6 text-primary" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base sm:text-xl font-semibold mb-1 sm:mb-2">
+                    {pick(feature.title, locale)}
+                  </h3>
+                  <p className="text-sm sm:text-base text-muted-foreground">
+                    {pick(feature.description, locale)}
+                  </p>
+                </div>
+              </div>
             )
-            .map((feature) => {
-              const Icon = feature.icon
-              const isAnimated = "animated" in feature && feature.animated
 
-              const cardContent = (
-                <div className="flex gap-4 sm:block">
-                  <div className="shrink-0 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 sm:mb-4">
-                    {isAnimated ? (
-                      <Icon size={24} className="text-primary" />
-                    ) : (
-                      <Icon className="h-6 w-6 text-primary" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base sm:text-xl font-semibold mb-1 sm:mb-2">
-                      {pick(feature.title, locale)}
-                    </h3>
-                    <p className="text-sm sm:text-base text-muted-foreground">
-                      {pick(feature.description, locale)}
-                    </p>
-                  </div>
-                </div>
-              )
-
-              if (isAnimated) {
-                return (
-                  <AnimateIcon
-                    key={feature.title.en}
-                    animateOnHover
-                    animateOnTap
-                    asChild
-                  >
-                    <div
-                      className="relative group border bg-card p-6 hover:shadow-lg transition-shadow cursor-pointer"
-                      style={
-                        {
-                          cornerShape: "squircle",
-                          borderRadius: "1.5rem",
-                        } as React.CSSProperties
-                      }
-                    >
-                      {cardContent}
-                    </div>
-                  </AnimateIcon>
-                )
-              }
-
+            if (isAnimated) {
               return (
-                <div
+                <AnimateIcon
                   key={feature.title.en}
-                  className="relative group border bg-card p-6 hover:shadow-lg transition-shadow"
-                  style={
-                    {
-                      cornerShape: "squircle",
-                      borderRadius: "1.5rem",
-                    } as React.CSSProperties
-                  }
+                  animateOnHover
+                  animateOnTap
+                  asChild
                 >
-                  {cardContent}
-                </div>
+                  <div
+                    className="relative group border bg-card p-6 hover:shadow-lg transition-shadow cursor-pointer"
+                    style={
+                      {
+                        cornerShape: "squircle",
+                        borderRadius: "1.5rem",
+                      } as React.CSSProperties
+                    }
+                  >
+                    {cardContent}
+                  </div>
+                </AnimateIcon>
               )
-            })}
+            }
+
+            return (
+              <div
+                key={feature.title.en}
+                className="relative group border bg-card p-6 hover:shadow-lg transition-shadow"
+                style={
+                  {
+                    cornerShape: "squircle",
+                    borderRadius: "1.5rem",
+                  } as React.CSSProperties
+                }
+              >
+                {cardContent}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

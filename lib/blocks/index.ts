@@ -9,8 +9,6 @@
 export {
   blocksCategoriesMetadata,
   getAllCategories,
-  getAvailableCategories,
-  getCategoriesWithCounts,
   getCategoryById,
   getDisplayCategories,
 } from "./categories"
@@ -26,9 +24,6 @@ export * from "./declarations"
 // Block metadata
 export {
   blocksMetadata,
-  countAvailableBlocksInCategory,
-  countBlocksInCategory,
-  getAvailableBlocks,
   getBlockById,
   getBlocksByCategory,
   getDisplayBlocks,

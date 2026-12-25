@@ -56,7 +56,7 @@ export default async function BlocksPage({ params }: Props) {
           <h1 className="text-4xl font-bold tracking-tight">{t.title}</h1>
           <Button asChild className="cursor-pointer">
             <Link
-              href="https://github.com/goosenx/gooseui/issues/new?labels=block-request&title=Block+request:+"
+              href="https://github.com/goosen-x/gooseui/issues/new?labels=block-request&title=Block+request:+"
               target="_blank"
               rel="noopener noreferrer"
             >

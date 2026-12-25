@@ -1,14 +1,9 @@
-import {
-  BLOCK_CATEGORIES,
-  type BlockCategory,
-} from "@/lib/config/blocks-categories"
-import { BLOCK_ITEMS } from "@/lib/config/blocks-registry"
+import { PUBLISHED_BLOCKS } from "@/lib/config/blocks-registry"
 import {
   docsNavigation,
   filterDraftItems,
   type NavItem,
 } from "@/lib/config/docs-navigation"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
 
 export const BASE_URL = "https://gooseui.pro"
 
@@ -51,14 +46,8 @@ function collectEntries(): SitemapEntry[] {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    { path: "/docs/blocks", changeFrequency: "weekly", priority: 0.8 },
   ]
-  if (BLOCKS_ENABLED) {
-    entries.push({
-      path: "/docs/blocks",
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
-  }
 
   // Catalog pages and their items: drafts and "coming soon" stay out
   const sections = filterDraftItems(docsNavigation).filter((section) =>
@@ -83,21 +72,19 @@ function collectEntries(): SitemapEntry[] {
     }
   }
 
-  if (BLOCKS_ENABLED) {
-    for (const category of BLOCK_CATEGORIES as BlockCategory[]) {
-      entries.push({
-        path: `/docs/blocks/${category.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-    }
-    for (const block of BLOCK_ITEMS) {
-      entries.push({
-        path: `/docs/blocks/${block.category}/${block.slug}`,
-        changeFrequency: "monthly",
-        priority: 0.6,
-      })
-    }
+  for (const category of new Set(PUBLISHED_BLOCKS.map((b) => b.category))) {
+    entries.push({
+      path: `/docs/blocks/${category}`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    })
+  }
+  for (const block of PUBLISHED_BLOCKS) {
+    entries.push({
+      path: `/docs/blocks/${block.category}/${block.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    })
   }
 
   return entries

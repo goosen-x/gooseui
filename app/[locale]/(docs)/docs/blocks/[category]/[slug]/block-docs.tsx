@@ -1446,6 +1446,127 @@ const SECTIONS: Record<
   string,
   { name: string; file: string; props: string; note: Dict<string> }
 > = {
+  "header-announcement": {
+    name: "HeaderAnnouncement",
+    file: "headers/header-announcement",
+    props: `brand="Academy"
+  links={[{ label: "Courses", href: "/courses" }]}
+  announcement={{ text: "New course is open", href: "/courses/new" }}`,
+    note: {
+      en: "Pass announcement={null} to hide the bar. With storageKey a closed bar stays closed on the next visit.",
+      ru: "announcement={null} убирает полосу. С storageKey закрытая полоса не появится при следующем визите.",
+    },
+  },
+  "header-docs": {
+    name: "HeaderDocs",
+    file: "headers/header-docs",
+    props: `brand="Docs"
+  links={[{ label: "Components", href: "/docs/components" }]}
+  github={{ owner: "goosen-x", repo: "gooseui" }}`,
+    note: {
+      en: "Search opens with Cmd/Ctrl+K or a slash. Pass your pages in searchItems.",
+      ru: "Поиск открывается по Cmd/Ctrl+K или косой черте. Свои страницы передайте в searchItems.",
+    },
+  },
+  "header-floating": {
+    name: "HeaderFloating",
+    file: "headers/header-floating",
+    props: `brand="Halfmoon"
+  links={[{ label: "About", href: "#about" }]}
+  services={[{ title: "Product design", href: "#design" }]}
+  ctaHref="#brief"`,
+    note: {
+      en: "The bar shrinks on scroll. An empty services list removes the dropdown.",
+      ru: "При прокрутке панель сжимается. С пустым services выпадающего списка не будет.",
+    },
+  },
+  "header-portfolio": {
+    name: "HeaderPortfolio",
+    file: "headers/header-portfolio",
+    props: `brand="Ann Miller"
+  links={[{ label: "Projects", href: "/projects" }]}
+  cvHref="/cv.pdf"`,
+    note: {
+      en: "Pass breadcrumbs on inner pages: the trail appears after the name.",
+      ru: "На внутренних страницах передайте breadcrumbs: путь появится после имени.",
+    },
+  },
+  "header-centered": {
+    name: "HeaderCentered",
+    file: "headers/header-centered",
+    props: `brand={["Pixel", "Kit"]}
+  links={[{ label: "Tools", href: "/tools" }]}
+  activeHref="/tools"`,
+    note: {
+      en: "The second part of the name takes the accent color.",
+      ru: "Вторая часть названия окрашивается в акцентный цвет.",
+    },
+  },
+  "header-capsule": {
+    name: "HeaderCapsule",
+    file: "headers/header-capsule",
+    props: `brand="Typing Lab"
+  links={[{ label: "Lessons", href: "/lessons" }]}
+  signInHref="/login"`,
+    note: {
+      en: "Dark in the light theme and light in the dark one. Links move into a menu below 1280px.",
+      ru: "В светлой теме тёмный, в тёмной светлый. До 1280px ссылки уходят в меню.",
+    },
+  },
+  "header-game": {
+    name: "HeaderGame",
+    file: "headers/header-game",
+    props: `brand="Owl Games"
+  streak={5}
+  coins={120}`,
+    note: {
+      en: "The coins open a drawer with the balance, ways to earn and history.",
+      ru: "Монеты открывают шторку с балансом, способами заработать и историей.",
+    },
+  },
+  "header-shop": {
+    name: "HeaderShop",
+    file: "headers/header-shop",
+    props: `brand="Store"
+  links={[{ label: "Catalog", href: "/catalog" }]}
+  phone={{ label: "+1 202 555 0147", href: "tel:+12025550147" }}
+  cartCount={2}`,
+    note: {
+      en: "Pass cartHref={null} to hide the cart.",
+      ru: "cartHref={null} убирает корзину.",
+    },
+  },
+  "header-two-tier": {
+    name: "HeaderTwoTier",
+    file: "headers/header-two-tier",
+    props: `brand="Business School"
+  searchAction="/search"`,
+    note: {
+      en: "The countdown in the top bar comes from promo, the wide panel from catalog. Pass your own data to both.",
+      ru: "Обратный отсчёт в верхней полосе берётся из promo, широкая панель из catalog. Передайте туда свои данные.",
+    },
+  },
+  "header-newsroom": {
+    name: "HeaderNewsroom",
+    file: "headers/header-newsroom",
+    props: `brand={["News", "Room"]}
+  categories={[]}`,
+    note: {
+      en: "Sections, formats and search open on top of the page. Articles for the panels come through categories.",
+      ru: "Разделы, форматы и поиск открываются поверх страницы. Статьи для панелей передаются в categories.",
+    },
+  },
+  "header-cobrand": {
+    name: "HeaderCobrand",
+    file: "headers/header-cobrand",
+    props: `links={[{ label: "Programs", href: "/programs" }]}
+  signIn={{ label: "Sign in", href: "/login" }}
+  cta={{ label: "Apply", href: "/apply" }}`,
+    note: {
+      en: "Put your marks into partnerLogo and productLogo, a thin divider separates them.",
+      ru: "Свои знаки передайте в partnerLogo и productLogo, между ними встанет тонкая черта.",
+    },
+  },
   "hero-cover": {
     name: "HeroCover",
     file: "hero/hero-cover",
@@ -2042,6 +2163,13 @@ const SECTIONS: Record<
 function SectionDocs({ slug, locale }: { slug: string; locale: Locale }) {
   const l = labels[locale]
   const { name, file, props, note } = SECTIONS[slug]
+  // Icons in the example come from lucide-react
+  const icons = [...props.matchAll(/(?:icon: |icon=\{|<)([A-Z]\w+)/g)].map(
+    (m) => m[1],
+  )
+  const iconImport = icons.length
+    ? `import { ${[...new Set(icons)].sort().join(", ")} } from "lucide-react"\n`
+    : ""
   return (
     <>
       <div className="space-y-4">
@@ -2055,7 +2183,7 @@ function SectionDocs({ slug, locale }: { slug: string; locale: Locale }) {
           {l.usage}
         </h2>
         <p>{note[locale]}</p>
-        <CodeBlock>{`import { ${name} } from "@/components/blocks/${file}"
+        <CodeBlock>{`${iconImport}import { ${name} } from "@/components/blocks/${file}"
 
 <${name}
   ${props}

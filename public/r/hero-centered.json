@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-centered",
+  "title": "Hero Centered",
+  "description": "Centered title with buttons and a wide screenshot below.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/hero/hero-centered.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\n\ntype Action = { label: string; href: string }\nexport type HeroCenteredProps = {\n  eyebrow?: ReactNode\n  title?: ReactNode\n  description?: ReactNode\n  /** `null` hides the button */\n  action?: Action | null\n  secondary?: Action | null\n  /** Short facts under the buttons */\n  facts?: string[]\n  /** Screenshot or photo at the bottom. `null` leaves the text alone */\n  image?: { src: string; alt: string } | null\n  className?: string\n}\n\n/** Title in the middle, with a wide screenshot that rests on the lower edge. */\nexport function HeroCentered({\n  eyebrow,\n  title = \"Invoices without spreadsheets\",\n  description = \"Create an invoice, send a link and see when it is paid.\",\n  action = { label: \"Start for free\", href: \"#start\" },\n  secondary = { label: \"How it works\", href: \"#steps\" },\n  facts = [],\n  image = {\n    src: \"/blocks/presets/app/invoices.webp\",\n    alt: \"List of invoices with their payment status\",\n  },\n  className,\n}: HeroCenteredProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={id}\n      className={cn(\n        // Gray text needs more contrast here than on the page color.\n        \"@container overflow-hidden bg-muted [--muted-foreground:color-mix(in_oklab,var(--foreground)_75%,var(--muted))]\",\n        className,\n      )}\n    >\n      <div\n        className={cn(\n          \"mx-auto max-w-6xl px-5 pt-16 text-center @3xl:pt-24\",\n          !image && \"pb-16 @3xl:pb-24\",\n        )}\n      >\n        {eyebrow && <p className=\"mb-5 font-medium\">{eyebrow}</p>}\n        <h1\n          id={id}\n          className=\"mx-auto max-w-[16ch] text-[clamp(2.5rem,7cqi,5.25rem)] leading-none font-semibold tracking-tight text-balance wrap-anywhere\"\n        >\n          {title}\n        </h1>\n        {description && (\n          <p className=\"mx-auto mt-6 max-w-[48ch] text-lg text-pretty text-muted-foreground @3xl:text-xl\">\n            {description}\n          </p>\n        )}\n        {(action || secondary) && (\n          <div className=\"mt-8 flex flex-wrap justify-center gap-3\">\n            {action && (\n              <Button asChild size=\"lg\">\n                <a href={action.href}>{action.label}</a>\n              </Button>\n            )}\n            {secondary && (\n              <Button asChild size=\"lg\" variant=\"outline\">\n                <a href={secondary.href}>{secondary.label}</a>\n              </Button>\n            )}\n          </div>\n        )}\n        {facts.length > 0 && (\n          <ul className=\"mt-6 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm text-muted-foreground\">\n            {facts.map((fact) => (\n              <li key={fact}>{fact}</li>\n            ))}\n          </ul>\n        )}\n        {image && (\n          <img\n            src={image.src}\n            alt={image.alt}\n            fetchPriority=\"high\"\n            className=\"mt-12 aspect-[4/3] w-full rounded-t-xl border border-b-0 object-cover object-left-top shadow-xl @3xl:mt-16 @3xl:aspect-[2/1]\"\n          />\n        )}\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/hero/hero-centered.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

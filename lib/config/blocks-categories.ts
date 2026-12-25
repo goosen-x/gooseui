@@ -27,7 +27,6 @@ import {
   Wallet,
 } from "lucide-react"
 import type { Localized } from "@/i18n/dict"
-import { BLOCKS_ENABLED } from "./features"
 
 export interface BlockCategory {
   /** URL slug (e.g., "web3", "marketing") */
@@ -48,61 +47,56 @@ export interface BlockCategory {
  * All block categories
  */
 export const BLOCK_CATEGORIES: BlockCategory[] = [
-  // Drafts stay out of the production pages and the sitemap.
-  ...(BLOCKS_ENABLED
-    ? [
-        {
-          slug: "prices",
-          name: { en: "Prices", ru: "Цены" },
-          description: {
-            en: "Packages, menus and price lists",
-            ru: "Пакеты, меню и прайс-листы",
-          },
-          icon: ReceiptText,
-          count: 0,
-        },
-        {
-          slug: "team",
-          name: { en: "Team", ru: "Команда" },
-          description: {
-            en: "People with roles and booking links",
-            ru: "Люди, роли и запись на приём",
-          },
-          icon: UsersRound,
-          count: 0,
-        },
-        {
-          slug: "contacts",
-          name: { en: "Contacts", ru: "Контакты" },
-          description: {
-            en: "Request forms, addresses and opening hours",
-            ru: "Формы заявки, адреса и часы работы",
-          },
-          icon: MapPin,
-          count: 0,
-        },
-        {
-          slug: "content",
-          name: { en: "Content", ru: "Содержание" },
-          description: {
-            en: "Benefits, steps, questions, text and photos",
-            ru: "Преимущества, шаги, вопросы, текст и фото",
-          },
-          icon: Images,
-          count: 0,
-        },
-        {
-          slug: "reviews",
-          name: { en: "Reviews", ru: "Отзывы" },
-          description: {
-            en: "Reviews with a link to the original",
-            ru: "Отзывы со ссылкой на оригинал",
-          },
-          icon: MessageSquareQuote,
-          count: 0,
-        },
-      ]
-    : []),
+  {
+    slug: "prices",
+    name: { en: "Prices", ru: "Цены" },
+    description: {
+      en: "Packages, menus and price lists",
+      ru: "Пакеты, меню и прайс-листы",
+    },
+    icon: ReceiptText,
+    count: 0,
+  },
+  {
+    slug: "team",
+    name: { en: "Team", ru: "Команда" },
+    description: {
+      en: "People with roles and booking links",
+      ru: "Люди, роли и запись на приём",
+    },
+    icon: UsersRound,
+    count: 0,
+  },
+  {
+    slug: "contacts",
+    name: { en: "Contacts", ru: "Контакты" },
+    description: {
+      en: "Request forms, addresses and opening hours",
+      ru: "Формы заявки, адреса и часы работы",
+    },
+    icon: MapPin,
+    count: 0,
+  },
+  {
+    slug: "content",
+    name: { en: "Content", ru: "Содержание" },
+    description: {
+      en: "Benefits, steps, questions, text and photos",
+      ru: "Преимущества, шаги, вопросы, текст и фото",
+    },
+    icon: Images,
+    count: 0,
+  },
+  {
+    slug: "reviews",
+    name: { en: "Reviews", ru: "Отзывы" },
+    description: {
+      en: "Reviews with a link to the original",
+      ru: "Отзывы со ссылкой на оригинал",
+    },
+    icon: MessageSquareQuote,
+    count: 0,
+  },
   {
     slug: "web3",
     name: { en: "Web3", ru: "Web3" },
@@ -245,36 +239,4 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
  */
 export function getBlockCategory(slug: string): BlockCategory | undefined {
   return BLOCK_CATEGORIES.find((c) => c.slug === slug)
-}
-
-/**
- * Get all available categories (not coming soon)
- */
-export function getAvailableCategories(): BlockCategory[] {
-  return BLOCK_CATEGORIES.filter((c) => !c.isComingSoon)
-}
-
-/**
- * Check if we're in development mode
- */
-export function isDevelopment(): boolean {
-  return process.env.NODE_ENV === "development"
-}
-
-/**
- * Get categories for display (respects dev/prod mode)
- * In production: only shows categories that have available blocks
- * In development: shows all categories
- */
-export function getDisplayCategories(
-  countAvailableBlocks: (category: string) => number,
-): BlockCategory[] {
-  if (isDevelopment()) {
-    return BLOCK_CATEGORIES
-  }
-  // In production, only show categories with available blocks
-  return BLOCK_CATEGORIES.filter((c) => {
-    if (c.isComingSoon) return false
-    return countAvailableBlocks(c.slug) > 0
-  })
 }

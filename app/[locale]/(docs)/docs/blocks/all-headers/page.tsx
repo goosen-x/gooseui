@@ -1,4 +1,5 @@
 import { ChevronLeft, ExternalLink } from "lucide-react"
+import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import {
   HeaderFrames,
@@ -15,6 +16,7 @@ import {
   type HeaderSource,
 } from "@/lib/blocks/header-sources"
 import { BLOCK_ITEMS, isDraftBlock } from "@/lib/config/blocks-registry"
+import { LABS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -264,6 +266,8 @@ function IndexLinks({ ids }: { ids: string[] }) {
 }
 
 export default async function AllHeadersPage({ params }: AllHeadersPageProps) {
+  // Screenshots of our sites stay on preview
+  if (!LABS_ENABLED) notFound()
   const { locale } = await params
   setRequestLocale(locale)
   const t = content[locale as Locale]

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-line",
+  "title": "Footer Line",
+  "description": "The smallest footer, in one line.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/footers/footer-line.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\ntype FooterLink = { label: string; href: string }\nexport type FooterLineProps = {\n  brand?: string\n  homeHref?: string\n  logo?: ReactNode\n  links?: FooterLink[]\n  contacts?: FooterLink[]\n  note?: ReactNode\n  /** Links next to the note, such as the privacy policy */\n  legal?: FooterLink[]\n  labels?: Partial<typeof defaultLabels>\n  className?: string\n}\n\nconst defaultLabels = { links: \"Sections\", legal: \"Documents\" }\nconst link =\n  \"inline-block rounded-sm py-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\nfunction Links({\n  items,\n  label,\n  className,\n}: {\n  items: FooterLink[]\n  label: string\n  className?: string\n}) {\n  return (\n    <nav aria-label={label}>\n      <ul className={cn(\"flex flex-wrap gap-x-7\", className)}>\n        {items.map((item) => (\n          <li key={item.href}>\n            <a href={item.href} className={link}>\n              {item.label}\n            </a>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  )\n}\n\n/** The smallest footer: a name, a few links and a phone in one line. */\nexport function FooterLine({\n  brand = \"Brand\",\n  homeHref = \"/\",\n  logo,\n  links = [\n    { label: \"Menu\", href: \"#menu\" },\n    { label: \"About us\", href: \"#about\" },\n    { label: \"Questions\", href: \"#faq\" },\n  ],\n  contacts = [{ label: \"+1 202 555 0147\", href: \"tel:+12025550147\" }],\n  note = `© ${brand}`,\n  legal = [],\n  labels,\n  className,\n}: FooterLineProps = {}) {\n  const text = { ...defaultLabels, ...labels }\n  return (\n    <footer className={cn(\"@container border-t bg-background\", className)}>\n      <div className=\"mx-auto max-w-6xl px-5 py-8\">\n        <div className=\"flex flex-col gap-x-10 gap-y-5 @4xl:flex-row @4xl:items-center @4xl:justify-between\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2.5 self-start rounded-sm text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @4xl:self-auto\"\n          >\n            {logo}\n            {brand}\n          </a>\n          <Links items={links} label={text.links} />\n          {contacts.map((contact) => (\n            <a\n              key={contact.href}\n              href={contact.href}\n              className={cn(link, \"self-start font-semibold @4xl:self-auto\")}\n            >\n              {contact.label}\n            </a>\n          ))}\n        </div>\n        <div className=\"mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 text-sm text-muted-foreground\">\n          <p>{note}</p>\n          {legal.length > 0 && <Links items={legal} label={text.legal} />}\n        </div>\n      </div>\n    </footer>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/footers/footer-line.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

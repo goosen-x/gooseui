@@ -9,13 +9,12 @@ import { getBlockById, hasBlockComponent } from "@/lib/blocks"
 import { getBlockCode } from "@/lib/blocks/utils.server"
 import { getBlockCategory } from "@/lib/config/blocks-categories"
 import {
-  BLOCK_ITEMS,
   getBlock,
   getBlockRegistryUrl,
   getBlocksByCategory,
+  getVisibleBlocks,
   isDraftBlock,
 } from "@/lib/config/blocks-registry"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -55,8 +54,7 @@ interface BlockPageProps {
 }
 
 export async function generateStaticParams() {
-  if (!BLOCKS_ENABLED) return []
-  return BLOCK_ITEMS.map((block) => ({
+  return getVisibleBlocks().map((block) => ({
     category: block.category,
     slug: block.slug,
   }))

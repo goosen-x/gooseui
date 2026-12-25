@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "numbers-panel",
+  "title": "Numbers Panel",
+  "description": "Numbers in one frame, split by lines.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/content/numbers-panel.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type NumbersPanelProps = {\n  title?: ReactNode\n  description?: ReactNode\n  /** From two to four */\n  items?: { id: string; value: string; label: string }[]\n  /** Where the numbers come from */\n  note?: ReactNode\n  className?: string\n}\n\nconst demo = [\n  { id: \"group\", value: \"6\", label: \"people in a group\" },\n  { id: \"time\", value: \"2 h\", label: \"at the wheel\" },\n  { id: \"ready\", value: \"14\", label: \"days until your bowl is ready\" },\n]\n\n/** Numbers in one frame. On phones each takes a single compact row. */\nexport function NumbersPanel({\n  title,\n  description,\n  items = demo,\n  note,\n  className,\n}: NumbersPanelProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n        >\n          {title}\n        </h2>\n      )}\n      {description && (\n        <p className=\"mb-10 max-w-2xl text-lg text-pretty text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      <dl className=\"grid divide-y rounded-xl border bg-card text-card-foreground @3xl:auto-cols-fr @3xl:grid-flow-col @3xl:divide-x @3xl:divide-y-0\">\n        {items.map((item) => (\n          <div\n            key={item.id}\n            className=\"flex flex-row-reverse items-center justify-end gap-5 p-6 @3xl:flex-col-reverse @3xl:justify-end @3xl:gap-3 @3xl:py-10 @3xl:text-center\"\n          >\n            <dt className=\"text-pretty text-muted-foreground\">{item.label}</dt>\n            <dd className=\"min-w-20 shrink-0 text-4xl leading-none font-semibold tracking-tight whitespace-nowrap text-primary tabular-nums @3xl:text-5xl\">\n              {item.value}\n            </dd>\n          </div>\n        ))}\n      </dl>\n      {note && <p className=\"mt-6 text-sm text-muted-foreground\">{note}</p>}\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/content/numbers-panel.tsx"
+    }
+  ],
+  "type": "registry:block"
+}
