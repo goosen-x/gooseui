@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "call-to-action",
+  "title": "Call to Action",
+  "description": "Panel in the primary color with one or two buttons and an optional photo.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/marketing/call-to-action.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\n\ntype Action = { label: string; href: string }\nexport type CallToActionProps = {\n  title?: ReactNode\n  description?: ReactNode\n  action?: Action\n  secondary?: Action\n  image?: { src: string; alt: string }\n  className?: string\n}\n\n/** One clear step on a panel in the primary color. */\nexport function CallToAction({\n  title = \"Take the beans home\",\n  description = \"We will grind them for your brewer and write down the recipe.\",\n  action = { label: \"Choose a shop\", href: \"#locations\" },\n  secondary,\n  image,\n  className,\n}: CallToActionProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      <div\n        className={cn(\n          // A slightly darker primary keeps body text readable in light themes.\n          \"grid overflow-hidden rounded-xl bg-(--panel) text-primary-foreground [--panel:color-mix(in_oklab,var(--primary),black_16%)] dark:[--panel:var(--primary)]\",\n          image && \"@3xl:grid-cols-[3fr_2fr]\",\n        )}\n      >\n        <div className=\"p-7 @3xl:p-12\">\n          <h2\n            id={id}\n            className=\"text-3xl leading-tight font-semibold tracking-tight text-balance @3xl:text-5xl\"\n          >\n            {title}\n          </h2>\n          {description && (\n            <p className=\"mt-4 max-w-[52ch] text-lg text-pretty\">\n              {description}\n            </p>\n          )}\n          <div className=\"mt-8 flex flex-wrap gap-3\">\n            <Button\n              asChild\n              size=\"lg\"\n              className=\"bg-primary-foreground text-(--panel) hover:bg-primary-foreground/90\"\n            >\n              <a href={action.href}>{action.label}</a>\n            </Button>\n            {secondary && (\n              <Button\n                asChild\n                size=\"lg\"\n                variant=\"outline\"\n                className=\"border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground dark:bg-transparent\"\n              >\n                <a href={secondary.href}>{secondary.label}</a>\n              </Button>\n            )}\n          </div>\n        </div>\n        {image && (\n          <img\n            src={image.src}\n            alt={image.alt}\n            loading=\"lazy\"\n            className=\"aspect-[16/10] size-full object-cover @3xl:aspect-auto @3xl:max-h-[26rem]\"\n          />\n        )}\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/marketing/call-to-action.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

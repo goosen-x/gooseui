@@ -564,6 +564,11 @@
           "path": "registry/gooseui/blocks/headers/header-magazine.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-magazine.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -584,6 +589,11 @@
           "path": "registry/gooseui/blocks/headers/header-mega-menu.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-mega-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -591,7 +601,7 @@
       "name": "header-morphing",
       "type": "registry:block",
       "title": "Header — Morphing",
-      "description": "Sticky header that shrinks while the page scrolls: padding, logo height and nav spacing follow the scroll position. Pure CSS scroll-driven animations, no JavaScript. Texts and links come through props.",
+      "description": "Sticky header that shrinks while the page scrolls: padding, logo height and nav spacing follow the scroll position. CSS scroll-driven animations with a small scroll listener as a fallback. Texts and links come through props.",
       "registryDependencies": [
         "@gooseui/button",
         "@gooseui/morphing-header"
@@ -601,6 +611,11 @@
           "path": "registry/gooseui/blocks/headers/header-morphing.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-morphing.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -6143,6 +6158,1343 @@
           "path": "registry/gooseui/css/3d-decorations/3d-decorations.module.css",
           "type": "registry:ui",
           "target": "components/ui/3d-decorations/3d-decorations.module.css"
+        }
+      ]
+    },
+    {
+      "name": "hero-cover",
+      "type": "registry:block",
+      "title": "Hero Cover",
+      "description": "Full-width photo with a title, two buttons and a row of facts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/hero/hero-cover.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero/hero-cover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-list",
+      "type": "registry:block",
+      "title": "Price List",
+      "description": "Menu or price list with groups, several prices per row and tabs for long lists.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/prices/price-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/prices/price-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-centered",
+      "type": "registry:block",
+      "title": "Hero Centered",
+      "description": "Centered title with buttons and a wide screenshot below.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/hero/hero-centered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero/hero-centered.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-list",
+      "type": "registry:block",
+      "title": "Feature List",
+      "description": "Reasons to choose you in plain columns with icons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/features/feature-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features/feature-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature Bento",
+      "description": "Benefits in cells of different width, with or without photos.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/features/feature-bento.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features/feature-bento.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "Numbered steps in a row or in a column next to the title.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/steps.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-numbers",
+      "type": "registry:block",
+      "title": "Key Numbers",
+      "description": "Two to four large numbers with captions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/key-numbers.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/key-numbers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-split",
+      "type": "registry:block",
+      "title": "FAQ Split",
+      "description": "Questions next to the title and a button for those who need more.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/details-accordion"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/faq-split.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/faq-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-row",
+      "type": "registry:block",
+      "title": "Logo Row",
+      "description": "Clients, partners or integrations in one row.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/marketing/logo-row.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/marketing/logo-row.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plans",
+      "type": "registry:block",
+      "title": "Plans",
+      "description": "One to four packages with a text price and a list of what is included.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/prices/plans.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/prices/plans.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-form",
+      "type": "registry:block",
+      "title": "Contact Form",
+      "description": "Request form with contacts, consent and sending to your address.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/field",
+        "@gooseui/input",
+        "@gooseui/phone-input",
+        "@gooseui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/contacts/contact-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/contact-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/request-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/request-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/use-request.ts",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/use-request.ts"
+        }
+      ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:block",
+      "title": "Team Grid",
+      "description": "People with roles and a booking link. Initials stand in for missing photos.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/team/team-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team/team-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "locations",
+      "type": "registry:block",
+      "title": "Locations",
+      "description": "Addresses with opening hours and a live open or closed status.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/contacts/locations.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/locations.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/opening-hours.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/opening-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "story",
+      "type": "registry:block",
+      "title": "Story",
+      "description": "Text with a list next to one large photo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/story.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/story.tsx"
+        }
+      ]
+    },
+    {
+      "name": "photo-gallery",
+      "type": "registry:block",
+      "title": "Photo Gallery",
+      "description": "Photo mosaic with a full-screen viewer and arrow keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/photo-gallery.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/photo-gallery.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/content/photo-viewer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/photo-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reviews-grid",
+      "type": "registry:block",
+      "title": "Reviews Grid",
+      "description": "Reviews with a rating and a required link to the original.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/rating"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/reviews/reviews-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/reviews/reviews-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "call-to-action",
+      "type": "registry:block",
+      "title": "Call to Action",
+      "description": "Panel in the primary color with one or two buttons and an optional photo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/marketing/call-to-action.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/marketing/call-to-action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-signup",
+      "type": "registry:block",
+      "title": "Hero Signup",
+      "description": "Title with an e-mail field and a photo beside it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/hero/hero-signup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero/hero-signup.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/signup-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/signup-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/use-request.ts",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/use-request.ts"
+        }
+      ]
+    },
+    {
+      "name": "hero-wide",
+      "type": "registry:block",
+      "title": "Hero Wide",
+      "description": "Large title, text beside it and a panoramic photo below.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/hero/hero-wide.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero/hero-wide.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-split",
+      "type": "registry:block",
+      "title": "Feature Split",
+      "description": "Benefits in rows next to a title that stays in view.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/features/feature-split.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features/feature-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-photo",
+      "type": "registry:block",
+      "title": "Feature Photo",
+      "description": "One large photo with a list of benefits beside it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/features/feature-photo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features/feature-photo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-table",
+      "type": "registry:block",
+      "title": "Feature Table",
+      "description": "Many short benefits in one frame with thin lines.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/features/feature-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/features/feature-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-cards",
+      "type": "registry:block",
+      "title": "Step Cards",
+      "description": "Steps as cards with a large number.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/step-cards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/step-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-timeline",
+      "type": "registry:block",
+      "title": "Step Timeline",
+      "description": "Steps along a vertical line with a time for each.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/step-timeline.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/step-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "numbers-panel",
+      "type": "registry:block",
+      "title": "Numbers Panel",
+      "description": "Numbers in one frame, split by lines.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/numbers-panel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/numbers-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "numbers-beside",
+      "type": "registry:block",
+      "title": "Numbers Beside",
+      "description": "Text on the left and numbers on the right.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/numbers-beside.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/numbers-beside.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-grid",
+      "type": "registry:block",
+      "title": "Logo Grid",
+      "description": "Logos in equal cells split by thin lines.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/marketing/logo-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/marketing/logo-grid.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-marquee",
+      "type": "registry:block",
+      "title": "Logo Marquee",
+      "description": "Logos in a slow moving row with a pause switch.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/marketing/logo-marquee.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/marketing/logo-marquee.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-picker",
+      "type": "registry:block",
+      "title": "Plan Picker",
+      "description": "Pick a package on the left and see what is inside on the right.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/prices/plan-picker.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/prices/plan-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-rows",
+      "type": "registry:block",
+      "title": "Plan Rows",
+      "description": "Every package takes a full row with its price on the right.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/prices/plan-rows.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/prices/plan-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-cards",
+      "type": "registry:block",
+      "title": "Price Cards",
+      "description": "Menu or catalog with a photo of every item.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/prices/price-cards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/prices/price-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-table",
+      "type": "registry:block",
+      "title": "Price Table",
+      "description": "Table with a row per service and a column per size.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/prices/price-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/prices/price-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-columns",
+      "type": "registry:block",
+      "title": "FAQ Columns",
+      "description": "Short answers in two columns, always open.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/faq/faq-columns.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq/faq-columns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-cards",
+      "type": "registry:block",
+      "title": "FAQ Cards",
+      "description": "Centered questions, each in its own card.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/details-accordion"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/faq/faq-cards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq/faq-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-cards",
+      "type": "registry:block",
+      "title": "Contact Cards",
+      "description": "Phone, e-mail, chats and address without a form.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/contacts/contact-cards.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/contact-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-photo",
+      "type": "registry:block",
+      "title": "Contact Photo",
+      "description": "Request form on top of a photo of your place.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/field",
+        "@gooseui/input",
+        "@gooseui/phone-input",
+        "@gooseui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/contacts/contact-photo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/contact-photo.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/request-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/request-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/use-request.ts",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/use-request.ts"
+        }
+      ]
+    },
+    {
+      "name": "location-list",
+      "type": "registry:block",
+      "title": "Location List",
+      "description": "Compact list of addresses next to the title.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/contacts/location-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/location-list.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/opening-hours.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/opening-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "location-map",
+      "type": "registry:block",
+      "title": "Location Map",
+      "description": "Pick an address and see it on a map.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/contacts/location-map.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/location-map.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/opening-hours.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/opening-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-list",
+      "type": "registry:block",
+      "title": "Team List",
+      "description": "People in rows next to the title.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/team/team-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team/team-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-portraits",
+      "type": "registry:block",
+      "title": "Team Portraits",
+      "description": "Wide cards with a portrait on the left.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/team/team-portraits.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team/team-portraits.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-slider",
+      "type": "registry:block",
+      "title": "Review Slider",
+      "description": "One large quote at a time with arrows and swipe.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/carousel",
+        "@gooseui/rating"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/reviews/review-slider.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/reviews/review-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-columns",
+      "type": "registry:block",
+      "title": "Review Columns",
+      "description": "Quotes of any length in columns without boxes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/rating"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/reviews/review-columns.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/reviews/review-columns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "story-wide",
+      "type": "registry:block",
+      "title": "Story Wide",
+      "description": "Title, text beside it and a wide photo below.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/story-wide.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/story-wide.tsx"
+        }
+      ]
+    },
+    {
+      "name": "story-panel",
+      "type": "registry:block",
+      "title": "Story Panel",
+      "description": "Text in a tinted panel with a photo to its edge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/story-panel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/story-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gallery-captions",
+      "type": "registry:block",
+      "title": "Gallery Captions",
+      "description": "Equal photos with captions, all on the page.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/gallery-captions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/gallery-captions.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/content/photo-viewer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/photo-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gallery-strip",
+      "type": "registry:block",
+      "title": "Gallery Strip",
+      "description": "Photos of one height in a row that scrolls sideways.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/carousel",
+        "@gooseui/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/content/gallery-strip.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/gallery-strip.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/content/photo-viewer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/content/photo-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-bar",
+      "type": "registry:block",
+      "title": "CTA Bar",
+      "description": "A quiet line with a button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/marketing/cta-bar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/marketing/cta-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-signup",
+      "type": "registry:block",
+      "title": "CTA Signup",
+      "description": "Panel that collects e-mail addresses.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/marketing/cta-signup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/marketing/cta-signup.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/signup-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/signup-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/contacts/use-request.ts",
+          "type": "registry:block",
+          "target": "components/blocks/contacts/use-request.ts"
+        }
+      ]
+    },
+    {
+      "name": "footer-contacts",
+      "type": "registry:block",
+      "title": "Footer Contacts",
+      "description": "Footer with a large phone, address and opening hours.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/footers/footer-contacts.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footers/footer-contacts.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "footer-line",
+      "type": "registry:block",
+      "title": "Footer Line",
+      "description": "The smallest footer, in one line.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/footers/footer-line.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/footers/footer-line.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-announcement",
+      "type": "registry:block",
+      "title": "Announcement Header",
+      "description": "Dismissible announcement bar above a header with pill navigation, a ⌘K search button, favorites and a theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/dialog",
+        "@gooseui/dropdown-menu",
+        "@gooseui/kbd",
+        "@gooseui/sheet",
+        "@gooseui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-announcement.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-announcement.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-announcement.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-announcement.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-docs",
+      "type": "registry:block",
+      "title": "Docs Header",
+      "description": "Documentation header with search, GitHub stars and a language switcher.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/search-panel",
+        "@gooseui/sheet",
+        "@gooseui/kbd",
+        "@gooseui/github-stars",
+        "@gooseui/language-switcher"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-docs.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-docs.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-docs.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-docs.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-floating",
+      "type": "registry:block",
+      "title": "Floating Header",
+      "description": "Floating capsule header with a services dropdown and a call-to-action button with an arrow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot",
+        "@gooseui/burger-button",
+        "@gooseui/input"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-floating.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-floating.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-floating.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-floating.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-portfolio",
+      "type": "registry:block",
+      "title": "Portfolio Header",
+      "description": "Personal site header with an underlined active link, a résumé download, a language select and a theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/language-switcher",
+        "@gooseui/theme-toggle",
+        "@gooseui/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-portfolio.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-portfolio.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-portfolio.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-portfolio.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-centered",
+      "type": "registry:block",
+      "title": "Centered Header",
+      "description": "Minimal header with centered navigation and a theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/sheet",
+        "@gooseui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-centered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-centered.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-centered.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-centered.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-capsule",
+      "type": "registry:block",
+      "title": "Capsule Header",
+      "description": "Inverted capsule header for apps with many sections, a sign-in button and settings.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/popover",
+        "@gooseui/burger-button",
+        "@gooseui/switch"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-capsule.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-capsule.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-capsule.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-capsule.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-game",
+      "type": "registry:block",
+      "title": "Game Header",
+      "description": "Game header with a streak counter and a coin balance that opens a drawer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/drawer"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-game.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-game.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-shop",
+      "type": "registry:block",
+      "title": "Shop Header",
+      "description": "Store header with uppercase navigation, a phone number and a cart with an item count.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/sheet",
+        "@gooseui/input",
+        "@gooseui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-shop.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-shop.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-shop.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-shop.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-two-tier",
+      "type": "registry:block",
+      "title": "Two-Tier Header",
+      "description": "Two-row header with a promo countdown bar, search, contacts, a catalog button and dropdown navigation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/mega-menu",
+        "@gooseui/dropdown-menu",
+        "@gooseui/sheet",
+        "@gooseui/sliding-number"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-two-tier.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-two-tier.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-two-tier.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-two-tier.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-newsroom",
+      "type": "registry:block",
+      "title": "Newsroom Header",
+      "description": "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@gooseui/dialog",
+        "@gooseui/sheet",
+        "@gooseui/popover",
+        "@gooseui/drawer",
+        "@gooseui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-newsroom.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-newsroom.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "header-cobrand",
+      "type": "registry:block",
+      "title": "Co-Branded Header",
+      "description": "Header with two logos side by side, secondary links and a primary call-to-action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/burger-button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-cobrand.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-cobrand.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-cobrand.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-cobrand.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     }

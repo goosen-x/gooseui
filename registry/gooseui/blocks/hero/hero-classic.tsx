@@ -13,7 +13,7 @@ type HeroClassicProps = {
 }
 
 export function HeroClassic({
-  label = "Forma Records",
+  label = "Arkelmo Records",
   icon = <AudioLines aria-hidden="true" className="size-6 text-primary" />,
   title = "Quiet Waves",
   description = "Six pieces for piano and the sounds of the North Sea, pressed on vinyl.",

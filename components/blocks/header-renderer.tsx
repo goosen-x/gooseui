@@ -27,12 +27,21 @@ export function HeaderRenderer({
 }) {
   const block = headerProps(variant, content, locale)
   const image = content.brand.logo
-  const logo = image && (
+  const picture = image && (
     <img
       src={image.src}
       alt={image.alt}
       className="max-h-10 max-w-24 object-contain"
     />
+  )
+  // Without a picture a site gets its own letter, not the logo of the examples
+  const logo = picture ?? (
+    <span
+      aria-hidden
+      className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary font-bold text-primary-foreground"
+    >
+      {content.brand.name[0]}
+    </span>
   )
   switch (block.id) {
     case "header-14":
@@ -71,8 +80,6 @@ export function HeaderRenderer({
     links,
     brand,
   }
-  const [first, ...rest] = brand.split(" ")
-  const pair: [string, string] = [first, rest.join(" ")]
   switch (block.id) {
     case "header-01":
     case "header-02":
@@ -83,7 +90,7 @@ export function HeaderRenderer({
       return (
         <ClassicHeader
           id={block.id}
-          logo={logo}
+          logo={picture}
           options={{ ...block.props, homeHref: base.homeHref }}
         />
       )
@@ -94,12 +101,7 @@ export function HeaderRenderer({
     case "header-15":
       return <HeaderPortfolio {...base} />
     case "header-16":
-      return (
-        <HeaderCentered
-          {...base}
-          brand={[first, rest.length ? " " + pair[1] : ""]}
-        />
-      )
+      return <HeaderCentered {...base} />
     case "header-18":
       return (
         <HeaderGame
@@ -127,18 +129,12 @@ export function HeaderRenderer({
         />
       )
     case "header-21":
-      return <HeaderNewsroom {...base} brand={pair} featuredLinks={links} />
+      return <HeaderNewsroom {...base} featuredLinks={links} />
     case "header-22":
       return (
         <HeaderCobrand
           {...base}
-          partnerLogo={
-            logo ?? (
-              <span aria-hidden className="text-xl font-black text-primary">
-                {first[0]}
-              </span>
-            )
-          }
+          partnerLogo={logo}
           productLogo={
             <span className="truncate text-lg font-bold">{brand}</span>
           }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-split",
+  "title": "Feature Split",
+  "description": "Benefits in rows next to a title that stays in view.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/features/feature-split.tsx",
+      "content": "import { Clock, FileText, type LucideIcon, ShieldCheck } from \"lucide-react\"\nimport { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type FeatureSplitProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: {\n    id: string\n    icon?: LucideIcon\n    title: string\n    description?: string\n  }[]\n  className?: string\n}\n\nconst demo = [\n  {\n    id: \"time\",\n    icon: Clock,\n    title: \"We arrive on time\",\n    description: \"You choose a two-hour window. We call before we leave.\",\n  },\n  {\n    id: \"price\",\n    icon: FileText,\n    title: \"The price stays the same\",\n    description: \"It depends on the number of rooms and is known in advance.\",\n  },\n  {\n    id: \"safe\",\n    icon: ShieldCheck,\n    title: \"Your things are insured\",\n    description: \"If something breaks, we pay for the repair or a replacement.\",\n  },\n]\n\n/** Title on the left that stays in view while the reasons scroll by. */\nexport function FeatureSplit({\n  title = \"Why people stay with us\",\n  description,\n  items = demo,\n  className,\n}: FeatureSplitProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      <div className=\"grid gap-x-16 @4xl:grid-cols-[2fr_3fr]\">\n        <div className=\"@4xl:sticky @4xl:top-24 @4xl:self-start\">\n          {title && (\n            <h2\n              id={id}\n              className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n            >\n              {title}\n            </h2>\n          )}\n          {description && (\n            <p className=\"mb-10 max-w-[44ch] text-lg text-pretty text-muted-foreground\">\n              {description}\n            </p>\n          )}\n        </div>\n        <ul className=\"divide-y border-y\">\n          {items.map(({ id, icon: Icon, title, description }) => (\n            <li key={id} className=\"flex gap-5 py-7\">\n              {Icon && (\n                <Icon\n                  aria-hidden=\"true\"\n                  strokeWidth={1.5}\n                  className=\"size-7 shrink-0 text-primary\"\n                />\n              )}\n              <div>\n                <h3 className=\"text-xl leading-tight font-semibold text-balance\">\n                  {title}\n                </h3>\n                {description && (\n                  <p className=\"mt-2 max-w-[56ch] text-pretty text-muted-foreground\">\n                    {description}\n                  </p>\n                )}\n              </div>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/features/feature-split.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

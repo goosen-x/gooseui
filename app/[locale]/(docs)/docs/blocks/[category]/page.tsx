@@ -6,15 +6,15 @@ import { type Dict, pick } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import {
-  blocksCategoriesMetadata,
   getCategoryById,
   getDisplayBlocksByCategory,
+  getDisplayCategories,
   hasBlockComponent,
   isDevelopment,
 } from "@/lib/blocks"
 import { getBlockCode } from "@/lib/blocks/utils.server"
 import { getBlocksByCategory, isDraftBlock } from "@/lib/config/blocks-registry"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import { Button } from "@/registry/gooseui/ui/button"
 
@@ -26,7 +26,7 @@ const en = {
   working: (name: string) =>
     `We're working on ${name.toLowerCase()} blocks. Stay tuned!`,
   empty: "No blocks in this category yet.",
-  allHeaders: "All headers side by side with their sites",
+  allHeaders: "All headers on one page",
 }
 
 const content: Dict<typeof en> = {
@@ -39,7 +39,7 @@ const content: Dict<typeof en> = {
     working: (name) =>
       `Мы работаем над блоками «${name}». Следите за новостями!`,
     empty: "В этой категории пока нет блоков.",
-    allHeaders: "Все хедеры рядом с сайтами",
+    allHeaders: "Все хедеры на одной странице",
   },
 }
 
@@ -48,8 +48,7 @@ interface CategoryPageProps {
 }
 
 export async function generateStaticParams() {
-  if (!BLOCKS_ENABLED) return []
-  return blocksCategoriesMetadata.map((c) => ({ category: c.id }))
+  return getDisplayCategories().map((c) => ({ category: c.id }))
 }
 
 export async function generateMetadata({ params }: CategoryPageProps) {
@@ -76,11 +75,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const category = getCategoryById(categoryId)
   const isDevMode = isDevelopment()
 
-  if (!category) {
+  const blocks = getDisplayBlocksByCategory(categoryId)
+  if (!category || (!isDevMode && blocks.length === 0)) {
     notFound()
   }
 
-  const blocks = getDisplayBlocksByCategory(categoryId)
   const catalogBlocks = getBlocksByCategory(categoryId)
   const Icon = category.icon
 
@@ -127,7 +126,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             </p>
           </div>
         </div>
-        {categoryId === "headers" && (
+        {LABS_ENABLED && categoryId === "headers" && (
           <Button
             variant="outline"
             size="sm"

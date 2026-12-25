@@ -1,10 +1,10 @@
 import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react"
 
 const rows = [
-  ["INV-2041", "North", "$7,925", true],
-  ["INV-2040", "Lumen", "$4,210", false],
-  ["INV-2039", "Kestrel", "$1,380", true],
-  ["INV-2038", "Atlas", "$640", false],
+  ["INV-2041", "Studio", "$7,925", true],
+  ["INV-2040", "Cloud", "$4,210", false],
+  ["INV-2039", "Maps", "$1,380", true],
+  ["INV-2038", "Care", "$640", false],
 ] as const
 
 export default function CardPreview() {

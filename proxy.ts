@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server"
 import drafts from "./registry.drafts.json"
 import decisions from "./review/decisions.json"
 import { routing } from "./i18n/routing"
-import { BLOCKS_ENABLED, PREVIEW } from "./lib/config/features"
+import { PREVIEW } from "./lib/config/features"
 import { localPagesHost } from "./lib/config/local-pages"
 
 const intl = createMiddleware(routing)
@@ -21,13 +21,6 @@ export default function proxy(request: NextRequest) {
     !PREVIEW && !localPagesHost(request.headers)
   ) {
     return new NextResponse(null, { status: 404 })
-  }
-  // На проде раздел скрыт. notFound() в его layout отдавал 200 или 500 вместо 404.
-  if (
-    !BLOCKS_ENABLED &&
-    /^\/(?:ru\/|en\/)?docs\/blocks(?:\/|$)/.test(request.nextUrl.pathname)
-  ) {
-    return unpublished(request)
   }
   if (process.env.NODE_ENV === "production") {
     const match = request.nextUrl.pathname.match(/^\/(?:ru\/|en\/)?docs\/(?:components|effects|hooks)\/([^/]+)\/?$/)

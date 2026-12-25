@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Button } from "@/registry/gooseui/ui/button"
 
 const navItems = [
@@ -21,10 +22,8 @@ export function HeaderSimple() {
       <div className="container px-4 sm:px-6 lg:px-8 flex h-14 items-center">
         {/* Logo */}
         <Link href="/" className="mr-6 flex items-center space-x-2">
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground font-bold text-sm">
-            G
-          </div>
-          <span className="font-bold">Brand</span>
+          <DemoLogo className="size-6" />
+          <span className="font-bold">Arkelmo</span>
         </Link>
 
         {/* Desktop Navigation */}

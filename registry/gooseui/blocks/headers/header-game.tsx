@@ -1,6 +1,7 @@
 import { ChevronLeft, Flame, X } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   Drawer,
   DrawerClose,
@@ -59,7 +60,7 @@ export interface HeaderGameProps {
   actions?: React.ReactNode
   /** Wordmark next to the mark */
   brand?: string
-  /** Replaces the default mascot mark */
+  /** Replaces the default mark */
   logo?: React.ReactNode
   homeHref?: string
   /** Round back button before the logo, e.g. inside a game. `null` hides it */
@@ -75,10 +76,10 @@ export interface HeaderGameProps {
   ways?: HeaderGameWay[]
   /** Recent coin history in the drawer */
   history?: HeaderGameHistoryItem[]
-  /** Button at the bottom of the drawer, e.g. a shop of characters */
+  /** Button at the bottom of the drawer, e.g. a link to the shop */
   cta?: { href: string; label: string } | null
   labels?: Partial<HeaderGameLabels>
-  /** Accent for the coin, the mascot beak and the progress bar. Defaults to --primary */
+  /** Accent for the logo, the coin and the progress bar. Defaults to --primary */
   accentColor?: string
   /** Text colour on the accent (the drawer button). Defaults to --primary-foreground */
   accentForeground?: string
@@ -96,7 +97,7 @@ const DEFAULT_LABELS: HeaderGameLabels = {
   openCoins: "Show details",
   balance: "Your balance",
   description:
-    "Coins are earned for finished games. They never expire and can be spent on new characters.",
+    "Coins are earned for finished games. They never expire and can be spent on new themes.",
   earnedToday: "Earned today",
   of: "of",
   leftToday: "You can earn {n} more today",
@@ -107,17 +108,16 @@ const DEFAULT_LABELS: HeaderGameLabels = {
 }
 
 const DEFAULT_WAYS: HeaderGameWay[] = [
-  { label: "Riddle of the day", reward: "10" },
-  { label: "Riddles from the archive", reward: "5" },
-  { label: "Word builder", reward: "5" },
-  { label: "Word chain", reward: "5-15" },
-  { label: "Times tables", reward: "3" },
+  { label: "Daily puzzle", reward: "10" },
+  { label: "Sudoku", reward: "5-15" },
+  { label: "Memory cards", reward: "5" },
+  { label: "Quick maths", reward: "3" },
 ]
 
 const DEFAULT_HISTORY: HeaderGameHistoryItem[] = [
-  { id: "h1", label: "Riddle of the day", amount: 10, time: "Today" },
-  { id: "h2", label: "Word chain, hard", amount: 15, time: "Today" },
-  { id: "h3", label: "New character: Fox", amount: -50, time: "Yesterday" },
+  { id: "h1", label: "Daily puzzle", amount: 10, time: "Today" },
+  { id: "h2", label: "Sudoku, hard", amount: 15, time: "Today" },
+  { id: "h3", label: "New theme: Night", amount: -50, time: "Yesterday" },
 ]
 
 const defaultRenderLink = ({ children, ...props }: HeaderGameLinkProps) => (
@@ -127,41 +127,13 @@ const defaultRenderLink = ({ children, ...props }: HeaderGameLinkProps) => (
 const focusRing =
   "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
 
-// Chunky rounded pill, as on the game screens
+// Chunky rounded pill
 const pill =
   "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border-2 border-border bg-muted px-3 text-[1.0625rem] leading-none font-black tabular-nums text-foreground max-[23.5rem]:px-2"
 
 /* -------------------------------------------------------------------------- */
 /* Small drawings                                                             */
 /* -------------------------------------------------------------------------- */
-
-/** Owl mascot drawn with theme tokens, the beak takes the accent */
-function MascotMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      aria-hidden="true"
-      className={cn("size-9 shrink-0", className)}
-    >
-      <path
-        d="M5 12 7.5 3.5 14 8h8l6.5-4.5L31 12v10.5a13 13 0 0 1-26 0z"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        className="fill-foreground stroke-foreground"
-      />
-      <circle cx="12.4" cy="17" r="5.4" className="fill-background" />
-      <circle cx="23.6" cy="17" r="5.4" className="fill-background" />
-      <circle cx="13.3" cy="17.6" r="2.5" className="fill-foreground" />
-      <circle cx="22.7" cy="17.6" r="2.5" className="fill-foreground" />
-      <path
-        d="M15.2 23h5.6L18 27.6z"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-        style={{ fill: "var(--header-accent)", stroke: "var(--header-accent)" }}
-      />
-    </svg>
-  )
-}
 
 // Rim and shine are mixed from the accent, so any accent colour looks like a coin
 const COIN_RIM = "color-mix(in oklab, var(--header-accent) 70%, black)"
@@ -205,7 +177,7 @@ function Coin({ className }: { className?: string }) {
 /* -------------------------------------------------------------------------- */
 
 /**
- * Playful game header: mascot logo, optional back button, a streak pill and a
+ * Playful game header: a logo, optional back button, a streak pill and a
  * coin pill that opens a bottom drawer with the balance, today's progress,
  * ways to earn and recent history.
  *
@@ -214,7 +186,7 @@ function Coin({ className }: { className?: string }) {
  */
 export function HeaderGame({
   actions,
-  brand = "hoot arcade",
+  brand = "Arkelmo",
   logo,
   homeHref = "/",
   back = { href: "#games", label: "Back to games" },
@@ -225,7 +197,7 @@ export function HeaderGame({
   dailyCap = 100,
   ways = DEFAULT_WAYS,
   history = DEFAULT_HISTORY,
-  cta = { href: "#characters", label: "Characters" },
+  cta = { href: "#themes", label: "Themes" },
   labels: labelsProp,
   accentColor,
   accentForeground,
@@ -277,7 +249,7 @@ export function HeaderGame({
             children: (
               <>
                 <span className="sr-only">{labels.home}</span>
-                {logo ?? <MascotMark />}
+                {logo ?? <DemoLogo className="size-8" />}
                 <span
                   className={cn(
                     "truncate text-[1.1875rem] font-extrabold tracking-[-0.015em] text-foreground [font-family:ui-rounded,system-ui,sans-serif]",

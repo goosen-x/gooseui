@@ -431,11 +431,11 @@ export function PlanSelect() {
               </div>
               <CodeBlock className="mt-4">{`"use client"
 
-const [workspace, setWorkspace] = React.useState("acme")
+const [workspace, setWorkspace] = React.useState("arkelmo")
 
 <Select value={workspace} onValueChange={setWorkspace}>
-  <SelectOption value="acme" icon={<Building2 />} description="12 members">
-    Acme Inc.
+  <SelectOption value="arkelmo" icon={<Building2 />} description="12 members">
+    Arkelmo
   </SelectOption>
   <SelectOption value="personal" icon={<Building2 />} description="Only you">
     Personal

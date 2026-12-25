@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-numbers",
+  "title": "Key Numbers",
+  "description": "Two to four large numbers with captions.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/content/key-numbers.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type KeyNumber = { id: string; value: string; label: string }\nexport type KeyNumbersProps = {\n  title?: ReactNode\n  /** From two to four */\n  items?: KeyNumber[]\n  /** Where the numbers come from */\n  note?: ReactNode\n  className?: string\n}\n\nconst demo: KeyNumber[] = [\n  { id: \"group\", value: \"6\", label: \"people in a group\" },\n  { id: \"time\", value: \"2 h\", label: \"at the wheel\" },\n  { id: \"ready\", value: \"14\", label: \"days until your bowl is ready\" },\n]\nconst columns: Record<number, string> = {\n  2: \"@2xl:grid-cols-2\",\n  3: \"@2xl:grid-cols-3\",\n  4: \"@md:grid-cols-2 @4xl:grid-cols-4\",\n}\n\n/** A few large numbers with a caption under each. */\nexport function KeyNumbers({\n  title,\n  items = demo,\n  note,\n  className,\n}: KeyNumbersProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n        >\n          {title}\n        </h2>\n      )}\n      <dl className={cn(\"grid gap-x-10 gap-y-8\", columns[items.length])}>\n        {items.map((item) => (\n          <div\n            key={item.id}\n            className=\"flex flex-col-reverse justify-end border-t-2 border-primary pt-4\"\n          >\n            <dt className=\"mt-2 max-w-[28ch] text-lg text-pretty text-muted-foreground\">\n              {item.label}\n            </dt>\n            <dd className=\"text-5xl leading-none font-semibold tracking-tight tabular-nums @4xl:text-6xl\">\n              {item.value}\n            </dd>\n          </div>\n        ))}\n      </dl>\n      {note && <p className=\"mt-6 text-sm text-muted-foreground\">{note}</p>}\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/content/key-numbers.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

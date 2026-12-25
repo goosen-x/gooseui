@@ -18,14 +18,28 @@ async function check(path, expected) {
 
 await check("/api/local-pages/shop", 404)
 await check("/review/api", 404)
-for (const path of ["/docs/blocks", "/docs/blocks/hero", "/ru/docs/blocks/all-headers"]) {
+for (const path of [
+  "/docs/blocks",
+  "/ru/docs/blocks",
+  "/docs/blocks/hero",
+  "/ru/docs/blocks/headers/header-docs",
+  "/docs/blocks/hero/hero-cover",
+  "/blocks/preview/hero-15",
+  "/r/hero-cover.json",
+  "/blocks/presets/coffee/cup.webp",
+]) {
+  const page = await check(path, 200)
+  await page.body?.cancel()
+}
+// Drafts and work in progress
+for (const path of [
+  "/ru/docs/blocks/all-headers",
+  "/docs/blocks/headers/navigation-menu",
+  "/blocks/preview/header-04",
+]) {
   const page = await check(path, preview ? 200 : 404)
   await page.body?.cancel()
 }
-const shot = await check("/blocks/header-sources/pixeltool-d.jpg", preview ? 200 : 404)
-await shot.body?.cancel()
-const photo = await check("/blocks/presets/coffee/cup.webp", preview ? 200 : 404)
-await photo.body?.cancel()
 await check("/ru/sections-lab", preview ? 200 : 404)
 await check("/ru/clinic-lab", preview ? 200 : 404)
 const gallery = await (await check("/ru/docs/pages", preview ? 200 : 404)).text()

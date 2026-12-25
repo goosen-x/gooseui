@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-columns",
+  "title": "FAQ Columns",
+  "description": "Short answers in two columns, always open.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/faq/faq-columns.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\n\nexport type FaqColumnsProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: { question: string; answer: string }[]\n  /** For those who did not find an answer */\n  action?: { label: string; href: string }\n  className?: string\n}\n\nconst demo = [\n  {\n    question: \"Do I have to be at home?\",\n    answer:\n      \"Only at the start and at the end. You can also leave the keys with the concierge.\",\n  },\n  {\n    question: \"Do you bring your own supplies?\",\n    answer: \"Yes, both the detergents and the vacuum cleaner.\",\n  },\n  {\n    question: \"Can I move the visit?\",\n    answer: \"Yes, free of charge, if you tell us a day before.\",\n  },\n  {\n    question: \"How do I pay?\",\n    answer: \"By card or in cash after you have checked the work.\",\n  },\n]\n\n/** Short answers that are always open. Nothing to click. */\nexport function FaqColumns({\n  title = \"Questions\",\n  description,\n  items = demo,\n  action,\n  className,\n}: FaqColumnsProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n        >\n          {title}\n        </h2>\n      )}\n      {description && (\n        <p className=\"mb-10 max-w-2xl text-lg text-pretty text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      <div className=\"grid gap-x-16 gap-y-10 @3xl:grid-cols-2\">\n        {items.map(({ question, answer }) => (\n          <div key={question} className=\"border-t pt-5\">\n            <h3 className=\"text-xl leading-snug font-semibold text-balance\">\n              {question}\n            </h3>\n            <p className=\"mt-3 max-w-[60ch] text-pretty text-muted-foreground\">\n              {answer}\n            </p>\n          </div>\n        ))}\n      </div>\n      {action && (\n        <Button asChild size=\"lg\" variant=\"outline\" className=\"mt-10\">\n          <a href={action.href}>{action.label}</a>\n        </Button>\n      )}\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/faq/faq-columns.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

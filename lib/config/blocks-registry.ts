@@ -7,7 +7,7 @@
 
 import type { Localized } from "@/i18n/dict"
 import draftRegistry from "@/registry.drafts.json"
-import { BLOCKS_ENABLED } from "./features"
+import { LABS_ENABLED } from "./features"
 
 export const BLOCKS_REGISTRY_BASE_URL = "https://gooseui.pro/r/blocks"
 
@@ -323,8 +323,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-morphing",
     name: "Morphing Header",
     description: {
-      en: "Sticky header that shrinks on scroll with scroll-driven animations, no JavaScript",
-      ru: "Липкий хедер, который сжимается при прокрутке на scroll-driven анимациях, без JavaScript",
+      en: "Sticky header that shrinks on scroll: CSS scroll-driven animations with a small scroll listener as a fallback",
+      ru: "Липкий хедер, который сжимается при прокрутке: анимации на CSS, а где их нет, небольшой слушатель прокрутки",
     },
     category: "headers",
     isNew: true,
@@ -389,8 +389,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-capsule",
     name: "Capsule Header",
     description: {
-      en: "Inverted capsule header for apps with many sections, a sign-in button and a settings key",
-      ru: "Инвертированный хедер-капсула для приложений с большим числом разделов, кнопкой входа и клавишей настроек",
+      en: "Inverted capsule header for apps with many sections, a sign-in button and settings",
+      ru: "Инвертированный хедер-капсула для приложений с большим числом разделов, кнопками входа и настроек",
     },
     category: "headers",
     isNew: true,
@@ -433,8 +433,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-newsroom",
     name: "Newsroom Header",
     description: {
-      en: "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
-      ru: "Хедер медиа в духе новостного сайта: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
+      en: "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
+      ru: "Хедер медиа: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
     },
     category: "headers",
     isNew: true,
@@ -603,598 +603,593 @@ export const BLOCK_ITEMS: BlockItem[] = [
       ru: "Сетка из шести колонок с иконками для показа возможностей продукта",
     },
     category: "features",
-    isFeatured: true,
-    isNew: true,
+    isComingSoon: true,
   },
 
   // Hero sections
-  ...(BLOCKS_ENABLED
-    ? [
-        {
-          slug: "hero-cover",
-          blockId: "hero-15",
-          name: "Hero Cover",
-          category: "hero",
-          description: {
-            en: "Full-width photo with a title, two buttons and a row of facts.",
-            ru: "Фото на всю ширину с заголовком, двумя кнопками и строкой фактов.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "price-list",
-          blockId: "prices-01",
-          name: "Price List",
-          category: "prices",
-          description: {
-            en: "Menu or price list with groups, several prices per row and tabs for long lists.",
-            ru: "Меню или прайс с разделами, несколькими ценами в строке и вкладками для длинных списков.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "team-grid",
-          blockId: "team-01",
-          name: "Team Grid",
-          category: "team",
-          description: {
-            en: "People with roles and a booking link. Initials stand in for missing photos.",
-            ru: "Карточки людей с ролью и ссылкой на запись. Вместо фото могут быть инициалы.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "locations",
-          blockId: "locations-01",
-          name: "Locations",
-          category: "contacts",
-          description: {
-            en: "Addresses with opening hours and a live open or closed status.",
-            ru: "Адреса с часами работы и отметкой «открыто» или «закрыто».",
-          },
-          isNew: true,
-        },
-        {
-          slug: "story",
-          blockId: "story-01",
-          name: "Story",
-          category: "content",
-          description: {
-            en: "Text with a list next to one large photo.",
-            ru: "Текст со списком рядом с одной крупной фотографией.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "photo-gallery",
-          blockId: "gallery-01",
-          name: "Photo Gallery",
-          category: "content",
-          description: {
-            en: "Photo mosaic with a full-screen viewer and arrow keys.",
-            ru: "Мозаика из фото с просмотром на весь экран и управлением стрелками.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "reviews-grid",
-          blockId: "reviews-01",
-          name: "Reviews Grid",
-          category: "reviews",
-          description: {
-            en: "Reviews with a rating and a required link to the original.",
-            ru: "Отзывы с оценкой и обязательной ссылкой на оригинал.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "call-to-action",
-          blockId: "cta-01",
-          name: "Call to Action",
-          category: "marketing",
-          description: {
-            en: "Panel in the primary color with one or two buttons and an optional photo.",
-            ru: "Панель в основном цвете с одной или двумя кнопками. Можно добавить фото.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "collection-list",
-          blockId: "dashboard-02",
-          name: "Collection List",
-          category: "dashboard",
-          description: {
-            en: "List of records built from the description of a collection: search, filters, columns, sorting, pages and bulk editing.",
-            ru: "Список записей по описанию раздела: поиск, фильтры, столбцы, сортировка, страницы и правка нескольких записей сразу.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "record-form",
-          blockId: "dashboard-03",
-          name: "Record Form",
-          category: "dashboard",
-          description: {
-            en: "Edit form built from the same description: tabs, groups, rows, drafts and a clear choice when two people edit at once.",
-            ru: "Форма правки по тому же описанию: вкладки, группы, строки, черновики и понятный выбор, если запись правят двое.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "record-versions",
-          blockId: "dashboard-04",
-          name: "Record Versions",
-          category: "dashboard",
-          description: {
-            en: "Versions of a record: the list, a comparison by fields and restoring.",
-            ru: "Версии записи: список, сравнение по полям и возврат.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "hero-centered",
-          blockId: "hero-16",
-          name: "Hero Centered",
-          category: "hero",
-          description: {
-            en: "Centered title with buttons and a wide screenshot below.",
-            ru: "Заголовок по центру, кнопки и широкий скриншот снизу.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "feature-list",
-          blockId: "benefits-01",
-          name: "Feature List",
-          category: "content",
-          description: {
-            en: "Reasons to choose you in plain columns with icons.",
-            ru: "Преимущества в колонках с иконками, без рамок.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "feature-bento",
-          blockId: "benefits-02",
-          name: "Feature Bento",
-          category: "content",
-          description: {
-            en: "Benefits in cells of different width, with or without photos.",
-            ru: "Преимущества в ячейках разной ширины, с фото или без.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "steps",
-          blockId: "steps-01",
-          name: "Steps",
-          category: "content",
-          description: {
-            en: "Numbered steps in a row or in a column next to the title.",
-            ru: "Шаги по порядку: в ряд или столбцом рядом с заголовком.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "key-numbers",
-          blockId: "numbers-01",
-          name: "Key Numbers",
-          category: "content",
-          description: {
-            en: "Two to four large numbers with captions.",
-            ru: "От двух до четырёх крупных цифр с подписями.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "faq-split",
-          blockId: "faq-02",
-          name: "FAQ Split",
-          category: "content",
-          description: {
-            en: "Questions next to the title and a button for those who need more.",
-            ru: "Вопросы рядом с заголовком и кнопка для тех, кто не нашёл ответ.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "logo-row",
-          blockId: "logos-01",
-          name: "Logo Row",
-          category: "marketing",
-          description: {
-            en: "Clients, partners or integrations in one row.",
-            ru: "Клиенты, партнёры или интеграции в одну строку.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "plans",
-          blockId: "plans-01",
-          name: "Plans",
-          category: "prices",
-          description: {
-            en: "One to four packages with a text price and a list of what is included.",
-            ru: "От одного до четырёх пакетов с ценой и составом.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "contact-form",
-          blockId: "contact-01",
-          name: "Contact Form",
-          category: "contacts",
-          description: {
-            en: "Request form with contacts, consent and sending to your address.",
-            ru: "Форма заявки с контактами, согласием и отправкой на ваш адрес.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "hero-signup",
-          blockId: "hero-17",
-          name: "Hero Signup",
-          category: "hero",
-          description: {
-            en: "Title with an e-mail field and a photo beside it.",
-            ru: "Заголовок с полем для почты и фото рядом.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "hero-wide",
-          blockId: "hero-18",
-          name: "Hero Wide",
-          category: "hero",
-          description: {
-            en: "Large title, text beside it and a panoramic photo below.",
-            ru: "Крупный заголовок, текст рядом и панорамное фото снизу.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "feature-split",
-          blockId: "benefits-03",
-          name: "Feature Split",
-          category: "content",
-          description: {
-            en: "Benefits in rows next to a title that stays in view.",
-            ru: "Преимущества строками рядом с закреплённым заголовком.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "feature-photo",
-          blockId: "benefits-04",
-          name: "Feature Photo",
-          category: "content",
-          description: {
-            en: "One large photo with a list of benefits beside it.",
-            ru: "Одно крупное фото и список преимуществ рядом.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "feature-table",
-          blockId: "benefits-05",
-          name: "Feature Table",
-          category: "content",
-          description: {
-            en: "Many short benefits in one frame with thin lines.",
-            ru: "Много коротких преимуществ в одной рамке с тонкими линиями.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "step-cards",
-          blockId: "steps-02",
-          name: "Step Cards",
-          category: "content",
-          description: {
-            en: "Steps as cards with a large number.",
-            ru: "Шаги карточками с крупным номером.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "step-timeline",
-          blockId: "steps-03",
-          name: "Step Timeline",
-          category: "content",
-          description: {
-            en: "Steps along a vertical line with a time for each.",
-            ru: "Шаги вдоль вертикальной линии, у каждого своё время.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "numbers-panel",
-          blockId: "numbers-02",
-          name: "Numbers Panel",
-          category: "content",
-          description: {
-            en: "Numbers in one frame, split by lines.",
-            ru: "Цифры в одной рамке, разделены линиями.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "numbers-beside",
-          blockId: "numbers-03",
-          name: "Numbers Beside",
-          category: "content",
-          description: {
-            en: "Text on the left and numbers on the right.",
-            ru: "Текст слева, цифры справа.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "logo-grid",
-          blockId: "logos-02",
-          name: "Logo Grid",
-          category: "marketing",
-          description: {
-            en: "Logos in equal cells split by thin lines.",
-            ru: "Логотипы в одинаковых ячейках с тонкими линиями.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "logo-marquee",
-          blockId: "logos-03",
-          name: "Logo Marquee",
-          category: "marketing",
-          description: {
-            en: "Logos in a slow moving row with a pause switch.",
-            ru: "Логотипы в медленной бегущей строке, её можно остановить.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "plan-picker",
-          blockId: "plans-02",
-          name: "Plan Picker",
-          category: "prices",
-          description: {
-            en: "Pick a package on the left and see what is inside on the right.",
-            ru: "Слева выбирают пакет, справа видно, что в него входит.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "plan-rows",
-          blockId: "plans-03",
-          name: "Plan Rows",
-          category: "prices",
-          description: {
-            en: "Every package takes a full row with its price on the right.",
-            ru: "Каждый пакет занимает целую строку, цена справа.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "price-cards",
-          blockId: "prices-02",
-          name: "Price Cards",
-          category: "prices",
-          description: {
-            en: "Menu or catalog with a photo of every item.",
-            ru: "Меню или каталог с фото каждой позиции.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "price-table",
-          blockId: "prices-03",
-          name: "Price Table",
-          category: "prices",
-          description: {
-            en: "Table with a row per service and a column per size.",
-            ru: "Таблица: услуги в строках, размеры в столбцах.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "faq-columns",
-          blockId: "faq-03",
-          name: "FAQ Columns",
-          category: "content",
-          description: {
-            en: "Short answers in two columns, always open.",
-            ru: "Короткие ответы в две колонки, всегда открыты.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "faq-cards",
-          blockId: "faq-04",
-          name: "FAQ Cards",
-          category: "content",
-          description: {
-            en: "Centered questions, each in its own card.",
-            ru: "Вопросы по центру, каждый в своей карточке.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "contact-cards",
-          blockId: "contact-02",
-          name: "Contact Cards",
-          category: "contacts",
-          description: {
-            en: "Phone, e-mail, chats and address without a form.",
-            ru: "Телефон, почта, мессенджеры и адрес, без формы.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "contact-photo",
-          blockId: "contact-03",
-          name: "Contact Photo",
-          category: "contacts",
-          description: {
-            en: "Request form on top of a photo of your place.",
-            ru: "Форма заявки поверх фото вашего места.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "location-list",
-          blockId: "locations-02",
-          name: "Location List",
-          category: "contacts",
-          description: {
-            en: "Compact list of addresses next to the title.",
-            ru: "Компактный список адресов рядом с заголовком.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "location-map",
-          blockId: "locations-03",
-          name: "Location Map",
-          category: "contacts",
-          description: {
-            en: "Pick an address and see it on a map.",
-            ru: "Выбираете адрес и видите его на карте.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "team-list",
-          blockId: "team-02",
-          name: "Team List",
-          category: "team",
-          description: {
-            en: "People in rows next to the title.",
-            ru: "Люди строками рядом с заголовком.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "team-portraits",
-          blockId: "team-03",
-          name: "Team Portraits",
-          category: "team",
-          description: {
-            en: "Wide cards with a portrait on the left.",
-            ru: "Широкие карточки с портретом слева.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "review-slider",
-          blockId: "reviews-02",
-          name: "Review Slider",
-          category: "reviews",
-          description: {
-            en: "One large quote at a time with arrows and swipe.",
-            ru: "Одна крупная цитата, остальные листаются стрелками или пальцем.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "review-columns",
-          blockId: "reviews-03",
-          name: "Review Columns",
-          category: "reviews",
-          description: {
-            en: "Quotes of any length in columns without boxes.",
-            ru: "Цитаты любой длины в колонках, без рамок.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "story-wide",
-          blockId: "story-02",
-          name: "Story Wide",
-          category: "content",
-          description: {
-            en: "Title, text beside it and a wide photo below.",
-            ru: "Заголовок, текст рядом и широкое фото снизу.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "story-panel",
-          blockId: "story-03",
-          name: "Story Panel",
-          category: "content",
-          description: {
-            en: "Text in a tinted panel with a photo to its edge.",
-            ru: "Текст на цветной панели, фото до самого края.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "gallery-captions",
-          blockId: "gallery-02",
-          name: "Gallery Captions",
-          category: "content",
-          description: {
-            en: "Equal photos with captions, all on the page.",
-            ru: "Одинаковые фото с подписями, все сразу на странице.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "gallery-strip",
-          blockId: "gallery-03",
-          name: "Gallery Strip",
-          category: "content",
-          description: {
-            en: "Photos of one height in a row that scrolls sideways.",
-            ru: "Фото одной высоты в ряд, листаются вбок.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "cta-bar",
-          blockId: "cta-02",
-          name: "CTA Bar",
-          category: "marketing",
-          description: {
-            en: "A quiet line with a button.",
-            ru: "Спокойная полоса с кнопкой.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "cta-signup",
-          blockId: "cta-03",
-          name: "CTA Signup",
-          category: "marketing",
-          description: {
-            en: "Panel that collects e-mail addresses.",
-            ru: "Панель для сбора адресов почты.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "footer-contacts",
-          blockId: "footer-04",
-          name: "Footer Contacts",
-          category: "footers",
-          description: {
-            en: "Footer with a large phone, address and opening hours.",
-            ru: "Подвал с крупным телефоном, адресом и часами работы.",
-          },
-          isNew: true,
-        },
-        {
-          slug: "footer-line",
-          blockId: "footer-05",
-          name: "Footer Line",
-          category: "footers",
-          description: {
-            en: "The smallest footer, in one line.",
-            ru: "Самый маленький подвал, в одну строку.",
-          },
-          isNew: true,
-        },
-      ]
-    : []),
+  {
+    slug: "hero-cover",
+    blockId: "hero-15",
+    name: "Hero Cover",
+    category: "hero",
+    description: {
+      en: "Full-width photo with a title, two buttons and a row of facts.",
+      ru: "Фото на всю ширину с заголовком, двумя кнопками и строкой фактов.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "price-list",
+    blockId: "prices-01",
+    name: "Price List",
+    category: "prices",
+    description: {
+      en: "Menu or price list with groups, several prices per row and tabs for long lists.",
+      ru: "Меню или прайс с разделами, несколькими ценами в строке и вкладками для длинных списков.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "team-grid",
+    blockId: "team-01",
+    name: "Team Grid",
+    category: "team",
+    description: {
+      en: "People with roles and a booking link. Initials stand in for missing photos.",
+      ru: "Карточки людей с ролью и ссылкой на запись. Вместо фото могут быть инициалы.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "locations",
+    blockId: "locations-01",
+    name: "Locations",
+    category: "contacts",
+    description: {
+      en: "Addresses with opening hours and a live open or closed status.",
+      ru: "Адреса с часами работы и отметкой «открыто» или «закрыто».",
+    },
+    isNew: true,
+  },
+  {
+    slug: "story",
+    blockId: "story-01",
+    name: "Story",
+    category: "content",
+    description: {
+      en: "Text with a list next to one large photo.",
+      ru: "Текст со списком рядом с одной крупной фотографией.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "photo-gallery",
+    blockId: "gallery-01",
+    name: "Photo Gallery",
+    category: "content",
+    description: {
+      en: "Photo mosaic with a full-screen viewer and arrow keys.",
+      ru: "Мозаика из фото с просмотром на весь экран и управлением стрелками.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "reviews-grid",
+    blockId: "reviews-01",
+    name: "Reviews Grid",
+    category: "reviews",
+    description: {
+      en: "Reviews with a rating and a required link to the original.",
+      ru: "Отзывы с оценкой и обязательной ссылкой на оригинал.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "call-to-action",
+    blockId: "cta-01",
+    name: "Call to Action",
+    category: "marketing",
+    description: {
+      en: "Panel in the primary color with one or two buttons and an optional photo.",
+      ru: "Панель в основном цвете с одной или двумя кнопками. Можно добавить фото.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "collection-list",
+    blockId: "dashboard-02",
+    name: "Collection List",
+    category: "dashboard",
+    description: {
+      en: "List of records built from the description of a collection: search, filters, columns, sorting, pages and bulk editing.",
+      ru: "Список записей по описанию раздела: поиск, фильтры, столбцы, сортировка, страницы и правка нескольких записей сразу.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "record-form",
+    blockId: "dashboard-03",
+    name: "Record Form",
+    category: "dashboard",
+    description: {
+      en: "Edit form built from the same description: tabs, groups, rows, drafts and a clear choice when two people edit at once.",
+      ru: "Форма правки по тому же описанию: вкладки, группы, строки, черновики и понятный выбор, если запись правят двое.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "record-versions",
+    blockId: "dashboard-04",
+    name: "Record Versions",
+    category: "dashboard",
+    description: {
+      en: "Versions of a record: the list, a comparison by fields and restoring.",
+      ru: "Версии записи: список, сравнение по полям и возврат.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "hero-centered",
+    blockId: "hero-16",
+    name: "Hero Centered",
+    category: "hero",
+    description: {
+      en: "Centered title with buttons and a wide screenshot below.",
+      ru: "Заголовок по центру, кнопки и широкий скриншот снизу.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "feature-list",
+    blockId: "benefits-01",
+    name: "Feature List",
+    category: "content",
+    description: {
+      en: "Reasons to choose you in plain columns with icons.",
+      ru: "Преимущества в колонках с иконками, без рамок.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "feature-bento",
+    blockId: "benefits-02",
+    name: "Feature Bento",
+    category: "content",
+    description: {
+      en: "Benefits in cells of different width, with or without photos.",
+      ru: "Преимущества в ячейках разной ширины, с фото или без.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "steps",
+    blockId: "steps-01",
+    name: "Steps",
+    category: "content",
+    description: {
+      en: "Numbered steps in a row or in a column next to the title.",
+      ru: "Шаги по порядку: в ряд или столбцом рядом с заголовком.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "key-numbers",
+    blockId: "numbers-01",
+    name: "Key Numbers",
+    category: "content",
+    description: {
+      en: "Two to four large numbers with captions.",
+      ru: "От двух до четырёх крупных цифр с подписями.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "faq-split",
+    blockId: "faq-02",
+    name: "FAQ Split",
+    category: "content",
+    description: {
+      en: "Questions next to the title and a button for those who need more.",
+      ru: "Вопросы рядом с заголовком и кнопка для тех, кто не нашёл ответ.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "logo-row",
+    blockId: "logos-01",
+    name: "Logo Row",
+    category: "marketing",
+    description: {
+      en: "Clients, partners or integrations in one row.",
+      ru: "Клиенты, партнёры или интеграции в одну строку.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "plans",
+    blockId: "plans-01",
+    name: "Plans",
+    category: "prices",
+    description: {
+      en: "One to four packages with a text price and a list of what is included.",
+      ru: "От одного до четырёх пакетов с ценой и составом.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "contact-form",
+    blockId: "contact-01",
+    name: "Contact Form",
+    category: "contacts",
+    description: {
+      en: "Request form with contacts, consent and sending to your address.",
+      ru: "Форма заявки с контактами, согласием и отправкой на ваш адрес.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "hero-signup",
+    blockId: "hero-17",
+    name: "Hero Signup",
+    category: "hero",
+    description: {
+      en: "Title with an e-mail field and a photo beside it.",
+      ru: "Заголовок с полем для почты и фото рядом.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "hero-wide",
+    blockId: "hero-18",
+    name: "Hero Wide",
+    category: "hero",
+    description: {
+      en: "Large title, text beside it and a panoramic photo below.",
+      ru: "Крупный заголовок, текст рядом и панорамное фото снизу.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "feature-split",
+    blockId: "benefits-03",
+    name: "Feature Split",
+    category: "content",
+    description: {
+      en: "Benefits in rows next to a title that stays in view.",
+      ru: "Преимущества строками рядом с закреплённым заголовком.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "feature-photo",
+    blockId: "benefits-04",
+    name: "Feature Photo",
+    category: "content",
+    description: {
+      en: "One large photo with a list of benefits beside it.",
+      ru: "Одно крупное фото и список преимуществ рядом.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "feature-table",
+    blockId: "benefits-05",
+    name: "Feature Table",
+    category: "content",
+    description: {
+      en: "Many short benefits in one frame with thin lines.",
+      ru: "Много коротких преимуществ в одной рамке с тонкими линиями.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "step-cards",
+    blockId: "steps-02",
+    name: "Step Cards",
+    category: "content",
+    description: {
+      en: "Steps as cards with a large number.",
+      ru: "Шаги карточками с крупным номером.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "step-timeline",
+    blockId: "steps-03",
+    name: "Step Timeline",
+    category: "content",
+    description: {
+      en: "Steps along a vertical line with a time for each.",
+      ru: "Шаги вдоль вертикальной линии, у каждого своё время.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "numbers-panel",
+    blockId: "numbers-02",
+    name: "Numbers Panel",
+    category: "content",
+    description: {
+      en: "Numbers in one frame, split by lines.",
+      ru: "Цифры в одной рамке, разделены линиями.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "numbers-beside",
+    blockId: "numbers-03",
+    name: "Numbers Beside",
+    category: "content",
+    description: {
+      en: "Text on the left and numbers on the right.",
+      ru: "Текст слева, цифры справа.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "logo-grid",
+    blockId: "logos-02",
+    name: "Logo Grid",
+    category: "marketing",
+    description: {
+      en: "Logos in equal cells split by thin lines.",
+      ru: "Логотипы в одинаковых ячейках с тонкими линиями.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "logo-marquee",
+    blockId: "logos-03",
+    name: "Logo Marquee",
+    category: "marketing",
+    description: {
+      en: "Logos in a slow moving row with a pause switch.",
+      ru: "Логотипы в медленной бегущей строке, её можно остановить.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "plan-picker",
+    blockId: "plans-02",
+    name: "Plan Picker",
+    category: "prices",
+    description: {
+      en: "Pick a package on the left and see what is inside on the right.",
+      ru: "Слева выбирают пакет, справа видно, что в него входит.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "plan-rows",
+    blockId: "plans-03",
+    name: "Plan Rows",
+    category: "prices",
+    description: {
+      en: "Every package takes a full row with its price on the right.",
+      ru: "Каждый пакет занимает целую строку, цена справа.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "price-cards",
+    blockId: "prices-02",
+    name: "Price Cards",
+    category: "prices",
+    description: {
+      en: "Menu or catalog with a photo of every item.",
+      ru: "Меню или каталог с фото каждой позиции.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "price-table",
+    blockId: "prices-03",
+    name: "Price Table",
+    category: "prices",
+    description: {
+      en: "Table with a row per service and a column per size.",
+      ru: "Таблица: услуги в строках, размеры в столбцах.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "faq-columns",
+    blockId: "faq-03",
+    name: "FAQ Columns",
+    category: "content",
+    description: {
+      en: "Short answers in two columns, always open.",
+      ru: "Короткие ответы в две колонки, всегда открыты.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "faq-cards",
+    blockId: "faq-04",
+    name: "FAQ Cards",
+    category: "content",
+    description: {
+      en: "Centered questions, each in its own card.",
+      ru: "Вопросы по центру, каждый в своей карточке.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "contact-cards",
+    blockId: "contact-02",
+    name: "Contact Cards",
+    category: "contacts",
+    description: {
+      en: "Phone, e-mail, chats and address without a form.",
+      ru: "Телефон, почта, мессенджеры и адрес, без формы.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "contact-photo",
+    blockId: "contact-03",
+    name: "Contact Photo",
+    category: "contacts",
+    description: {
+      en: "Request form on top of a photo of your place.",
+      ru: "Форма заявки поверх фото вашего места.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "location-list",
+    blockId: "locations-02",
+    name: "Location List",
+    category: "contacts",
+    description: {
+      en: "Compact list of addresses next to the title.",
+      ru: "Компактный список адресов рядом с заголовком.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "location-map",
+    blockId: "locations-03",
+    name: "Location Map",
+    category: "contacts",
+    description: {
+      en: "Pick an address and see it on a map.",
+      ru: "Выбираете адрес и видите его на карте.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "team-list",
+    blockId: "team-02",
+    name: "Team List",
+    category: "team",
+    description: {
+      en: "People in rows next to the title.",
+      ru: "Люди строками рядом с заголовком.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "team-portraits",
+    blockId: "team-03",
+    name: "Team Portraits",
+    category: "team",
+    description: {
+      en: "Wide cards with a portrait on the left.",
+      ru: "Широкие карточки с портретом слева.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "review-slider",
+    blockId: "reviews-02",
+    name: "Review Slider",
+    category: "reviews",
+    description: {
+      en: "One large quote at a time with arrows and swipe.",
+      ru: "Одна крупная цитата, остальные листаются стрелками или пальцем.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "review-columns",
+    blockId: "reviews-03",
+    name: "Review Columns",
+    category: "reviews",
+    description: {
+      en: "Quotes of any length in columns without boxes.",
+      ru: "Цитаты любой длины в колонках, без рамок.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "story-wide",
+    blockId: "story-02",
+    name: "Story Wide",
+    category: "content",
+    description: {
+      en: "Title, text beside it and a wide photo below.",
+      ru: "Заголовок, текст рядом и широкое фото снизу.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "story-panel",
+    blockId: "story-03",
+    name: "Story Panel",
+    category: "content",
+    description: {
+      en: "Text in a tinted panel with a photo to its edge.",
+      ru: "Текст на цветной панели, фото до самого края.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "gallery-captions",
+    blockId: "gallery-02",
+    name: "Gallery Captions",
+    category: "content",
+    description: {
+      en: "Equal photos with captions, all on the page.",
+      ru: "Одинаковые фото с подписями, все сразу на странице.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "gallery-strip",
+    blockId: "gallery-03",
+    name: "Gallery Strip",
+    category: "content",
+    description: {
+      en: "Photos of one height in a row that scrolls sideways.",
+      ru: "Фото одной высоты в ряд, листаются вбок.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "cta-bar",
+    blockId: "cta-02",
+    name: "CTA Bar",
+    category: "marketing",
+    description: {
+      en: "A quiet line with a button.",
+      ru: "Спокойная полоса с кнопкой.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "cta-signup",
+    blockId: "cta-03",
+    name: "CTA Signup",
+    category: "marketing",
+    description: {
+      en: "Panel that collects e-mail addresses.",
+      ru: "Панель для сбора адресов почты.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "footer-contacts",
+    blockId: "footer-04",
+    name: "Footer Contacts",
+    category: "footers",
+    description: {
+      en: "Footer with a large phone, address and opening hours.",
+      ru: "Подвал с крупным телефоном, адресом и часами работы.",
+    },
+    isNew: true,
+  },
+  {
+    slug: "footer-line",
+    blockId: "footer-05",
+    name: "Footer Line",
+    category: "footers",
+    description: {
+      en: "The smallest footer, in one line.",
+      ru: "Самый маленький подвал, в одну строку.",
+    },
+    isNew: true,
+  },
   {
     slug: "hero-simple",
     name: "Simple Hero",
@@ -1302,28 +1297,40 @@ export const BLOCK_ITEMS: BlockItem[] = [
  * Get block by slug
  */
 export function getBlock(slug: string): BlockItem | undefined {
-  return BLOCK_ITEMS.find((b) => b.slug === slug)
+  return getVisibleBlocks().find((b) => b.slug === slug)
 }
 
 /**
  * Get blocks by category
  */
 export function getBlocksByCategory(category: string): BlockItem[] {
-  return BLOCK_ITEMS.filter((b) => b.category === category)
+  return getVisibleBlocks().filter((b) => b.category === category)
 }
 
 /**
  * Get featured blocks
  */
 export function getFeaturedBlocks(): BlockItem[] {
-  return BLOCK_ITEMS.filter((b) => b.isFeatured)
+  return getVisibleBlocks().filter((b) => b.isFeatured)
 }
 
 /**
- * Get available blocks (not coming soon)
+ * Blocks open to visitors: they have a live preview and an install command.
+ * Drafts and "coming soon" entries never get here.
  */
-export function getAvailableBlocks(): BlockItem[] {
-  return BLOCK_ITEMS.filter((b) => !b.isComingSoon)
+export const PUBLISHED_BLOCKS = BLOCK_ITEMS.filter(
+  (b) => b.blockId && !b.isComingSoon && !isDraftBlock(b.slug),
+)
+
+/** Blocks shown in this build: preview adds drafts, local development shows all. */
+export function getVisibleBlocks(): BlockItem[] {
+  if (isDevelopment()) return BLOCK_ITEMS
+  if (LABS_ENABLED) return BLOCK_ITEMS.filter((b) => !b.isComingSoon)
+  return PUBLISHED_BLOCKS
+}
+
+export function countBlocksInCategory(category: string): number {
+  return getBlocksByCategory(category).length
 }
 
 /**
@@ -1333,47 +1340,7 @@ export function getBlockRegistryUrl(slug: string): string {
   return `${BLOCKS_REGISTRY_BASE_URL}/${slug}.json`
 }
 
-/**
- * Count blocks in a category
- */
-export function countBlocksInCategory(category: string): number {
-  return getBlocksByCategory(category).length
-}
-
-/**
- * Count available blocks in a category (not coming soon)
- */
-export function countAvailableBlocksInCategory(category: string): number {
-  return BLOCK_ITEMS.filter((b) => b.category === category && !b.isComingSoon)
-    .length
-}
-
-/**
- * Check if we're in development mode
- */
+/** Check if we're in development mode */
 export function isDevelopment(): boolean {
   return process.env.NODE_ENV === "development"
-}
-
-/**
- * Get blocks for display (respects dev/prod mode)
- * In production: only shows available blocks (not coming soon)
- * In development: shows all blocks including coming soon
- */
-export function getDisplayBlocks(): BlockItem[] {
-  if (isDevelopment()) {
-    return BLOCK_ITEMS
-  }
-  return getAvailableBlocks()
-}
-
-/**
- * Get blocks by category for display (respects dev/prod mode)
- */
-export function getDisplayBlocksByCategory(category: string): BlockItem[] {
-  const blocks = getBlocksByCategory(category)
-  if (isDevelopment()) {
-    return blocks
-  }
-  return blocks.filter((b) => !b.isComingSoon)
 }

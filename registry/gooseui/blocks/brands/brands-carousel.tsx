@@ -1,16 +1,17 @@
 "use client"
 
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 
 const brands = [
-  { name: "Vercel", logo: "▲" },
-  { name: "Stripe", logo: "S" },
-  { name: "GitHub", logo: "⬡" },
-  { name: "Notion", logo: "N" },
-  { name: "Linear", logo: "◇" },
-  { name: "Figma", logo: "F" },
-  { name: "Slack", logo: "#" },
-  { name: "Discord", logo: "◯" },
+  { name: "Studio" },
+  { name: "Cloud" },
+  { name: "Pay" },
+  { name: "Maps" },
+  { name: "Care" },
+  { name: "Labs" },
+  { name: "Music" },
+  { name: "Travel" },
 ]
 
 interface BrandsCarouselProps {
@@ -36,7 +37,7 @@ export function BrandsCarousel({
         {/* Section Header */}
         <div className="text-center mb-10">
           <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            Trusted by industry leaders
+            Products by Arkelmo
           </p>
         </div>
 
@@ -70,12 +71,10 @@ export function BrandsCarousel({
   )
 }
 
-function BrandLogo({ brand }: { brand: { name: string; logo: string } }) {
+function BrandLogo({ brand }: { brand: { name: string } }) {
   return (
     <div className="flex items-center gap-3 px-6 py-4 rounded-lg border bg-card/50 hover:bg-card transition-colors">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-muted text-lg font-bold">
-        {brand.logo}
-      </div>
+      <DemoLogo className="size-7" />
       <span className="text-lg font-semibold text-muted-foreground whitespace-nowrap">
         {brand.name}
       </span>
@@ -93,7 +92,7 @@ export function BrandsCarouselDouble({ className }: { className?: string }) {
         {/* Section Header */}
         <div className="text-center mb-10">
           <p className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
-            Powering the best teams worldwide
+            Everything Arkelmo makes
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import { getBlockById, getBlockComponent } from "@/lib/blocks"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 
 export const metadata = {
   title: { absolute: "Варианты секций" },
@@ -209,7 +209,7 @@ export default async function Page({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  if (!BLOCKS_ENABLED) notFound()
+  if (!LABS_ENABLED) notFound()
   setRequestLocale((await params).locale)
   return (
     <main>

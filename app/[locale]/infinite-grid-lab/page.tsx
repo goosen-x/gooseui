@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import { InfiniteGridDemo } from "@/app/[locale]/(docs)/docs/components/infinite-grid/infinite-grid-demo"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 
 export const metadata = {
   title: { absolute: "Infinite Grid" },
@@ -14,7 +14,7 @@ export default async function Page({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  if (!BLOCKS_ENABLED) notFound()
+  if (!LABS_ENABLED) notFound()
   const { locale } = await params
   setRequestLocale(locale)
   return (
