@@ -1,13 +1,6 @@
-node_modules
-.next
-.git
-.env*
-npm-debug.log*
-Dockerfile
-.dockerignore
-docs
-
-.local-pages
-
-/examples/*
-!/examples/presets
+# Only the finished build goes into the image
+*
+!public
+!.next/standalone
+!.next/static
+!.next/cache/fetch-cache

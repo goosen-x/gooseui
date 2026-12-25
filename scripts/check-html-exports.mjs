@@ -4,11 +4,13 @@
 // - the docs format switcher (React / HTML, Tailwind / CSS Modules for React) in a real browser;
 // - the published Switch CSS Module.
 //   CHROME_CHANNEL=chrome (default) or CHROME_PATH=/path/to/chrome, ONLY=slug,slug
+//   SHARD=2/3 checks a part of the exports, see scripts/shard.mjs
 //   OLD_SNIPPETS=path/to/old html-snippets.generated.ts + COMPARE_DIR=dir: compare with earlier exports
 import assert from "node:assert/strict"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
+import { firstShard, inParallel, shard } from "./shard.mjs"
 
 const require = createRequire(import.meta.url)
 const { chromium } = require("playwright-core")
@@ -404,13 +406,11 @@ const INTERACTIONS = {
   },
 }
 
-async function checkExports(page) {
-  const failures = []
+/** Takes exports from the shared queue until it is empty. */
+async function checkQueue(page, queue, failures) {
   let errors = []
   page.on("pageerror", (e) => errors.push(e.message))
-  const only = process.env.ONLY?.split(",")
-  for (const [slug, snippet] of Object.entries(HTML_SNIPPETS)) {
-    if (only && !only.includes(slug)) continue
+  for (const [slug, snippet] of queue) {
     const lint = [...lintPlain(slug, plainSource(slug)), ...sourceProblems(slug, snippet), ...bundleProblems(slug, snippet), ...markdownProblems(slug, snippet)]
     if (lint.length) failures.push({ slug, issues: lint })
     for (const mode of MODES) {
@@ -438,10 +438,19 @@ async function checkExports(page) {
       if (issues.length) failures.push({ slug, mode: mode.name, issues })
     }
   }
+}
+
+async function checkExports(newPage) {
+  const failures = []
+  const only = process.env.ONLY?.split(",")
+  const all = Object.entries(HTML_SNIPPETS).filter(([slug]) => !only || only.includes(slug))
+  const part = shard(all)
+  const queue = part.values()
+  await inParallel(async () => checkQueue(await newPage(), queue, failures))
   for (const f of failures) console.error(JSON.stringify(f))
   assert.equal(failures.length, 0, `${failures.length} export checks failed`)
   if (outOfNav.length) console.warn(`Not in docs navigation, so not listed in llms.txt (checked by route): ${outOfNav.join(", ")}`)
-  console.log(`HTML exports checked: ${only?.length ?? Object.keys(HTML_SNIPPETS).length} × ${MODES.map((m) => m.name).join(", ")}; interactions: ${Object.keys(INTERACTIONS).length}; axe: ${axe ? "yes" : "not installed"}`)
+  console.log(`HTML exports checked: ${part.length} of ${all.length} × ${MODES.map((m) => m.name).join(", ")}; interactions: ${part.filter(([slug]) => INTERACTIONS[slug]).length}; axe: ${axe ? "yes" : "not installed"}`)
 }
 
 /**
@@ -747,12 +756,18 @@ createRoot(document.querySelector("main")).render(
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: process.env.CHROME_CHANNEL || "chrome" })
 try {
-  const page = await browser.newPage()
-  await page.route("**/*", (route) => route.abort())
-  await checkExports(page)
-  await compareWithOld(page)
-  await checkSwitch(page)
-  await checkDocsSwitcher(browser)
+  const newPage = async () => {
+    const page = await browser.newPage()
+    await page.route("**/*", (route) => route.abort())
+    return page
+  }
+  await checkExports(newPage)
+  if (firstShard) {
+    const page = await newPage()
+    await compareWithOld(page)
+    await checkSwitch(page)
+    await checkDocsSwitcher(browser)
+  }
 } finally {
   await browser.close()
 }
