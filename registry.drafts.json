@@ -1560,6 +1560,261 @@
           "target": "components/ui/select/select.module.css"
         }
       ]
+    },
+    {
+      "name": "admin-core",
+      "type": "registry:lib",
+      "title": "Admin Core",
+      "description": "Description of a collection and everything that follows from it: validation, access by role, drafts, filters, versions. Plain TypeScript without React.",
+      "dependencies": [
+        "zod"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/lib/admin-core/diff.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/diff.ts"
+        },
+        {
+          "path": "registry/gooseui/lib/admin-core/index.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/index.ts"
+        },
+        {
+          "path": "registry/gooseui/lib/admin-core/operations.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/operations.ts"
+        },
+        {
+          "path": "registry/gooseui/lib/admin-core/query.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/query.ts"
+        },
+        {
+          "path": "registry/gooseui/lib/admin-core/schema.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/schema.ts"
+        },
+        {
+          "path": "registry/gooseui/lib/admin-core/texts.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/texts.ts"
+        },
+        {
+          "path": "registry/gooseui/lib/admin-core/validate.ts",
+          "type": "registry:lib",
+          "target": "lib/admin-core/validate.ts"
+        }
+      ]
+    },
+    {
+      "name": "collection-list",
+      "type": "registry:block",
+      "title": "Collection List",
+      "description": "List of records built from the description of a collection: search, filters, columns, sorting, pages, selection and bulk editing.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/admin-core",
+        "@gooseui/alert",
+        "@gooseui/alert-dialog",
+        "@gooseui/badge",
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/combobox",
+        "@gooseui/data-table",
+        "@gooseui/date-picker",
+        "@gooseui/field",
+        "@gooseui/filter-builder",
+        "@gooseui/input",
+        "@gooseui/input-group",
+        "@gooseui/pagination",
+        "@gooseui/popover",
+        "@gooseui/repeater",
+        "@gooseui/select",
+        "@gooseui/sheet",
+        "@gooseui/spinner",
+        "@gooseui/switch",
+        "@gooseui/textarea",
+        "@gooseui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/admin/collection-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/collection-list.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/admin-labels.ts",
+          "type": "registry:block",
+          "target": "components/blocks/admin/admin-labels.ts"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/admin-provider.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/admin-provider.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/confirm-dialog.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-field.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-field.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-value.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-value.tsx"
+        }
+      ]
+    },
+    {
+      "name": "record-form",
+      "type": "registry:block",
+      "title": "Record Form",
+      "description": "Edit form of a record built from the description of its collection: tabs, groups, rows, drafts, checks and a choice when two people edit at once.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/admin-core",
+        "@gooseui/alert",
+        "@gooseui/alert-dialog",
+        "@gooseui/button",
+        "@gooseui/collapsible",
+        "@gooseui/combobox",
+        "@gooseui/date-picker",
+        "@gooseui/dialog",
+        "@gooseui/field",
+        "@gooseui/filter-builder",
+        "@gooseui/input",
+        "@gooseui/input-group",
+        "@gooseui/repeater",
+        "@gooseui/select",
+        "@gooseui/spinner",
+        "@gooseui/switch",
+        "@gooseui/tabs",
+        "@gooseui/textarea",
+        "@gooseui/toast",
+        "@gooseui/value-diff"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/admin/record-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/admin-labels.ts",
+          "type": "registry:block",
+          "target": "components/blocks/admin/admin-labels.ts"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/admin-provider.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/admin-provider.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/confirm-dialog.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-diff.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-diff.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-field.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-field.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-value.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-value.tsx"
+        }
+      ]
+    },
+    {
+      "name": "record-versions",
+      "type": "registry:block",
+      "title": "Record Versions",
+      "description": "Versions of a record: the list, a comparison by fields and restoring.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/admin-core",
+        "@gooseui/alert",
+        "@gooseui/alert-dialog",
+        "@gooseui/badge",
+        "@gooseui/button",
+        "@gooseui/collapsible",
+        "@gooseui/combobox",
+        "@gooseui/data-table",
+        "@gooseui/date-picker",
+        "@gooseui/dialog",
+        "@gooseui/field",
+        "@gooseui/filter-builder",
+        "@gooseui/input",
+        "@gooseui/input-group",
+        "@gooseui/repeater",
+        "@gooseui/select",
+        "@gooseui/spinner",
+        "@gooseui/switch",
+        "@gooseui/tabs",
+        "@gooseui/textarea",
+        "@gooseui/toast",
+        "@gooseui/value-diff"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/admin/record-versions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-versions.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/admin-labels.ts",
+          "type": "registry:block",
+          "target": "components/blocks/admin/admin-labels.ts"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/admin-provider.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/admin-provider.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/confirm-dialog.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-diff.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-diff.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-field.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-field.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-form.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-form.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/admin/record-value.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/admin/record-value.tsx"
+        }
+      ]
     }
   ]
 }
