@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-marquee",
+  "title": "Logo Marquee",
+  "description": "Logos in a slow moving row with a pause switch.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/marquee"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/marketing/logo-marquee.tsx",
+      "content": "import { Pause, Play } from \"lucide-react\"\nimport { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { DemoLogo } from \"@/registry/gooseui/blocks/brand/demo-logo\"\nimport { Marquee } from \"@/registry/gooseui/ui/marquee\"\n\nexport type LogoMarqueeProps = {\n  title?: ReactNode\n  /** Without a picture the name is shown as text, after the mark if there is one */\n  items?: {\n    id: string\n    name: string\n    image?: string\n    mark?: ReactNode\n    href?: string\n  }[]\n  /** Accessible name of the pause switch */\n  pauseLabel?: string\n  className?: string\n}\n\nconst demo = [\n  { id: \"studio\", name: \"Studio\", mark: <DemoLogo className=\"size-6\" /> },\n  { id: \"cloud\", name: \"Cloud\", mark: <DemoLogo className=\"size-6\" /> },\n  { id: \"pay\", name: \"Pay\", mark: <DemoLogo className=\"size-6\" /> },\n  { id: \"maps\", name: \"Maps\", mark: <DemoLogo className=\"size-6\" /> },\n  { id: \"care\", name: \"Care\", mark: <DemoLogo className=\"size-6\" /> },\n  { id: \"labs\", name: \"Labs\", mark: <DemoLogo className=\"size-6\" /> },\n]\n\nfunction Logo({\n  name,\n  image,\n  mark,\n}: {\n  name: string\n  image?: string\n  mark?: ReactNode\n}) {\n  return image ? (\n    <img\n      src={image}\n      alt={name}\n      loading=\"lazy\"\n      className=\"h-8 w-auto max-w-40 object-contain\"\n    />\n  ) : (\n    <span className=\"flex items-center gap-2 text-xl font-semibold tracking-tight\">\n      {mark}\n      {name}\n    </span>\n  )\n}\n\n/**\n * Logos in a slow moving row. It stops under the pointer, with the switch and\n * for people who ask for less motion.\n */\nexport function LogoMarquee({\n  title = \"Products by Arkelmo\",\n  items = demo,\n  pauseLabel = \"Stop the row\",\n  className,\n}: LogoMarqueeProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\n        \"[&:has(:checked)_.gooseui-marquee-track]:[animation-play-state:paused]!\",\n        className,\n      )}\n    >\n      <div className=\"mb-6 flex items-center justify-between gap-4\">\n        {title && (\n          <p id={id} className=\"text-lg text-balance text-muted-foreground\">\n            {title}\n          </p>\n        )}\n        <label className=\"ms-auto grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border text-muted-foreground transition-colors hover:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:hidden\">\n          <input\n            type=\"checkbox\"\n            aria-label={pauseLabel}\n            className=\"peer sr-only\"\n          />\n          <Pause aria-hidden=\"true\" className=\"size-4 peer-checked:hidden\" />\n          <Play\n            aria-hidden=\"true\"\n            className=\"hidden size-4 peer-checked:block\"\n          />\n        </label>\n      </div>\n      <Marquee\n        pauseOnHover\n        gap={64}\n        duration={items.length * 6}\n        // One copy may be narrower than the page, so short lists repeat more.\n        repeat={Math.ceil(18 / items.length) + 1}\n      >\n        {items.map(({ id, href, ...logo }) =>\n          href ? (\n            <a\n              key={id}\n              href={href}\n              className=\"shrink-0 rounded-sm py-3 whitespace-nowrap transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring\"\n            >\n              <Logo {...logo} />\n            </a>\n          ) : (\n            <div key={id} className=\"shrink-0 py-3 whitespace-nowrap\">\n              <Logo {...logo} />\n            </div>\n          ),\n        )}\n      </Marquee>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/marketing/logo-marquee.tsx"
+    },
+    {
+      "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+      "content": "/**\n * Logo of Arkelmo, an invented company used in the example data of every block.\n * Pass your own mark through the `logo` prop or replace this file.\n */\nexport function DemoLogo({ className = \"size-7\" }: { className?: string }) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      aria-hidden=\"true\"\n      className={`shrink-0 ${className}`}\n      fill=\"var(--header-accent, var(--primary))\"\n    >\n      <path d=\"M11.25 0v11.25H0A11.25 11.25 0 0 1 11.25 0z\" />\n      <path d=\"M12.75 0A11.25 11.25 0 0 1 24 11.25H12.75z\" opacity=\".55\" />\n      <path d=\"M0 12.75h11.25V24H0z\" opacity=\".55\" />\n      <path d=\"M12.75 12.75H24V24a11.25 11.25 0 0 1-11.25-11.25z\" />\n    </svg>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/brand/demo-logo.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

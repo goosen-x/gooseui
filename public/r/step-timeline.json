@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-timeline",
+  "title": "Step Timeline",
+  "description": "Steps along a vertical line with a time for each.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/content/step-timeline.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\n\nexport type StepTimelineProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: {\n    id: string\n    title: string\n    description?: string\n    /** Stands to the left of the line: a time, a day or a duration */\n    time?: string\n  }[]\n  action?: { label: string; href: string }\n  className?: string\n}\n\nconst demo = [\n  {\n    id: \"ask\",\n    title: \"Leave a request\",\n    description: \"Tell us the address and the number of rooms.\",\n    time: \"2 minutes\",\n  },\n  {\n    id: \"confirm\",\n    title: \"Confirm the time\",\n    description: \"We call back and agree on the day and the price.\",\n    time: \"Same day\",\n  },\n  {\n    id: \"clean\",\n    title: \"Get a clean home\",\n    description: \"Check the work with the cleaner and pay after that.\",\n    time: \"3 hours\",\n  },\n]\n\n/** Steps along a line, with the time of each on the left. */\nexport function StepTimeline({\n  title = \"How the day goes\",\n  description,\n  items = demo,\n  action,\n  className,\n}: StepTimelineProps = {}) {\n  const id = useId()\n  const timed = items.some((item) => item.time)\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n        >\n          {title}\n        </h2>\n      )}\n      {description && (\n        <p className=\"mb-10 max-w-2xl text-lg text-pretty text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      <ol className={cn(\"max-w-4xl\", timed && \"@2xl:ms-44\")}>\n        {items.map((item) => (\n          <li\n            key={item.id}\n            className=\"group relative border-s ps-8 pb-10 last:border-transparent last:pb-0\"\n          >\n            <span\n              aria-hidden=\"true\"\n              className=\"absolute -start-[calc(0.4375rem+0.5px)] top-1.5 size-3.5 rounded-full border-2 border-primary bg-background group-first:bg-primary\"\n            />\n            {item.time && (\n              <p className=\"mb-1 font-semibold tabular-nums @2xl:absolute @2xl:-start-44 @2xl:mb-0 @2xl:w-36 @2xl:text-end @2xl:leading-7\">\n                {item.time}\n              </p>\n            )}\n            <h3 className=\"text-xl leading-7 font-semibold text-balance\">\n              {item.title}\n            </h3>\n            {item.description && (\n              <p className=\"mt-1.5 max-w-[60ch] text-pretty text-muted-foreground\">\n                {item.description}\n              </p>\n            )}\n          </li>\n        ))}\n      </ol>\n      {action && (\n        <Button\n          asChild\n          size=\"lg\"\n          className={cn(\"mt-10\", timed && \"@2xl:ms-44\")}\n        >\n          <a href={action.href}>{action.label}</a>\n        </Button>\n      )}\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/content/step-timeline.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

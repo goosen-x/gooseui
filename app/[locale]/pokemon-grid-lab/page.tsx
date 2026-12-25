@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 import { PokemonGrid } from "./pokemon-grid"
 
 export const metadata = {
@@ -35,7 +35,7 @@ export default async function Page({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  if (!BLOCKS_ENABLED) notFound()
+  if (!LABS_ENABLED) notFound()
   const { locale } = await params
   setRequestLocale(locale)
   return (

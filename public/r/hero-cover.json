@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-cover",
+  "title": "Hero Cover",
+  "description": "Full-width photo with a title, two buttons and a row of facts.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/hero/hero-cover.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\n\ntype Action = { label: string; href: string }\nexport type HeroCoverProps = {\n  eyebrow?: ReactNode\n  title?: ReactNode\n  description?: ReactNode\n  image?: { src: string; alt: string }\n  /** `null` hides the button */\n  action?: Action | null\n  secondary?: Action | null\n  /** Up to three short facts in the bottom row */\n  facts?: string[]\n  className?: string\n}\n\n/** Full-width photo with the title on top of it. */\nexport function HeroCover({\n  eyebrow,\n  title = \"Coffee roasted next door\",\n  description = \"Espresso, filter and fresh pastries from eight in the morning.\",\n  image = {\n    src: \"https://gooseui.pro/blocks/presets/coffee/cover.webp\",\n    alt: \"Espresso pouring into a white cup\",\n  },\n  action = { label: \"See the menu\", href: \"#menu\" },\n  secondary = { label: \"Find a shop\", href: \"#locations\" },\n  facts = [],\n  className,\n}: HeroCoverProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={id}\n      className={cn(\n        \"@container relative isolate overflow-hidden bg-neutral-950 text-white\",\n        className,\n      )}\n    >\n      {image && (\n        <img\n          src={image.src}\n          alt={image.alt}\n          fetchPriority=\"high\"\n          className=\"absolute inset-0 -z-20 size-full object-cover\"\n        />\n      )}\n      <div\n        aria-hidden=\"true\"\n        className=\"absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/50 to-black/30 @3xl:bg-linear-to-r @3xl:from-black/80 @3xl:via-black/50 @3xl:to-black/10\"\n      />\n      <div className=\"mx-auto flex min-h-[min(88svh,46rem)] max-w-6xl flex-col justify-end px-5 pt-32 pb-8 @3xl:pb-12\">\n        {eyebrow && <p className=\"mb-4 font-medium\">{eyebrow}</p>}\n        <h1\n          id={id}\n          className=\"max-w-[14ch] text-[clamp(2.75rem,8cqi,6rem)] leading-[.98] font-semibold tracking-tight text-balance wrap-anywhere\"\n        >\n          {title}\n        </h1>\n        {description && (\n          <p className=\"mt-5 max-w-[42ch] text-lg text-pretty text-white/90 @3xl:text-xl\">\n            {description}\n          </p>\n        )}\n        {(action || secondary) && (\n          <div className=\"mt-8 flex flex-wrap gap-3\">\n            {action && (\n              <Button asChild size=\"lg\">\n                <a href={action.href}>{action.label}</a>\n              </Button>\n            )}\n            {secondary && (\n              <Button\n                asChild\n                size=\"lg\"\n                variant=\"outline\"\n                className=\"border-white/60 bg-black/20 text-white hover:bg-white/15 hover:text-white dark:border-white/60 dark:bg-black/20\"\n              >\n                <a href={secondary.href}>{secondary.label}</a>\n              </Button>\n            )}\n          </div>\n        )}\n        {facts.length > 0 && (\n          <ul className=\"mt-10 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/30 pt-5 text-sm font-medium\">\n            {facts.map((fact) => (\n              <li key={fact}>{fact}</li>\n            ))}\n          </ul>\n        )}\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/hero/hero-cover.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

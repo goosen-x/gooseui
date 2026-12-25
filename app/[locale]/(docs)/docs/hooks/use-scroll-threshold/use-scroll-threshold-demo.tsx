@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { useScrollThreshold } from "@/registry/gooseui/hooks/use-scroll-threshold"
 
 const en = {
-  brand: "Acme Store",
+  brand: "Arkelmo",
   links: ["Catalog", "Sale", "Help"],
   offset: "scrollTop",
   state: "compact",
@@ -20,7 +20,7 @@ const en = {
 const content: Dict<typeof en> = {
   en,
   ru: {
-    brand: "Магазин",
+    brand: "Arkelmo",
     links: ["Каталог", "Скидки", "Помощь"],
     offset: "scrollTop",
     state: "compact",

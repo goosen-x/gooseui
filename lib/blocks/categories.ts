@@ -29,13 +29,8 @@ import {
   UsersRound,
   Wallet,
 } from "lucide-react"
-import { BLOCKS_ENABLED } from "../config/features"
 import type { CategoryMetadata } from "./declarations"
-import {
-  countAvailableBlocksInCategory,
-  countBlocksInCategory,
-  isDevelopment,
-} from "./metadata"
+import { getDisplayBlocksByCategory, isDevelopment } from "./metadata"
 
 /**
  * All block categories
@@ -54,8 +49,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "footers",
     name: { en: "Footers", ru: "Футеры" },
     description: {
-      en: "Site footers, newsletter, social links",
-      ru: "Футеры сайта, рассылка, ссылки на соцсети",
+      en: "Footers with contacts and links",
+      ru: "Футеры с контактами и ссылками",
     },
     icon: PanelBottom,
   },
@@ -63,8 +58,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "hero",
     name: { en: "Hero Sections", ru: "Hero-секции" },
     description: {
-      en: "Landing heroes, split layouts, with video/images",
-      ru: "Hero для лендингов, раскладки в две колонки, с видео и изображениями",
+      en: "First screens with a photo, a screenshot or a sign-up field",
+      ru: "Первые экраны с фото, скриншотом или полем подписки",
     },
     icon: Rocket,
   },
@@ -124,62 +119,57 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     icon: LayoutDashboard,
     hasCharts: true,
   },
-  // Draft categories. Remove the condition when their first block is accepted.
-  ...(BLOCKS_ENABLED
-    ? [
-        {
-          id: "prices",
-          name: { en: "Prices", ru: "Цены" },
-          description: {
-            en: "Packages, menus and price lists",
-            ru: "Пакеты, меню и прайс-листы",
-          },
-          icon: ReceiptText,
-        },
-        {
-          id: "team",
-          name: { en: "Team", ru: "Команда" },
-          description: {
-            en: "People with roles and booking links",
-            ru: "Люди, роли и запись на приём",
-          },
-          icon: UsersRound,
-        },
-        {
-          id: "contacts",
-          name: { en: "Contacts", ru: "Контакты" },
-          description: {
-            en: "Request forms, addresses and opening hours",
-            ru: "Формы заявки, адреса и часы работы",
-          },
-          icon: MapPin,
-        },
-        {
-          id: "content",
-          name: { en: "Content", ru: "Содержание" },
-          description: {
-            en: "Benefits, steps, questions, text and photos",
-            ru: "Преимущества, шаги, вопросы, текст и фото",
-          },
-          icon: Images,
-        },
-        {
-          id: "reviews",
-          name: { en: "Reviews", ru: "Отзывы" },
-          description: {
-            en: "Reviews with a link to the original",
-            ru: "Отзывы со ссылкой на оригинал",
-          },
-          icon: MessageSquareQuote,
-        },
-      ]
-    : []),
+  {
+    id: "prices",
+    name: { en: "Prices", ru: "Цены" },
+    description: {
+      en: "Packages, menus and price lists",
+      ru: "Пакеты, меню и прайс-листы",
+    },
+    icon: ReceiptText,
+  },
+  {
+    id: "team",
+    name: { en: "Team", ru: "Команда" },
+    description: {
+      en: "People with roles and booking links",
+      ru: "Люди, роли и запись на приём",
+    },
+    icon: UsersRound,
+  },
+  {
+    id: "contacts",
+    name: { en: "Contacts", ru: "Контакты" },
+    description: {
+      en: "Request forms, addresses and opening hours",
+      ru: "Формы заявки, адреса и часы работы",
+    },
+    icon: MapPin,
+  },
+  {
+    id: "content",
+    name: { en: "Content", ru: "Содержание" },
+    description: {
+      en: "Benefits, steps, questions, text and photos",
+      ru: "Преимущества, шаги, вопросы, текст и фото",
+    },
+    icon: Images,
+  },
+  {
+    id: "reviews",
+    name: { en: "Reviews", ru: "Отзывы" },
+    description: {
+      en: "Reviews with a link to the original",
+      ru: "Отзывы со ссылкой на оригинал",
+    },
+    icon: MessageSquareQuote,
+  },
   {
     id: "web3",
     name: { en: "Web3", ru: "Web3" },
     description: {
-      en: "Wallet connections, NFT cards, token dashboards",
-      ru: "Подключение кошельков, NFT-карточки, дашборды токенов",
+      en: "A tap-to-earn screen with a 3D coin",
+      ru: "Экран tap-to-earn с 3D-монетой",
     },
     icon: Wallet,
   },
@@ -187,8 +177,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "marketing",
     name: { en: "Marketing", ru: "Маркетинг" },
     description: {
-      en: "Promo banners, CTAs, pricing tables",
-      ru: "Промо-баннеры, CTA, таблицы тарифов",
+      en: "Calls to action and rows of logos",
+      ru: "Призывы к действию и ряды логотипов",
     },
     icon: Megaphone,
   },
@@ -270,46 +260,16 @@ export function getAllCategories(): CategoryMetadata[] {
 }
 
 /**
- * Get categories with block counts
- */
-export function getCategoriesWithCounts(): (CategoryMetadata & {
-  count: number
-})[] {
-  return blocksCategoriesMetadata.map((category) => ({
-    ...category,
-    count: isDevelopment()
-      ? countBlocksInCategory(category.id)
-      : countAvailableBlocksInCategory(category.id),
-  }))
-}
-
-/**
- * Get categories for display (respects dev/prod mode)
- * In production: only shows categories with available blocks
- * In development: shows all categories
+ * Categories with the number of blocks shown in this build.
+ * Empty and "coming soon" categories are visible only in local development.
  */
 export function getDisplayCategories(): (CategoryMetadata & {
   count: number
 })[] {
-  const categoriesWithCounts = getCategoriesWithCounts()
-
-  if (isDevelopment()) {
-    return categoriesWithCounts
-  }
-
-  // In production, only show categories with available blocks
-  return categoriesWithCounts.filter((c) => {
-    if (c.isComingSoon) return false
-    return c.count > 0
-  })
-}
-
-/**
- * Get available categories (not coming soon and have blocks)
- */
-export function getAvailableCategories(): CategoryMetadata[] {
-  return blocksCategoriesMetadata.filter((c) => {
-    if (c.isComingSoon) return false
-    return countAvailableBlocksInCategory(c.id) > 0
-  })
+  const categories = blocksCategoriesMetadata.map((category) => ({
+    ...category,
+    count: getDisplayBlocksByCategory(category.id).length,
+  }))
+  if (isDevelopment()) return categories
+  return categories.filter((category) => category.count > 0)
 }

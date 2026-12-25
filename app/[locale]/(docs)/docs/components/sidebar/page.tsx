@@ -32,7 +32,7 @@ const en = {
   usage: "Usage",
   examples: "Examples",
   demo: {
-    brand: "Goose Inc",
+    brand: "Arkelmo",
     platform: "Platform",
     projects: "Projects",
     playground: "Playground",
@@ -104,7 +104,7 @@ const content: Dict<typeof en> = {
     usage: "Использование",
     examples: "Примеры",
     demo: {
-      brand: "Goose Inc",
+      brand: "Arkelmo",
       platform: "Платформа",
       projects: "Проекты",
       playground: "Песочница",

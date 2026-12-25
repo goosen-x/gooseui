@@ -1,6 +1,7 @@
 import { Github, Linkedin, type LucideIcon, Mail, Twitter } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 
 // Computed at build time, avoids hydration mismatch
 const CURRENT_YEAR = 2026
@@ -9,7 +10,7 @@ const socialLinks = [
   { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
   { icon: Github, href: "https://github.com", label: "GitHub" },
   { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:hello@company.com", label: "Email" },
+  { icon: Mail, href: "mailto:hello@arkelmo.example", label: "Email" },
 ]
 
 const navLinks = [
@@ -40,7 +41,7 @@ export type FooterSimpleProps = {
 }
 
 export function FooterSimple({
-  brand = "Brand",
+  brand = "Arkelmo",
   homeHref = "/",
   logo,
   description,
@@ -57,11 +58,7 @@ export function FooterSimple({
         <div className="flex flex-col items-center text-center space-y-8">
           {/* Logo */}
           <Link href={homeHref} className="flex items-center gap-2">
-            {logo ?? (
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-lg">
-                {brand[0]}
-              </div>
-            )}
+            {logo ?? <DemoLogo className="size-9" />}
             <span className="font-bold text-2xl">{brand}</span>
           </Link>
 

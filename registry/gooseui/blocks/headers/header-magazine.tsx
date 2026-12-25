@@ -12,6 +12,7 @@ import {
 import { useTheme } from "next-themes"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   Dialog,
   DialogContent,
@@ -76,16 +77,20 @@ export interface HeaderMagazineLabels {
 }
 
 export interface HeaderMagazineProps {
-  /** Brand name shown as `first ■ second`. */
-  brand?: [string, string]
+  /** Name of the publication next to the logo. */
+  brand?: string
+  /** Replaces the default mark. */
+  logo?: React.ReactNode
   categories?: HeaderMagazineCategory[]
   /** Plain links in the desktop bar, between categories and formats. */
   featuredLinks?: HeaderMagazineLink[]
   formatLinks?: HeaderMagazineLink[]
   moreLinks?: HeaderMagazineLink[]
   labels?: Partial<HeaderMagazineLabels>
-  /** Accent color for the brand mark and the subscribe button. */
+  /** Accent color for the brand mark, the subscribe button and hovered links. */
   brandColor?: string
+  /** Text color on the subscribe button. */
+  brandForeground?: string
   onSubscribe?: () => void
   /** Render links with your router's link component. */
   renderLink?: (props: HeaderMagazineLinkProps) => React.ReactNode
@@ -110,158 +115,79 @@ const DEFAULT_LABELS: HeaderMagazineLabels = {
 
 const DEFAULT_CATEGORIES: HeaderMagazineCategory[] = [
   {
-    slug: "news",
-    name: "News",
+    slug: "cities",
+    name: "Cities",
     articles: [
-      {
-        slug: "central-bank-rate",
-        title: "Central bank holds the key rate: what it means for business",
-      },
-      { slug: "tax-reform-2026", title: "Tax reform 2026: the main changes" },
-      {
-        slug: "import-substitution",
-        title: "Import substitution: results of the year and forecasts",
-      },
-      {
-        slug: "labour-market",
-        title: "Labour market: talent shortage in IT and industry",
-      },
+      { slug: "night-bus", title: "The night bus that changed a district" },
+      { slug: "quiet-streets", title: "What happens when a street goes quiet" },
+      { slug: "roof-gardens", title: "Tomatoes on the ninth floor" },
+      { slug: "old-station", title: "A railway station becomes a library" },
     ],
   },
   {
-    slug: "business",
-    name: "Business",
+    slug: "science",
+    name: "Science",
     articles: [
-      {
-        slug: "scaling-startup",
-        title: "How to scale a startup without losing control",
-      },
-      {
-        slug: "family-business",
-        title: "Family business: handing over to the second generation",
-      },
-      { slug: "b2b-sales", title: "B2B sales: the deal cycle has halved" },
-      {
-        slug: "franchise-2026",
-        title: "Franchises 2026: where investors are looking",
-      },
+      { slug: "deep-sea", title: "Life three kilometres under water" },
+      { slug: "bird-maps", title: "How birds remember the way home" },
+      { slug: "slow-light", title: "A lab where light almost stops" },
     ],
   },
   {
-    slug: "opinions",
-    name: "Opinions",
+    slug: "food",
+    name: "Food",
     articles: [
-      {
-        slug: "ai-replacing-managers",
-        title: "AI will replace middle managers, says a CEO",
-      },
-      {
-        slug: "remote-work-end",
-        title: "Remote work is over: why companies call people back",
-      },
-      {
-        slug: "esg-trap",
-        title: "The ESG trap: the illusion of sustainability",
-      },
+      { slug: "bread", title: "Why bread smells better in the morning" },
+      { slug: "soup", title: "One soup, eleven countries" },
+      { slug: "tea", title: "Tea that grows in the fog" },
     ],
   },
   {
-    slug: "management",
-    name: "Management",
+    slug: "design",
+    name: "Design",
     articles: [
-      { slug: "okr-vs-kpi", title: "OKR vs KPI: what to pick in 2026" },
-      {
-        slug: "flat-structure",
-        title: "Flat structures: myth or working model",
-      },
-      {
-        slug: "1on1-meetings",
-        title: "1:1 meetings: turning routine into a growth tool",
-      },
+      { slug: "chairs", title: "A chair you can post in an envelope" },
+      { slug: "signs", title: "Road signs drawn by hand" },
+      { slug: "color", title: "The blue nobody could print" },
     ],
   },
   {
-    slug: "marketing",
-    name: "Marketing",
+    slug: "travel",
+    name: "Travel",
     articles: [
-      { slug: "tiktok-b2b", title: "TikTok for B2B: company case studies" },
-      {
-        slug: "performance-marketing",
-        title: "Performance marketing after Google Ads",
-      },
-      {
-        slug: "brand-platform",
-        title: "Brand platform: why it matters in the AI era",
-      },
+      { slug: "night-train", title: "Across the mountains by night train" },
+      { slug: "islands", title: "Four islands, one ferry ticket" },
+      { slug: "maps", title: "Paper maps are back" },
     ],
   },
   {
-    slug: "finance",
-    name: "Finance",
+    slug: "books",
+    name: "Books",
     articles: [
-      {
-        slug: "cfo-toolkit-2026",
-        title: "CFO toolkit 2026: what belongs in the stack",
-      },
-      {
-        slug: "cash-flow-crisis",
-        title: "Cash flow in a crisis: 5 survival rules",
-      },
-      { slug: "ipo-russia", title: "IPO on the exchange: the window is open" },
-    ],
-  },
-  {
-    slug: "career",
-    name: "Career and growth",
-    articles: [
-      { slug: "skills-2026", title: "Top 10 skills of 2026" },
-      { slug: "career-pivot", title: "Changing career at 40+: real stories" },
-      {
-        slug: "soft-skills-ai",
-        title: "Soft skills in the AI era: what becomes key",
-      },
-    ],
-  },
-  {
-    slug: "investments",
-    name: "Investments",
-    articles: [
-      {
-        slug: "private-equity",
-        title: "Private equity: who invests and where",
-      },
-      {
-        slug: "venture-2026",
-        title: "Venture market 2026: trends and segments",
-      },
-      {
-        slug: "bonds-vs-stocks",
-        title: "Bonds vs stocks: where to earn in 2026",
-      },
+      { slug: "short-novels", title: "Ten novels under two hundred pages" },
+      { slug: "letters", title: "Letters found in a second-hand book" },
+      { slug: "translators", title: "Translators choose the hardest word" },
     ],
   },
 ]
 
 const DEFAULT_FEATURED: HeaderMagazineLink[] = [
-  { label: "Special projects", href: "/special" },
-  { label: "Video", href: "/video" },
+  { label: "Photo", href: "/photo" },
+  { label: "Podcasts", href: "/podcasts" },
 ]
 
 const DEFAULT_FORMATS: HeaderMagazineLink[] = [
-  { label: "News", href: "/news" },
-  { label: "Longreads", href: "/longreads" },
-  { label: "Interviews", href: "/interview" },
-  { label: "Video", href: "/video" },
-  { label: "Special projects", href: "/special" },
+  { label: "Short reads", href: "/short" },
+  { label: "Long reads", href: "/long" },
+  { label: "Interviews", href: "/interviews" },
+  { label: "Photo stories", href: "/photo-stories" },
 ]
 
 const DEFAULT_MORE: HeaderMagazineLink[] = [
-  { label: "Useful materials", href: "/useful" },
-  { label: "Tools", href: "/tools" },
-  { label: "All sections", href: "/all-sections" },
+  { label: "About us", href: "/about" },
+  { label: "Write for us", href: "/write" },
+  { label: "Archive", href: "/archive" },
 ]
-
-const DEFAULT_BRAND_COLOR = "#00dd53"
 
 const defaultRenderLink = ({ children, ...props }: HeaderMagazineLinkProps) => (
   <a {...props}>{children}</a>
@@ -272,13 +198,15 @@ const defaultRenderLink = ({ children, ...props }: HeaderMagazineLinkProps) => (
 /* -------------------------------------------------------------------------- */
 
 export function HeaderMagazine({
-  brand = ["Business", "Partner"],
+  brand = "Arkelmo",
+  logo,
   categories = DEFAULT_CATEGORIES,
   featuredLinks = DEFAULT_FEATURED,
   formatLinks = DEFAULT_FORMATS,
   moreLinks = DEFAULT_MORE,
   labels: labelsProp,
-  brandColor = DEFAULT_BRAND_COLOR,
+  brandColor = "var(--primary)",
+  brandForeground = "var(--primary-foreground)",
   onSubscribe,
   renderLink = defaultRenderLink,
 }: HeaderMagazineProps) {
@@ -302,20 +230,12 @@ export function HeaderMagazine({
   const brandMark = (small?: boolean) => (
     <span
       className={cn(
-        "flex items-center gap-2 font-black uppercase tracking-[-0.02em] text-foreground",
-        small ? "text-[1.125rem] leading-6" : "text-[1.25rem] leading-7",
+        "flex items-center gap-2 font-bold tracking-tight text-foreground",
+        small ? "text-lg" : "text-xl",
       )}
     >
-      {brand[0]}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "inline-block rounded-[2px]",
-          small ? "size-2.5" : "size-3",
-        )}
-        style={{ backgroundColor: brandColor }}
-      />
-      {brand[1]}
+      {logo ?? <DemoLogo className={small ? "size-6" : "size-7"} />}
+      {brand}
     </span>
   )
 
@@ -343,9 +263,13 @@ export function HeaderMagazine({
     "inline-flex h-9 w-max cursor-pointer items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50"
 
   const iconButton =
-    "cursor-pointer flex items-center justify-center p-2 rounded-full border border-foreground/15 text-foreground transition-colors duration-300 ease-in-out hover:border-[#00dd53]/40 hover:text-[#00dd53]/70"
+    "cursor-pointer flex items-center justify-center p-2 rounded-full border border-foreground/15 text-foreground transition-colors duration-300 ease-in-out hover:border-(--header-accent)/40 hover:text-(--header-accent)"
 
-  const subscribeStyle = { backgroundColor: brandColor }
+  const accent = { "--header-accent": brandColor } as React.CSSProperties
+  const subscribeStyle = {
+    backgroundColor: brandColor,
+    color: brandForeground,
+  }
 
   const simpleMenu = (title: string, links: HeaderMagazineLink[]) => (
     <DropdownMenu>
@@ -387,7 +311,7 @@ export function HeaderMagazine({
       {renderLink({
         href,
         className:
-          "flex items-center px-4 py-3 text-[1rem] leading-5 tracking-[-0.01em] text-foreground cursor-pointer hover:bg-foreground/5 hover:text-[#00dd53] transition-colors",
+          "flex items-center px-4 py-3 text-[1rem] leading-5 tracking-[-0.01em] text-foreground cursor-pointer hover:bg-foreground/5 hover:text-(--header-accent) transition-colors",
         children: label,
       })}
     </SheetClose>
@@ -395,7 +319,10 @@ export function HeaderMagazine({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-foreground/10 backdrop-blur-md bg-background/80">
+      <header
+        style={accent}
+        className="sticky top-0 z-50 border-b border-foreground/10 backdrop-blur-md bg-background/80"
+      >
         <div className="flex items-center justify-between px-4 py-3 md:px-8 lg:px-12 lg:py-4">
           {renderLink({
             href: "/",
@@ -461,7 +388,7 @@ export function HeaderMagazine({
 
             <button
               type="button"
-              className="hidden md:block px-4 py-3 lg:py-4 text-[0.6875rem] leading-4 tracking-[-0.01em] whitespace-nowrap font-bold text-black rounded-[0.375rem] transition-[filter] duration-300 hover:brightness-95 cursor-pointer"
+              className="hidden md:block px-4 py-3 lg:py-4 text-[0.6875rem] leading-4 tracking-[-0.01em] whitespace-nowrap font-bold rounded-[0.375rem] transition-[filter] duration-300 hover:brightness-95 cursor-pointer"
               style={subscribeStyle}
               onClick={onSubscribe}
             >
@@ -470,7 +397,7 @@ export function HeaderMagazine({
 
             <button
               type="button"
-              className="min-[1240px]:hidden cursor-pointer text-foreground transition-colors duration-300 ease-in-out hover:text-[#00dd53]/70"
+              className="min-[1240px]:hidden cursor-pointer text-foreground transition-colors duration-300 ease-in-out hover:text-(--header-accent)"
               onClick={() => setMenuOpen(true)}
               aria-label={labels.openMenu}
               aria-expanded={menuOpen}
@@ -487,6 +414,7 @@ export function HeaderMagazine({
           side="right"
           showCloseButton={false}
           className="min-[1240px]:hidden w-[85vw] max-w-sm gap-0"
+          style={accent}
         >
           <SheetTitle className="sr-only">{labels.menuTitle}</SheetTitle>
 
@@ -532,7 +460,7 @@ export function HeaderMagazine({
           <div className="p-4 border-t border-foreground/10">
             <button
               type="button"
-              className="cursor-pointer w-full rounded-[0.375rem] px-4 py-4 text-[0.75rem] leading-4 tracking-[-0.01em] uppercase font-bold text-black"
+              className="cursor-pointer w-full rounded-[0.375rem] px-4 py-4 text-[0.75rem] leading-4 tracking-[-0.01em] uppercase font-bold"
               style={subscribeStyle}
               onClick={onSubscribe}
             >

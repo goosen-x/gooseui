@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-photo",
+  "title": "Feature Photo",
+  "description": "One large photo with a list of benefits beside it.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/features/feature-photo.tsx",
+      "content": "import { Clock, type LucideIcon, Palette, UsersRound } from \"lucide-react\"\nimport { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type FeaturePhotoProps = {\n  title?: ReactNode\n  description?: ReactNode\n  image?: { src: string; alt: string }\n  items?: {\n    id: string\n    icon?: LucideIcon\n    title: string\n    description?: string\n  }[]\n  className?: string\n}\n\nconst demo = [\n  {\n    id: \"group\",\n    icon: UsersRound,\n    title: \"Six people in a group\",\n    description: \"The teacher has time for everyone.\",\n  },\n  {\n    id: \"time\",\n    icon: Clock,\n    title: \"Two hours at the wheel\",\n    description: \"Clay, tools and an apron are waiting for you.\",\n  },\n  {\n    id: \"glaze\",\n    icon: Palette,\n    title: \"Your own glaze\",\n    description: \"Pick a color from the samples on the wall.\",\n  },\n]\n\n/** One large photo with a list of reasons beside it. */\nexport function FeaturePhoto({\n  title = \"What a class looks like\",\n  description,\n  image = {\n    src: \"https://gooseui.pro/blocks/presets/pottery/wheel.webp\",\n    alt: \"Hands shaping clay on a potter's wheel\",\n  },\n  items = demo,\n  className,\n}: FeaturePhotoProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      <div className=\"grid items-center gap-10 @3xl:grid-cols-2 @3xl:gap-16\">\n        <img\n          src={image.src}\n          alt={image.alt}\n          loading=\"lazy\"\n          className=\"aspect-[4/3] w-full rounded-xl object-cover @3xl:aspect-[4/5] @3xl:max-h-[40rem]\"\n        />\n        <div>\n          {title && (\n            <h2\n              id={id}\n              className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n            >\n              {title}\n            </h2>\n          )}\n          {description && (\n            <p className=\"mb-8 max-w-[48ch] text-lg text-pretty text-muted-foreground\">\n              {description}\n            </p>\n          )}\n          <ul className=\"space-y-7\">\n            {items.map(({ id, icon: Icon, title, description }) => (\n              <li key={id} className=\"flex gap-4\">\n                {Icon && (\n                  <span\n                    aria-hidden=\"true\"\n                    className=\"grid size-11 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary\"\n                  >\n                    <Icon strokeWidth={1.75} className=\"size-5\" />\n                  </span>\n                )}\n                <div>\n                  <h3 className=\"text-lg leading-snug font-semibold text-balance\">\n                    {title}\n                  </h3>\n                  {description && (\n                    <p className=\"mt-1 text-pretty text-muted-foreground\">\n                      {description}\n                    </p>\n                  )}\n                </div>\n              </li>\n            ))}\n          </ul>\n        </div>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/features/feature-photo.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -15,7 +15,7 @@ export default function CardPreview() {
           <p className="text-[.625rem] leading-3 text-muted-foreground">
             Product designer
             <br />
-            Goose Labs
+            Arkelmo
           </p>
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 import { useLocale } from "next-intl"
 import type { ComponentType } from "react"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { ContactCards } from "@/registry/gooseui/blocks/contacts/contact-cards"
 import { ContactPhoto } from "@/registry/gooseui/blocks/contacts/contact-photo"
 import { LocationList } from "@/registry/gooseui/blocks/contacts/location-list"
@@ -112,12 +113,12 @@ const numbers = [
   { id: "ready", value: "14", label: "дней до готовой миски" },
 ]
 const logos = [
-  { id: "north", name: "Северный ветер" },
-  { id: "lumen", name: "Люмен" },
-  { id: "bereg", name: "Берег" },
-  { id: "atlas", name: "Атлас" },
-  { id: "iva", name: "Ива и дуб" },
-  { id: "meridian", name: "Меридиан" },
+  { id: "studio", name: "Студия", mark: <DemoLogo className="size-6" /> },
+  { id: "cloud", name: "Облако", mark: <DemoLogo className="size-6" /> },
+  { id: "pay", name: "Платежи", mark: <DemoLogo className="size-6" /> },
+  { id: "maps", name: "Карты", mark: <DemoLogo className="size-6" /> },
+  { id: "care", name: "Забота", mark: <DemoLogo className="size-6" /> },
+  { id: "labs", name: "Лаборатория", mark: <DemoLogo className="size-6" /> },
 ]
 const plans = [
   {
@@ -345,13 +346,12 @@ const details = [
   {
     id: "email",
     kind: "email" as const,
-    label: "hello@example.com",
-    href: "mailto:hello@example.com",
+    label: "hello@arkelmo.example",
+    href: "mailto:hello@arkelmo.example",
   },
   { id: "address", kind: "address" as const, label: "Москва, Примерная, 12" },
 ]
 const footer = {
-  brand: "Зерно",
   links: [
     { label: "Меню", href: "#menu" },
     { label: "Зёрна", href: "#beans" },
@@ -359,7 +359,7 @@ const footer = {
     { label: "Вопросы", href: "#faq" },
   ],
   contacts: [{ label: "+7 (000) 000-00-00", href: "tel:+70000000000" }],
-  note: "© 2026 «Зерно»",
+  note: "© 2026 Arkelmo",
   legal: [{ label: "Политика конфиденциальности", href: "#privacy" }],
   labels: { links: "Разделы", contacts: "Контакты", legal: "Документы" },
 }
@@ -519,11 +519,11 @@ export const NumbersBesideDemo = demo(NumbersBeside, {
   items: numbers,
 })
 export const LogoGridDemo = demo(LogoGrid, {
-  title: "С нами работают",
+  title: "Продукты Arkelmo",
   items: logos,
 })
 export const LogoMarqueeDemo = demo(LogoMarquee, {
-  title: "С нами работают",
+  title: "Продукты Arkelmo",
   pauseLabel: "Остановить строку",
   items: logos,
 })

@@ -46,8 +46,8 @@ const demoDetails: ContactDetail[] = [
   {
     id: "email",
     kind: "email",
-    label: "hello@example.com",
-    href: "mailto:hello@example.com",
+    label: "hello@arkelmo.example",
+    href: "mailto:hello@arkelmo.example",
   },
   { id: "address", kind: "address", label: "12 Baker Street" },
 ]

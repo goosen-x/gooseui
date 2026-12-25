@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 
 type FooterLink = { label: string; href: string }
 export type FooterContactsProps = {
@@ -29,9 +30,9 @@ const focus =
 
 /** For a local business: the phone, address and hours come first. */
 export function FooterContacts({
-  brand = "Brand",
+  brand = "Arkelmo",
   homeHref = "/",
-  logo,
+  logo = <DemoLogo />,
   description = "Coffee roasted next door.",
   links = [
     { label: "Menu", href: "#menu" },
@@ -41,7 +42,7 @@ export function FooterContacts({
   ],
   contacts = [
     { label: "+1 202 555 0147", href: "tel:+12025550147" },
-    { label: "hello@example.com", href: "mailto:hello@example.com" },
+    { label: "hello@arkelmo.example", href: "mailto:hello@arkelmo.example" },
   ],
   address = "12 Baker Street",
   hours = "Every day from 8 am to 9 pm",

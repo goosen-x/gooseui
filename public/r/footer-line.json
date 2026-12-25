@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-line",
+  "title": "Footer Line",
+  "description": "The smallest footer, in one line.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/footers/footer-line.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { DemoLogo } from \"@/registry/gooseui/blocks/brand/demo-logo\"\n\ntype FooterLink = { label: string; href: string }\nexport type FooterLineProps = {\n  brand?: string\n  homeHref?: string\n  logo?: ReactNode\n  links?: FooterLink[]\n  contacts?: FooterLink[]\n  note?: ReactNode\n  /** Links next to the note, such as the privacy policy */\n  legal?: FooterLink[]\n  labels?: Partial<typeof defaultLabels>\n  className?: string\n}\n\nconst defaultLabels = { links: \"Sections\", legal: \"Documents\" }\nconst link =\n  \"inline-block rounded-sm py-1 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\nfunction Links({\n  items,\n  label,\n  className,\n}: {\n  items: FooterLink[]\n  label: string\n  className?: string\n}) {\n  return (\n    <nav aria-label={label}>\n      <ul className={cn(\"flex flex-wrap gap-x-7\", className)}>\n        {items.map((item) => (\n          <li key={item.href}>\n            <a href={item.href} className={link}>\n              {item.label}\n            </a>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  )\n}\n\n/** The smallest footer: a name, a few links and a phone in one line. */\nexport function FooterLine({\n  brand = \"Arkelmo\",\n  homeHref = \"/\",\n  logo = <DemoLogo className=\"size-6\" />,\n  links = [\n    { label: \"Menu\", href: \"#menu\" },\n    { label: \"About us\", href: \"#about\" },\n    { label: \"Questions\", href: \"#faq\" },\n  ],\n  contacts = [{ label: \"+1 202 555 0147\", href: \"tel:+12025550147\" }],\n  note = `© ${brand}`,\n  legal = [],\n  labels,\n  className,\n}: FooterLineProps = {}) {\n  const text = { ...defaultLabels, ...labels }\n  return (\n    <footer className={cn(\"@container border-t bg-background\", className)}>\n      <div className=\"mx-auto max-w-6xl px-5 py-8\">\n        <div className=\"flex flex-col gap-x-10 gap-y-5 @4xl:flex-row @4xl:items-center @4xl:justify-between\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2.5 self-start rounded-sm text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @4xl:self-auto\"\n          >\n            {logo}\n            {brand}\n          </a>\n          <Links items={links} label={text.links} />\n          {contacts.map((contact) => (\n            <a\n              key={contact.href}\n              href={contact.href}\n              className={cn(link, \"self-start font-semibold @4xl:self-auto\")}\n            >\n              {contact.label}\n            </a>\n          ))}\n        </div>\n        <div className=\"mt-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 text-sm text-muted-foreground\">\n          <p>{note}</p>\n          {legal.length > 0 && <Links items={legal} label={text.legal} />}\n        </div>\n      </div>\n    </footer>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/footers/footer-line.tsx"
+    },
+    {
+      "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+      "content": "/**\n * Logo of Arkelmo, an invented company used in the example data of every block.\n * Pass your own mark through the `logo` prop or replace this file.\n */\nexport function DemoLogo({ className = \"size-7\" }: { className?: string }) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      aria-hidden=\"true\"\n      className={`shrink-0 ${className}`}\n      fill=\"var(--header-accent, var(--primary))\"\n    >\n      <path d=\"M11.25 0v11.25H0A11.25 11.25 0 0 1 11.25 0z\" />\n      <path d=\"M12.75 0A11.25 11.25 0 0 1 24 11.25H12.75z\" opacity=\".55\" />\n      <path d=\"M0 12.75h11.25V24H0z\" opacity=\".55\" />\n      <path d=\"M12.75 12.75H24V24a11.25 11.25 0 0 1-11.25-11.25z\" />\n    </svg>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/brand/demo-logo.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

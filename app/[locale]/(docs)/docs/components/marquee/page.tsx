@@ -267,27 +267,26 @@ export default async function MarqueePage({ params }: Props) {
             slug="marquee"
             react={`import { Marquee } from "@/components/ui/marquee"
 
+function Product({ name }: { name: string }) {
+  return (
+    <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
+      <svg viewBox="0 0 24 24" className="size-6 fill-primary" aria-hidden="true">
+        <path d="M11.25 0v11.25H0A11.25 11.25 0 0 1 11.25 0z" />
+        <path d="M12.75 0A11.25 11.25 0 0 1 24 11.25H12.75z" opacity=".55" />
+        <path d="M0 12.75h11.25V24H0z" opacity=".55" />
+        <path d="M12.75 12.75H24V24a11.25 11.25 0 0 1-11.25-11.25z" />
+      </svg>
+      {name}
+    </span>
+  )
+}
+
 export default function Example() {
   return (
     <Marquee duration={20} pauseOnHover>
-      <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
-        <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-        </svg>
-        Orbitly
-      </span>
-      <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
-        <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="4" />
-        </svg>
-        Squarely
-      </span>
-      <span className="flex items-center gap-2 text-lg font-semibold text-muted-foreground">
-        <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
-          <path d="M12 3 L21 20 H3 Z" />
-        </svg>
-        Trigon
-      </span>
+      <Product name="Studio" />
+      <Product name="Cloud" />
+      <Product name="Pay" />
     </Marquee>
   )
 }`}
@@ -335,8 +334,8 @@ export default function Example() {
                 <MarqueeShortDemo />
               </div>
               <CodeBlock className="mt-4">{`<Marquee repeat={8} gap={48}>
-  <Logo name="Orbitly" />
-  <Logo name="Squarely" />
+  <Product name="Studio" />
+  <Product name="Cloud" />
 </Marquee>`}</CodeBlock>
             </div>
           </div>

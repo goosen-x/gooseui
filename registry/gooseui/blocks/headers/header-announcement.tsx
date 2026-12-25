@@ -1,6 +1,7 @@
-import { ArrowRight, Palette, Star } from "lucide-react"
+import { ArrowRight, Star, Users } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderAnnouncementActions,
   type HeaderAnnouncementActionsLabels,
@@ -86,15 +87,15 @@ const DEFAULT_LABELS: HeaderAnnouncementLabels = {
   announcement: "Announcement",
   dismiss: "Dismiss announcement",
   search: "Search",
-  searchPlaceholder: "Search tools...",
+  searchPlaceholder: "Search guides...",
   searchEmpty: "Nothing found.",
   searchNavigate: "Navigate",
   searchOpen: "Open",
   searchClose: "Close",
   favorites: "Favorites",
-  favoritesMenu: "Favorite and recent tools",
+  favoritesMenu: "Favorite and recent guides",
   favoritesEmpty:
-    "Star a tool on its page to pin it here. Recently opened tools show up on their own.",
+    "Star a guide on its page to pin it here. Recently opened guides show up on their own.",
   recent: "Recent",
   openMenu: "Open menu",
   closeMenu: "Close menu",
@@ -103,92 +104,95 @@ const DEFAULT_LABELS: HeaderAnnouncementLabels = {
 }
 
 const DEFAULT_LINKS: HeaderAnnouncementLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Tools", href: "/tools" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Overview", href: "/" },
+  { label: "Guides", href: "#guides" },
+  { label: "Events", href: "#events" },
+  { label: "Support", href: "#support" },
 ]
 
 const DEFAULT_ANNOUNCEMENT: HeaderAnnouncementMessage = {
-  prefix: "Tool of the month:",
-  text: "Color palette generator",
-  href: "/tools/color-palette",
-  icon: <Palette />,
+  prefix: "New:",
+  text: "Shared workspaces are open to every team",
+  href: "#guides/shared-workspace",
+  icon: <Users />,
 }
 
 const DEFAULT_SEARCH_ITEMS: HeaderAnnouncementSearchItem[] = [
   {
-    label: "Color palette generator",
-    href: "/tools/color-palette",
-    description: "Harmonious palettes from one color",
-    group: "Design",
+    label: "Create a shared workspace",
+    href: "#guides/shared-workspace",
+    description: "One place for files, tasks and notes",
+    group: "Getting started",
   },
   {
-    label: "Gradient builder",
-    href: "/tools/gradient",
-    description: "Linear and radial CSS gradients",
-    group: "Design",
+    label: "Invite your team",
+    href: "#guides/invite",
+    description: "Send a link or add people by email",
+    group: "Getting started",
+    keywords: ["members", "people"],
   },
   {
-    label: "Favicon generator",
-    href: "/tools/favicon",
-    description: "All icon sizes from one image",
-    group: "Design",
+    label: "Import your data",
+    href: "#guides/import",
+    description: "Bring tables and files from other apps",
+    group: "Getting started",
   },
   {
-    label: "Image compressor",
-    href: "/tools/image-compressor",
-    description: "Smaller JPG, PNG and WebP files",
-    group: "Images",
-    keywords: ["resize", "optimize"],
+    label: "Roles and access",
+    href: "#guides/roles",
+    description: "Who can view, comment and edit",
+    group: "Team",
+    keywords: ["permissions"],
   },
   {
-    label: "Background remover",
-    href: "/tools/background-remover",
-    description: "Cut out the subject in one click",
-    group: "Images",
+    label: "Work with guests",
+    href: "#guides/guests",
+    description: "Share one project without the rest",
+    group: "Team",
   },
   {
-    label: "Word counter",
-    href: "/tools/word-counter",
-    description: "Words, characters and reading time",
-    group: "Text",
+    label: "Connect a calendar",
+    href: "#guides/calendar",
+    description: "Deadlines next to your meetings",
+    group: "Integrations",
   },
   {
-    label: "Case converter",
-    href: "/tools/case-converter",
-    description: "UPPER, lower, Title and camelCase",
-    group: "Text",
+    label: "Get updates in chat",
+    href: "#guides/chat",
+    description: "Pick the events that send a message",
+    group: "Integrations",
+    keywords: ["notifications"],
   },
   {
-    label: "JSON formatter",
-    href: "/tools/json-formatter",
-    description: "Pretty-print and validate JSON",
-    group: "Developers",
+    label: "Change your plan",
+    href: "#guides/plan",
+    description: "What happens to seats and payments",
+    group: "Billing",
   },
   {
-    label: "QR code generator",
-    href: "/tools/qr-code",
-    description: "QR codes for links, Wi-Fi and text",
-    group: "Utilities",
+    label: "Download invoices",
+    href: "#guides/invoices",
+    description: "Monthly documents for accounting",
+    group: "Billing",
+    keywords: ["receipts"],
   },
   {
-    label: "Password generator",
-    href: "/tools/password",
-    description: "Strong random passwords",
-    group: "Utilities",
-    keywords: ["security"],
+    label: "Turn on two-step sign-in",
+    href: "#guides/two-step",
+    description: "A code from your phone at every sign-in",
+    group: "Security",
+    keywords: ["password"],
   },
 ]
 
 const DEFAULT_FAVORITES: HeaderAnnouncementLink[] = [
-  { label: "Color palette generator", href: "/tools/color-palette" },
-  { label: "JSON formatter", href: "/tools/json-formatter" },
+  { label: "Invite your team", href: "#guides/invite" },
+  { label: "Roles and access", href: "#guides/roles" },
 ]
 
 const DEFAULT_RECENT: HeaderAnnouncementLink[] = [
-  { label: "QR code generator", href: "/tools/qr-code" },
-  { label: "Word counter", href: "/tools/word-counter" },
+  { label: "Connect a calendar", href: "#guides/calendar" },
+  { label: "Download invoices", href: "#guides/invoices" },
 ]
 
 const defaultRenderLink = ({
@@ -211,28 +215,6 @@ const pill = (active: boolean) =>
 const menuLink =
   "flex min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors hover:bg-muted focus:bg-muted"
 
-// Pixel-grid mark: nine cells of the accent at falling opacity
-const LOGO_CELLS = [1, 0.75, 0.5, 0.75, 0.5, 0.3, 0.5, 0.3, 0.15].map(
-  (opacity, id) => ({ id, opacity }),
-)
-
-function LogoMark() {
-  return (
-    <span
-      aria-hidden="true"
-      className="grid size-7 shrink-0 grid-cols-3 overflow-hidden rounded-md transition-transform group-hover:scale-110 motion-reduce:transition-none"
-    >
-      {LOGO_CELLS.map((cell) => (
-        <span
-          key={cell.id}
-          className="bg-(--header-accent)"
-          style={{ opacity: cell.opacity }}
-        />
-      ))}
-    </span>
-  )
-}
-
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -249,7 +231,7 @@ function LogoMark() {
 export function HeaderAnnouncement({
   actions,
   homeHref = "/",
-  brand = "Toolbench",
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
   activeHref = links[0]?.href,
@@ -279,7 +261,9 @@ export function HeaderAnnouncement({
     ),
     children: (
       <>
-        {logo ?? <LogoMark />}
+        {logo ?? (
+          <DemoLogo className="size-7 transition-transform group-hover:scale-110 motion-reduce:transition-none" />
+        )}
         <span className="truncate">{brand}</span>
         <span className="sr-only">{labels.home}</span>
       </>

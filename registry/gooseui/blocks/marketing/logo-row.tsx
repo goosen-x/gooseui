@@ -1,11 +1,13 @@
 import { type ReactNode, useId } from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 
 export type LogoRowItem = {
   id: string
   name: string
-  /** Without a picture the name is shown as text */
+  /** Without a picture the name is shown as text, after the mark if there is one */
   image?: string
+  mark?: ReactNode
   href?: string
 }
 export type LogoRowProps = {
@@ -15,16 +17,16 @@ export type LogoRowProps = {
 }
 
 const demo: LogoRowItem[] = [
-  { id: "north", name: "Northwind" },
-  { id: "halden", name: "Halden & Co" },
-  { id: "lumen", name: "Lumen" },
-  { id: "fjord", name: "Fjord Studio" },
-  { id: "acorn", name: "Acorn" },
+  { id: "studio", name: "Studio", mark: <DemoLogo className="size-6" /> },
+  { id: "cloud", name: "Cloud", mark: <DemoLogo className="size-6" /> },
+  { id: "pay", name: "Pay", mark: <DemoLogo className="size-6" /> },
+  { id: "maps", name: "Maps", mark: <DemoLogo className="size-6" /> },
+  { id: "care", name: "Care", mark: <DemoLogo className="size-6" /> },
 ]
 
 /** Clients, partners or integrations in one quiet row. */
 export function LogoRow({
-  title = "Our clients",
+  title = "Products by Arkelmo",
   items = demo,
   className,
 }: LogoRowProps = {}) {
@@ -49,7 +51,7 @@ export function LogoRow({
           items.length > 2 && "@4xl:justify-between",
         )}
       >
-        {items.map(({ id, name, image, href }) => {
+        {items.map(({ id, name, image, mark, href }) => {
           const logo = image ? (
             <img
               src={image}
@@ -58,7 +60,8 @@ export function LogoRow({
               className="h-8 w-auto max-w-40 object-contain"
             />
           ) : (
-            <span className="text-xl font-semibold tracking-tight whitespace-nowrap">
+            <span className="flex items-center gap-2 text-xl font-semibold tracking-tight whitespace-nowrap">
+              {mark}
               {name}
             </span>
           )

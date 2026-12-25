@@ -13,8 +13,8 @@ const en = {
   workspace: "Workspace",
   current: "Current value:",
   workspaces: [
-    ["acme", "Acme Inc.", "12 members, Team plan"],
-    ["studio", "North Studio", "4 members, Pro plan"],
+    ["arkelmo", "Arkelmo", "12 members, Team plan"],
+    ["studio", "Arkelmo Studio", "4 members, Pro plan"],
     ["personal", "Personal", "Only you"],
   ],
   region: "Region",
@@ -39,8 +39,8 @@ const content: Dict<typeof en> = {
     workspace: "Рабочее пространство",
     current: "Текущее значение:",
     workspaces: [
-      ["acme", "Acme Inc.", "12 участников, тариф Team"],
-      ["studio", "North Studio", "4 участника, тариф Pro"],
+      ["arkelmo", "Arkelmo", "12 участников, тариф Team"],
+      ["studio", "Arkelmo Studio", "4 участника, тариф Pro"],
       ["personal", "Личное", "Только вы"],
     ],
     region: "Регион",
@@ -63,7 +63,7 @@ const content: Dict<typeof en> = {
 /** Controlled value with onValueChange. */
 export function SelectControlledDemo() {
   const t = content[useLocale() as Locale]
-  const [workspace, setWorkspace] = React.useState("acme")
+  const [workspace, setWorkspace] = React.useState("arkelmo")
   return (
     <div className="grid w-full max-w-sm gap-2">
       <Label htmlFor="select-workspace">{t.workspace}</Label>

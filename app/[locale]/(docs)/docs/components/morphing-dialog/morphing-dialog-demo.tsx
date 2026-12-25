@@ -24,7 +24,7 @@ const en = {
   profile: "Profile",
   johnDoe: "John Doe",
   softwareEngineer: "Software Engineer",
-  softwareEngineerAtAcme: "Software Engineer at Acme Inc.",
+  jobTitle: "Software Engineer at Arkelmo",
   johnIsAPassionate:
     "John is a passionate software engineer with over 10 years of experience in building web applications. He specializes in React, TypeScript, and Node.js. When not coding, he enjoys hiking and photography.",
 }
@@ -40,7 +40,7 @@ const content: Dict<typeof en> = {
     profile: "Фото профиля",
     johnDoe: "Иван Петров",
     softwareEngineer: "Разработчик",
-    softwareEngineerAtAcme: "Разработчик в Acme Inc.",
+    jobTitle: "Разработчик в Arkelmo",
     johnIsAPassionate:
       "Иван увлечённый разработчик с опытом больше 10 лет в создании веб-приложений. Специализируется на React, TypeScript и Node.js. В свободное время ходит в походы и занимается фотографией.",
   },
@@ -120,9 +120,7 @@ export function MorphingDialogCardDemo() {
               <MorphingDialogTitle className="text-xl">
                 {t.johnDoe}
               </MorphingDialogTitle>
-              <MorphingDialogSubtitle>
-                {t.softwareEngineerAtAcme}
-              </MorphingDialogSubtitle>
+              <MorphingDialogSubtitle>{t.jobTitle}</MorphingDialogSubtitle>
             </div>
           </div>
           <MorphingDialogDescription>

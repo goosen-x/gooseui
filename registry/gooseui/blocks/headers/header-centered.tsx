@@ -1,14 +1,13 @@
 import {
-  Brain,
-  Briefcase,
-  HeartPulse,
-  Lightbulb,
-  Timer,
-  Users,
+  CalendarDays,
+  FileText,
+  ListChecks,
+  Presentation,
   Wallet,
 } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { HeaderCenteredControls } from "@/registry/gooseui/blocks/headers/header-centered.client"
 
 /* -------------------------------------------------------------------------- */
@@ -42,8 +41,8 @@ export interface HeaderCenteredProps {
   /** Replace the example controls, including the mobile menu. */
   actions?: React.ReactNode
   homeHref?: string
-  /** Two-part wordmark, the second part takes the accent color. */
-  brand?: [string, string]
+  /** Wordmark next to the logo. */
+  brand?: string
   /** Replaces the default logo mark. */
   logo?: React.ReactNode
   links?: HeaderCenteredLink[]
@@ -55,8 +54,6 @@ export interface HeaderCenteredProps {
   fade?: boolean
   /** Accent for the wordmark, the logo and the active link. Defaults to --primary. */
   accentColor?: string
-  /** Color of the logo glyph on the accent. Defaults to --primary-foreground. */
-  accentForeground?: string
   labels?: Partial<HeaderCenteredLabels>
   className?: string
   /** Render links with your router's link component. */
@@ -73,28 +70,18 @@ const DEFAULT_LABELS: HeaderCenteredLabels = {
 }
 
 const DEFAULT_LINKS: HeaderCenteredLink[] = [
-  { label: "All tests", href: "/tests" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Templates", href: "#templates" },
+  { label: "Prices", href: "#prices" },
+  { label: "Guides", href: "#guides" },
+  { label: "Contact", href: "#contact" },
 ]
 
 const DEFAULT_CATEGORIES: HeaderCenteredLink[] = [
-  { label: "Personality", href: "/tests/personality", icon: <Brain /> },
-  {
-    label: "Emotions and stress",
-    href: "/tests/emotions",
-    icon: <HeartPulse />,
-  },
-  { label: "Relationships", href: "/tests/relationships", icon: <Users /> },
-  { label: "Career and work", href: "/tests/career", icon: <Briefcase /> },
-  {
-    label: "Thinking and learning",
-    href: "/tests/thinking",
-    icon: <Lightbulb />,
-  },
-  { label: "Productivity", href: "/tests/productivity", icon: <Timer /> },
-  { label: "Money", href: "/tests/money", icon: <Wallet /> },
+  { label: "Contracts", href: "#templates/contracts", icon: <FileText /> },
+  { label: "Checklists", href: "#templates/lists", icon: <ListChecks /> },
+  { label: "Calendars", href: "#templates/calendars", icon: <CalendarDays /> },
+  { label: "Slides", href: "#templates/slides", icon: <Presentation /> },
+  { label: "Budgets", href: "#templates/budgets", icon: <Wallet /> },
 ]
 
 const defaultRenderLink = ({ children, ...props }: HeaderCenteredLinkProps) => (
@@ -116,41 +103,12 @@ const STYLES = `
 }
 `
 
-/** Rounded square with three bars and a dot, drawn in tokens. */
-function LogoMark() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-(--header-accent) text-(--header-accent-foreground) transition-transform group-hover:-rotate-6 motion-reduce:transition-none"
-    >
-      <svg
-        viewBox="0 0 20 20"
-        className="size-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.4}
-        strokeLinecap="round"
-      >
-        <path d="M4 5.5h12M4 10h7M4 14.5h10" />
-        <circle
-          cx="15.5"
-          cy="10"
-          r="1.6"
-          fill="currentColor"
-          stroke="none"
-          opacity={0.7}
-        />
-      </svg>
-    </span>
-  )
-}
-
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Minimal header: two-tone wordmark on the left, navigation in the exact
+ * Minimal header: logo and wordmark on the left, navigation in the exact
  * middle, theme toggle on the right and a soft accent glow under the bar.
  * Below 768px the links move into a sheet together with a category list.
  *
@@ -159,14 +117,13 @@ function LogoMark() {
 export function HeaderCentered({
   actions,
   homeHref = "/",
-  brand = ["Mind", "Quest"],
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
   activeHref = links[0]?.href,
   categories = DEFAULT_CATEGORIES,
   fade = true,
   accentColor,
-  accentForeground,
   labels: labelsProp,
   className,
   renderLink = defaultRenderLink,
@@ -174,8 +131,6 @@ export function HeaderCentered({
   const labels = { ...DEFAULT_LABELS, ...labelsProp }
   const vars = {
     "--header-accent": accentColor ?? "var(--primary)",
-    "--header-accent-foreground":
-      accentForeground ?? "var(--primary-foreground)",
   } as React.CSSProperties
 
   const sheetContent = (
@@ -269,11 +224,10 @@ export function HeaderCentered({
           ),
           children: (
             <>
-              {logo ?? <LogoMark />}
-              <span className="truncate">
-                {brand[0]}
-                <span className="text-(--header-accent)">{brand[1]}</span>
-              </span>
+              {logo ?? (
+                <DemoLogo className="size-7 transition-transform group-hover:-rotate-6 motion-reduce:transition-none" />
+              )}
+              <span className="truncate">{brand}</span>
               <span className="sr-only">{labels.home}</span>
             </>
           ),
