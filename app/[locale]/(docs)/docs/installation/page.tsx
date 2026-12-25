@@ -113,6 +113,7 @@ const en = {
     'All 135 components also come as standalone HTML and CSS: no React, no Tailwind, no build step. The catalog has 145 standalone HTML examples: 135 components, 8 effects, Label and Textarea. On the component page, in the Installation section, switch Code to HTML. The markup uses readable goose- classes; the CSS is hand-written and already includes the GooseUI color tokens it needs and the dark theme (class="dark" on <html>). A short vanilla script is added only where the browser cannot do the job alone. Copy everything puts HTML, CSS and JS on the clipboard as one Markdown text, ready to paste or to give to an AI; Open in CodePen opens the same code in a new pen.',
   htmlFormats:
     "All 135 components ship in three formats: React + Tailwind (shadcn CLI, the default), React + CSS Modules (@gooseui/<name>-css) and standalone HTML + CSS.",
+  htmlGuide: "Step by step: a plain HTML site with Vite",
   htmlListText: "These components and effects have an HTML version:",
   htmlNoJs: "no script",
   htmlWithJs: "with a short script",
@@ -174,6 +175,7 @@ const content: Dict<typeof en> = {
       'Все 135 компонентов есть в виде самостоятельных HTML и CSS: без React, Tailwind и сборки. В каталоге 145 независимых HTML-примеров: 135 компонентов, 8 эффектов, Label и Textarea. На странице компонента в разделе «Установка» переключите «Код» на HTML. В разметке понятные классы goose-, CSS написан руками и уже содержит нужные токены цветов GooseUI и тёмную тему (class="dark" на <html>). Короткий скрипт на чистом JS добавлен, только где браузер не справится сам. «Скопировать всё» кладёт HTML, CSS и JS в буфер одним Markdown-текстом: можно вставить в страницу или отдать ИИ. «Открыть в CodePen» открывает тот же код в новом пене.',
     htmlFormats:
       "Все 135 компонентов доступны в трёх форматах: React + Tailwind (shadcn CLI, по умолчанию), React + CSS-модули (@gooseui/<name>-css) и самостоятельные HTML + CSS.",
+    htmlGuide: "По шагам: сайт на обычном HTML с Vite",
     htmlListText: "HTML-версия есть у этих компонентов и эффектов:",
     htmlNoJs: "без скрипта",
     htmlWithJs: "с коротким скриптом",
@@ -316,6 +318,11 @@ codex mcp add gooselabs --url https://gooseui.pro/api/mcp`}</CodeBlock>
 
         <DocsSection id="html-css" title={t.html}>
           <p className="leading-7">{t.htmlText}</p>
+          <p className="leading-7">
+            <Link href="/docs/frameworks/html-vite" className={linkClass}>
+              {t.htmlGuide}
+            </Link>
+          </p>
           <p className="leading-7">{t.htmlFormats}</p>
           <p className="leading-7">{t.htmlListText}</p>
           <ul className="ml-6 list-disc gap-x-8 sm:columns-2 [&>li]:mt-2 [&>li]:break-inside-avoid">

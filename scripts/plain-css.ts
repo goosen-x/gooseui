@@ -50,7 +50,11 @@ function tokenBlock(globals: string, selector: string) {
  * Токены GooseUI, которые CSS примера читает через var(), со своими зависимостями.
  * Светлая тема в :root, тёмная в .dark (класс на <html>, как в shadcn).
  */
-export function themeTokens(globals: string, css: string) {
+export function themeTokens(
+  globals: string,
+  css: string,
+  note = `GooseUI theme tokens used below. Dark theme: class="dark" on <html>.`,
+) {
   const light = tokenBlock(globals, ":root")
   const dark = tokenBlock(globals, ".dark")
   const used = new Set<string>()
@@ -66,7 +70,7 @@ export function themeTokens(globals: string, css: string) {
   const names = [...light.keys()].filter((n) => used.has(n))
   const darkNames = names.filter((n) => dark.has(n) && dark.get(n) !== light.get(n))
   const lines = (map: Map<string, string>, list: string[]) => list.map((n) => `  ${n}: ${map.get(n)};`).join("\n")
-  const parts = [`/* GooseUI theme tokens used below. Dark theme: class="dark" on <html>. */`]
+  const parts = [`/* ${note} */`]
   parts.push(`:root {\n${lines(light, names)}\n}`)
   parts.push(`.dark {\n  color-scheme: dark;${darkNames.length ? `\n${lines(dark, darkNames)}` : ""}\n}`)
   return parts.join("\n")
