@@ -146,8 +146,8 @@ const defaultLabels: DataTableLabels = {
 const css = `
 [data-slot="data-table"] {
   --dt-bg: var(--card);
-  --dt-head-bg: color-mix(in oklch, var(--muted) 40%, var(--card));
-  --dt-line: color-mix(in oklch, var(--border) 60%, transparent);
+  --dt-head-bg: color-mix(in oklab, var(--muted) 40%, var(--card));
+  --dt-line: color-mix(in oklab, var(--border) 60%, transparent);
   --dt-select-w: 2.75rem;
 }
 [data-slot="data-table-table"] { border-collapse: separate; border-spacing: 0; }
@@ -175,15 +175,15 @@ const css = `
 [data-slot="data-table-scroll"]::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 9999px;
-  background: color-mix(in oklch, var(--muted-foreground) 45%, transparent) padding-box;
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent) padding-box;
 }
 [data-slot="data-table-scroll"]::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklch, var(--muted-foreground) 70%, transparent) padding-box;
+  background: color-mix(in oklab, var(--muted-foreground) 70%, transparent) padding-box;
 }
 @supports not selector(::-webkit-scrollbar) {
   [data-slot="data-table-scroll"] {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
   }
 }
 
@@ -205,27 +205,27 @@ const css = `
 /* Zebra has zero specificity so hover and selection always win. Once the
    controller runs, rows hidden by search or paging are skipped */
 :where([data-striped] [data-slot="data-table-row"]:nth-child(even)) {
-  --dt-row-bg: color-mix(in oklch, var(--muted) 45%, var(--dt-bg));
+  --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
 }
 @supports selector(:nth-child(1 of a)) {
   :where([data-dt-ready] [data-striped] [data-slot="data-table-row"]:nth-child(even)) {
     --dt-row-bg: var(--dt-bg);
   }
   :where([data-dt-ready] [data-striped] [data-slot="data-table-row"]:nth-child(even of [data-slot="data-table-row"]:not([data-filtered-out], [data-page-hidden]))) {
-    --dt-row-bg: color-mix(in oklch, var(--muted) 45%, var(--dt-bg));
+    --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
   }
   [data-dt-ready] [data-slot="data-table-table"] tbody tr:nth-last-child(1 of :not([hidden], [data-filtered-out], [data-page-hidden])) > * {
     box-shadow: none;
   }
 }
 [data-slot="data-table-row"]:hover {
-  --dt-row-bg: color-mix(in oklch, var(--muted) 40%, var(--dt-bg));
+  --dt-row-bg: color-mix(in oklab, var(--muted) 40%, var(--dt-bg));
 }
 [data-slot="data-table-row"]:has(input[data-row-select]:checked) {
   --dt-row-bg: var(--muted);
 }
 [data-slot="data-table-row"]:has(input[data-row-select]:checked):hover {
-  --dt-row-bg: color-mix(in oklch, var(--foreground) 4%, var(--muted));
+  --dt-row-bg: color-mix(in oklab, var(--foreground) 4%, var(--muted));
 }
 
 [data-slot="data-table"]:not(:has(input[data-row-select]:checked)) [data-selection-only] { display: none; }
@@ -301,7 +301,7 @@ const css = `
   left: -10px;
   width: 10px;
   pointer-events: none;
-  background: linear-gradient(to left, color-mix(in oklch, var(--foreground) 9%, transparent), transparent);
+  background: linear-gradient(to left, color-mix(in oklab, var(--foreground) 9%, transparent), transparent);
   opacity: 0;
   transition: opacity 200ms;
 }
@@ -318,7 +318,7 @@ const css = `
     right: -10px;
     width: 10px;
     pointer-events: none;
-    background: linear-gradient(to right, color-mix(in oklch, var(--foreground) 9%, transparent), transparent);
+    background: linear-gradient(to right, color-mix(in oklab, var(--foreground) 9%, transparent), transparent);
     opacity: 0;
     animation: gooseui-dt-pin-shadow linear both;
     animation-timeline: scroll(nearest inline);
