@@ -1,14 +1,12 @@
 import {
   Aperture,
   ArrowRight,
-  Briefcase,
-  CalendarDays,
-  ChartLine,
+  Camera,
   ChevronDown,
-  Cpu,
-  GraduationCap,
-  Landmark,
+  Code2,
+  Languages,
   Mail,
+  PenTool,
   Phone,
   Search,
   ShoppingCart,
@@ -16,6 +14,7 @@ import {
 } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderTwoTierDropdown,
   HeaderTwoTierMenu,
@@ -106,7 +105,7 @@ export interface HeaderTwoTierProps {
   /** Replaces the default square mark */
   logo?: React.ReactNode
   homeHref?: string
-  /** Partner or accreditation mark next to the logo (from 1280px). `null` hides it */
+  /** Partner or accreditation mark next to the logo (from 1280px). None by default */
   partner?: HeaderTwoTierPartner | null
   /** Search form action and field name */
   searchAction?: string | null
@@ -146,14 +145,14 @@ const DEFAULT_LABELS: HeaderTwoTierLabels = {
   call: "Call us",
   signIn: "Sign in",
   catalog: "Course catalog",
-  allPrograms: "All programs",
+  allPrograms: "All courses",
   contacts: "Contacts",
   openMenu: "Open menu",
   closeMenu: "Close menu",
   menuTitle: "Menu",
   menuDescription: "Search, course catalog and site sections",
-  promoRegion: "Special offer",
-  promoClose: "Close offer",
+  promoRegion: "Announcement",
+  promoClose: "Close announcement",
   days: "days",
   hours: "hours",
   minutes: "min",
@@ -162,123 +161,95 @@ const DEFAULT_LABELS: HeaderTwoTierLabels = {
 
 const DEFAULT_CATALOG: HeaderTwoTierCatalogCategory[] = [
   {
-    id: "mba",
-    label: "MBA programs",
-    href: "#mba",
-    icon: <GraduationCap />,
+    id: "design",
+    label: "Design",
+    href: "#design",
+    icon: <PenTool />,
     links: [
       {
-        label: "Executive MBA",
-        href: "#executive-mba",
-        description: "For senior managers, 18 months",
+        label: "Interface design",
+        href: "#interface-design",
+        description: "From a sketch to a working prototype",
       },
       {
-        label: "MBA General Management",
-        href: "#mba-general",
-        description: "The full business toolkit",
+        label: "Typography",
+        href: "#typography",
+        description: "Text that is easy to read",
       },
       {
-        label: "MBA Finance",
-        href: "#mba-finance",
-        description: "Corporate finance and investment",
+        label: "Illustration",
+        href: "#illustration",
+        description: "Shape, light and color",
       },
       {
-        label: "MBA Marketing",
-        href: "#mba-marketing",
-        description: "Brand, growth and analytics",
+        label: "Motion",
+        href: "#motion",
+        description: "Movement that explains",
       },
     ],
   },
   {
-    id: "management",
-    label: "Management",
-    href: "#management",
-    icon: <Briefcase />,
+    id: "code",
+    label: "Programming",
+    href: "#programming",
+    icon: <Code2 />,
     links: [
-      { label: "Project management", href: "#project-management" },
-      { label: "Operations management", href: "#operations" },
-      { label: "People management", href: "#people" },
-      { label: "Leadership", href: "#leadership" },
+      { label: "First steps in code", href: "#first-steps" },
+      { label: "Web pages", href: "#web-pages" },
+      { label: "Mobile apps", href: "#mobile-apps" },
+      { label: "Databases", href: "#databases" },
     ],
   },
   {
-    id: "finance",
-    label: "Finance",
-    href: "#finance",
-    icon: <ChartLine />,
+    id: "languages",
+    label: "Languages",
+    href: "#languages",
+    icon: <Languages />,
     links: [
-      { label: "Corporate finance", href: "#corporate-finance" },
-      { label: "Financial analysis", href: "#financial-analysis" },
-      { label: "Investments", href: "#investments" },
-      { label: "Management accounting", href: "#accounting" },
+      { label: "English", href: "#english" },
+      { label: "Spanish", href: "#spanish" },
+      { label: "Japanese", href: "#japanese" },
+      { label: "Speaking club", href: "#speaking-club" },
     ],
   },
   {
-    id: "it",
-    label: "IT and data",
-    href: "#it",
-    icon: <Cpu />,
+    id: "photo",
+    label: "Photo and video",
+    href: "#photo",
+    icon: <Camera />,
     links: [
-      { label: "Data analytics", href: "#data-analytics" },
-      { label: "AI for business", href: "#ai-for-business" },
-      { label: "Product management", href: "#product-management" },
-      { label: "Digital transformation", href: "#digital" },
-    ],
-  },
-  {
-    id: "short",
-    label: "Short courses",
-    href: "#short-courses",
-    icon: <CalendarDays />,
-    links: [
-      { label: "Seminars", href: "#seminars" },
-      { label: "Intensives", href: "#intensives" },
-      { label: "Corporate training", href: "#corporate-training" },
+      { label: "Studio light", href: "#studio-light" },
+      { label: "Street photography", href: "#street" },
+      { label: "Video editing", href: "#editing" },
     ],
   },
 ]
 
 const DEFAULT_NAV: HeaderTwoTierNavItem[] = [
+  { label: "Timetable", href: "#timetable" },
   {
-    label: "About",
+    label: "Teachers",
     items: [
-      { label: "About us", href: "#about" },
-      { label: "Accreditation and licenses", href: "#accreditation" },
-      { label: "Faculty", href: "#faculty" },
-      { label: "Reviews", href: "#reviews" },
-      { label: "Career center", href: "#career" },
-      { label: "Tuition and payment", href: "#tuition" },
-    ],
-  },
-  { label: "Seminars", href: "#seminars" },
-  {
-    label: "Knowledge base",
-    items: [
-      { label: "Articles", href: "#articles" },
-      { label: "Webinars", href: "#webinars" },
-      { label: "Guides", href: "#guides" },
-      { label: "Glossary", href: "#glossary" },
+      { label: "Meet the team", href: "#team" },
+      { label: "Student work", href: "#student-work" },
+      { label: "Teach with us", href: "#teach" },
     ],
   },
   {
-    label: "Partnership",
+    label: "Prices",
     items: [
-      { label: "For companies", href: "#for-companies" },
-      { label: "Become a partner", href: "#become-partner" },
+      { label: "One course", href: "#one-course" },
+      { label: "Yearly pass", href: "#yearly-pass" },
+      { label: "Gift cards", href: "#gift-cards" },
     ],
   },
-  { label: "Contacts", href: "#contacts" },
+  { label: "Help", href: "#help" },
 ]
 
 const DEFAULT_PROMO: HeaderTwoTierPromoData = {
-  headline: "Winter sale: 15% off tuition + a laptop giveaway",
-  badge: "-15%",
-  cta: { label: "Learn more", href: "#offer" },
-}
-
-const DEFAULT_PARTNER: HeaderTwoTierPartner = {
-  name: "ABEA",
-  caption: "Association of business education",
+  headline: "Open day: try a lesson and meet the teachers",
+  badge: "Free",
+  cta: { label: "Save a seat", href: "#open-day" },
 }
 
 const defaultRenderLink = ({ children, ...props }: HeaderTwoTierLinkProps) => (
@@ -315,25 +286,6 @@ function CatalogIcon() {
   )
 }
 
-function SchoolLogo({ brand, compact }: { brand: string; compact?: boolean }) {
-  return (
-    <span className="flex min-w-0 items-center gap-2.5">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "flex shrink-0 items-center justify-center bg-[var(--header-accent)] text-[var(--header-accent-foreground)]",
-          compact ? "size-11" : "size-11 lg:size-[3.25rem]",
-        )}
-      >
-        <Landmark className="size-6" strokeWidth={1.6} />
-      </span>
-      <span className="min-w-0 max-w-[6.5rem] wrap-anywhere text-[0.8125rem] leading-[1.1] font-medium text-foreground">
-        {brand}
-      </span>
-    </span>
-  )
-}
-
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -351,14 +303,14 @@ function SchoolLogo({ brand, compact }: { brand: string; compact?: boolean }) {
  * `renderLink` works everywhere.
  */
 export function HeaderTwoTier({
-  brand = "Northfield Business School",
+  brand = "Arkelmo",
   logo,
   homeHref = "/",
-  partner = DEFAULT_PARTNER,
+  partner = null,
   searchAction = "#search",
   searchName = "q",
-  email = "hello@northfield.example",
-  callHref = "tel:+15550100200",
+  email = "hello@arkelmo.example",
+  callHref = "tel:+12025550147",
   signInHref = "#sign-in",
   cta,
   cartHref,
@@ -393,7 +345,14 @@ export function HeaderTwoTier({
       href: homeHref,
       "aria-label": `${brand}, ${labels.home}`,
       className: cn("flex min-w-0 cursor-pointer rounded-sm", focusRing),
-      children: logo ?? <SchoolLogo brand={brand} compact={compact} />,
+      children: logo ?? (
+        <span className="flex min-w-0 items-center gap-2.5">
+          <DemoLogo className={compact ? "size-8" : "size-8 lg:size-9"} />
+          <span className="truncate text-lg font-semibold tracking-tight text-foreground lg:text-xl">
+            {brand}
+          </span>
+        </span>
+      ),
     })
 
   const partnerMark = partner && (

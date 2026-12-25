@@ -7,7 +7,6 @@
 
 // Categories
 export {
-  blocksCategoriesMetadata,
   getAllCategories,
   getCategoryById,
   getDisplayCategories,
@@ -25,7 +24,6 @@ export * from "./declarations"
 export {
   blocksMetadata,
   getBlockById,
-  getBlocksByCategory,
   getDisplayBlocks,
   getDisplayBlocksByCategory,
   getFeaturedBlocks,

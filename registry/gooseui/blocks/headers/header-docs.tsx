@@ -1,6 +1,7 @@
 import { Component, FileText, SquareFunction } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderDocsActions,
   type HeaderDocsActionsLabels,
@@ -64,7 +65,7 @@ export interface HeaderDocsProps {
   popular?: string[]
   /** GitHub repository for the stars link, e.g. `{ owner, repo }`. Pass `null` to hide it. */
   github?: { owner: string; repo: string } | null
-  /** Star count rendered as is, no request to the GitHub API. */
+  /** Star count shown as is. Without it the count is loaded from the GitHub API. */
   stars?: number
   /** Languages of the switcher. Items with `href` work without JavaScript. */
   languages?: LanguageOption[]
@@ -230,6 +231,8 @@ const DEFAULT_SECTIONS: HeaderDocsSection[] = [
   },
 ]
 
+const DEMO_REPO = { owner: "arkelmo", repo: "arkelmo" }
+
 const defaultRenderLink = ({ children, ...props }: HeaderDocsLinkProps) => (
   <a {...props}>{children}</a>
 )
@@ -253,14 +256,15 @@ const focusRing =
 export function HeaderDocs({
   actions,
   homeHref = "/",
-  brand = "Acme UI",
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
   activeHref = links[0]?.href,
   searchItems = DEFAULT_SEARCH_ITEMS,
   popular = DEFAULT_POPULAR,
-  github = { owner: "acme", repo: "acme-ui" },
-  stars = 1284,
+  github = DEMO_REPO,
+  // The demo repository does not exist, so its count is a sample
+  stars = github === DEMO_REPO ? 1284 : undefined,
   languages = DEFAULT_LANGUAGES,
   language = languages[0]?.code ?? "en",
   sections = DEFAULT_SECTIONS,
@@ -279,14 +283,7 @@ export function HeaderDocs({
     ),
     children: (
       <>
-        {logo ?? (
-          <span
-            aria-hidden="true"
-            className="flex size-5 items-center justify-center rounded-full bg-foreground text-[11px] font-bold text-background"
-          >
-            {brand.charAt(0)}
-          </span>
-        )}
+        {logo ?? <DemoLogo className="size-5" />}
         <span className="truncate font-bold">{brand}</span>
         <span className="sr-only">{labels.home}</span>
       </>

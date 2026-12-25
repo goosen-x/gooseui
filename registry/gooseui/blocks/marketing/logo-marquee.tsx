@@ -1,27 +1,42 @@
 import { Pause, Play } from "lucide-react"
 import { type ReactNode, useId } from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Marquee } from "@/registry/gooseui/ui/marquee"
 
 export type LogoMarqueeProps = {
   title?: ReactNode
-  /** Without a picture the name is shown as text */
-  items?: { id: string; name: string; image?: string; href?: string }[]
+  /** Without a picture the name is shown as text, after the mark if there is one */
+  items?: {
+    id: string
+    name: string
+    image?: string
+    mark?: ReactNode
+    href?: string
+  }[]
   /** Accessible name of the pause switch */
   pauseLabel?: string
   className?: string
 }
 
 const demo = [
-  { id: "north", name: "Northwind" },
-  { id: "halden", name: "Halden & Co" },
-  { id: "lumen", name: "Lumen" },
-  { id: "fjord", name: "Fjord Studio" },
-  { id: "acorn", name: "Acorn" },
-  { id: "pine", name: "Pine & Oak" },
+  { id: "studio", name: "Studio", mark: <DemoLogo className="size-6" /> },
+  { id: "cloud", name: "Cloud", mark: <DemoLogo className="size-6" /> },
+  { id: "pay", name: "Pay", mark: <DemoLogo className="size-6" /> },
+  { id: "maps", name: "Maps", mark: <DemoLogo className="size-6" /> },
+  { id: "care", name: "Care", mark: <DemoLogo className="size-6" /> },
+  { id: "labs", name: "Labs", mark: <DemoLogo className="size-6" /> },
 ]
 
-function Logo({ name, image }: { name: string; image?: string }) {
+function Logo({
+  name,
+  image,
+  mark,
+}: {
+  name: string
+  image?: string
+  mark?: ReactNode
+}) {
   return image ? (
     <img
       src={image}
@@ -30,7 +45,10 @@ function Logo({ name, image }: { name: string; image?: string }) {
       className="h-8 w-auto max-w-40 object-contain"
     />
   ) : (
-    <span className="text-xl font-semibold tracking-tight">{name}</span>
+    <span className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+      {mark}
+      {name}
+    </span>
   )
 }
 
@@ -39,7 +57,7 @@ function Logo({ name, image }: { name: string; image?: string }) {
  * for people who ask for less motion.
  */
 export function LogoMarquee({
-  title = "We work with",
+  title = "Products by Arkelmo",
   items = demo,
   pauseLabel = "Stop the row",
   className,

@@ -9,12 +9,7 @@ import { type Dict, pick } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { blocksMetadata, getBlockById, hasBlockComponent } from "@/lib/blocks"
-import {
-  HEADER_FRAMES,
-  HEADER_SOURCES,
-  type HeaderShot,
-  type HeaderSource,
-} from "@/lib/blocks/header-sources"
+import { HEADER_FRAMES } from "@/lib/blocks/header-frames"
 import { BLOCK_ITEMS, isDraftBlock } from "@/lib/config/blocks-registry"
 import { LABS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
@@ -24,14 +19,11 @@ import { Button } from "@/registry/gooseui/ui/button"
 const en = {
   metaTitle: "All headers",
   metaDescription:
-    "Every header block next to the site it came from, live at desktop and mobile widths.",
+    "Every header block on one page, live at desktop and mobile widths.",
   back: "Headers",
   title: "All headers",
   intro:
-    "Header blocks collected from our sites. For our own sites you first see the header as it is on the site now, then the block itself. Blocks are live: menus open, search works and the theme follows the site. Desktop is 1440 px scaled to fit, mobile is 390 px.",
-  fromSites: "From our sites",
-  earlier: "Earlier blocks",
-  onSite: "On the site",
+    "Blocks are live: menus open, search works and the theme follows the site. Desktop is 1440 px scaled to fit, mobile is 390 px.",
   block: "Block",
   liveHint: "live: click, open menus, switch the theme",
   more: "More room for menus",
@@ -40,12 +32,9 @@ const en = {
   collapseAll: "Collapse all",
   desktop: "desktop",
   mobile: "mobile",
-  menu: "mobile menu",
   catalog: "In the catalog",
   openAlone: "Open alone",
   draft: "Draft",
-  covered:
-    "Sites whose header is only a logo and a sign-in button did not get their own block: Header with Auth (header-03) covers them.",
 }
 
 const content: Dict<typeof en> = {
@@ -53,14 +42,11 @@ const content: Dict<typeof en> = {
   ru: {
     metaTitle: "Все хедеры",
     metaDescription:
-      "Каждый блок хедера рядом с сайтом, с которого он взят: живые превью на десктопе и мобильном.",
+      "Все блоки хедеров на одной странице: живые превью на десктопе и мобильном.",
     back: "Хедеры",
     title: "Все хедеры",
     intro:
-      "Блоки хедеров, собранные с наших сайтов. У своих сайтов сначала показан хедер, как он выглядит на сайте сейчас, ниже сам блок. Блоки живые: меню открываются, поиск работает, тема меняется вместе с сайтом. Десктоп 1440 px уменьшен по ширине колонки, мобильный 390 px.",
-    fromSites: "С наших сайтов",
-    earlier: "Прежние блоки",
-    onSite: "На сайте",
+      "Блоки живые: меню открываются, поиск работает, тема следует за сайтом. Десктоп это 1440 px, уменьшенные под колонку, мобильный 390 px.",
     block: "Блок",
     liveHint: "живой: можно кликать, открывать меню, менять тему",
     more: "Больше места для меню",
@@ -69,12 +55,9 @@ const content: Dict<typeof en> = {
     collapseAll: "Свернуть все",
     desktop: "десктоп",
     mobile: "мобильный",
-    menu: "мобильное меню",
     catalog: "В каталоге",
     openAlone: "Открыть отдельно",
     draft: "Черновик",
-    covered:
-      "Сайты, где в хедере только логотип и кнопка входа, отдельного блока не получили: их покрывает Header with Auth (header-03).",
   },
 }
 
@@ -93,31 +76,15 @@ export async function generateMetadata({ params }: AllHeadersPageProps) {
   })
 }
 
-const sourceIds = new Set(HEADER_SOURCES.map((s) => s.blockId))
-
-const earlierIds = blocksMetadata
+const headerIds = blocksMetadata
   .filter(
     (block) =>
       block.category === "headers" &&
       !block.isComingSoon &&
-      !sourceIds.has(block.id) &&
       hasBlockComponent(block.id) &&
       block.id in HEADER_FRAMES,
   )
   .map((block) => block.id)
-
-function Shot({ shot, alt }: { shot: HeaderShot; alt: string }) {
-  return (
-    <img
-      src={shot.src}
-      width={shot.width}
-      height={shot.height}
-      alt={alt}
-      loading="lazy"
-      className="block h-auto w-full rounded-lg border bg-white"
-    />
-  )
-}
 
 function Label({ children, hint }: { children: string; hint?: string }) {
   return (
@@ -134,11 +101,9 @@ function Label({ children, hint }: { children: string; hint?: string }) {
 
 function HeaderSection({
   blockId,
-  source,
   locale,
 }: {
   blockId: string
-  source?: HeaderSource
   locale: string
 }) {
   const t = content[locale as Locale]
@@ -147,7 +112,6 @@ function HeaderSection({
   if (!block || !size) return null
 
   const catalogSlug = BLOCK_ITEMS.find((item) => item.blockId === blockId)?.slug
-  const shots = source?.shots
 
   return (
     <section
@@ -183,50 +147,9 @@ function HeaderSection({
         </div>
       </div>
 
-      {source ? (
-        <p className="text-sm text-muted-foreground">
-          {pick(source.source, locale)}
-          {source.site ? (
-            <>
-              {" · "}
-              <a
-                href={`https://${source.site}/`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-foreground hover:underline"
-              >
-                {source.site}
-              </a>
-            </>
-          ) : null}
-          {source.note ? (
-            <span className="block">{pick(source.note, locale)}</span>
-          ) : null}
-        </p>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          {pick(block.description, locale)}
-        </p>
-      )}
-
-      {shots && source?.site ? (
-        <div className="space-y-2">
-          <Label>{t.onSite}</Label>
-          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_392px]">
-            <Shot shot={shots.desktop} alt={`${source.site}, ${t.desktop}`} />
-            <div className="flex max-w-[392px] items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <Shot shot={shots.mobile} alt={`${source.site}, ${t.mobile}`} />
-              </div>
-              {shots.menu ? (
-                <div className="w-[38%] shrink-0">
-                  <Shot shot={shots.menu} alt={`${source.site}, ${t.menu}`} />
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <p className="text-sm text-muted-foreground">
+        {pick(block.description, locale)}
+      </p>
 
       <div className="space-y-2">
         <Label hint={t.liveHint}>{t.block}</Label>
@@ -266,7 +189,6 @@ function IndexLinks({ ids }: { ids: string[] }) {
 }
 
 export default async function AllHeadersPage({ params }: AllHeadersPageProps) {
-  // Screenshots of our sites stay on preview
   if (!LABS_ENABLED) notFound()
   const { locale } = await params
   setRequestLocale(locale)
@@ -286,38 +208,16 @@ export default async function AllHeadersPage({ params }: AllHeadersPageProps) {
         <p className="max-w-3xl text-muted-foreground">{t.intro}</p>
       </div>
 
-      <IndexLinks
-        ids={[...HEADER_SOURCES.map((s) => s.blockId), ...earlierIds]}
-      />
+      <IndexLinks ids={headerIds} />
 
       <HeadersOverview
         labels={{ expandAll: t.expandAll, collapseAll: t.collapseAll }}
       >
         <div className="space-y-6">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            {t.fromSites}
-          </h2>
-          {HEADER_SOURCES.map((source) => (
-            <HeaderSection
-              key={source.blockId}
-              blockId={source.blockId}
-              source={source}
-              locale={locale}
-            />
+          {headerIds.map((id) => (
+            <HeaderSection key={id} blockId={id} locale={locale} />
           ))}
-          <p className="text-sm text-muted-foreground">{t.covered}</p>
         </div>
-
-        {earlierIds.length > 0 ? (
-          <div className="mt-12 space-y-6">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              {t.earlier}
-            </h2>
-            {earlierIds.map((id) => (
-              <HeaderSection key={id} blockId={id} locale={locale} />
-            ))}
-          </div>
-        ) : null}
       </HeadersOverview>
     </div>
   )

@@ -1,0 +1,81 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+
+export type FrameDevice = "desktop" | "tablet" | "mobile"
+
+const WIDTH: Record<FrameDevice, number> = {
+  desktop: 1280,
+  tablet: 768,
+  mobile: 390,
+}
+/** A phone menu needs the height of a phone screen */
+const MOBILE_HEIGHT = 640
+
+/** Element ref and its current width in px, 0 before the first measurement */
+export function useElementWidth() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const update = () => setWidth(el.clientWidth)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return [ref, width] as const
+}
+
+/**
+ * Block preview in a frame as wide as the chosen device, scaled down to fit.
+ * Headers switch layout by the window width, so inside the page they would
+ * follow the visitor's screen instead of the preview size.
+ */
+export function BlockFrame({
+  blockId,
+  title,
+  device,
+  height,
+}: {
+  blockId: string
+  title: string
+  device: FrameDevice
+  height: number
+}) {
+  const [ref, available] = useElementWidth()
+  // On a phone the desktop version would shrink to unreadable
+  const current = available > 0 && available < 640 ? "mobile" : device
+  const width = WIDTH[current]
+  const frameHeight =
+    current === "mobile" ? Math.max(height, MOBILE_HEIGHT) : height
+  const scale = available > 0 ? Math.min(1, available / width) : 1
+
+  return (
+    <div ref={ref}>
+      <div
+        className="relative mx-auto overflow-hidden rounded-lg border bg-background"
+        style={{
+          maxWidth: width + 2,
+          height: Math.ceil(frameHeight * scale) + 2,
+        }}
+      >
+        <iframe
+          title={title}
+          src={`/blocks/preview/${blockId}`}
+          loading="lazy"
+          className="absolute top-0 left-0 border-0"
+          style={{
+            width,
+            height: frameHeight,
+            transform: `scale(${scale})`,
+            transformOrigin: "0 0",
+          }}
+        />
+      </div>
+    </div>
+  )
+}

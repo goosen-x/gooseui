@@ -1,6 +1,7 @@
 import { Settings } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderCapsuleMenuDismiss,
   HeaderCapsuleTheme,
@@ -53,9 +54,7 @@ export interface HeaderCapsuleLabels {
 export interface HeaderCapsuleProps {
   /** Wordmark. Wraps word by word on narrow screens. */
   brand?: string
-  /** Legends of the keycap logo: a small one top left, a large one bottom right. */
-  logoKeys?: [string, string]
-  /** Replaces the keycap logo. */
+  /** Replaces the mark on a keycap. */
   logo?: React.ReactNode
   /** Section links. They collapse into the burger below 1280px. */
   links?: HeaderCapsuleLink[]
@@ -90,20 +89,19 @@ const DEFAULT_LABELS: HeaderCapsuleLabels = {
 }
 
 const DEFAULT_LINKS: HeaderCapsuleLink[] = [
-  { label: "Lessons", href: "#lessons" },
-  { label: "Dictionaries", href: "#dictionaries" },
-  { label: "Phrases", href: "#phrases" },
-  { label: "Mistakes", href: "#mistakes" },
-  { label: "Games", href: "#games" },
-  { label: "Theory", href: "#theory" },
-  { label: "Blog", href: "#blog" },
-  { label: "Stats", href: "#stats" },
-  { label: "Settings", href: "#settings" },
+  { label: "Courses", href: "#courses" },
+  { label: "Practice", href: "#practice" },
+  { label: "Words", href: "#words" },
+  { label: "Audio", href: "#audio" },
+  { label: "Tests", href: "#tests" },
+  { label: "Progress", href: "#progress" },
+  { label: "Community", href: "#community" },
+  { label: "Prices", href: "#prices" },
 ]
 
 const DEFAULT_OPTIONS: HeaderCapsuleOption[] = [
-  { name: "keySounds", label: "Key sounds", defaultChecked: true },
-  { name: "showKeyboard", label: "Show keyboard", defaultChecked: true },
+  { name: "sounds", label: "Sounds", defaultChecked: true },
+  { name: "hints", label: "Show hints", defaultChecked: true },
 ]
 
 const defaultRenderLink = ({ children, ...props }: HeaderCapsuleLinkProps) => (
@@ -150,11 +148,10 @@ const focusRing =
  * the theme control and close the menu after a link click.
  */
 export function HeaderCapsule({
-  brand = "Key Garden",
-  logoKeys = ["K", "G"],
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
-  activeHref = "#lessons",
+  activeHref = "#courses",
   user,
   signInHref = "#sign-in",
   homeHref = "/",
@@ -177,12 +174,7 @@ export function HeaderCapsule({
   const mark = logo ?? (
     <span aria-hidden="true" className="ghc-key">
       <span className="ghc-cap">
-        <span className="absolute top-[0.12rem] left-1 text-[0.6rem] leading-none font-semibold text-muted-foreground">
-          {logoKeys[0]}
-        </span>
-        <span className="absolute right-[0.2rem] bottom-[0.08rem] text-base leading-none text-(--header-accent)">
-          {logoKeys[1]}
-        </span>
+        <DemoLogo className="absolute inset-0 m-auto size-4.5" />
       </span>
     </span>
   )

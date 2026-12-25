@@ -564,6 +564,11 @@
           "path": "registry/gooseui/blocks/headers/header-magazine.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-magazine.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -584,6 +589,11 @@
           "path": "registry/gooseui/blocks/headers/header-mega-menu.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-mega-menu.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -591,7 +601,7 @@
       "name": "header-morphing",
       "type": "registry:block",
       "title": "Header — Morphing",
-      "description": "Sticky header that shrinks while the page scrolls: padding, logo height and nav spacing follow the scroll position. Pure CSS scroll-driven animations, no JavaScript. Texts and links come through props.",
+      "description": "Sticky header that shrinks while the page scrolls: padding, logo height and nav spacing follow the scroll position. CSS scroll-driven animations with a small scroll listener as a fallback. Texts and links come through props.",
       "registryDependencies": [
         "@gooseui/button",
         "@gooseui/morphing-header"
@@ -601,6 +611,11 @@
           "path": "registry/gooseui/blocks/headers/header-morphing.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-morphing.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -6294,6 +6309,11 @@
           "path": "registry/gooseui/blocks/marketing/logo-row.tsx",
           "type": "registry:block",
           "target": "components/blocks/marketing/logo-row.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -6650,6 +6670,11 @@
           "path": "registry/gooseui/blocks/marketing/logo-grid.tsx",
           "type": "registry:block",
           "target": "components/blocks/marketing/logo-grid.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -6669,6 +6694,11 @@
           "path": "registry/gooseui/blocks/marketing/logo-marquee.tsx",
           "type": "registry:block",
           "target": "components/blocks/marketing/logo-marquee.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7099,6 +7129,11 @@
           "path": "registry/gooseui/blocks/footers/footer-contacts.tsx",
           "type": "registry:block",
           "target": "components/blocks/footers/footer-contacts.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7114,6 +7149,11 @@
           "path": "registry/gooseui/blocks/footers/footer-line.tsx",
           "type": "registry:block",
           "target": "components/blocks/footers/footer-line.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7143,6 +7183,11 @@
           "path": "registry/gooseui/blocks/headers/header-announcement.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-announcement.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7172,6 +7217,11 @@
           "path": "registry/gooseui/blocks/headers/header-docs.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-docs.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7202,6 +7252,11 @@
         {
           "path": "registry/gooseui/ui/navigation-menu.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7229,6 +7284,11 @@
           "path": "registry/gooseui/blocks/headers/header-portfolio.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-portfolio.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7255,6 +7315,11 @@
           "path": "registry/gooseui/blocks/headers/header-centered.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-centered.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7282,6 +7347,11 @@
           "path": "registry/gooseui/blocks/headers/header-capsule.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-capsule.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7301,6 +7371,11 @@
           "path": "registry/gooseui/blocks/headers/header-game.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-game.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7327,6 +7402,11 @@
           "path": "registry/gooseui/blocks/headers/header-shop.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-shop.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7354,6 +7434,11 @@
           "path": "registry/gooseui/blocks/headers/header-two-tier.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-two-tier.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7361,7 +7446,7 @@
       "name": "header-newsroom",
       "type": "registry:block",
       "title": "Newsroom Header",
-      "description": "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
+      "description": "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
       "dependencies": [
         "lucide-react",
         "next-themes"
@@ -7378,6 +7463,11 @@
           "path": "registry/gooseui/blocks/headers/header-newsroom.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-newsroom.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     },
@@ -7400,6 +7490,11 @@
           "path": "registry/gooseui/blocks/headers/header-cobrand.client.tsx",
           "type": "registry:block",
           "target": "components/blocks/headers/header-cobrand.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
     }

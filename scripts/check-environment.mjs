@@ -40,8 +40,6 @@ for (const path of [
   const page = await check(path, preview ? 200 : 404)
   await page.body?.cancel()
 }
-const shot = await check("/blocks/header-sources/pixeltool-d.jpg", preview ? 200 : 404)
-await shot.body?.cancel()
 await check("/ru/sections-lab", preview ? 200 : 404)
 await check("/ru/clinic-lab", preview ? 200 : 404)
 const gallery = await (await check("/ru/docs/pages", preview ? 200 : 404)).text()

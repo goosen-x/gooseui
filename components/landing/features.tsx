@@ -59,8 +59,8 @@ const features = [
     icon: BlocksAnimated,
     title: { en: "Ready-made Blocks", ru: "Готовые блоки" } as Localized,
     description: {
-      en: "Sections for landing pages, forms, cards — assemble pages like building blocks",
-      ru: "Секции для лендингов, формы, карточки — собирайте страницы как из кубиков",
+      en: "Sections for landing pages, forms and cards. Assemble pages like building blocks",
+      ru: "Секции для лендингов, формы и карточки. Собирайте страницы как из кубиков",
     } as Localized,
     animated: true,
   },

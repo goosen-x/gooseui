@@ -50,7 +50,7 @@ function renderAnchor(props: LinkProps) {
 }
 
 export function NavigationHeader({
-  brand = "Workspace",
+  brand = "Arkelmo",
   brandHref = "/",
   navLabel = "Main navigation",
   items = defaultItems,

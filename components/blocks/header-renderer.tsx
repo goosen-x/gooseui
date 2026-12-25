@@ -71,8 +71,6 @@ export function HeaderRenderer({
     links,
     brand,
   }
-  const [first, ...rest] = brand.split(" ")
-  const pair: [string, string] = [first, rest.join(" ")]
   switch (block.id) {
     case "header-01":
     case "header-02":
@@ -94,12 +92,7 @@ export function HeaderRenderer({
     case "header-15":
       return <HeaderPortfolio {...base} />
     case "header-16":
-      return (
-        <HeaderCentered
-          {...base}
-          brand={[first, rest.length ? " " + pair[1] : ""]}
-        />
-      )
+      return <HeaderCentered {...base} />
     case "header-18":
       return (
         <HeaderGame
@@ -127,7 +120,7 @@ export function HeaderRenderer({
         />
       )
     case "header-21":
-      return <HeaderNewsroom {...base} brand={pair} featuredLinks={links} />
+      return <HeaderNewsroom {...base} featuredLinks={links} />
     case "header-22":
       return (
         <HeaderCobrand
@@ -135,7 +128,7 @@ export function HeaderRenderer({
           partnerLogo={
             logo ?? (
               <span aria-hidden className="text-xl font-black text-primary">
-                {first[0]}
+                {brand[0]}
               </span>
             )
           }

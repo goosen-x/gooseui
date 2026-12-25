@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { HeaderCobrandMenuCloser } from "@/registry/gooseui/blocks/headers/header-cobrand.client"
 import { BurgerButton } from "@/registry/gooseui/ui/burger-button"
 
@@ -62,24 +63,24 @@ const DEFAULT_LABELS: HeaderCobrandLabels = {
 }
 
 const DEFAULT_LINKS: HeaderCobrandLink[] = [
-  { label: "About", href: "#about" },
-  { label: "How it works", href: "#how" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Features", href: "#features" },
+  { label: "Calendar", href: "#calendar" },
+  { label: "Prices", href: "#prices" },
+  { label: "Help", href: "#help" },
 ]
 
 const DEFAULT_SECONDARY: HeaderCobrandLink[] = [
-  { label: "For specialists", href: "#specialists" },
+  { label: "For teams", href: "#teams" },
 ]
 
 const DEFAULT_MOBILE_LINKS: HeaderCobrandLink[] = [
-  { label: "Our therapists", href: "#therapists" },
+  { label: "What is new", href: "#news" },
 ]
 
 const DEFAULT_SIGN_IN: HeaderCobrandLink = { label: "Sign in", href: "#login" }
 
 const DEFAULT_CTA: HeaderCobrandLink = {
-  label: "Find a therapist",
+  label: "Start for free",
   href: "#start",
 }
 
@@ -123,38 +124,23 @@ const STYLES = `
 }
 `
 
-/** Shield with a column glyph and a three-line name, drawn in the accent. */
+/** The company the page belongs to. */
 function DefaultPartnerLogo() {
   return (
-    <span className="flex items-center gap-2 text-(--header-accent)">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 28"
-        className="h-7 w-6 shrink-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M2 3h20v11c0 6-4.5 10-10 12C6.5 24 2 20 2 14Z" />
-        <path d="M7 8v4a5 5 0 0 0 10 0V8M12 7v14" />
-      </svg>
-      <span className="text-[9px] leading-[1.15] font-semibold tracking-wide uppercase sm:text-[10px]">
-        Lakeside
-        <br />
-        Institute of
-        <br />
-        Psychology
+    <span className="flex items-center gap-2 text-foreground">
+      <DemoLogo className="size-7" />
+      <span className="text-lg leading-none font-semibold tracking-tight">
+        Arkelmo
       </span>
     </span>
   )
 }
 
+/** Its product. */
 function DefaultProductLogo() {
   return (
-    <span className="text-[1.4rem] leading-none font-extrabold tracking-tight text-(--header-accent) sm:text-2xl">
-      calmly
+    <span className="text-lg leading-none font-semibold tracking-tight text-(--header-accent)">
+      Bookings
     </span>
   )
 }

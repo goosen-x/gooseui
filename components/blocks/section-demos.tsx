@@ -3,6 +3,7 @@
 import { Clock, FileText, Palette, ShieldCheck, UsersRound } from "lucide-react"
 import { useLocale } from "next-intl"
 import type { ReactNode } from "react"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { ContactForm } from "@/registry/gooseui/blocks/contacts/contact-form"
 import { Locations } from "@/registry/gooseui/blocks/contacts/locations"
 import { FaqSplit } from "@/registry/gooseui/blocks/content/faq-split"
@@ -460,12 +461,33 @@ export function LogoRowDemo() {
     <Frame>
       {ru ? (
         <LogoRow
-          title="Наши клиенты"
+          title="Продукты Arkelmo"
           items={[
-            { id: "north", name: "Северный ветер" },
-            { id: "lumen", name: "Люмен" },
-            { id: "bereg", name: "Берег" },
-            { id: "atlas", name: "Атлас" },
+            {
+              id: "studio",
+              name: "Студия",
+              mark: <DemoLogo className="size-6" />,
+            },
+            {
+              id: "cloud",
+              name: "Облако",
+              mark: <DemoLogo className="size-6" />,
+            },
+            {
+              id: "pay",
+              name: "Платежи",
+              mark: <DemoLogo className="size-6" />,
+            },
+            {
+              id: "maps",
+              name: "Карты",
+              mark: <DemoLogo className="size-6" />,
+            },
+            {
+              id: "care",
+              name: "Забота",
+              mark: <DemoLogo className="size-6" />,
+            },
           ]}
         />
       ) : (
@@ -544,8 +566,8 @@ export function ContactFormDemo() {
             {
               id: "email",
               kind: "email",
-              label: "hello@example.com",
-              href: "mailto:hello@example.com",
+              label: "hello@arkelmo.example",
+              href: "mailto:hello@arkelmo.example",
             },
             {
               id: "address",

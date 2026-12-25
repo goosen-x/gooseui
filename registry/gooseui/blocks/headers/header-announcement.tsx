@@ -1,6 +1,7 @@
 import { ArrowRight, Palette, Star } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderAnnouncementActions,
   type HeaderAnnouncementActionsLabels,
@@ -110,8 +111,8 @@ const DEFAULT_LINKS: HeaderAnnouncementLink[] = [
 ]
 
 const DEFAULT_ANNOUNCEMENT: HeaderAnnouncementMessage = {
-  prefix: "Tool of the month:",
-  text: "Color palette generator",
+  prefix: "New:",
+  text: "Palettes now export to CSS variables",
   href: "#tools/color-palette",
   icon: <Palette />,
 }
@@ -211,28 +212,6 @@ const pill = (active: boolean) =>
 const menuLink =
   "flex min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors hover:bg-muted focus:bg-muted"
 
-// Pixel-grid mark: nine cells of the accent at falling opacity
-const LOGO_CELLS = [1, 0.75, 0.5, 0.75, 0.5, 0.3, 0.5, 0.3, 0.15].map(
-  (opacity, id) => ({ id, opacity }),
-)
-
-function LogoMark() {
-  return (
-    <span
-      aria-hidden="true"
-      className="grid size-7 shrink-0 grid-cols-3 overflow-hidden rounded-md transition-transform group-hover:scale-110 motion-reduce:transition-none"
-    >
-      {LOGO_CELLS.map((cell) => (
-        <span
-          key={cell.id}
-          className="bg-(--header-accent)"
-          style={{ opacity: cell.opacity }}
-        />
-      ))}
-    </span>
-  )
-}
-
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -249,7 +228,7 @@ function LogoMark() {
 export function HeaderAnnouncement({
   actions,
   homeHref = "/",
-  brand = "Toolbench",
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
   activeHref = links[0]?.href,
@@ -279,7 +258,9 @@ export function HeaderAnnouncement({
     ),
     children: (
       <>
-        {logo ?? <LogoMark />}
+        {logo ?? (
+          <DemoLogo className="size-7 transition-transform group-hover:scale-110 motion-reduce:transition-none" />
+        )}
         <span className="truncate">{brand}</span>
         <span className="sr-only">{labels.home}</span>
       </>

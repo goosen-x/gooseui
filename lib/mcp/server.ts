@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { McpServer } from "@modelcontextprotocol/server"
 import { z } from "zod"
 import registry from "../../public/r/registry.json"
+import { PUBLISHED_BLOCKS } from "../config/blocks-registry"
 import { getNavItemBySlug } from "../config/docs-navigation"
 import { getInstallPackageName } from "../config/registry"
 import { matchInteraction, planSite } from "./site-brief"
@@ -27,17 +28,19 @@ const runners = {
 
 const catalog = registry.items.map(({ name, title, type, description }) => {
   const page = getNavItemBySlug(name)
+  const block = PUBLISHED_BLOCKS.find((item) => item.slug === name)
   const docs =
     page && !page.isDraft && !page.isComingSoon
       ? registry.homepage + page.href
-      : undefined
-  const russian = page?.description?.ru?.toLowerCase()
+      : block &&
+        `${registry.homepage}/docs/blocks/${block.category}/${block.slug}`
+  const russian = (page ?? block)?.description?.ru?.toLowerCase()
   const keywords = [
     name,
     title,
     description,
-    page?.category,
-    page?.description?.en,
+    page?.category ?? block?.category,
+    (page ?? block)?.description?.en,
     russian,
     ...(page?.keywords ?? []),
   ]

@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderFloatingMenu,
   HeaderFloatingNav,
@@ -61,7 +62,7 @@ export interface HeaderFloatingLabels {
 export interface HeaderFloatingProps {
   /** Wordmark next to the logo. */
   brand?: string
-  /** Replaces the default round mark. */
+  /** Replaces the default mark. */
   logo?: React.ReactNode
   /** Items of the dropdown panel. An empty array hides the dropdown. */
   services?: HeaderFloatingService[]
@@ -96,35 +97,34 @@ const DEFAULT_LABELS: HeaderFloatingLabels = {
   services: "Services",
   cart: "Cart",
   search: "Search",
-  cta: "Fill in the brief",
+  cta: "Start a project",
   openMenu: "Open menu",
   closeMenu: "Close menu",
 }
 
 const DEFAULT_SERVICES: HeaderFloatingService[] = [
   {
-    title: "Web development",
-    href: "#development",
-    description: "Sites of any scale, from landing pages to company portals",
+    title: "Brand identity",
+    href: "#identity",
+    description: "Name, logo and rules that hold them together",
   },
   {
-    title: "Product design",
-    href: "#design",
-    description: "Research, prototypes and interfaces that are easy to build",
+    title: "Interfaces",
+    href: "#interfaces",
+    description: "Screens for the web and phones, tested with real people",
   },
   {
-    title: "Why us",
-    href: "#why-us",
-    description: "Clear timelines, clean code and support after launch",
+    title: "Care",
+    href: "#care",
+    description: "Updates and small fixes every month after launch",
   },
 ]
 
 const DEFAULT_LINKS: HeaderFloatingLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Products", href: "#products" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#work" },
+  { label: "Team", href: "#team" },
+  { label: "Prices", href: "#prices" },
+  { label: "Journal", href: "#journal" },
 ]
 
 const defaultRenderLink = ({ children, ...props }: HeaderFloatingLinkProps) => (
@@ -134,7 +134,7 @@ const defaultRenderLink = ({ children, ...props }: HeaderFloatingLinkProps) => (
 const focusRing =
   "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
 
-// Hover and active tints are mixed from the accent, as on the source site.
+// Hover and active tints are mixed from the accent.
 const tint =
   "hover:bg-(--header-accent-tint) focus-visible:bg-(--header-accent-tint)"
 
@@ -154,7 +154,7 @@ const tint =
  * capsule floats over the content.
  */
 export function HeaderFloating({
-  brand = "Halfmoon",
+  brand = "Arkelmo",
   logo,
   services = DEFAULT_SERVICES,
   links = DEFAULT_LINKS,
@@ -182,24 +182,7 @@ export function HeaderFloating({
       "color-mix(in oklab, var(--header-accent) 24%, transparent)",
   } as React.CSSProperties
 
-  const mark = logo ?? (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border bg-background shadow-xs">
-      <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
-        <path
-          d="M12 3.75a8.25 8.25 0 0 0 0 16.5Z"
-          fill="var(--header-accent)"
-        />
-        <circle
-          cx="12"
-          cy="12"
-          r="8.25"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-      </svg>
-    </span>
-  )
+  const mark = logo ?? <DemoLogo className="ms-1.5 size-7" />
 
   const expandedActions = phone || signIn || searchAction || cartHref
   const compactSignIn = Boolean(cartHref || (phone && searchAction && ctaHref))

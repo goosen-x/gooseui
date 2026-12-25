@@ -49,8 +49,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "footers",
     name: { en: "Footers", ru: "Футеры" },
     description: {
-      en: "Site footers, newsletter, social links",
-      ru: "Футеры сайта, рассылка, ссылки на соцсети",
+      en: "Footers with contacts and links",
+      ru: "Футеры с контактами и ссылками",
     },
     icon: PanelBottom,
   },
@@ -58,8 +58,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "hero",
     name: { en: "Hero Sections", ru: "Hero-секции" },
     description: {
-      en: "Landing heroes, split layouts, with video/images",
-      ru: "Hero для лендингов, раскладки в две колонки, с видео и изображениями",
+      en: "First screens with a photo, a screenshot or a sign-up field",
+      ru: "Первые экраны с фото, скриншотом или полем подписки",
     },
     icon: Rocket,
   },
@@ -168,8 +168,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "web3",
     name: { en: "Web3", ru: "Web3" },
     description: {
-      en: "Wallet connections, NFT cards, token dashboards",
-      ru: "Подключение кошельков, NFT-карточки, дашборды токенов",
+      en: "A tap-to-earn screen with a 3D coin",
+      ru: "Экран tap-to-earn с 3D-монетой",
     },
     icon: Wallet,
   },
@@ -177,8 +177,8 @@ export const blocksCategoriesMetadata: CategoryMetadata[] = [
     id: "marketing",
     name: { en: "Marketing", ru: "Маркетинг" },
     description: {
-      en: "Promo banners, CTAs, pricing tables",
-      ru: "Промо-баннеры, CTA, таблицы тарифов",
+      en: "Calls to action and rows of logos",
+      ru: "Призывы к действию и ряды логотипов",
     },
     icon: Megaphone,
   },

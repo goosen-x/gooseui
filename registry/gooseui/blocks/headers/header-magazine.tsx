@@ -12,6 +12,7 @@ import {
 import { useTheme } from "next-themes"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   Dialog,
   DialogContent,
@@ -76,8 +77,8 @@ export interface HeaderMagazineLabels {
 }
 
 export interface HeaderMagazineProps {
-  /** Brand name shown as `first ■ second`. */
-  brand?: [string, string]
+  /** Name of the publication next to the logo. */
+  brand?: string
   categories?: HeaderMagazineCategory[]
   /** Plain links in the desktop bar, between categories and formats. */
   featuredLinks?: HeaderMagazineLink[]
@@ -110,158 +111,81 @@ const DEFAULT_LABELS: HeaderMagazineLabels = {
 
 const DEFAULT_CATEGORIES: HeaderMagazineCategory[] = [
   {
-    slug: "news",
-    name: "News",
+    slug: "cities",
+    name: "Cities",
     articles: [
-      {
-        slug: "central-bank-rate",
-        title: "Central bank holds the key rate: what it means for business",
-      },
-      { slug: "tax-reform-2026", title: "Tax reform 2026: the main changes" },
-      {
-        slug: "import-substitution",
-        title: "Import substitution: results of the year and forecasts",
-      },
-      {
-        slug: "labour-market",
-        title: "Labour market: talent shortage in IT and industry",
-      },
+      { slug: "night-bus", title: "The night bus that changed a district" },
+      { slug: "quiet-streets", title: "What happens when a street goes quiet" },
+      { slug: "roof-gardens", title: "Tomatoes on the ninth floor" },
+      { slug: "old-station", title: "A railway station becomes a library" },
     ],
   },
   {
-    slug: "business",
-    name: "Business",
+    slug: "science",
+    name: "Science",
     articles: [
-      {
-        slug: "scaling-startup",
-        title: "How to scale a startup without losing control",
-      },
-      {
-        slug: "family-business",
-        title: "Family business: handing over to the second generation",
-      },
-      { slug: "b2b-sales", title: "B2B sales: the deal cycle has halved" },
-      {
-        slug: "franchise-2026",
-        title: "Franchises 2026: where investors are looking",
-      },
+      { slug: "deep-sea", title: "Life three kilometres under water" },
+      { slug: "bird-maps", title: "How birds remember the way home" },
+      { slug: "slow-light", title: "A lab where light almost stops" },
     ],
   },
   {
-    slug: "opinions",
-    name: "Opinions",
+    slug: "food",
+    name: "Food",
     articles: [
-      {
-        slug: "ai-replacing-managers",
-        title: "AI will replace middle managers, says a CEO",
-      },
-      {
-        slug: "remote-work-end",
-        title: "Remote work is over: why companies call people back",
-      },
-      {
-        slug: "esg-trap",
-        title: "The ESG trap: the illusion of sustainability",
-      },
+      { slug: "bread", title: "Why bread smells better in the morning" },
+      { slug: "soup", title: "One soup, eleven countries" },
+      { slug: "tea", title: "Tea that grows in the fog" },
     ],
   },
   {
-    slug: "management",
-    name: "Management",
+    slug: "design",
+    name: "Design",
     articles: [
-      { slug: "okr-vs-kpi", title: "OKR vs KPI: what to pick in 2026" },
-      {
-        slug: "flat-structure",
-        title: "Flat structures: myth or working model",
-      },
-      {
-        slug: "1on1-meetings",
-        title: "1:1 meetings: turning routine into a growth tool",
-      },
+      { slug: "chairs", title: "A chair you can post in an envelope" },
+      { slug: "signs", title: "Road signs drawn by hand" },
+      { slug: "color", title: "The blue nobody could print" },
     ],
   },
   {
-    slug: "marketing",
-    name: "Marketing",
+    slug: "travel",
+    name: "Travel",
     articles: [
-      { slug: "tiktok-b2b", title: "TikTok for B2B: company case studies" },
-      {
-        slug: "performance-marketing",
-        title: "Performance marketing after Google Ads",
-      },
-      {
-        slug: "brand-platform",
-        title: "Brand platform: why it matters in the AI era",
-      },
+      { slug: "night-train", title: "Across the mountains by night train" },
+      { slug: "islands", title: "Four islands, one ferry ticket" },
+      { slug: "maps", title: "Paper maps are back" },
     ],
   },
   {
-    slug: "finance",
-    name: "Finance",
+    slug: "books",
+    name: "Books",
     articles: [
-      {
-        slug: "cfo-toolkit-2026",
-        title: "CFO toolkit 2026: what belongs in the stack",
-      },
-      {
-        slug: "cash-flow-crisis",
-        title: "Cash flow in a crisis: 5 survival rules",
-      },
-      { slug: "ipo-russia", title: "IPO on the exchange: the window is open" },
-    ],
-  },
-  {
-    slug: "career",
-    name: "Career and growth",
-    articles: [
-      { slug: "skills-2026", title: "Top 10 skills of 2026" },
-      { slug: "career-pivot", title: "Changing career at 40+: real stories" },
-      {
-        slug: "soft-skills-ai",
-        title: "Soft skills in the AI era: what becomes key",
-      },
-    ],
-  },
-  {
-    slug: "investments",
-    name: "Investments",
-    articles: [
-      {
-        slug: "private-equity",
-        title: "Private equity: who invests and where",
-      },
-      {
-        slug: "venture-2026",
-        title: "Venture market 2026: trends and segments",
-      },
-      {
-        slug: "bonds-vs-stocks",
-        title: "Bonds vs stocks: where to earn in 2026",
-      },
+      { slug: "short-novels", title: "Ten novels under two hundred pages" },
+      { slug: "letters", title: "Letters found in a second-hand book" },
+      { slug: "translators", title: "Translators choose the hardest word" },
     ],
   },
 ]
 
 const DEFAULT_FEATURED: HeaderMagazineLink[] = [
-  { label: "Special projects", href: "/special" },
-  { label: "Video", href: "/video" },
+  { label: "Photo", href: "/photo" },
+  { label: "Podcasts", href: "/podcasts" },
 ]
 
 const DEFAULT_FORMATS: HeaderMagazineLink[] = [
-  { label: "News", href: "/news" },
-  { label: "Longreads", href: "/longreads" },
-  { label: "Interviews", href: "/interview" },
-  { label: "Video", href: "/video" },
-  { label: "Special projects", href: "/special" },
+  { label: "Short reads", href: "/short" },
+  { label: "Long reads", href: "/long" },
+  { label: "Interviews", href: "/interviews" },
+  { label: "Photo stories", href: "/photo-stories" },
 ]
 
 const DEFAULT_MORE: HeaderMagazineLink[] = [
-  { label: "Useful materials", href: "/useful" },
-  { label: "Tools", href: "/tools" },
-  { label: "All sections", href: "/all-sections" },
+  { label: "About us", href: "/about" },
+  { label: "Write for us", href: "/write" },
+  { label: "Archive", href: "/archive" },
 ]
 
-const DEFAULT_BRAND_COLOR = "#00dd53"
+const DEFAULT_BRAND_COLOR = "var(--primary)"
 
 const defaultRenderLink = ({ children, ...props }: HeaderMagazineLinkProps) => (
   <a {...props}>{children}</a>
@@ -272,7 +196,7 @@ const defaultRenderLink = ({ children, ...props }: HeaderMagazineLinkProps) => (
 /* -------------------------------------------------------------------------- */
 
 export function HeaderMagazine({
-  brand = ["Business", "Partner"],
+  brand = "Arkelmo",
   categories = DEFAULT_CATEGORIES,
   featuredLinks = DEFAULT_FEATURED,
   formatLinks = DEFAULT_FORMATS,
@@ -302,20 +226,13 @@ export function HeaderMagazine({
   const brandMark = (small?: boolean) => (
     <span
       className={cn(
-        "flex items-center gap-2 font-black uppercase tracking-[-0.02em] text-foreground",
-        small ? "text-[1.125rem] leading-6" : "text-[1.25rem] leading-7",
+        "flex items-center gap-2 font-bold tracking-tight text-foreground",
+        small ? "text-lg" : "text-xl",
       )}
+      style={{ "--header-accent": brandColor } as React.CSSProperties}
     >
-      {brand[0]}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "inline-block rounded-[2px]",
-          small ? "size-2.5" : "size-3",
-        )}
-        style={{ backgroundColor: brandColor }}
-      />
-      {brand[1]}
+      <DemoLogo className={small ? "size-6" : "size-7"} />
+      {brand}
     </span>
   )
 

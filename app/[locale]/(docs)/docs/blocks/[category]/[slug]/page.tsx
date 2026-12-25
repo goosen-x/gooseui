@@ -94,6 +94,10 @@ export default async function BlockPage({ params }: BlockPageProps) {
   const installCommand = `npx shadcn@latest add ${getBlockRegistryUrl(slug)}`
   const CategoryIcon = category.icon
 
+  const related = getBlocksByCategory(categorySlug)
+    .filter((b) => b.slug !== slug)
+    .slice(0, 4)
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -148,16 +152,13 @@ export default async function BlockPage({ params }: BlockPageProps) {
       {/* Docs: installation, usage, props */}
       {liveBlock && <BlockDocs slug={slug} locale={locale as Locale} />}
 
-      {/* Related blocks */}
-      <section className="space-y-4 pt-8 border-t">
-        <h2 className="text-xl font-semibold">
-          {t.more(pick(category.name, locale))}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {getBlocksByCategory(categorySlug)
-            .filter((b) => b.slug !== slug)
-            .slice(0, 4)
-            .map((relatedBlock) => (
+      {related.length > 0 && (
+        <section className="space-y-4 pt-8 border-t">
+          <h2 className="text-xl font-semibold">
+            {t.more(pick(category.name, locale))}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((relatedBlock) => (
               <Link
                 key={relatedBlock.slug}
                 href={`/docs/blocks/${categorySlug}/${relatedBlock.slug}`}
@@ -171,8 +172,9 @@ export default async function BlockPage({ params }: BlockPageProps) {
                 </p>
               </Link>
             ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
     </div>
   )
 }

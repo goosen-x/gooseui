@@ -1,6 +1,7 @@
 import { Phone, Search, ShoppingCart, UserRound } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderShopMenu,
   HeaderShopServices,
@@ -40,8 +41,6 @@ export interface HeaderShopLabels {
 export interface HeaderShopProps {
   /** Brand in the logo and in the top row of the mobile menu */
   brand?: string
-  /** Small line under the brand in the default logo */
-  tagline?: string
   /** Replaces the default logo */
   logo?: React.ReactNode
   homeHref?: string
@@ -80,12 +79,11 @@ const DEFAULT_LABELS: HeaderShopLabels = {
 }
 
 const DEFAULT_LINKS: HeaderShopLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Catalog", href: "#catalog" },
-  { label: "Delivery", href: "#delivery" },
-  { label: "Calculator", href: "#calculator" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contacts", href: "#contacts" },
+  { label: "New in", href: "#new" },
+  { label: "Furniture", href: "#furniture" },
+  { label: "Lighting", href: "#lighting" },
+  { label: "Textiles", href: "#textiles" },
+  { label: "Sale", href: "#sale" },
 ]
 
 const defaultRenderLink = ({ children, ...props }: HeaderShopLinkProps) => (
@@ -99,24 +97,8 @@ const focusRing =
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
 
-/** Slanted outlined wordmark, drawn with tokens and the accent */
-function ShopLogo({ brand, tagline }: { brand: string; tagline?: string }) {
-  return (
-    <span className="inline-flex max-w-full h-10 -skew-x-12 flex-col items-center justify-center rounded-[0.625rem] border-2 border-foreground px-3.5 leading-none">
-      <span className="max-w-full truncate text-[1.25rem] font-black tracking-[0.01em] text-[var(--header-accent)] uppercase">
-        {brand}
-      </span>
-      {tagline && (
-        <span className="mt-0.5 max-w-full truncate text-[0.5625rem] font-semibold tracking-[0.02em] text-foreground">
-          {tagline}
-        </span>
-      )}
-    </span>
-  )
-}
-
 /**
- * Store header: slanted wordmark, uppercase letter-spaced navigation, a phone
+ * Store header: logo, uppercase letter-spaced navigation, a phone
  * link and a cart with a position count. The bar sits in a container framed by
  * thin guide lines: horizontal ones run across the whole screen, vertical ones
  * mark the content edges.
@@ -125,13 +107,12 @@ function ShopLogo({ brand, tagline }: { brand: string; tagline?: string }) {
  * island; its links are rendered here, so `renderLink` works everywhere.
  */
 export function HeaderShop({
-  brand = "Metalyard",
-  tagline = "Reliable supplier",
+  brand = "Arkelmo",
   logo,
   homeHref = "/",
   links = DEFAULT_LINKS,
-  activeHref = "/",
-  phone = { label: "+1 (555) 014-2729", href: "tel:+15550142729" },
+  activeHref = "#new",
+  phone = { label: "+1 202 555 0147", href: "tel:+12025550147" },
   signIn,
   cta,
   searchAction,
@@ -285,7 +266,16 @@ export function HeaderShop({
                 "flex min-w-0 cursor-pointer items-center rounded-md px-1 text-foreground",
                 focusRing,
               ),
-              children: logo ?? <ShopLogo brand={brand} tagline={tagline} />,
+              children: (
+                <>
+                  {logo ?? <DemoLogo className="me-2.5 size-8" />}
+                  {!logo && (
+                    <span className="truncate text-xl font-bold tracking-tight">
+                      {brand}
+                    </span>
+                  )}
+                </>
+              ),
             })}
           </div>
 

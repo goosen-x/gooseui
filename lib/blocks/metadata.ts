@@ -84,8 +84,8 @@ export const blocksMetadata: BlockMetadata[] = [
     category: "headers",
     name: "Morphing Header",
     description: {
-      en: "Sticky header that shrinks on scroll with scroll-driven animations, no JavaScript",
-      ru: "Липкий хедер, который сжимается при прокрутке на scroll-driven анимациях, без JavaScript",
+      en: "Sticky header that shrinks on scroll: CSS scroll-driven animations with a small scroll listener as a fallback",
+      ru: "Липкий хедер, который сжимается при прокрутке: анимации на CSS, а где их нет, небольшой слушатель прокрутки",
     },
     type: "file",
     iframeHeight: 420,
@@ -239,8 +239,8 @@ export const blocksMetadata: BlockMetadata[] = [
     category: "headers",
     name: "Newsroom Header",
     description: {
-      en: "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
-      ru: "Хедер медиа в духе новостного сайта: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
+      en: "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
+      ru: "Хедер медиа: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
     },
     type: "file",
     iframeHeight: 520,
@@ -1450,13 +1450,6 @@ export const blocksMetadata: BlockMetadata[] = [
  */
 export function getBlockById(id: string): BlockMetadata | undefined {
   return blocksMetadata.find((block) => block.id === id)
-}
-
-/**
- * Get blocks by category
- */
-export function getBlocksByCategory(category: string): BlockMetadata[] {
-  return blocksMetadata.filter((block) => block.category === category)
 }
 
 /**

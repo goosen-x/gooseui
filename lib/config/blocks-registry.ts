@@ -323,8 +323,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-morphing",
     name: "Morphing Header",
     description: {
-      en: "Sticky header that shrinks on scroll with scroll-driven animations, no JavaScript",
-      ru: "Липкий хедер, который сжимается при прокрутке на scroll-driven анимациях, без JavaScript",
+      en: "Sticky header that shrinks on scroll: CSS scroll-driven animations with a small scroll listener as a fallback",
+      ru: "Липкий хедер, который сжимается при прокрутке: анимации на CSS, а где их нет, небольшой слушатель прокрутки",
     },
     category: "headers",
     isNew: true,
@@ -433,8 +433,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-newsroom",
     name: "Newsroom Header",
     description: {
-      en: "Media header modelled on a news site: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
-      ru: "Хедер медиа в духе новостного сайта: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
+      en: "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
+      ru: "Хедер медиа: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
     },
     category: "headers",
     isNew: true,
@@ -603,8 +603,7 @@ export const BLOCK_ITEMS: BlockItem[] = [
       ru: "Сетка из шести колонок с иконками для показа возможностей продукта",
     },
     category: "features",
-    isFeatured: true,
-    isNew: true,
+    isComingSoon: true,
   },
 
   // Hero sections

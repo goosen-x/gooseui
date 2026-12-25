@@ -101,8 +101,8 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
     slug: "web3",
     name: { en: "Web3", ru: "Web3" },
     description: {
-      en: "Wallet connections, NFT cards, token dashboards",
-      ru: "Подключение кошельков, NFT-карточки, дашборды токенов",
+      en: "A tap-to-earn screen with a 3D coin",
+      ru: "Экран tap-to-earn с 3D-монетой",
     },
     icon: Wallet,
     count: 0,
@@ -121,8 +121,8 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
     slug: "marketing",
     name: { en: "Marketing", ru: "Маркетинг" },
     description: {
-      en: "Promo banners, CTAs, pricing tables",
-      ru: "Промо-баннеры, CTA, таблицы тарифов",
+      en: "Calls to action and rows of logos",
+      ru: "Призывы к действию и ряды логотипов",
     },
     icon: Megaphone,
     count: 0,
@@ -184,8 +184,8 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
     slug: "footers",
     name: { en: "Footers", ru: "Футеры" },
     description: {
-      en: "Site footers, newsletter, social links",
-      ru: "Футеры сайта, рассылка, ссылки на соцсети",
+      en: "Footers with contacts and links",
+      ru: "Футеры с контактами и ссылками",
     },
     icon: PanelBottom,
     count: 0,
@@ -194,8 +194,8 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
     slug: "hero",
     name: { en: "Hero Sections", ru: "Hero-секции" },
     description: {
-      en: "Landing heroes, split layouts, with video/images",
-      ru: "Хиро для лендингов, сплит-раскладки, с видео и картинками",
+      en: "First screens with a photo, a screenshot or a sign-up field",
+      ru: "Первые экраны с фото, скриншотом или полем подписки",
     },
     icon: Rocket,
     count: 0,

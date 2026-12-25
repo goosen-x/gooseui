@@ -1,6 +1,7 @@
 import { Download } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderPortfolioLanguage,
   HeaderPortfolioSheet,
@@ -40,7 +41,7 @@ export interface HeaderPortfolioProps {
   actions?: React.ReactNode
   /** Bold wordmark next to the mark. */
   brand?: string
-  /** Replaces the default round mark. */
+  /** Replaces the default mark. */
   logo?: React.ReactNode
   links?: HeaderPortfolioLink[]
   /** Href of the current page: that link gets the underline and `aria-current`. */
@@ -85,7 +86,7 @@ const DEFAULT_LABELS: HeaderPortfolioLabels = {
 
 const DEFAULT_LINKS: HeaderPortfolioLink[] = [
   { label: "Home", href: "#home" },
-  { label: "Activities", href: "#activities" },
+  { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
   { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
@@ -126,7 +127,7 @@ const HATCH_CSS = `
  */
 export function HeaderPortfolio({
   actions,
-  brand = "brightfold",
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
   activeHref = "#home",
@@ -155,14 +156,7 @@ export function HeaderPortfolio({
       "color-mix(in oklab, var(--header-accent) 16%, transparent)",
   } as React.CSSProperties
 
-  const mark = logo ?? (
-    <span
-      aria-hidden="true"
-      className="flex size-11 shrink-0 items-center justify-center rounded-full border bg-background text-xl font-black text-(--header-accent) shadow-xs"
-    >
-      {brand.charAt(0).toUpperCase()}
-    </span>
-  )
+  const mark = logo ?? <DemoLogo className="size-8" />
 
   const cv = (wide?: boolean) => (
     <a
