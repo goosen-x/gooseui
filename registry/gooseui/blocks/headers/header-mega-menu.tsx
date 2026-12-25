@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Boxes, Code2, LifeBuoy } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Button } from "@/registry/gooseui/ui/button"
 import {
   MegaMenu,
@@ -27,6 +28,8 @@ export interface HeaderMegaMenuLabels {
 export interface HeaderMegaMenuProps {
   /** Brand name next to the logo mark. */
   brand?: string
+  /** Your logo mark. */
+  logo?: React.ReactNode
   /** Categories of the full-width mega menu. */
   categories?: MegaMenuCategory[]
   /** Plain links next to the mega menu trigger. */
@@ -140,7 +143,8 @@ const barLink =
  * an accordion.
  */
 export function HeaderMegaMenu({
-  brand = "Brand",
+  brand = "Arkelmo",
+  logo = <DemoLogo className="size-6" />,
   categories = DEFAULT_CATEGORIES,
   links = DEFAULT_LINKS,
   labels: labelsProp,
@@ -175,12 +179,7 @@ export function HeaderMegaMenu({
           children: (
             <>
               <span className="sr-only">{labels.home}</span>
-              <span
-                aria-hidden="true"
-                className="flex size-6 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground"
-              >
-                {brand.charAt(0)}
-              </span>
+              {logo}
               <span className="font-bold">{brand}</span>
             </>
           ),

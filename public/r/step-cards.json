@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-cards",
+  "title": "Step Cards",
+  "description": "Steps as cards with a large number.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/content/step-cards.tsx",
+      "content": "import { Clock } from \"lucide-react\"\nimport { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/registry/gooseui/ui/button\"\n\nexport type StepCardsProps = {\n  title?: ReactNode\n  description?: ReactNode\n  items?: {\n    id: string\n    title: string\n    description?: string\n    /** How long the step takes */\n    time?: string\n  }[]\n  action?: { label: string; href: string }\n  className?: string\n}\n\nconst demo = [\n  {\n    id: \"ask\",\n    title: \"Leave a request\",\n    description: \"Tell us the address and the number of rooms.\",\n    time: \"2 minutes\",\n  },\n  {\n    id: \"confirm\",\n    title: \"Confirm the time\",\n    description: \"We call back and agree on the day and the price.\",\n    time: \"Same day\",\n  },\n  {\n    id: \"clean\",\n    title: \"Get a clean home\",\n    description: \"Check the work with the cleaner and pay after that.\",\n    time: \"3 hours\",\n  },\n]\n\n/** Steps as cards with a large number. */\nexport function StepCards({\n  title = \"How it works\",\n  description,\n  items = demo,\n  action,\n  className,\n}: StepCardsProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n        >\n          {title}\n        </h2>\n      )}\n      {description && (\n        <p className=\"mb-10 max-w-2xl text-lg text-pretty text-muted-foreground\">\n          {description}\n        </p>\n      )}\n      <ol\n        className={cn(\n          \"grid gap-5 @2xl:grid-cols-2\",\n          items.length % 4 === 0\n            ? \"@5xl:grid-cols-4\"\n            : items.length > 2 && \"@4xl:grid-cols-3\",\n        )}\n      >\n        {items.map((item, index) => (\n          <li\n            key={item.id}\n            className=\"flex gap-5 rounded-xl border bg-card p-6 text-card-foreground @2xl:flex-col @2xl:gap-0 @5xl:p-8\"\n          >\n            <span\n              aria-hidden=\"true\"\n              className=\"text-5xl leading-none font-semibold tracking-tight text-primary tabular-nums @2xl:mb-14 @2xl:text-7xl\"\n            >\n              {index + 1}\n            </span>\n            <div className=\"flex flex-1 flex-col\">\n              <h3 className=\"text-xl leading-tight font-semibold text-balance\">\n                {item.title}\n              </h3>\n              {item.description && (\n                <p className=\"mt-2 text-pretty text-muted-foreground\">\n                  {item.description}\n                </p>\n              )}\n              {item.time && (\n                <p className=\"mt-auto flex items-center gap-2 pt-5 text-sm font-medium\">\n                  <Clock aria-hidden=\"true\" className=\"size-4 text-primary\" />\n                  {item.time}\n                </p>\n              )}\n            </div>\n          </li>\n        ))}\n      </ol>\n      {action && (\n        <Button asChild size=\"lg\" className=\"mt-10\">\n          <a href={action.href}>{action.label}</a>\n        </Button>\n      )}\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/content/step-cards.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,6 +1,7 @@
 import { Download } from "lucide-react"
 import type * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderPortfolioLanguage,
   HeaderPortfolioSheet,
@@ -40,14 +41,14 @@ export interface HeaderPortfolioProps {
   actions?: React.ReactNode
   /** Bold wordmark next to the mark. */
   brand?: string
-  /** Replaces the default round mark. */
+  /** Replaces the default mark. */
   logo?: React.ReactNode
   links?: HeaderPortfolioLink[]
   /** Href of the current page: that link gets the underline and `aria-current`. */
   activeHref?: string
   /** Optional trail after the wordmark, e.g. Projects / Case. The last item is the current page. */
   breadcrumbs?: HeaderPortfolioLink[]
-  /** File behind the "Download CV" button. */
+  /** File behind the download button, e.g. a CV or a portfolio. */
   cvHref?: string
   /** Suggested file name for the download. */
   cvFileName?: string
@@ -76,7 +77,7 @@ const DEFAULT_LABELS: HeaderPortfolioLabels = {
   home: "Home",
   navigation: "Main",
   breadcrumb: "Breadcrumb",
-  downloadCv: "Download CV",
+  downloadCv: "Download portfolio",
   language: "Language",
   theme: "Theme",
   menu: "Menu",
@@ -84,10 +85,9 @@ const DEFAULT_LABELS: HeaderPortfolioLabels = {
 }
 
 const DEFAULT_LINKS: HeaderPortfolioLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "Activities", href: "#activities" },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Notes", href: "#notes" },
   { label: "Contact", href: "#contact" },
 ]
 
@@ -126,10 +126,10 @@ const HATCH_CSS = `
  */
 export function HeaderPortfolio({
   actions,
-  brand = "brightfold",
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
-  activeHref = "#home",
+  activeHref = "#work",
   breadcrumbs = [],
   cvHref = "/cv.pdf",
   cvFileName,
@@ -155,14 +155,7 @@ export function HeaderPortfolio({
       "color-mix(in oklab, var(--header-accent) 16%, transparent)",
   } as React.CSSProperties
 
-  const mark = logo ?? (
-    <span
-      aria-hidden="true"
-      className="flex size-11 shrink-0 items-center justify-center rounded-full border bg-background text-xl font-black text-(--header-accent) shadow-xs"
-    >
-      {brand.charAt(0).toUpperCase()}
-    </span>
-  )
+  const mark = logo ?? <DemoLogo className="size-8" />
 
   const cv = (wide?: boolean) => (
     <a

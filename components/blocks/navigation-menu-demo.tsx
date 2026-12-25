@@ -10,7 +10,6 @@ export function NavigationMenuDemo({ rtl = false }: { rtl?: boolean } = {}) {
   return (
     <NavigationHeader
       dir={rtl ? "rtl" : undefined}
-      brand={ru ? "Рабочее пространство" : "Workspace"}
       brandHref="/docs"
       navLabel={ru ? "Основная навигация" : "Main navigation"}
       items={[

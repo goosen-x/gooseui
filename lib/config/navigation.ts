@@ -1,4 +1,3 @@
-import { BLOCKS_ENABLED } from "./features"
 import { pagesTitle } from "./local-pages"
 
 export const siteConfig = {
@@ -20,9 +19,7 @@ export function mainNav(pagesEnabled: boolean) {
   return [
     { href: "/docs", title: { en: "Docs", ru: "Документация" } },
     { href: "/docs/components", title: { en: "Components", ru: "Компоненты" } },
-    ...(BLOCKS_ENABLED
-      ? [{ href: "/docs/blocks", title: { en: "Blocks", ru: "Блоки" } }]
-      : []),
+    { href: "/docs/blocks", title: { en: "Blocks", ru: "Блоки" } },
     ...(pagesEnabled ? [{ href: "/docs/pages", title: pagesTitle }] : []),
   ]
 }

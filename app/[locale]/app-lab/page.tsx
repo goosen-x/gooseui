@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server"
 import { SiteRenderer } from "@/components/builder/site-renderer"
 import app from "@/examples/presets/app.gooseui.json"
 import { parseProject } from "@/lib/builder/validate"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
+import { LABS_ENABLED } from "@/lib/config/features"
 
 const project = parseProject(app)
 
@@ -18,7 +18,7 @@ export default async function Page({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  if (!BLOCKS_ENABLED) notFound()
+  if (!LABS_ENABLED) notFound()
   setRequestLocale((await params).locale)
   return <SiteRenderer document={project} path="/" />
 }

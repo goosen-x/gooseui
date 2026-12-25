@@ -2,7 +2,6 @@ import { useLocale } from "next-intl"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { pagesTitle } from "@/lib/config/local-pages"
 import { siteConfig } from "@/lib/config/navigation"
 import { CurrentYear } from "./current-year"
@@ -62,7 +61,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
     product: [
       { title: t.components, href: "/docs/components/button" },
       { title: t.effects, href: "/docs/effects/border-beam" },
-      ...(BLOCKS_ENABLED ? [{ title: t.blocks, href: "/docs/blocks" }] : []),
+      { title: t.blocks, href: "/docs/blocks" },
       ...(pagesEnabled
         ? [{ title: pagesTitle[locale], href: "/docs/pages" }]
         : []),

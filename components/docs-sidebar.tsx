@@ -29,7 +29,6 @@ import {
   type NavItem,
   navTitle,
 } from "@/lib/config/docs-navigation"
-import { BLOCKS_ENABLED } from "@/lib/config/features"
 import { localPages, pagesTitle } from "@/lib/config/local-pages"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -79,7 +78,7 @@ export function DocsSidebar({
   const t = content[locale]
 
   // Determine active view based on current path
-  const isBlocksPath = BLOCKS_ENABLED && pathname.startsWith("/docs/blocks")
+  const isBlocksPath = pathname.startsWith("/docs/blocks")
   const activeView: ViewMode =
     pagesEnabled && pathname.startsWith("/docs/pages")
       ? "pages"
@@ -110,27 +109,24 @@ export function DocsSidebar({
           </SidebarMenuItem>
         </SidebarMenu>
 
-        {/* Public production has only the component catalog. */}
-        {(isDev || pagesEnabled) && BLOCKS_ENABLED && (
-          <nav className="mt-2 flex items-center rounded-full bg-muted p-1">
-            {views.map((view) => (
-              <Button
-                key={view}
-                asChild
-                size="sm"
-                variant={activeView === view ? "default" : "ghost"}
-                className="flex-1 rounded-full px-1.5 text-xs"
+        <nav className="mt-2 flex items-center rounded-full bg-muted p-1">
+          {views.map((view) => (
+            <Button
+              key={view}
+              asChild
+              size="sm"
+              variant={activeView === view ? "default" : "ghost"}
+              className="flex-1 rounded-full px-1.5 text-xs"
+            >
+              <DocsLink
+                href={`/docs/${view}`}
+                aria-current={activeView === view ? "page" : undefined}
               >
-                <DocsLink
-                  href={`/docs/${view}`}
-                  aria-current={activeView === view ? "page" : undefined}
-                >
-                  {view === "pages" ? pagesTitle[locale] : t[view]}
-                </DocsLink>
-              </Button>
-            ))}
-          </nav>
-        )}
+                {view === "pages" ? pagesTitle[locale] : t[view]}
+              </DocsLink>
+            </Button>
+          ))}
+        </nav>
       </SidebarHeader>
 
       <SidebarContent>
@@ -313,7 +309,9 @@ function BlocksNav({
             </CollapsibleTrigger>
             <CollapsibleContent>
               <SidebarMenuSub className="ml-0 border-l-0 px-1.5">
-                {BLOCK_CATEGORIES.map((category) => {
+                {BLOCK_CATEGORIES.filter(
+                  ({ slug }) => isDev || counts[slug] > 0,
+                ).map((category) => {
                   const Icon = category.icon
                   const isActive = pathname === `/docs/blocks/${category.slug}`
 

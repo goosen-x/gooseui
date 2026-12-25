@@ -1199,6 +1199,250 @@
     "3d-decorations-css": {
       "status": "accepted",
       "comment": ""
+    },
+    "hero-cover": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "price-list": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hero-centered": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "feature-list": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "feature-bento": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "steps": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "key-numbers": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "faq-split": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "logo-row": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "plans": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "contact-form": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "team-grid": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "locations": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "story": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "photo-gallery": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "reviews-grid": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "call-to-action": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hero-signup": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "hero-wide": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "feature-split": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "feature-photo": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "feature-table": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "step-cards": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "step-timeline": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "numbers-panel": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "numbers-beside": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "logo-grid": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "logo-marquee": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "plan-picker": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "plan-rows": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "price-cards": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "price-table": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "faq-columns": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "faq-cards": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "contact-cards": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "contact-photo": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "location-list": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "location-map": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "team-list": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "team-portraits": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "review-slider": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "review-columns": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "story-wide": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "story-panel": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "gallery-captions": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "gallery-strip": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "cta-bar": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "cta-signup": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "footer-contacts": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "footer-line": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-announcement": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-docs": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-floating": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-portfolio": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-centered": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-capsule": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-game": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-shop": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-two-tier": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-newsroom": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "header-cobrand": {
+      "status": "accepted",
+      "comment": ""
     }
   },
   "comment": ""

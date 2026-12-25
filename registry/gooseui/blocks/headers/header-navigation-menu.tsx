@@ -1,5 +1,6 @@
-import type { ComponentProps, ReactElement } from "react"
+import type { ComponentProps, ReactElement, ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -19,6 +20,8 @@ type LinkProps = ComponentProps<"a"> & { href: string }
 
 export type NavigationHeaderProps = ComponentProps<"header"> & {
   brand?: string
+  /** Replaces the default mark */
+  logo?: ReactNode
   brandHref?: string
   navLabel?: string
   items?: NavigationHeaderItem[]
@@ -50,7 +53,8 @@ function renderAnchor(props: LinkProps) {
 }
 
 export function NavigationHeader({
-  brand = "Workspace",
+  brand = "Arkelmo",
+  logo = <DemoLogo className="size-6" />,
   brandHref = "/",
   navLabel = "Main navigation",
   items = defaultItems,
@@ -67,8 +71,13 @@ export function NavigationHeader({
         {renderLink({
           href: brandHref,
           className:
-            "shrink-0 cursor-pointer rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          children: brand,
+            "flex shrink-0 cursor-pointer items-center gap-2 rounded-sm text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          children: (
+            <>
+              {logo}
+              {brand}
+            </>
+          ),
         })}
         <NavigationMenu
           aria-label={navLabel}

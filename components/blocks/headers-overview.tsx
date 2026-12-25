@@ -5,10 +5,10 @@ import {
   type ReactNode,
   useContext,
   useEffect,
-  useRef,
   useState,
 } from "react"
-import type { HeaderFrameSize } from "@/lib/blocks/header-sources"
+import { useElementWidth } from "@/components/blocks/block-frame"
+import type { HeaderFrameSize } from "@/lib/blocks/header-frames"
 import { Button } from "@/registry/gooseui/ui/button"
 
 const DESKTOP_WIDTH = 1440
@@ -61,20 +61,8 @@ export function HeadersOverview({ labels, children }: HeadersOverviewProps) {
 
 /** Scale that fits `width` px of content into the element's current width */
 function useFitScale(width: number) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(1)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const update = () => setScale(Math.min(1, el.clientWidth / width))
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [width])
-
-  return [ref, scale] as const
+  const [ref, available] = useElementWidth()
+  return [ref, available > 0 ? Math.min(1, available / width) : 1] as const
 }
 
 interface HeaderFramesProps {

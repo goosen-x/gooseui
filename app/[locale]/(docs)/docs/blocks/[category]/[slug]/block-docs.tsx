@@ -101,7 +101,8 @@ const megaEn = {
   menuPropsText:
     "categories, labels, renderLink and the rest of the menu props belong to the MegaMenu component the block is built on:",
   rows: rows([
-    ["brand", "string", '"Brand"', "Brand name next to the logo mark"],
+    ["brand", "string", '"Arkelmo"', "Brand name next to the logo mark"],
+    ["logo", "ReactNode", "example logo", "Your logo mark"],
     [
       "categories",
       "MegaMenuCategory[]",
@@ -194,7 +195,8 @@ const megaRu: typeof megaEn = {
   menuPropsText:
     "Категории, тексты, renderLink и остальные пропсы меню относятся к компоненту MegaMenu, на котором собран блок:",
   rows: rows([
-    ["brand", "string", '"Brand"', "Название бренда рядом со значком"],
+    ["brand", "string", '"Arkelmo"', "Название бренда рядом со значком"],
+    ["logo", "ReactNode", "логотип из примера", "Свой значок"],
     [
       "categories",
       "MegaMenuCategory[]",
@@ -303,6 +305,7 @@ function MegaMenuDocs({ locale }: { locale: Locale }) {
         <h2 id="usage" className={h2}>
           {l.usage}
         </h2>
+        <p>{demoBrand[locale]}</p>
         <CodeBlock>{`import { HeaderMegaMenu } from "@/components/blocks/headers/header-mega-menu"
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -324,7 +327,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <h3 className="mb-3 text-lg font-medium">{t.customTitle}</h3>
             <p className="mb-4 text-sm text-muted-foreground">{t.customText}</p>
             <CodeBlock>{`<HeaderMegaMenu
-  brand="Acme"
+  brand="Arkelmo"
   labels={{ menu: "Catalog", signIn: "Log in", cta: "Try free" }}
   links={[{ label: "Pricing", href: "/pricing" }]}
   categories={[
@@ -408,11 +411,11 @@ const morphEn = {
     "isCompact on MorphingLogo or MorphingNav turns off their animation and keeps the compact size:",
   blockProps: "HeaderMorphing",
   rows: rows([
-    ["brand", "string", '"Brand"', "Brand name next to the logo"],
+    ["brand", "string", '"Arkelmo"', "Brand name next to the logo"],
     [
       "logo",
       "ReactNode",
-      "brand’s first letter",
+      "example logo",
       "Custom logo (svg, img, text), shrinks with the header",
     ],
     ["logoSrc", "string", "-", "Deprecated: logo image URL, use logo"],
@@ -526,11 +529,11 @@ const morphRu: typeof morphEn = {
     "isCompact у MorphingLogo или MorphingNav выключает их анимацию и оставляет компактный размер:",
   blockProps: "HeaderMorphing",
   rows: rows([
-    ["brand", "string", '"Brand"', "Название бренда рядом с логотипом"],
+    ["brand", "string", '"Arkelmo"', "Название бренда рядом с логотипом"],
     [
       "logo",
       "ReactNode",
-      "первая буква бренда",
+      "логотип из примера",
       "Свой логотип (svg, img, текст), сжимается вместе с шапкой",
     ],
     [
@@ -575,6 +578,12 @@ const morphRu: typeof morphEn = {
       "100",
       "Сколько пикселей прокрутки нужно, чтобы шапка стала компактной",
     ],
+    [
+      "scrollContainer",
+      "RefObject<HTMLElement>",
+      "ближайший скроллер",
+      "Элемент прокрутки, за которым следить",
+    ],
     ["as", '"header" | "div"', '"header"', "Корневой элемент"],
     ["children", "ReactNode", "-", "Содержимое шапки"],
     ["className", "string", "-", "Дополнительные CSS-классы"],
@@ -614,9 +623,9 @@ const morphRu: typeof morphEn = {
   headerDesc:
     "Липкая шапка. Её вертикальный отступ уменьшается с 1.25rem до 0.5rem, а рамка с тенью проявляется за первые compactThreshold пикселей прокрутки.",
   logoDesc:
-    "Картинка логотипа, высота которой уменьшается с fullSize до compactSize вместе со шапкой.",
+    "Картинка логотипа, высота которой уменьшается с fullSize до compactSize вместе с шапкой.",
   navDesc:
-    "Обёртка навигации: промежутки и размер шрифта уменьшаются вместе со шапкой.",
+    "Обёртка навигации: промежутки и размер шрифта уменьшаются вместе с шапкой.",
 }
 
 const morph: Dict<typeof morphEn> = { en: morphEn, ru: morphRu }
@@ -649,10 +658,11 @@ function MorphingDocs({ locale }: { locale: Locale }) {
         <h2 id="usage" className={h2}>
           {l.usage}
         </h2>
+        <p>{demoBrand[locale]}</p>
         <CodeBlock>{`import { HeaderMorphing } from "@/components/blocks/headers/header-morphing"
 
 <HeaderMorphing
-  brand="Acme"
+  brand="Arkelmo"
   links={[
     { label: "Features", href: "/features" },
     { label: "Pricing", href: "/pricing" },
@@ -1442,10 +1452,144 @@ export default function Pricing() {
 
 /* -------------------------------------------------------------------------- */
 
+const demoBrand: Dict<string> = {
+  en: "Arkelmo is an invented company from the examples. Pass your name to brand and your mark to logo.",
+  ru: "Arkelmo это вымышленная компания для примеров. Своё название передайте в brand, свой знак в logo.",
+}
+
 const SECTIONS: Record<
   string,
   { name: string; file: string; props: string; note: Dict<string> }
 > = {
+  "header-announcement": {
+    name: "HeaderAnnouncement",
+    file: "headers/header-announcement",
+    props: `brand="Arkelmo"
+  links={[{ label: "Courses", href: "/courses" }]}
+  announcement={{ text: "New course is open", href: "/courses/new" }}`,
+    note: {
+      en: "Pass announcement={null} to hide the bar. With storageKey a closed bar stays closed on the next visit.",
+      ru: "announcement={null} убирает полосу. С storageKey закрытая полоса не появится при следующем визите.",
+    },
+  },
+  "header-docs": {
+    name: "HeaderDocs",
+    file: "headers/header-docs",
+    props: `brand="Arkelmo"
+  links={[{ label: "Components", href: "/docs/components" }]}
+  github={{ owner: "goosen-x", repo: "gooseui" }}`,
+    note: {
+      en: "Search opens with Cmd/Ctrl+K or a slash. Pass your pages in searchItems. The star count is loaded from GitHub, or pass your own number in stars.",
+      ru: "Поиск открывается по Cmd/Ctrl+K или косой черте. Свои страницы передайте в searchItems. Число звёзд загружается с GitHub, своё можно передать в stars.",
+    },
+  },
+  "header-floating": {
+    name: "HeaderFloating",
+    file: "headers/header-floating",
+    props: `brand="Arkelmo"
+  links={[{ label: "Work", href: "#work" }]}
+  services={[{ title: "Product design", href: "#design" }]}
+  ctaHref="#start"`,
+    note: {
+      en: "The bar shrinks on scroll. An empty services list removes the dropdown.",
+      ru: "При прокрутке панель сжимается. С пустым services выпадающего списка не будет.",
+    },
+  },
+  "header-portfolio": {
+    name: "HeaderPortfolio",
+    file: "headers/header-portfolio",
+    props: `brand="Arkelmo"
+  links={[{ label: "Projects", href: "/projects" }]}
+  cvHref="/cv.pdf"`,
+    note: {
+      en: "Pass breadcrumbs on inner pages: the trail appears after the name.",
+      ru: "На внутренних страницах передайте breadcrumbs: путь появится после имени.",
+    },
+  },
+  "header-centered": {
+    name: "HeaderCentered",
+    file: "headers/header-centered",
+    props: `brand="Arkelmo"
+  links={[{ label: "Templates", href: "/templates" }]}
+  activeHref="/templates"
+  categories={[]}`,
+    note: {
+      en: "On phones the menu also lists categories. An empty array removes that list.",
+      ru: "На телефоне в меню есть ещё список categories. Пустой массив его убирает.",
+    },
+  },
+  "header-capsule": {
+    name: "HeaderCapsule",
+    file: "headers/header-capsule",
+    props: `brand="Arkelmo"
+  links={[{ label: "Courses", href: "/courses" }]}
+  signInHref="/login"`,
+    note: {
+      en: "Dark in the light theme and light in the dark one. Links move into a menu below 1280px.",
+      ru: "В светлой теме тёмный, в тёмной светлый. До 1280px ссылки уходят в меню.",
+    },
+  },
+  "header-game": {
+    name: "HeaderGame",
+    file: "headers/header-game",
+    props: `brand="Arkelmo"
+  streak={5}
+  coins={120}`,
+    note: {
+      en: "The coins open a drawer with the balance, ways to earn and history.",
+      ru: "Монеты открывают шторку с балансом, способами заработать и историей.",
+    },
+  },
+  "header-shop": {
+    name: "HeaderShop",
+    file: "headers/header-shop",
+    props: `brand="Arkelmo"
+  links={[{ label: "Catalog", href: "/catalog" }]}
+  phone={{ label: "+1 202 555 0147", href: "tel:+12025550147" }}
+  cartCount={2}`,
+    note: {
+      en: "Pass cartHref={null} to hide the cart.",
+      ru: "cartHref={null} убирает корзину.",
+    },
+  },
+  "header-two-tier": {
+    name: "HeaderTwoTier",
+    file: "headers/header-two-tier",
+    props: `brand="Arkelmo"
+  searchAction="/search"
+  promoEndsAt="2027-03-01T10:00:00Z"`,
+    note: {
+      en: "The text of the top bar comes from promo, the countdown from promoEndsAt, the wide panel from catalog. Without promoEndsAt the timer counts down to a demo date.",
+      ru: "Текст верхней полосы берётся из promo, срок отсчёта из promoEndsAt, широкая панель из catalog. Без promoEndsAt таймер идёт до демонстрационной даты.",
+    },
+  },
+  "header-newsroom": {
+    name: "HeaderNewsroom",
+    file: "headers/header-newsroom",
+    props: `brand="Arkelmo"
+  categories={[{
+    slug: "tech",
+    name: "Tech",
+    articles: [{ slug: "chips", title: "New chips", date: "2026-05-12" }],
+  }]}`,
+    note: {
+      en: "Sections, formats and search open on top of the page. Articles for the panels come through categories.",
+      ru: "Разделы, форматы и поиск открываются поверх страницы. Статьи для панелей передаются в categories.",
+    },
+  },
+  "header-cobrand": {
+    name: "HeaderCobrand",
+    file: "headers/header-cobrand",
+    props: `links={[{ label: "Features", href: "/features" }]}
+  secondaryLinks={[]}
+  mobileLinks={[]}
+  signIn={{ label: "Sign in", href: "/login" }}
+  cta={{ label: "Start", href: "/start" }}`,
+    note: {
+      en: "Put your marks into partnerLogo and productLogo, a thin divider separates them.",
+      ru: "Свои знаки передайте в partnerLogo и productLogo, между ними встанет тонкая черта.",
+    },
+  },
   "hero-cover": {
     name: "HeroCover",
     file: "hero/hero-cover",
@@ -1548,11 +1692,11 @@ const SECTIONS: Record<
   "logo-row": {
     name: "LogoRow",
     file: "marketing/logo-row",
-    props: `title="Our clients"
-  items={[{ id: "north", name: "Northwind", image: "/logos/northwind.svg" }]}`,
+    props: `title="Our products"
+  items={[{ id: "cloud", name: "Cloud", image: "/logos/cloud.svg" }]}`,
     note: {
-      en: "Without image the name is shown as text.",
-      ru: "Если image не задан, название выводится текстом.",
+      en: "Without image the name is shown as text. Put a small picture before it with mark.",
+      ru: "Если image не задан, название выводится текстом. Значок перед ним передаётся через mark.",
     },
   },
   plans: {
@@ -1567,8 +1711,8 @@ const SECTIONS: Record<
     action: { label: "Choose", href: "#contacts" },
   }]}`,
     note: {
-      en: "The price is ready text. For monthly and yearly subscriptions use Pricing Table.",
-      ru: "Цена передаётся готовым текстом. Для подписок с оплатой за месяц или год есть Pricing Table.",
+      en: "The price is ready text, so any currency and unit will do.",
+      ru: "Цена передаётся готовым текстом, поэтому валюта и единица могут быть любыми.",
     },
   },
   "contact-form": {
@@ -1742,16 +1886,16 @@ const SECTIONS: Record<
   "logo-grid": {
     name: "LogoGrid",
     file: "marketing/logo-grid",
-    props: `items={[{ id: "north", name: "Northwind", image: "/logos/northwind.svg" }]}`,
+    props: `items={[{ id: "cloud", name: "Cloud", image: "/logos/cloud.svg" }]}`,
     note: {
-      en: "Without image the name is shown as text.",
-      ru: "Если image не задан, название выводится текстом.",
+      en: "Without image the name is shown as text. Put a small picture before it with mark.",
+      ru: "Если image не задан, название выводится текстом. Значок перед ним передаётся через mark.",
     },
   },
   "logo-marquee": {
     name: "LogoMarquee",
     file: "marketing/logo-marquee",
-    props: `items={[{ id: "north", name: "Northwind", image: "/logos/northwind.svg" }]}`,
+    props: `items={[{ id: "cloud", name: "Cloud", image: "/logos/cloud.svg" }]}`,
     note: {
       en: "With reduced motion the logos stand still and wrap to the next line.",
       ru: "Если в системе отключена анимация, логотипы стоят на месте и переносятся на новую строку.",
@@ -2009,7 +2153,7 @@ const SECTIONS: Record<
   "footer-contacts": {
     name: "FooterContacts",
     file: "footers/footer-contacts",
-    props: `brand="Coffee"
+    props: `brand="Arkelmo"
   contacts={[{ label: "+1 202 555 0147", href: "tel:+12025550147" }]}
   address="12 Baker Street"`,
     note: {
@@ -2020,7 +2164,7 @@ const SECTIONS: Record<
   "footer-line": {
     name: "FooterLine",
     file: "footers/footer-line",
-    props: `brand="Coffee"
+    props: `brand="Arkelmo"
   links={[{ label: "Menu", href: "#menu" }]}`,
     note: {
       en: "Up to five links fit in one line.",
@@ -2042,6 +2186,13 @@ const SECTIONS: Record<
 function SectionDocs({ slug, locale }: { slug: string; locale: Locale }) {
   const l = labels[locale]
   const { name, file, props, note } = SECTIONS[slug]
+  // Icons in the example come from lucide-react
+  const icons = [...props.matchAll(/(?:icon: |icon=\{|<)([A-Z]\w+)/g)].map(
+    (m) => m[1],
+  )
+  const iconImport = icons.length
+    ? `import { ${[...new Set(icons)].sort().join(", ")} } from "lucide-react"\n`
+    : ""
   return (
     <>
       <div className="space-y-4">
@@ -2055,7 +2206,8 @@ function SectionDocs({ slug, locale }: { slug: string; locale: Locale }) {
           {l.usage}
         </h2>
         <p>{note[locale]}</p>
-        <CodeBlock>{`import { ${name} } from "@/components/blocks/${file}"
+        {props.startsWith("brand=") && <p>{demoBrand[locale]}</p>}
+        <CodeBlock>{`${iconImport}import { ${name} } from "@/components/blocks/${file}"
 
 <${name}
   ${props}

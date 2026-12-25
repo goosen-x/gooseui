@@ -14,6 +14,7 @@ import { useTheme } from "next-themes"
 import * as React from "react"
 import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import { Checkbox } from "@/registry/gooseui/ui/checkbox"
 import {
   Dialog,
@@ -142,9 +143,9 @@ export interface HeaderNewsroomConsentLinks {
 export interface HeaderNewsroomProps {
   /** Replace the example controls, including the mobile menu. */
   actions?: React.ReactNode
-  /** Brand name shown as `first ■ second`. */
-  brand?: [string, string]
-  /** Replaces the text brand mark in the bar and in the mobile menu. */
+  /** Name of the publication next to the logo. */
+  brand?: string
+  /** Replaces the default mark in the bar and in the mobile menu. */
   logo?: React.ReactNode
   homeHref?: string
   categories?: HeaderNewsroomCategory[]
@@ -202,18 +203,17 @@ const DEFAULT_LABELS: Labels = {
   searchEmptyDescription:
     "No stories match \u201c{query}\u201d. Try rephrasing or searching for other keywords.",
   searchResults: "{count} results",
-  subscribeTitle:
-    "The week's top stories in your inbox. By subscribing you agree to receive the newsletter",
+  subscribeTitle: "One letter a week with the stories worth reading",
   emailLabel: "Email",
   emailPlaceholder: "Your email",
   emailRequired: "Enter your email",
   emailInvalid: "Invalid email format",
   subscribeSubmit: "Subscribe",
   subscribing: "Subscribing...",
-  consentBefore: "I agree to receive",
-  consentMarketing: "marketing emails",
-  consentBetween: "and to the",
-  consentPrivacy: "processing of personal data",
+  consentBefore: "Send me",
+  consentMarketing: "the weekly letter",
+  consentBetween: "under the terms of the",
+  consentPrivacy: "privacy policy",
   subscribeSuccessTitle: "You're subscribed",
   subscribeSuccessDescription: "Emails will be sent to {email}",
   subscribeError: "Could not subscribe. Please try again.",
@@ -221,209 +221,151 @@ const DEFAULT_LABELS: Labels = {
 
 const DEFAULT_CATEGORIES: HeaderNewsroomCategory[] = [
   {
-    slug: "news",
-    name: "News",
+    slug: "cities",
+    name: "Cities",
     articles: [
       {
-        slug: "central-bank-rate",
-        title: "Central bank holds the key rate: what it means for business",
+        slug: "night-bus",
+        title: "The night bus that changed a district",
         date: "2026-12-18",
       },
       {
-        slug: "tax-reform-2026",
-        title: "Tax reform 2026: the main changes",
+        slug: "quiet-streets",
+        title: "What happens when a street goes quiet",
         date: "2026-12-11",
       },
       {
-        slug: "import-substitution",
-        title: "Import substitution: results of the year and forecasts",
+        slug: "roof-gardens",
+        title: "Tomatoes on the ninth floor",
         date: "2026-11-27",
       },
       {
-        slug: "labour-market",
-        title: "Labour market: talent shortage in IT and industry",
+        slug: "old-station",
+        title: "A railway station becomes a library",
         date: "2026-11-20",
       },
     ],
   },
   {
-    slug: "business",
-    name: "Business",
+    slug: "science",
+    name: "Science",
     articles: [
       {
-        slug: "scaling-startup",
-        title: "How to scale a startup without losing control",
+        slug: "deep-sea",
+        title: "Life three kilometres under water",
         date: "2026-12-17",
       },
       {
-        slug: "family-business",
-        title: "Family business: handing over to the second generation",
+        slug: "bird-maps",
+        title: "How birds remember the way home",
         date: "2026-12-03",
       },
       {
-        slug: "b2b-sales",
-        title: "B2B sales: the deal cycle has halved",
+        slug: "slow-light",
+        title: "A lab where light almost stops",
         date: "2026-11-25",
       },
-      {
-        slug: "franchise-2026",
-        title: "Franchises 2026: where investors are looking",
-        date: "2026-11-12",
-      },
     ],
   },
   {
-    slug: "opinions",
-    name: "Opinions",
+    slug: "food",
+    name: "Food",
     articles: [
       {
-        slug: "ai-replacing-managers",
-        title: "AI will replace middle managers, says a CEO",
+        slug: "bread",
+        title: "Why bread smells better in the morning",
         date: "2026-12-16",
       },
-      {
-        slug: "remote-work-end",
-        title: "Remote work is over: why companies call people back",
-        date: "2026-12-01",
-      },
-      {
-        slug: "esg-trap",
-        title: "The ESG trap: the illusion of sustainability",
-        date: "2026-11-18",
-      },
+      { slug: "soup", title: "One soup, eleven countries", date: "2026-12-01" },
+      { slug: "tea", title: "Tea that grows in the fog", date: "2026-11-18" },
     ],
   },
   {
-    slug: "management",
-    name: "Management",
+    slug: "design",
+    name: "Design",
     articles: [
       {
-        slug: "okr-vs-kpi",
-        title: "OKR vs KPI: what to pick in 2026",
+        slug: "chairs",
+        title: "A chair you can post in an envelope",
         date: "2026-12-15",
       },
+      { slug: "signs", title: "Road signs drawn by hand", date: "2026-11-29" },
       {
-        slug: "flat-structure",
-        title: "Flat structures: myth or working model",
-        date: "2026-11-29",
-      },
-      {
-        slug: "1on1-meetings",
-        title: "1:1 meetings: turning routine into a growth tool",
+        slug: "color",
+        title: "The blue nobody could print",
         date: "2026-11-10",
       },
     ],
   },
   {
-    slug: "marketing",
-    name: "Marketing",
+    slug: "travel",
+    name: "Travel",
     articles: [
       {
-        slug: "short-video-b2b",
-        title: "Short video for B2B: company case studies",
+        slug: "night-train",
+        title: "Across the mountains by night train",
         date: "2026-12-14",
       },
       {
-        slug: "performance-marketing",
-        title: "Performance marketing after the ad platform shake-up",
+        slug: "islands",
+        title: "Four islands, one ferry ticket",
         date: "2026-11-26",
       },
-      {
-        slug: "brand-platform",
-        title: "Brand platform: why it matters in the AI era",
-        date: "2026-11-08",
-      },
+      { slug: "maps", title: "Paper maps are back", date: "2026-11-08" },
     ],
   },
   {
-    slug: "finance",
-    name: "Finance",
+    slug: "books",
+    name: "Books",
     articles: [
       {
-        slug: "cfo-toolkit-2026",
-        title: "CFO toolkit 2026: what belongs in the stack",
+        slug: "short-novels",
+        title: "Ten novels under two hundred pages",
         date: "2026-12-12",
       },
       {
-        slug: "cash-flow-crisis",
-        title: "Cash flow in a crisis: 5 survival rules",
+        slug: "letters",
+        title: "Letters found in a second-hand book",
         date: "2026-11-24",
       },
       {
-        slug: "ipo-window",
-        title: "IPO on the exchange: the window is open",
+        slug: "translators",
+        title: "Translators choose the hardest word",
         date: "2026-11-06",
       },
     ],
   },
-  {
-    slug: "career",
-    name: "Career and growth",
-    articles: [
-      {
-        slug: "skills-2026",
-        title: "Top 10 skills of 2026",
-        date: "2026-12-10",
-      },
-      {
-        slug: "career-pivot",
-        title: "Changing career at 40+: real stories",
-        date: "2026-11-22",
-      },
-      {
-        slug: "soft-skills-ai",
-        title: "Soft skills in the AI era: what becomes key",
-        date: "2026-11-04",
-      },
-    ],
-  },
-  {
-    slug: "investments",
-    name: "Investments",
-    articles: [
-      {
-        slug: "private-equity",
-        title: "Private equity: who invests and where",
-        date: "2026-12-09",
-      },
-      {
-        slug: "venture-2026",
-        title: "Venture market 2026: trends and segments",
-        date: "2026-11-21",
-      },
-      {
-        slug: "bonds-vs-stocks",
-        title: "Bonds vs stocks: where to earn in 2026",
-        date: "2026-11-02",
-      },
-    ],
-  },
-]
+].map((category) => ({
+  ...category,
+  // Example links stay on the page
+  href: `#${category.slug}`,
+  articles: category.articles.map((article) => ({
+    ...article,
+    href: `#${category.slug}/${article.slug}`,
+  })),
+}))
 
 const DEFAULT_FEATURED: HeaderNewsroomLink[] = [
-  { label: "Special projects", href: "/special" },
-  { label: "Video", href: "/video" },
+  { label: "Photo", href: "#photo" },
+  { label: "Podcasts", href: "#podcasts" },
 ]
 
 const DEFAULT_FORMATS: HeaderNewsroomLink[] = [
-  { label: "News", href: "/news" },
-  { label: "Longreads", href: "/longreads" },
-  { label: "Interviews", href: "/interview" },
-  { label: "Video", href: "/video" },
-  { label: "Special projects", href: "/special" },
+  { label: "Short reads", href: "#short" },
+  { label: "Long reads", href: "#long" },
+  { label: "Interviews", href: "#interviews" },
+  { label: "Photo stories", href: "#photo-stories" },
 ]
 
 const DEFAULT_MORE: HeaderNewsroomLink[] = [
-  { label: "Useful materials", href: "/useful" },
-  { label: "Tools", href: "/tools" },
-  { label: "All sections", href: "/all-sections" },
+  { label: "About us", href: "#about" },
+  { label: "Write for us", href: "#write" },
+  { label: "Archive", href: "#archive" },
 ]
 
-const DEFAULT_BRAND: [string, string] = ["Ledger", "Daily"]
-
 const DEFAULT_CONSENT_LINKS: HeaderNewsroomConsentLinks = {
-  marketing: "/legal/newsletter",
-  privacy: "/legal/privacy",
+  marketing: "#legal/newsletter",
+  privacy: "#legal/privacy",
 }
 
 const defaultRenderLink = ({ children, ...props }: HeaderNewsroomLinkProps) => (
@@ -1028,7 +970,7 @@ function SubscribeForm({
  */
 export function HeaderNewsroom({
   actions,
-  brand = DEFAULT_BRAND,
+  brand = "Arkelmo",
   logo,
   homeHref = "/",
   categories = DEFAULT_CATEGORIES,
@@ -1314,25 +1256,17 @@ export function HeaderNewsroom({
   const current = (href: string) =>
     activeHref === href ? ("page" as const) : undefined
 
-  const brandMark = (small?: boolean) =>
-    logo ?? (
-      <span
-        className={cn(
-          "flex min-w-0 items-center gap-2 font-black uppercase tracking-[-0.02em] whitespace-nowrap text-foreground",
-          small ? "text-[1.125rem] leading-6" : "text-[1.25rem] leading-7",
-        )}
-      >
-        <span className="truncate">{brand[0]}</span>
-        <span
-          aria-hidden="true"
-          className={cn(
-            "inline-block rounded-[2px] bg-[var(--header-accent)]",
-            small ? "size-2.5" : "size-3",
-          )}
-        />
-        <span className="truncate">{brand[1]}</span>
-      </span>
-    )
+  const brandMark = (small?: boolean) => (
+    <span
+      className={cn(
+        "flex min-w-0 items-center gap-2 font-bold tracking-tight whitespace-nowrap text-foreground",
+        small ? "text-lg" : "text-xl",
+      )}
+    >
+      {logo ?? <DemoLogo className={small ? "size-6" : "size-7"} />}
+      <span className="truncate">{brand}</span>
+    </span>
+  )
 
   const homeLink = (small?: boolean) =>
     renderLink({

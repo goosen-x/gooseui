@@ -113,7 +113,7 @@ export function headerProps(
         props: {
           ...common,
           links: nav,
-          ...(id === "header-19" ? { tagline: "", cartCount: 0 } : {}),
+          ...(id === "header-19" ? { cartCount: 0 } : {}),
           phone: phone ?? null,
           signIn: signIn ?? null,
           cta: cta ? link(cta) : null,

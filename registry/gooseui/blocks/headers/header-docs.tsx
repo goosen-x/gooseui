@@ -1,6 +1,7 @@
 import { Component, FileText, SquareFunction } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
+import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderDocsActions,
   type HeaderDocsActionsLabels,
@@ -64,7 +65,7 @@ export interface HeaderDocsProps {
   popular?: string[]
   /** GitHub repository for the stars link, e.g. `{ owner, repo }`. Pass `null` to hide it. */
   github?: { owner: string; repo: string } | null
-  /** Star count rendered as is, no request to the GitHub API. */
+  /** Star count shown as is. Without it the count is loaded from the GitHub API. */
   stars?: number
   /** Languages of the switcher. Items with `href` work without JavaScript. */
   languages?: LanguageOption[]
@@ -111,9 +112,9 @@ const DEFAULT_LABELS: HeaderDocsLabels = {
 }
 
 const DEFAULT_LINKS: HeaderDocsLink[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Components", href: "/docs/components" },
-  { label: "Blocks", href: "/blocks" },
+  { label: "Docs", href: "#docs" },
+  { label: "Components", href: "#docs/components" },
+  { label: "Blocks", href: "#blocks" },
 ]
 
 const iconClass = "size-4 text-muted-foreground"
@@ -121,14 +122,14 @@ const iconClass = "size-4 text-muted-foreground"
 const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   {
     title: "Introduction",
-    href: "/docs",
+    href: "#docs",
     description: "What the library is and how it works",
     category: "Pages",
     icon: <FileText className={iconClass} />,
   },
   {
     title: "Installation",
-    href: "/docs/installation",
+    href: "#docs/installation",
     description: "Add components with the CLI",
     category: "Pages",
     keywords: ["setup", "cli"],
@@ -136,7 +137,7 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Theming",
-    href: "/docs/theming",
+    href: "#docs/theming",
     description: "Colors, radius and dark mode",
     category: "Pages",
     keywords: ["tokens", "dark"],
@@ -144,14 +145,14 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Button",
-    href: "/docs/components/button",
+    href: "#docs/components/button",
     description: "Actions in forms, dialogs and toolbars",
     category: "Components",
     icon: <Component className={iconClass} />,
   },
   {
     title: "Dialog",
-    href: "/docs/components/dialog",
+    href: "#docs/components/dialog",
     description: "Modal window on the native dialog element",
     category: "Components",
     keywords: ["modal"],
@@ -159,14 +160,14 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Tabs",
-    href: "/docs/components/tabs",
+    href: "#docs/components/tabs",
     description: "Switch between related panels",
     category: "Components",
     icon: <Component className={iconClass} />,
   },
   {
     title: "Carousel",
-    href: "/docs/components/carousel",
+    href: "#docs/components/carousel",
     description: "Scroll-snap slides with arrows",
     category: "Components",
     keywords: ["slider"],
@@ -174,7 +175,7 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "Search panel",
-    href: "/docs/components/search-panel",
+    href: "#docs/components/search-panel",
     description: "Instant search and a command palette",
     category: "Components",
     keywords: ["command", "palette"],
@@ -182,14 +183,14 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
   },
   {
     title: "useMediaQuery",
-    href: "/docs/hooks/use-media-query",
+    href: "#docs/hooks/use-media-query",
     description: "Match a CSS media query in React",
     category: "Hooks",
     icon: <SquareFunction className={iconClass} />,
   },
   {
     title: "useCopyToClipboard",
-    href: "/docs/hooks/use-copy-to-clipboard",
+    href: "#docs/hooks/use-copy-to-clipboard",
     description: "Copy text and show feedback",
     category: "Hooks",
     keywords: ["clipboard"],
@@ -198,37 +199,39 @@ const DEFAULT_SEARCH_ITEMS: HeaderDocsSearchItem[] = [
 ]
 
 const DEFAULT_POPULAR = [
-  "/docs/components/button",
-  "/docs/components/dialog",
-  "/docs/components/tabs",
-  "/docs/components/search-panel",
+  "#docs/components/button",
+  "#docs/components/dialog",
+  "#docs/components/tabs",
+  "#docs/components/search-panel",
 ]
 
 const DEFAULT_LANGUAGES: LanguageOption[] = [
-  { code: "en", label: "English", href: "/en" },
-  { code: "de", label: "Deutsch", href: "/de" },
-  { code: "es", label: "Español", href: "/es" },
+  { code: "en", label: "English", href: "#en" },
+  { code: "de", label: "Deutsch", href: "#de" },
+  { code: "es", label: "Español", href: "#es" },
 ]
 
 const DEFAULT_SECTIONS: HeaderDocsSection[] = [
   {
     title: "Getting started",
     links: [
-      { label: "Introduction", href: "/docs" },
-      { label: "Installation", href: "/docs/installation" },
-      { label: "Theming", href: "/docs/theming" },
+      { label: "Introduction", href: "#docs" },
+      { label: "Installation", href: "#docs/installation" },
+      { label: "Theming", href: "#docs/theming" },
     ],
   },
   {
     title: "Components",
     links: [
-      { label: "Button", href: "/docs/components/button" },
-      { label: "Dialog", href: "/docs/components/dialog" },
-      { label: "Tabs", href: "/docs/components/tabs" },
-      { label: "Search panel", href: "/docs/components/search-panel" },
+      { label: "Button", href: "#docs/components/button" },
+      { label: "Dialog", href: "#docs/components/dialog" },
+      { label: "Tabs", href: "#docs/components/tabs" },
+      { label: "Search panel", href: "#docs/components/search-panel" },
     ],
   },
 ]
+
+const DEMO_REPO = { owner: "arkelmo", repo: "arkelmo" }
 
 const defaultRenderLink = ({ children, ...props }: HeaderDocsLinkProps) => (
   <a {...props}>{children}</a>
@@ -253,14 +256,15 @@ const focusRing =
 export function HeaderDocs({
   actions,
   homeHref = "/",
-  brand = "Acme UI",
+  brand = "Arkelmo",
   logo,
   links = DEFAULT_LINKS,
   activeHref = links[0]?.href,
   searchItems = DEFAULT_SEARCH_ITEMS,
   popular = DEFAULT_POPULAR,
-  github = { owner: "acme", repo: "acme-ui" },
-  stars = 1284,
+  github = DEMO_REPO,
+  // The demo repository does not exist, so its count is a sample
+  stars = github === DEMO_REPO ? 1284 : undefined,
   languages = DEFAULT_LANGUAGES,
   language = languages[0]?.code ?? "en",
   sections = DEFAULT_SECTIONS,
@@ -279,14 +283,7 @@ export function HeaderDocs({
     ),
     children: (
       <>
-        {logo ?? (
-          <span
-            aria-hidden="true"
-            className="flex size-5 items-center justify-center rounded-full bg-foreground text-[11px] font-bold text-background"
-          >
-            {brand.charAt(0)}
-          </span>
-        )}
+        {logo ?? <DemoLogo className="size-5" />}
         <span className="truncate font-bold">{brand}</span>
         <span className="sr-only">{labels.home}</span>
       </>

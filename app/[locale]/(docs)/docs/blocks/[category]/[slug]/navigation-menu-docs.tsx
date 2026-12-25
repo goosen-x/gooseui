@@ -191,7 +191,7 @@ export function NavigationMenuDocs({ locale }: { locale: Locale }) {
         <CodeBlock>{`import { NavigationHeader } from "@/components/blocks/headers/header-navigation-menu"
 
 <NavigationHeader
-  brand="Studio"
+  brand="Arkelmo"
   items={[
     { id: "work", label: "Work", href: "/work" },
     {

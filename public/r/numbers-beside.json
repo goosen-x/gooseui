@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "numbers-beside",
+  "title": "Numbers Beside",
+  "description": "Text on the left and numbers on the right.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/blocks/content/numbers-beside.tsx",
+      "content": "import { type ReactNode, useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type NumbersBesideProps = {\n  title?: ReactNode\n  description?: ReactNode\n  /** From two to four */\n  items?: { id: string; value: string; label: string }[]\n  /** Where the numbers come from */\n  note?: ReactNode\n  className?: string\n}\n\nconst demo = [\n  { id: \"group\", value: \"6\", label: \"people in a group\" },\n  { id: \"time\", value: \"2 h\", label: \"at the wheel\" },\n  { id: \"ready\", value: \"14\", label: \"days until your bowl is ready\" },\n]\n\n/** Text on the left, numbers on the right. */\nexport function NumbersBeside({\n  title = \"A small studio\",\n  description = \"We keep groups short, so everyone leaves with a bowl of their own.\",\n  items = demo,\n  note,\n  className,\n}: NumbersBesideProps = {}) {\n  const id = useId()\n  return (\n    <section\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"@container\", className)}\n    >\n      <div className=\"grid gap-x-16 gap-y-10 @4xl:grid-cols-2\">\n        <div>\n          {title && (\n            <h2\n              id={id}\n              className=\"mb-8 text-3xl font-semibold tracking-tight text-balance @3xl:text-5xl\"\n            >\n              {title}\n            </h2>\n          )}\n          {description && (\n            <p className=\"max-w-[48ch] text-lg text-pretty text-muted-foreground\">\n              {description}\n            </p>\n          )}\n          {note && <p className=\"mt-4 text-sm text-muted-foreground\">{note}</p>}\n        </div>\n        <dl\n          className={cn(\n            \"grid content-start gap-x-8 gap-y-10\",\n            items.length % 2 === 0 && \"@md:grid-cols-2\",\n          )}\n        >\n          {items.map((item) => (\n            <div\n              key={item.id}\n              className=\"flex flex-col-reverse justify-end border-s-2 border-primary ps-5\"\n            >\n              <dt className=\"mt-2 text-pretty text-muted-foreground\">\n                {item.label}\n              </dt>\n              <dd className=\"text-5xl leading-none font-semibold tracking-tight tabular-nums\">\n                {item.value}\n              </dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n    </section>\n  )\n}\n",
+      "type": "registry:block",
+      "target": "components/blocks/content/numbers-beside.tsx"
+    }
+  ],
+  "type": "registry:block"
+}
