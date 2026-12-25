@@ -1351,6 +1351,215 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "value-diff",
+      "type": "registry:ui",
+      "title": "Value Diff",
+      "description": "Two states of a record side by side, one row per field, blocks in a narrow container.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/value-diff.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)"
+        }
+      }
+    },
+    {
+      "name": "value-diff-css",
+      "type": "registry:ui",
+      "title": "Value Diff (CSS Modules)",
+      "description": "Two states of a record side by side, one row per field, blocks in a narrow container. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/value-diff/value-diff.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/value-diff/value-diff.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/value-diff/value-diff.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/value-diff/value-diff.module.css"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)"
+        }
+      }
+    },
+    {
+      "name": "repeater",
+      "type": "registry:ui",
+      "title": "Repeater",
+      "description": "List of equal groups of fields: rows are added, removed, folded and put in order with buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/repeater.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "repeater-css",
+      "type": "registry:ui",
+      "title": "Repeater (CSS Modules)",
+      "description": "List of equal groups of fields: rows are added, removed, folded and put in order with buttons. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/repeater/repeater.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/repeater/repeater.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/repeater/repeater.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/repeater/repeater.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/collapsible/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible/collapsible.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/collapsible/collapsible.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible/collapsible.module.css"
+        }
+      ]
+    },
+    {
+      "name": "filter-builder",
+      "type": "registry:ui",
+      "title": "Filter Builder",
+      "description": "Conditions of a list: field, operator and value, joined by and / or.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/combobox",
+        "@gooseui/input",
+        "@gooseui/select"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/filter-builder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-builder-css",
+      "type": "registry:ui",
+      "title": "Filter Builder (CSS Modules)",
+      "description": "Conditions of a list: field, operator and value, joined by and / or. Styled with CSS Modules.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/filter-builder/filter-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/filter-builder/filter-builder.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/filter-builder/filter-builder.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/filter-builder/filter-builder.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox/combobox.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/combobox/combobox.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/combobox/combobox.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/select/select.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/select/select.module.css"
+        }
+      ]
     }
   ]
 }

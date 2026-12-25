@@ -309,6 +309,36 @@ async function exercise(page, slug) {
       await wait('[data-slot="category-hero"][data-value="read"]')
       break
     }
+    case "value-diff": {
+      const table = page.locator("[data-slot=value-diff]")
+      assert.equal(await table.locator("tbody tr").count(), 3)
+      assert.equal(await table.locator("tbody tr").first().getAttribute("data-kind"), "changed")
+      // Blocks in a narrow container, columns in a wide one
+      const look = (width) =>
+        table.evaluate((el, size) => {
+          el.parentElement.style.inlineSize = size
+          const { display } = getComputedStyle(el)
+          el.parentElement.style.inlineSize = ""
+          return display
+        }, width)
+      assert.equal(await look("360px"), "block")
+      assert.equal(await look("800px"), "table")
+      break
+    }
+    case "repeater":
+      await click("button[aria-label='Move down: Spring auction']")
+      await wait("[role=status]:has-text('Price guide, Spring auction, Dealer')")
+      await click("[data-slot=repeater-row] >> nth=2 >> [aria-expanded]")
+      await wait("[data-slot=repeater-row] >> nth=2 >> input:visible")
+      break
+    case "filter-builder":
+      await click("button:has-text('Condition') >> nth=0")
+      await wait("[role=status]:has-text('price gte 100 and title contains')")
+      await page.getByLabel("Value: Status").selectOption("published")
+      await wait("[role=status]:has-text('or status is published')")
+      await click("button[aria-label='Remove condition: Price']")
+      await wait("[role=status]:text-is('status is draft')")
+      break
     case "infinite-grid": {
       const grid = page.locator('[data-slot="infinite-grid"]')
       const stage = grid.locator(":scope > [aria-hidden=true]")

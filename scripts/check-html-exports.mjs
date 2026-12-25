@@ -220,6 +220,39 @@ const INTERACTIONS = {
     await page.waitForSelector('.goose-category-hero h2:has-text("Emotions")', { timeout: 3000 })
     assert.equal(await next.getAttribute("aria-pressed"), "true")
   },
+  async "value-diff"(page, mode) {
+    const look = await page.locator(".goose-value-diff__table").evaluate((el) => getComputedStyle(el).display)
+    assert.equal(look, mode.width < 700 ? "block" : "table", "layout follows the container")
+    assert.equal(await isVisible(page, ".goose-value-diff__caption"), mode.width < 700, "captions only in blocks")
+  },
+  async repeater(page) {
+    const titles = () => page.locator(".goose-repeater__title").allTextContents()
+    await page.getByRole("button", { name: "Move down: Spring auction" }).focus()
+    await page.keyboard.press("Enter")
+    assert.deepEqual(await titles(), ["Price guide", "Spring auction"], "row moved")
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "Move up: Spring auction", "focus stays on the row")
+    await page.getByRole("button", { name: "Add row" }).click()
+    await page.keyboard.type("Dealer")
+    assert.deepEqual(await titles(), ["Price guide", "Spring auction", "Dealer"], "new row opens with focus in its field")
+    await page.getByRole("button", { name: "Remove: Price guide" }).click()
+    assert.deepEqual(await titles(), ["Spring auction", "Dealer"], "row removed")
+    assert.equal(await page.locator(".goose-repeater__status").textContent(), "Row 1 removed")
+  },
+  async "filter-builder"(page) {
+    const words = () => page.locator(".goose-filter-builder__result").textContent()
+    assert.equal(await words(), "Price is at least “100”")
+    await page.getByRole("button", { name: "Condition", exact: true }).click()
+    await page.getByLabel("Field").nth(1).selectOption("status")
+    await page.getByLabel("Value: Status").selectOption("Sold")
+    assert.equal(await words(), "Price is at least “100” and Status is “Sold”")
+    await page.getByLabel("Condition", { exact: true }).nth(1).selectOption("unknown")
+    assert.equal(await words(), "Price is at least “100” and Status is empty")
+    await page.getByRole("button", { name: "Or another group" }).click()
+    await page.getByLabel("Value: Title").fill("chair")
+    assert.equal(await words(), "Price is at least “100” and Status is empty or Title contains “chair”")
+    await page.getByRole("button", { name: "Remove condition: Title" }).click()
+    assert.equal(await words(), "Price is at least “100” and Status is empty")
+  },
   async "infinite-grid"(page) {
     const grid = page.locator(".goose-infinite-grid")
     const offset = () =>

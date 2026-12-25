@@ -1,5 +1,40 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
+  "value-diff": [
+    "ValueDiff",
+    `<ValueDiff
+      beforeTitle="Version 3"
+      afterTitle="Version 7"
+      items={[
+        { id: "price", label: "Price", kind: "changed", before: "$1,250", after: "$1,400" },
+        { id: "condition", label: "Condition", kind: "added", after: "Very good, light scratches on the back" },
+        { id: "discount", label: "Discount", kind: "removed", before: "10%" },
+      ]}
+    />`,
+  ],
+  repeater: [
+    "Repeater",
+    `<Repeater
+      rows={[{ title: "Spring auction" }, { title: "Price guide" }, { title: "Dealer" }]}
+      onRowsChange={(rows) => setResult(rows.map((row) => row.title || "New").join(", "))}
+      newRow={() => ({ title: "" })}
+      rowTitle={(row) => row.title}
+    >
+      {(row) => <input aria-label="Title" defaultValue={row.title} />}
+    </Repeater>`,
+  ],
+  "filter-builder": [
+    "FilterBuilder",
+    `<FilterBuilder
+      fields={[
+        { path: "title", label: "Title", type: "text", operators: ["contains", "is", "unknown"] },
+        { path: "price", label: "Price", type: "number", operators: ["gte", "lte"] },
+        { path: "status", label: "Status", type: "select", operators: ["is", "is_not"], options: [{ value: "draft", label: "Draft" }, { value: "published", label: "Published" }] },
+      ]}
+      value={[[{ field: "price", op: "gte", value: "100" }], [{ field: "status", op: "is", value: "draft" }]]}
+      onValueChange={(value) => setResult(value.map((group) => group.map((item) => item.field + " " + item.op + " " + (item.value ?? "")).join(" and ")).join(" or "))}
+    />`,
+  ],
   "category-hero": [
     "CategoryHero",
     `<CategoryHero items={[
@@ -1792,6 +1827,9 @@ export const examples = {
 
 // Preview frame height in the docs (rem) when the default 17rem is not enough.
 export const heights = {
+  "filter-builder": 24,
+  "value-diff": 24,
+  repeater: 22,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,

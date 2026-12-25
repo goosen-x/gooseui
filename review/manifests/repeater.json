@@ -1,0 +1,26 @@
+{
+  "slug": "repeater",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/collapsible"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/repeater.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "List of equal groups of fields: rows are added, removed, folded and put in order with buttons.",
+    "ru": "Список одинаковых групп полей: строки добавляются, удаляются, сворачиваются и меняются местами кнопками."
+  }
+}
