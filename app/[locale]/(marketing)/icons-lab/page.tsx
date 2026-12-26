@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
+import { DocsPage } from "@/components/docs/docs-page"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { LABS_ENABLED } from "@/lib/config/features"
 import { cn } from "@/lib/utils"
 import {
   AnimatedIcon,
@@ -42,7 +44,8 @@ const TOGGLES: AnimatedIconName[] = [
 const en = {
   title: "Icons lab",
   intro:
-    "Prototype of animated icons without JavaScript. Lucide paths, the stroke moves on CSS like in the GooseUI Checkbox: one continuous path holds both shapes, and the visible part of the dash slides from one shape into the other. Development only.",
+    "Prototype of animated icons without JavaScript. Lucide paths, the stroke moves on CSS like in the GooseUI Checkbox: one continuous path holds both shapes, and the visible part of the dash slides from one shape into the other.",
+  studiesTitle: "Five styles",
   loopTitle: "Loop",
   loopText:
     "Icons with a played animation repeat it with loop. Together with active they play all the time, this is what Empty uses for its icons.",
@@ -99,7 +102,8 @@ const content: Dict<typeof en> = {
   ru: {
     title: "Лаборатория иконок",
     intro:
-      "Прототип анимированных иконок без JavaScript. Пути из Lucide, штрих двигается на CSS, как в Checkbox из GooseUI: в одном непрерывном пути лежат обе формы, и видимый кусок штриха переезжает из одной формы в другую. Только для разработки.",
+      "Прототип анимированных иконок без JavaScript. Пути из Lucide, штрих двигается на CSS, как в Checkbox из GooseUI: в одном непрерывном пути лежат обе формы, и видимый кусок штриха переезжает из одной формы в другую.",
+    studiesTitle: "Пять стилей",
     loopTitle: "По кругу",
     loopText:
       "Иконки с проигрываемой анимацией повторяют её с loop. Вместе с active они играют постоянно, так их использует Empty.",
@@ -158,13 +162,30 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function IconsLabPage({ params }: Props) {
-  if (process.env.NODE_ENV === "production") notFound()
+  if (!LABS_ENABLED) notFound()
   const { locale } = await params
   setRequestLocale(locale)
   const t = content[locale as Locale]
+  const toc = [
+    { id: "studies", title: t.studiesTitle, level: 2 },
+    { id: "hover", title: t.hoverTitle, level: 2 },
+    { id: "loop", title: t.loopTitle, level: 2 },
+    { id: "toggles", title: t.togglesTitle, level: 2 },
+    { id: "controls", title: t.controlsTitle, level: 2 },
+  ]
 
   return (
-    <div className="container mx-auto max-w-5xl space-y-12 px-4 py-12">
+    <DocsPage toc={toc}>
+      <IconsLab locale={locale as Locale} />
+    </DocsPage>
+  )
+}
+
+function IconsLab({ locale }: { locale: Locale }) {
+  const t = content[locale]
+
+  return (
+    <div className="container mx-auto max-w-5xl space-y-12 px-4 py-12 in-data-docs-content:p-0">
       <div className="space-y-3">
         <h1 className="text-4xl font-bold tracking-tight">{t.title}</h1>
         <p className="max-w-3xl text-muted-foreground">
@@ -174,7 +195,7 @@ export default async function IconsLabPage({ params }: Props) {
         </p>
       </div>
 
-      <IconStudies locale={locale as Locale} />
+      <IconStudies locale={locale} title={t.studiesTitle} />
 
       <section className="space-y-4">
         <h2 id="hover" className={h2}>
@@ -227,7 +248,7 @@ export default async function IconsLabPage({ params }: Props) {
                 data-icon-trigger="state"
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  "size-14 p-0 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
+                  "size-14 p-0 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground dark:has-[:checked]:border-primary dark:has-[:checked]:bg-primary has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
                 )}
               >
                 <input
@@ -259,7 +280,7 @@ export default async function IconsLabPage({ params }: Props) {
             <AnimatedIcon name="download" className="size-4" />
             {t.download}
           </Button>
-          <Toggle variant="outline" size="lg" data-icon-trigger="state">
+          <Toggle variant="outline" data-icon-trigger="state">
             <AnimatedIcon name="heart" className="size-4" />
             {t.like}
           </Toggle>

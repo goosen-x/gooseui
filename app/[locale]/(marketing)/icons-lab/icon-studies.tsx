@@ -96,7 +96,13 @@ function Glyph({
   )
 }
 
-export function IconStudies({ locale }: { locale: Locale }) {
+export function IconStudies({
+  locale,
+  title,
+}: {
+  locale: Locale
+  title: string
+}) {
   const ru = locale === "ru"
   const [size, setSize] = useState<keyof typeof sizes>(24)
   const [selected, setSelected] = useState(0)
@@ -104,7 +110,7 @@ export function IconStudies({ locale }: { locale: Locale }) {
     <section className="space-y-4" aria-labelledby="studies">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="studies" className="text-2xl font-semibold tracking-tight">
-          {ru ? "Пять стилей" : "Five styles"}
+          {title}
         </h2>
         <div
           role="group"
@@ -160,7 +166,7 @@ export function IconStudies({ locale }: { locale: Locale }) {
         aria-live="polite"
       >
         <span className="text-sm font-medium text-muted-foreground">
-          {styles[selected][0]}
+          {styles[selected][ru ? 1 : 0]}
         </span>
         {[0, 2, 4, 5].map((j) => (
           <span

@@ -13,7 +13,6 @@ import { DigitalClock } from "@/registry/gooseui/ui/digital-clock"
 const en = {
   title: "Component Library",
   description: "Premium UI components and effects for modern React apps",
-  new: "New",
   swissAlps: "Swiss Alps",
   clickToExpand: "Click to expand",
   toastTitle: "Toast Notifications",
@@ -31,7 +30,6 @@ const content: Dict<typeof en> = {
     title: "Библиотека компонентов",
     description:
       "Премиум UI-компоненты и эффекты для современных React-приложений",
-    new: "Новое",
     swissAlps: "Швейцарские Альпы",
     clickToExpand: "Нажмите, чтобы раскрыть",
     toastTitle: "Toast-уведомления",
@@ -72,7 +70,6 @@ export function ComponentPreview() {
           >
             <div className="flex items-center gap-2 mb-6">
               <h3 className="font-semibold">Digital Clock</h3>
-              <Badge variant="beta">{t.new}</Badge>
             </div>
             <div className="flex justify-center py-4 bg-muted/50 rounded-lg">
               <div className="scale-[0.6] sm:scale-75 md:scale-100 origin-center">
@@ -93,7 +90,6 @@ export function ComponentPreview() {
           >
             <div className="flex items-center gap-2 mb-4">
               <h3 className="font-semibold">Morphing Dialog</h3>
-              <Badge variant="beta">{t.new}</Badge>
             </div>
             <div className="relative w-full max-w-[220px] mx-auto overflow-hidden rounded-xl border bg-card shadow-sm cursor-pointer hover:scale-105 transition-transform">
               <div className="h-24 w-full bg-gradient-to-br from-blue-400 to-purple-500" />
@@ -178,7 +174,6 @@ export function ComponentPreview() {
           >
             <div className="flex items-center gap-2 mb-4">
               <h3 className="font-semibold">Baseline Status</h3>
-              <Badge variant="beta">{t.new}</Badge>
             </div>
             <div className="space-y-3">
               <BaselineStatus status="widely" year={2023} />
@@ -199,7 +194,6 @@ export function ComponentPreview() {
           >
             <div className="flex items-center gap-2 mb-4">
               <h3 className="font-semibold">Scroll To Top</h3>
-              <Badge variant="beta">{t.new}</Badge>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6 py-4">
               {/* Default */}
