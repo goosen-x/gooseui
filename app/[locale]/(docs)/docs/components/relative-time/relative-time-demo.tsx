@@ -16,6 +16,16 @@ const en = {
   ],
   fresh: "Updated",
   staleHint: "Marked stale after 1 minute",
+  backups: [
+    { label: "Orders backup", offset: -2 * 3_600_000 },
+    { label: "Customers backup", offset: -3 * 86_400_000 },
+  ],
+  outdated: "outdated",
+  account: [
+    { label: "Last login", offset: -5 * 60_000 },
+    { label: "Last backup", offset: null },
+  ] as { label: string; offset: number | null }[],
+  never: "never",
 }
 
 const content: Dict<typeof en> = {
@@ -30,6 +40,16 @@ const content: Dict<typeof en> = {
     ],
     fresh: "Обновлено",
     staleHint: "Через минуту значение считается устаревшим",
+    backups: [
+      { label: "Копия базы заказов", offset: -2 * 3_600_000 },
+      { label: "Копия базы клиентов", offset: -3 * 86_400_000 },
+    ],
+    outdated: "устарело",
+    account: [
+      { label: "Последний вход", offset: -5 * 60_000 },
+      { label: "Последняя копия", offset: null },
+    ],
+    never: "ещё не было",
   },
 }
 
@@ -145,5 +165,58 @@ export function RelativeTimeShortDemo() {
         </div>
       ))}
     </div>
+  )
+}
+
+const list = "w-full max-w-sm divide-y rounded-lg border bg-background text-sm"
+const row = "flex items-center justify-between gap-4 px-4 py-3"
+
+export function RelativeTimeStaleLabelDemo() {
+  const locale = useLocale()
+  const t = content[locale as Locale]
+  const base = useBase()
+
+  return (
+    <ul className={list}>
+      {t.backups.map(({ label, offset }) => (
+        <li key={label} className={row}>
+          <span>{label}</span>
+          {base === null ? (
+            <span className="h-4 w-20 rounded bg-muted" />
+          ) : (
+            <RelativeTime
+              date={base + offset}
+              locale={locale}
+              staleAfter={86_400_000}
+              staleLabel={t.outdated}
+            />
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function RelativeTimeFallbackDemo() {
+  const locale = useLocale()
+  const t = content[locale as Locale]
+  const base = useBase()
+
+  return (
+    <ul className={list}>
+      {t.account.map(({ label, offset }) => {
+        const date = base === null || offset === null ? null : base + offset
+        return (
+          <li key={label} className={row}>
+            <span>{label}</span>
+            {date === null && offset !== null ? (
+              <span className="h-4 w-20 rounded bg-muted" />
+            ) : (
+              <RelativeTime date={date} locale={locale} fallback={t.never} />
+            )}
+          </li>
+        )
+      })}
+    </ul>
   )
 }

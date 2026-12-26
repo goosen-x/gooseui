@@ -40,19 +40,25 @@ const en = {
     "className styles the track, indicatorClassName the filled part. Use tokens such as bg-destructive.",
   storage: "Storage",
   storageFull: "Storage almost full",
+  overTitle: "Above the limit",
+  overText:
+    'A value above max is not hidden: the bar is full and red, data-state is "over" and screen readers announce the real numbers, here 11 / 10. Show the numbers next to the bar too, so that color is not the only sign. Your own aria-valuetext replaces the default one.',
+  seats: "Team seats",
+  seatsText: "11 of 10",
   props: "Props",
   pValue:
-    "Current value from 0 to max. null or omitted makes the bar indeterminate",
+    "Current value. Above max the bar is full and red. null or omitted makes it indeterminate",
   pMax: "Value that means complete",
-  pIndicatorClassName: "Classes for the filled part",
+  pIndicatorClassName:
+    "Classes for the filled part. They also win over the red of a value above max",
   pClassName: "Classes for the track: height, color, radius",
   pAria:
-    "Give the bar a name with aria-label or aria-labelledby; aria-valuetext for a readable value",
+    'Give the bar a name with aria-label or aria-labelledby. aria-valuetext sets a readable value, outside 0…max it is "11 / 10" by default',
   features: "Features",
   featureList: [
     "Server component, no client JavaScript. Value changes animate with a CSS transition.",
-    'data-state is "indeterminate", "loading" or "complete"; data-value and data-max are set for styling.',
-    "Values outside 0…max are clamped.",
+    'data-state is "indeterminate", "loading", "complete" or "over"; data-value and data-max are set for styling.',
+    "Outside 0…max the bar stays full or empty and aria-valuenow keeps to the range. The real number is in data-value and aria-valuetext.",
   ],
 }
 
@@ -85,19 +91,25 @@ const content: Dict<typeof en> = {
       "className оформляет дорожку, indicatorClassName — заполненную часть. Используйте токены, например bg-destructive.",
     storage: "Хранилище",
     storageFull: "Хранилище почти заполнено",
+    overTitle: "Больше лимита",
+    overText:
+      'Значение больше max не прячется: полоса заполнена и красная, data-state равен "over", а скринридер читает настоящие числа, здесь 11 / 10. Покажите эти числа и рядом с полосой, чтобы о превышении говорил не только цвет. Свой aria-valuetext заменит текст по умолчанию.',
+    seats: "Места в команде",
+    seatsText: "11 из 10",
     props: "Пропсы",
     pValue:
-      "Текущее значение от 0 до max. null или отсутствие значения — неопределённое состояние",
+      "Текущее значение. Если оно больше max, полоса заполнена и красная. Без значения или с null состояние неопределённое",
     pMax: "Значение, которое означает завершение",
-    pIndicatorClassName: "Классы заполненной части",
+    pIndicatorClassName:
+      "Классы заполненной части. Они важнее красного цвета при превышении max",
     pClassName: "Классы дорожки: высота, цвет, скругление",
     pAria:
-      "Назовите индикатор через aria-label или aria-labelledby; aria-valuetext — для понятного значения",
+      'Назовите индикатор через aria-label или aria-labelledby. aria-valuetext задаёт понятный текст значения, вне диапазона 0…max по умолчанию подставляется "11 / 10"',
     features: "Возможности",
     featureList: [
       "Серверный компонент, без клиентского JavaScript. Изменение значения анимируется CSS-переходом.",
-      'data-state принимает значения "indeterminate", "loading" или "complete"; для стилей есть data-value и data-max.',
-      "Значения вне диапазона 0…max обрезаются.",
+      'data-state принимает значения "indeterminate", "loading", "complete" или "over"; для стилей есть data-value и data-max.',
+      "Вне диапазона 0…max полоса остаётся полной или пустой, а aria-valuenow не выходит за границы. Настоящее число лежит в data-value и aria-valuetext.",
     ],
   },
 }
@@ -232,6 +244,25 @@ export default function Example() {
   className="h-3 bg-destructive/20"
   indicatorClassName="bg-destructive"
 />`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="mb-3 text-lg font-medium">{t.overTitle}</h3>
+              <p className="mb-4 text-sm text-muted-foreground">{t.overText}</p>
+              <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-8">
+                <div className="grid w-full max-w-sm gap-2">
+                  <div className="flex justify-between text-sm">
+                    <span>{t.seats}</span>
+                    <span className="font-medium">{t.seatsText}</span>
+                  </div>
+                  <Progress value={11} max={10} aria-label={t.seats} />
+                </div>
+              </div>
+              <CodeBlock className="mt-4">{`<div className="flex justify-between text-sm">
+  <span>Team seats</span>
+  <span className="font-medium">11 of 10</span>
+</div>
+<Progress value={11} max={10} aria-label="Team seats" />`}</CodeBlock>
             </div>
           </div>
         </div>

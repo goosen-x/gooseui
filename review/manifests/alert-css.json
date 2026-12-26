@@ -20,7 +20,8 @@
   ],
   "features": [
     "has",
-    "color-mix"
+    "color-mix",
+    "container-queries"
   ],
   "breaking": [],
   "how": {

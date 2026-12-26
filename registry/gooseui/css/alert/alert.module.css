@@ -38,16 +38,28 @@
 .destructive {
   color: var(--destructive);
 }
+/* Soft states: the hue is mixed into the card for the background and the border. */
+.success {
+  --alert-hue: var(--success);
+}
+.warning {
+  --alert-hue: var(--warning);
+}
+.info {
+  --alert-hue: var(--info);
+}
+.success,
+.warning,
+.info {
+  border-color: color-mix(in oklab, var(--alert-hue) 35%, var(--card));
+  background: color-mix(in oklab, var(--alert-hue) 8%, var(--card));
+  color: var(--alert-hue);
+}
 .title {
   grid-column-start: 2;
-  min-block-size: 1rem;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
   font-weight: 500;
   letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 .description {
   grid-column-start: 2;
@@ -64,4 +76,32 @@
 /* A step toward the text colour keeps 4.5:1 on the card in both themes. */
 .destructive .description {
   color: color-mix(in oklab, var(--destructive) 85%, var(--foreground));
+}
+/* --muted-foreground falls below 4.5:1 on a tinted card. */
+:is(.success, .warning, .info) .description {
+  color: color-mix(in oklab, var(--card-foreground) 70%, transparent);
+}
+
+/* The action is under the text; in a wide alert it takes a third column at the
+   end of the row. The query looks at the alert, not at the screen. A container
+   does not count its content, so 12rem keeps it open in a wrapper that shrinks. */
+.alert:has(> .action) {
+  container-type: inline-size;
+  contain-intrinsic-inline-size: 12rem;
+  /* A long link wraps at half of the alert, the other half is for the text. */
+  grid-auto-columns: fit-content(50%);
+}
+.action {
+  grid-column-start: 2;
+  justify-self: start;
+  margin-block-start: 0.5rem;
+}
+@container (min-width: 24rem) {
+  .action {
+    grid-column-start: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-block: -0.375rem;
+    margin-inline-start: 0.75rem;
+  }
 }

@@ -2098,11 +2098,28 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Callout with an optional icon, a title and a description, in default and destructive variants.",
+      "description": "Callout with an optional icon, a title, a description and an action, in default, destructive, success, warning and info variants.",
       "dependencies": [
         "class-variance-authority"
       ],
       "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
       "files": [
         {
           "path": "registry/gooseui/ui/alert.tsx",
@@ -3268,9 +3285,21 @@
       "name": "alert-css",
       "type": "registry:ui",
       "title": "Alert (CSS Modules)",
-      "description": "Callout with an optional icon, a title and a description, in default and destructive variants. Styled with CSS Modules.",
+      "description": "Callout with an optional icon, a title, a description and an action, in default, destructive, success, warning and info variants. Styled with CSS Modules.",
       "dependencies": [],
       "registryDependencies": [],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
       "files": [
         {
           "path": "registry/gooseui/css/alert/alert.tsx",
