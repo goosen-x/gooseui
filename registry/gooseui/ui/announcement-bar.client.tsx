@@ -15,7 +15,7 @@ import {
  * always sends the bar. Without this line a closed or expired bar would flash and
  * then pull the page up. The text never changes: a strict CSP can allow it by hash.
  */
-const BEFORE_PAINT = `{const b=document.currentScript.parentNode,d=b.dataset,left=d.endsAt-Date.now();b.hidden=left<=0;b.toggleAttribute("data-last-day",left<864e5);try{if(d.storageKey&&localStorage.getItem(d.storageKey))b.hidden=true}catch{}}`
+const BEFORE_PAINT = `{const b=document.currentScript.parentNode,d=b.dataset,left=d.endsAt-Date.now();b.hidden=left<=0;b.toggleAttribute("data-last-day",left<=86399e3);try{if(d.storageKey&&localStorage.getItem(d.storageKey))b.hidden=true}catch{}}`
 
 const DAY = 86_400
 const ROOT = "[data-slot=announcement-bar]"
@@ -45,11 +45,13 @@ function collapse(bar: HTMLElement | null | undefined) {
 }
 
 function expand(bar: HTMLElement) {
-  if (!bar.hidden) return
-  bar.dataset.closed = ""
-  bar.hidden = false
-  // Lay out the closed state first, so there is something to animate from
-  bar.getBoundingClientRect()
+  if (bar.hidden) {
+    bar.dataset.closed = ""
+    bar.hidden = false
+    // Lay out the closed state first, so there is something to animate from
+    bar.getBoundingClientRect()
+  }
+  // A bar that is still closing turns back halfway
   delete bar.dataset.closed
 }
 
@@ -73,6 +75,8 @@ export function AnnouncementBarRoot({
     if (!bar) return
     // Also covers client-side navigation, where the script above did not run
     bar.hidden = isOver(endsAt) || isClosed(storageKey)
+    // Another key or date is another announcement: it opens after a closed one
+    if (!bar.hidden) delete bar.dataset.closed
     if (!storageKey) return
     const onStorage = (event: StorageEvent) => {
       if (event.key !== storageKey && event.key !== null) return
@@ -170,15 +174,19 @@ export function AnnouncementBarCountdown({
     const tick = () => {
       const ms = endsAt - Date.now()
       if (ms <= 0) return collapse(bar)
-      if (!bar?.hidden) {
-        setLeft(Math.ceil(ms / 1000))
-        bar?.toggleAttribute("data-last-day", ms < DAY * 1000)
-      }
+      if (!bar?.hidden) setLeft(Math.ceil(ms / 1000))
       timer = window.setTimeout(tick, ms % 1000 || 1000)
     }
     tick()
     return () => window.clearTimeout(timer)
   }, [endsAt])
+
+  // Hides the days in the same frame as the digits change
+  useLayoutEffect(() => {
+    if (left === null) return
+    const bar = ref.current?.closest<HTMLElement>(ROOT)
+    bar?.toggleAttribute("data-last-day", left < DAY)
+  }, [left])
 
   const minutes = left === null ? null : Math.ceil(left / 60)
   // Changes once a minute, and role="timer" is not announced on its own

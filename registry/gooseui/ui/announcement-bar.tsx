@@ -58,13 +58,18 @@ const defaultLabels: AnnouncementBarLabels = {
 // text keeps 4.5:1. --bar-on-accent is white or black, whichever has more contrast
 // (they are equal at a lightness of 49.4). Older browsers use --primary-foreground.
 const colors =
-  "[--bar-accent:color-mix(in_oklab,var(--primary)_78%,black)] dark:[--bar-accent:var(--primary)] [--bar-on-accent:var(--primary-foreground)] supports-[color:lch(from_red_l_c_h)]:[--bar-on-accent:lch(from_var(--bar-accent)_clamp(0,(49.4_-_l)_*_1000,100)_0_0)]"
+  "[--bar-accent:color-mix(in_oklab,var(--primary)_78%,black)] dark:[--bar-accent:var(--primary)] [--bar-on-accent:var(--primary-foreground)] supports-[color:lch(from_red_clamp(0,(49.4_-_l)_*_1000,100)_0_0)]:[--bar-on-accent:lch(from_var(--bar-accent)_clamp(0,(49.4_-_l)_*_1000,100)_0_0)]"
 
 const tones = {
   accent: "[--bar-bg:var(--bar-accent)] [--bar-text:var(--bar-on-accent)]",
   muted: "[--bar-bg:var(--muted)] [--bar-text:var(--foreground)]",
   inverted: "[--bar-bg:var(--foreground)] [--bar-text:var(--background)]",
 }
+
+// The message cuts long text and would cut the outline of a link inside it too,
+// so a focused link gets a fill
+const textLinks =
+  "[&_a]:cursor-pointer [&_a]:rounded-xs [&_a]:underline [&_a]:underline-offset-3 [&_a]:outline-hidden [&_a]:hover:decoration-2 [&_a]:focus-visible:bg-(--bar-text) [&_a]:focus-visible:text-(--bar-bg) [&_a]:focus-visible:no-underline [&_a]:focus-visible:shadow-[0_0_0_0.125rem_var(--bar-text)]"
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--bar-text)"
@@ -121,11 +126,13 @@ export function AnnouncementBar({
             <span
               data-slot="announcement-bar-message"
               className={cn(
-                "min-w-0 max-w-full font-medium outline-current outline-offset-2 has-[a:focus-visible]:rounded-sm has-[a:focus-visible]:outline-2 [&_a]:cursor-pointer [&_a]:underline-offset-3 [&_a]:outline-none",
+                "-mx-0.5 min-w-0 max-w-[calc(100%+0.25rem)] px-0.5 font-medium",
                 hasSecondRow
                   ? "truncate"
-                  : "line-clamp-2 text-center text-balance",
-                !href && "[&_a]:underline [&_a]:hover:decoration-2",
+                  : "line-clamp-2 text-center text-balance break-words",
+                href
+                  ? "outline-current outline-offset-2 has-[a:focus-visible]:rounded-sm has-[a:focus-visible]:outline-2"
+                  : textLinks,
               )}
             >
               {badge && (
@@ -145,9 +152,11 @@ export function AnnouncementBar({
                 // after:inset-0 stretches the link over the whole bar
                 <a
                   href={href}
-                  className="group/link decoration-1 after:absolute after:inset-0 hover:underline"
+                  className="group/link cursor-pointer outline-none after:absolute after:inset-0"
                 >
-                  {children}
+                  <span className="decoration-1 underline-offset-3 group-hover/link:underline">
+                    {children}
+                  </span>
                   {!action && (
                     <span className="whitespace-nowrap">
                       &nbsp;
@@ -159,7 +168,7 @@ export function AnnouncementBar({
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className="inline size-4 align-[-0.1875rem] transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100"
+                        className="inline size-4 align-[-0.1875rem] transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover/link:-translate-x-0.5"
                       >
                         <path d="M5 12h14" />
                         <path d="m13 6 6 6-6 6" />

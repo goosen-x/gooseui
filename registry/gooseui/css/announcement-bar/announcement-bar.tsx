@@ -105,7 +105,7 @@ export function AnnouncementBar({
               )}
               {href ? (
                 <a href={href} className={styles.link}>
-                  {children}
+                  <span className={styles.text}>{children}</span>
                   {!action && (
                     <span className={styles.tail}>
                       &nbsp;

@@ -15,14 +15,14 @@
   font-size: 0.8125rem;
   line-height: 1.25rem;
   transition:
-    grid-template-rows 0.3s ease-out,
-    visibility 0.3s ease-out;
+    grid-template-rows 0.3s cubic-bezier(0, 0, 0.2, 1),
+    visibility 0.3s;
 }
 :global(.dark) .root {
   --bar-accent: var(--primary);
 }
 /* White or black, whichever has more contrast: they are equal at a lightness of 49.4. */
-@supports (color: lch(from red l c h)) {
+@supports (color: lch(from red clamp(0, (49.4 - l) * 1000, 100) 0 0)) {
   .root {
     --bar-on-accent: lch(from var(--bar-accent) clamp(0, (49.4 - l) * 1000, 100) 0 0);
   }
@@ -104,11 +104,15 @@
 /* Two lines when the message is alone, one when something follows it. */
 .message {
   display: -webkit-box;
+  box-sizing: border-box;
   min-inline-size: 0;
-  max-inline-size: 100%;
+  max-inline-size: calc(100% + 0.25rem);
+  margin-inline: -0.125rem;
+  padding-inline: 0.125rem;
   overflow: hidden;
   outline-offset: 0.125rem;
   font-weight: 500;
+  overflow-wrap: break-word;
   text-align: center;
   text-wrap: balance;
   -webkit-box-orient: vertical;
@@ -119,12 +123,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.message:has(a:focus-visible) {
-  border-radius: calc(var(--radius) - 0.375rem);
-  outline: 0.125rem solid currentcolor;
-}
 .message a {
-  outline: none;
+  border-radius: 0.125rem;
   color: inherit;
   cursor: pointer;
   text-decoration-line: underline;
@@ -133,10 +133,25 @@
 .message a:hover {
   text-decoration-thickness: 0.125rem;
 }
-.message .link {
-  text-decoration: none;
+/* The message cuts long text and would cut the outline of a link inside it too, so a
+   focused link gets a fill. The transparent outline shows up in forced colours. */
+.message a:not(.link):focus-visible {
+  background: var(--bar-text);
+  box-shadow: 0 0 0 0.125rem var(--bar-text);
+  color: var(--bar-bg);
+  outline: 0.125rem solid transparent;
+  text-decoration-line: none;
 }
-.message .link:hover {
+/* The whole bar is one link: the outline goes around the message. */
+.message:has(.link:focus-visible) {
+  border-radius: calc(var(--radius) - 0.375rem);
+  outline: 0.125rem solid currentcolor;
+}
+.message .link {
+  outline: none;
+  text-decoration-line: none;
+}
+.link:hover .text {
   text-decoration: underline;
   text-decoration-thickness: 0.0625rem;
 }
@@ -159,7 +174,7 @@
 .link:hover .arrow {
   transform: translateX(0.125rem);
 }
-.arrow:dir(rtl) {
+:global([dir="rtl"]) .arrow {
   scale: -1 1;
 }
 

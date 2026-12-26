@@ -50,7 +50,7 @@ function startCountdown(bar, timer, endsAt) {
     // Changes once a minute, and role="timer" is not announced on its own
     const text = describe(timer.dataset.label, Math.ceil(left / 60))
     if (spoken.textContent !== text) spoken.textContent = text
-    bar.toggleAttribute("data-last-day", ms < DAY)
+    bar.toggleAttribute("data-last-day", left < 86400)
     digits.dataset.ready = ""
     setTimeout(tick, ms % SECOND || SECOND)
   }
@@ -84,9 +84,10 @@ document.querySelector(".goose-announcement-bar-demo__reset")?.addEventListener(
   } catch {
     // storage is blocked: nothing was saved
   }
-  if (!bar.hidden) return
-  bar.dataset.closed = ""
-  bar.hidden = false
-  bar.getBoundingClientRect() // lay out the closed state first, so there is something to animate from
-  delete bar.dataset.closed
+  if (bar.hidden) {
+    bar.dataset.closed = ""
+    bar.hidden = false
+    bar.getBoundingClientRect() // lay out the closed state first, so there is something to animate from
+  }
+  delete bar.dataset.closed // a bar that is still closing turns back halfway
 })

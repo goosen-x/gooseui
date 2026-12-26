@@ -320,6 +320,14 @@ async function exercise(page, slug) {
       const after = [await timer.innerText(), await width()]
       assert.notEqual(after[0], before[0], "countdown ticks")
       assert.equal(after[1], before[1], "countdown keeps its width")
+      // Bringing the bar back while it is still closing turns it around
+      await bar.evaluate((el) => {
+        el.querySelector("[data-slot=announcement-bar-close]").click()
+        localStorage.removeItem(el.dataset.storageKey)
+        window.dispatchEvent(new StorageEvent("storage", { key: el.dataset.storageKey }))
+      })
+      await page.waitForTimeout(400)
+      assert.equal(await bar.isVisible(), true, "a reopened bar stays open")
       // Closing collapses the height, leaves the layout and is remembered
       await bar.getByRole("button", { name: "Close announcement" }).click()
       await bar.waitFor({ state: "hidden" })
