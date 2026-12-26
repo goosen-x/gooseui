@@ -8,14 +8,14 @@ import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
 import { pageMetadata } from "@/lib/seo/page-metadata"
-import { BookingCalendar } from "@/registry/gooseui/ui/booking-calendar"
 import {
   BookingCalendarDemo,
   BookingCalendarErrorDemo,
+  BookingCalendarFormDemo,
   BookingCalendarRangeDemo,
   BookingCalendarSundayDemo,
 } from "./booking-calendar-demo"
-import { buildSlots, RU_LABELS } from "./demo-slots"
+import { dayKey } from "./demo-slots"
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -70,6 +70,8 @@ const en = {
     timeName: "Form field name of the time",
     locale: "Locale for month and weekday names",
     weekStartsOn: "First day of the week, 0 is Sunday",
+    today:
+      "Day marked as today. Pass it when the server and the visitor can be in different time zones",
     minDate: "Earliest bookable day",
     maxDate: "Latest bookable day",
     defaultDate: "Day selected on first render",
@@ -152,6 +154,8 @@ const content: Dict<typeof en> = {
       timeName: "Имя поля формы для времени",
       locale: "Локаль для названий месяцев и дней недели",
       weekStartsOn: "Первый день недели, 0 значит воскресенье",
+      today:
+        "День, отмеченный как сегодняшний. Передайте его, если сервер и посетитель могут быть в разных часовых поясах",
       minDate: "Самый ранний день для записи",
       maxDate: "Самый поздний день для записи",
       defaultDate: "День, выбранный сразу",
@@ -196,6 +200,7 @@ const propRows: [keyof typeof en.propDescriptions, string, string][] = [
   ["timeName", "string", '"time"'],
   ["locale", "string", '"en-US"'],
   ["weekStartsOn", "0 | 1 | 2 | 3 | 4 | 5 | 6", "1"],
+  ["today", "string | Date", "new Date()"],
   ["minDate", "string | Date", "-"],
   ["maxDate", "string | Date", "-"],
   ["defaultDate", "string", "-"],
@@ -223,6 +228,7 @@ export default async function BookingCalendarPage({ params }: Props) {
   setRequestLocale(locale)
   // The demos start from today, a prerendered page would show an old month
   await connection()
+  const today = dayKey(new Date())
   const t = content[locale as Locale]
 
   const toc = [
@@ -267,7 +273,7 @@ export default async function BookingCalendarPage({ params }: Props) {
           </h2>
           <p className="text-sm text-muted-foreground">{t.previewHint}</p>
           <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-12">
-            <BookingCalendarDemo />
+            <BookingCalendarDemo today={today} />
           </div>
         </div>
 
@@ -324,13 +330,7 @@ export default function Example() {
                 action="#booking-form"
                 className="flex justify-center rounded-lg bg-muted/30 px-4 py-8"
               >
-                <BookingCalendar
-                  className="max-w-2xl"
-                  slots={buildSlots(45)}
-                  locale={locale === "ru" ? "ru-RU" : "en-US"}
-                  minDate={new Date()}
-                  labels={locale === "ru" ? RU_LABELS : undefined}
-                />
+                <BookingCalendarFormDemo today={today} />
               </form>
               <CodeBlock className="mt-4">{`// Server Component, no client JavaScript
 <form action={bookAction}>
@@ -350,7 +350,7 @@ async function bookAction(formData: FormData) {
                 {t.sundayText}
               </p>
               <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-8">
-                <BookingCalendarSundayDemo />
+                <BookingCalendarSundayDemo today={today} />
               </div>
               <CodeBlock className="mt-4">{`<BookingCalendar slots={slots} locale="en-US" weekStartsOn={0} />`}</CodeBlock>
             </div>
@@ -361,7 +361,7 @@ async function bookAction(formData: FormData) {
                 {t.rangeText}
               </p>
               <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-8">
-                <BookingCalendarRangeDemo />
+                <BookingCalendarRangeDemo today={today} />
               </div>
               <CodeBlock className="mt-4">{`const today = new Date()
 const inTwoWeeks = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14)
@@ -381,7 +381,7 @@ const inTwoWeeks = new Date(today.getFullYear(), today.getMonth(), today.getDate
                 {t.errorText}
               </p>
               <div className="flex justify-center rounded-lg bg-muted/30 px-4 py-8">
-                <BookingCalendarErrorDemo />
+                <BookingCalendarErrorDemo today={today} />
               </div>
               <CodeBlock className="mt-4">{`<BookingCalendar
   slots={slots}

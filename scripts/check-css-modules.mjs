@@ -1000,8 +1000,8 @@ async function exercise(page, slug) {
       await wait("tbody tr:first-child:has-text('INV-005')")
       await click("[data-page-step='1']")
       await wait("[role=status]:has-text('Page 2')")
-      await page.locator("input[data-table-search]").fill("glob")
-      await wait("tbody tr:visible:has-text('Globex')")
+      await page.locator("input[data-table-search]").fill("maps")
+      await wait("tbody tr:visible:has-text('Arkelmo Maps')")
       assert.equal(await page.locator("tbody tr[data-slot=data-table-row]:visible").count(), 1)
       // The checkbox mark is drawn over the input: toggle it from the keyboard
       await page.locator("tbody tr:visible input[data-row-select]").focus()
