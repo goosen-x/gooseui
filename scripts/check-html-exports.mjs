@@ -220,6 +220,19 @@ const INTERACTIONS = {
     await page.waitForSelector('.goose-category-hero h2:has-text("Emotions")', { timeout: 3000 })
     assert.equal(await next.getAttribute("aria-pressed"), "true")
   },
+  async "announcement-bar"(page, mode) {
+    const bar = page.locator(".goose-announcement-bar").first()
+    const timer = bar.locator("[role=timer]")
+    assert.match(await timer.locator(".goose-announcement-bar__spoken").textContent(), /^Time left: 2 days 14 hours \d+ minutes?$/)
+    const height = (await bar.boundingBox()).height
+    assert(height <= 80, `the bar takes ${height}px, two lines at most`)
+    await bar.locator(".goose-announcement-bar__close").click()
+    await settle(page, mode)
+    assert.equal(await bar.isVisible(), false, "the close button hides the bar")
+    await page.locator(".goose-announcement-bar-demo__reset").click()
+    await settle(page, mode)
+    assert.equal((await bar.boundingBox()).height, height, "the bar comes back at full height")
+  },
   async "infinite-grid"(page) {
     const grid = page.locator(".goose-infinite-grid")
     const offset = () =>

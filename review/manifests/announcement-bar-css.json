@@ -1,0 +1,38 @@
+{
+  "slug": "announcement-bar-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/announcement-bar/announcement-bar.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/announcement-bar/announcement-bar.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/announcement-bar/announcement-bar.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/announcement-bar/announcement-bar.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/announcement-bar/announcement-bar.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/announcement-bar/announcement-bar.module.css"
+    }
+  ],
+  "features": [
+    "grid-animation",
+    "relative-color",
+    "color-mix"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Announcement Bar with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Announcement Bar с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

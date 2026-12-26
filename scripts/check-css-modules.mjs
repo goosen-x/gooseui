@@ -309,6 +309,28 @@ async function exercise(page, slug) {
       await wait('[data-slot="category-hero"][data-value="read"]')
       break
     }
+    case "announcement-bar": {
+      const bar = page.locator("[data-slot=announcement-bar]").first()
+      const timer = bar.locator("[role=timer]")
+      // The time in words is for screen readers and changes once a minute
+      assert.match(await timer.locator(":scope > span").last().innerText(), /^Time left: 2 days 14 hours \d+ minutes?$/)
+      const width = () => timer.evaluate((el) => el.getBoundingClientRect().width)
+      const before = [await timer.innerText(), await width()]
+      await page.waitForTimeout(1100)
+      const after = [await timer.innerText(), await width()]
+      assert.notEqual(after[0], before[0], "countdown ticks")
+      assert.equal(after[1], before[1], "countdown keeps its width")
+      // Closing collapses the height, leaves the layout and is remembered
+      await bar.getByRole("button", { name: "Close announcement" }).click()
+      await bar.waitFor({ state: "hidden" })
+      await page.waitForFunction(() => document.querySelector("[data-slot=announcement-bar]").hidden)
+      await page.reload()
+      await page.waitForSelector("[data-slot=announcement-bar]", { state: "attached" })
+      assert.equal(await bar.isVisible(), false, "a closed bar stays closed")
+      // The next theme run loads the page again: start without a stored choice
+      await page.evaluate(() => localStorage.removeItem("css-preview-bar"))
+      break
+    }
     case "infinite-grid": {
       const grid = page.locator('[data-slot="infinite-grid"]')
       const stage = grid.locator(":scope > [aria-hidden=true]")
