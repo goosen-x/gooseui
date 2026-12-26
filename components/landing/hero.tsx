@@ -35,6 +35,8 @@ const en = {
   outlineDesc: "Outline button style",
   ghostDesc: "Ghost button style",
   inputPlaceholder: "Type here...",
+  message: "Message",
+  send: "Send",
   messageSent: "Message sent!",
   clickToIncrement: "Click to increment",
   checkboxLabel: "Animated checkbox",
@@ -59,6 +61,8 @@ const content: Dict<typeof en> = {
     outlineDesc: "Стиль кнопки с обводкой",
     ghostDesc: "Стиль прозрачной кнопки",
     inputPlaceholder: "Введите текст...",
+    message: "Сообщение",
+    send: "Отправить",
     messageSent: "Сообщение отправлено!",
     clickToIncrement: "Нажмите, чтобы увеличить",
     checkboxLabel: "Анимированный чекбокс",
@@ -405,6 +409,7 @@ export function Hero() {
                   <div className="p-4 flex-1 flex items-center justify-center">
                     <div className="flex gap-2 w-full">
                       <Input
+                        aria-label={t.message}
                         placeholder={t.inputPlaceholder}
                         className={cn(
                           "h-8 text-base",
@@ -416,6 +421,7 @@ export function Hero() {
                       <Button
                         squircle
                         size="sm"
+                        aria-label={t.send}
                         className="h-8 px-3"
                         onClick={() => {
                           if (inputValue.trim()) {
