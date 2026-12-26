@@ -24,7 +24,7 @@ const en = {
   title: "Attention List",
   description: "What needs attention on a dashboard, one row per case",
   intro:
-    "A list of cases that wait for a person. Each row says what happened, what it leads to and where to go. The whole row is one link, and screen readers hear only its title. Three tones, each with its own icon and word. A list without rows draws nothing. Server component, no JavaScript.",
+    "A list of cases that wait for a person. Each row says what happened, what it leads to and where to go. The whole row is one link, and screen readers name it by the tone and the title. A row can have a button in place of the link. Three tones, each with its own icon and word. A list without rows draws nothing. Server component, no JavaScript.",
   browserSupport: "Browser Support",
   supportContainer:
     "Hides the word before the arrow when the list is narrow. The list looks at its own width.",
@@ -33,27 +33,28 @@ const en = {
   installation: "Installation",
   usage: "Usage",
   examples: "Examples",
-  linkTitle: "With a link and without it",
+  linkTitle: "Link, button or only text",
   linkText:
-    "href makes the whole row a link. For the Link of your framework use asChild and put the title inside it. A row without a link has no arrow and does not change under the mouse.",
+    "href makes the whole row a link. For the Link of your framework use asChild and put the title inside it. The link covers the row, so nothing else in it can be clicked. A row that needs a button takes action and no link. Without a link there is no arrow, and the row does not change under the mouse.",
   limitTitle: "Long list",
   limitText:
-    "limit keeps the first rows in sight and folds the rest, so put the most serious first. moreLabel and lessLabel change the text of the button.",
+    "limit keeps the first rows in sight and folds the rest, so put the most serious first. A row that draws nothing is counted too, so leave out what is fine before you pass the rows. moreLabel and lessLabel change the text of the button.",
   narrowTitle: "Narrow column",
   narrowText:
-    "Titles wrap and stay whole. The word before the arrow leaves, the arrow stays.",
+    "Titles wrap and stay whole. The word before the arrow leaves, the arrow stays. A button moves under the text.",
   props: "Props",
   pLimit: "How many rows are in sight, the rest opens with a click",
   pMore: "Text of the button that opens the rest",
   pLess: "Text of the same button when the rest is open",
   pTone: "Icon, color and word of the row",
   pTitle: "What happened",
-  pNote: "What it leads to or what to do",
-  pAction: "Where the link goes, a word before the arrow",
+  pDescription: "What it leads to or what to do",
   pHref: "Makes the whole row a link",
   pAsChild: "The child is your own link with the title inside",
+  pLinkLabel: "Where the link goes, a word before the arrow",
+  pAction: "A button for a row without a link",
   pToneLabel:
-    "Word for screen readers before the title. By default Urgent, Warning or Question",
+    "Word for screen readers before the title. By default Urgent, Warning or Question, an empty string turns it off",
 }
 
 const content: Dict<typeof en> = {
@@ -62,7 +63,7 @@ const content: Dict<typeof en> = {
     title: "Attention List",
     description: "Что требует внимания на пульте, по строке на дело",
     intro:
-      "Список дел, которые ждут человека. В каждой строке видно, что случилось, чем это грозит и куда идти. Вся строка работает как одна ссылка, а скринридер читает только её заголовок. Три тона, у каждого свой значок и слово. Пустой список ничего не рисует. Серверный компонент, без JavaScript.",
+      "Список дел, которые ждут человека. В каждой строке видно, что случилось, чем это грозит и куда идти. Вся строка работает как одна ссылка, и скринридер называет её по тону и заголовку. Вместо ссылки в строке может быть кнопка. Три тона, у каждого свой значок и слово. Пустой список ничего не рисует. Серверный компонент, без JavaScript.",
     browserSupport: "Поддержка браузеров",
     supportContainer:
       "Прячет слово перед стрелкой, когда список узкий. Список смотрит на свою ширину.",
@@ -71,27 +72,28 @@ const content: Dict<typeof en> = {
     installation: "Установка",
     usage: "Использование",
     examples: "Примеры",
-    linkTitle: "Со ссылкой и без неё",
+    linkTitle: "Ссылка, кнопка или просто текст",
     linkText:
-      "href превращает всю строку в ссылку. Для Link вашего фреймворка возьмите asChild и положите заголовок внутрь ссылки. У строки без ссылки нет стрелки, и при наведении она не меняется.",
+      "href превращает всю строку в ссылку. Для Link вашего фреймворка возьмите asChild и положите заголовок внутрь ссылки. Ссылка накрывает строку целиком, поэтому нажать в ней на что-то ещё нельзя. Если нужна кнопка, передайте её в action и обойдитесь без ссылки. У строки без ссылки нет стрелки, и при наведении она не меняется.",
     limitTitle: "Длинный список",
     limitText:
-      "limit оставляет на виду первые строки и сворачивает остальные, поэтому самое срочное ставьте сверху. moreLabel и lessLabel меняют подпись кнопки.",
+      "limit оставляет на виду первые строки и сворачивает остальные, поэтому самое срочное ставьте сверху. Строка, которая ничего не нарисовала, тоже попадает в счёт, так что всё исправное уберите из данных заранее. moreLabel и lessLabel меняют подпись кнопки.",
     narrowTitle: "Узкая колонка",
     narrowText:
-      "Заголовки переносятся и видны целиком. Слово перед стрелкой пропадает, стрелка остаётся.",
+      "Заголовки переносятся и видны целиком. Слово перед стрелкой пропадает, стрелка остаётся. Кнопка уходит под текст.",
     props: "Пропсы",
     pLimit: "Сколько строк на виду, остальные открываются по нажатию",
     pMore: "Подпись кнопки, которая открывает остальные строки",
     pLess: "Подпись той же кнопки, когда всё открыто",
     pTone: "Значок, цвет и слово строки",
     pTitle: "Что случилось",
-    pNote: "Чем это грозит или что сделать",
-    pAction: "Куда ведёт ссылка, слово перед стрелкой",
+    pDescription: "Чем это грозит или что сделать",
     pHref: "Превращает всю строку в ссылку",
     pAsChild: "Внутри лежит ваша ссылка с заголовком",
+    pLinkLabel: "Куда ведёт ссылка, слово перед стрелкой",
+    pAction: "Кнопка для строки без ссылки",
     pToneLabel:
-      "Слово для скринридера перед заголовком. По умолчанию Urgent, Warning или Question",
+      "Слово для скринридера перед заголовком. По умолчанию Urgent, Warning или Question, пустая строка его убирает",
   },
 }
 
@@ -166,15 +168,15 @@ export default function Example() {
       <AttentionItem
         tone="danger"
         title="The newsletter did not go out"
-        note="1,200 readers have been waiting since 10:00"
-        action="Newsletter"
+        description="1,200 readers have been waiting since 10:00"
+        linkLabel="Newsletter"
         href="/newsletter"
       />
       <AttentionItem
         tone="warning"
         title="The ceramics workshop is running out of clay"
-        note="What is left will do for two lessons"
-        action="Supplies"
+        description="What is left will do for two lessons"
+        linkLabel="Supplies"
         href="/supplies"
       />
     </AttentionList>
@@ -198,16 +200,22 @@ export default function Example() {
               <CodeBlock className="mt-4">{`<AttentionList>
   <AttentionItem
     tone="warning"
-    note="What is left will do for two lessons"
-    action="Supplies"
+    description="What is left will do for two lessons"
+    linkLabel="Supplies"
     asChild
   >
     <Link href="/supplies">The ceramics workshop is running out of clay</Link>
   </AttentionItem>
   <AttentionItem
     tone="warning"
+    title="The export of orders stopped halfway"
+    description="The connection broke at 14:20"
+    action={<Button size="sm" variant="outline">Try again</Button>}
+  />
+  <AttentionItem
+    tone="warning"
     title="Payments are closed for an update until 15:00"
-    note="They will open by themselves"
+    description="They will open by themselves"
   />
 </AttentionList>`}</CodeBlock>
             </div>
@@ -264,7 +272,7 @@ export default function Example() {
             },
             {
               name: "AttentionItem: tone",
-              type: '"danger" | "warning" | "info"',
+              type: '"danger" | "warning" | "question"',
               default: '"warning"',
               description: t.pTone,
             },
@@ -274,14 +282,9 @@ export default function Example() {
               description: t.pTitle,
             },
             {
-              name: "AttentionItem: note",
+              name: "AttentionItem: description",
               type: "ReactNode",
-              description: t.pNote,
-            },
-            {
-              name: "AttentionItem: action",
-              type: "ReactNode",
-              description: t.pAction,
+              description: t.pDescription,
             },
             {
               name: "AttentionItem: href",
@@ -293,6 +296,16 @@ export default function Example() {
               type: "boolean",
               default: "false",
               description: t.pAsChild,
+            },
+            {
+              name: "AttentionItem: linkLabel",
+              type: "ReactNode",
+              description: t.pLinkLabel,
+            },
+            {
+              name: "AttentionItem: action",
+              type: "ReactNode",
+              description: t.pAction,
             },
             {
               name: "AttentionItem: toneLabel",

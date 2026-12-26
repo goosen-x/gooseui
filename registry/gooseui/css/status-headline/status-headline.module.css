@@ -14,7 +14,7 @@
 .headline[data-tone="danger"] {
   --headline-tone: var(--destructive);
 }
-.headline[data-tone="info"] {
+.headline[data-tone="question"] {
   --headline-tone: var(--info);
 }
 .headline[data-tone="pending"] {
@@ -55,7 +55,7 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.note {
+.description {
   max-inline-size: 65ch;
   margin-block-start: 0.25rem;
   color: var(--muted-foreground);

@@ -39,13 +39,13 @@ const en = {
     "The headline gives the answer. Attention List shows what is waiting for a person, the most serious first. Three Stat Cards with Sparklines show how the week went.",
   tonesTitle: "Tones",
   tonesText:
-    "info asks a person for a decision. pending means that it is too early to say: there is little data yet or a check is still running.",
+    "question asks a person for a decision. pending means that it is too early to say: there is little data yet or a check is still running.",
   longTitle: "Long title and a button",
   longText:
     "The title wraps and the icon stays with its first line. When there is no room beside the text, the button moves under it. The headline looks at its own width, so it works in a narrow column too.",
   ownTitle: "Your own icon, word and level",
   ownText:
-    "as sets the level of the heading: h1 for the main phrase of a page, h2 for a section. toneLabel changes the word that screen readers say before the title.",
+    "as sets the level of the heading: h1 for the main phrase of a page, h2 for a section. toneLabel changes the word that screen readers say before the title, an empty string turns it off.",
   own: "The studio is closed on Sunday",
   ownLabel: "Schedule",
   liveTitle: "When the answer changes on an open page",
@@ -53,7 +53,7 @@ const en = {
     'Pass role="status", and screen readers will read the new phrase. Without the role they stay silent.',
   pTone: "Icon, color and word",
   pTitle: "The answer in one phrase",
-  pChildren: "Explanation under the title",
+  pDescription: "Explanation under the title",
   pAs: "Level of the heading",
   pAction: "One button or link, beside the text or under it",
   pIcon: "Your icon instead of the icon of the tone",
@@ -82,13 +82,13 @@ const content: Dict<typeof en> = {
       "Заголовок даёт ответ. Attention List показывает, что ждёт человека, самое срочное сверху. Три карточки Stat Card с линиями Sparkline рассказывают, как прошла неделя.",
     tonesTitle: "Тона",
     tonesText:
-      "info просит решения у человека. pending говорит, что судить рано: данных мало или проверка ещё идёт.",
+      "question просит решения у человека. pending говорит, что судить рано: данных мало или проверка ещё идёт.",
     longTitle: "Длинный заголовок и кнопка",
     longText:
       "Заголовок переносится, а значок остаётся у первой строки. Если рядом с текстом нет места, кнопка уходит под него. Компонент смотрит на свою ширину, поэтому работает и в узкой колонке.",
     ownTitle: "Свой значок, слово и уровень",
     ownText:
-      "as задаёт уровень заголовка: h1 для главной фразы страницы, h2 для раздела. toneLabel меняет слово, которое скринридер говорит перед заголовком.",
+      "as задаёт уровень заголовка: h1 для главной фразы страницы, h2 для раздела. toneLabel меняет слово, которое скринридер говорит перед заголовком, а пустая строка его убирает.",
     own: "В воскресенье студия закрыта",
     ownLabel: "Расписание",
     liveTitle: "Если ответ меняется на открытой странице",
@@ -96,7 +96,7 @@ const content: Dict<typeof en> = {
       'Передайте role="status", и скринридер прочитает новую фразу. Без этой роли он промолчит.',
     pTone: "Значок, цвет и слово",
     pTitle: "Ответ одной фразой",
-    pChildren: "Пояснение под заголовком",
+    pDescription: "Пояснение под заголовком",
     pAs: "Уровень заголовка",
     pAction: "Одна кнопка или ссылка, рядом с текстом или под ним",
     pIcon: "Свой значок вместо значка тона",
@@ -173,9 +173,11 @@ export default async function StatusHeadlinePage({ params }: Props) {
 
 export default function Example() {
   return (
-    <StatusHeadline tone="success" title="All is well, you can close this page">
-      The last order came five minutes ago.
-    </StatusHeadline>
+    <StatusHeadline
+      tone="success"
+      title="All is well, you can close this page"
+      description="The last order came five minutes ago."
+    />
   )
 }`}
           />
@@ -201,17 +203,16 @@ export default function Example() {
               <CodeBlock className="mt-4">{`<StatusHeadline
   tone="warning"
   title="The shop works, three things need you today"
+  description="Orders are up this week. Everything was checked at 14:20."
   action={<Button size="sm" variant="outline">Check again</Button>}
->
-  Orders are up this week. Everything was checked at 14:20.
-</StatusHeadline>
+/>
 
 <AttentionList>
   <AttentionItem
     tone="danger"
     title="Card payments fail on the workbook page"
-    note="Four buyers left without paying since 09:10"
-    action="Payments"
+    description="Four buyers left without paying since 09:10"
+    linkLabel="Payments"
     href="/payments"
   />
   …
@@ -222,7 +223,7 @@ export default function Example() {
     label="Orders this week"
     value={1284}
     change={12}
-    hint="vs last week"
+    description="vs last week"
     href="/orders"
     chart={<Sparkline label="Orders this week" points={days} />}
   />
@@ -241,10 +242,12 @@ export default function Example() {
               <CodeBlock className="mt-4">{`<StatusHeadline tone="success" title="All is well, you can close this page" />
 <StatusHeadline tone="warning" title="The certificate of the shop expires on Sunday" />
 <StatusHeadline tone="danger" title="The shop has been closed since 14:05" />
-<StatusHeadline tone="info" title="Which price goes on the winter course?" />
-<StatusHeadline tone="pending" title="Too early to judge the new checkout">
-  It needs 200 orders, 64 came so far.
-</StatusHeadline>`}</CodeBlock>
+<StatusHeadline tone="question" title="Which price goes on the winter course?" />
+<StatusHeadline
+  tone="pending"
+  title="Too early to judge the new checkout"
+  description="It needs 200 orders, 64 came so far."
+/>`}</CodeBlock>
             </div>
 
             <div>
@@ -256,10 +259,9 @@ export default function Example() {
               <CodeBlock className="mt-4">{`<StatusHeadline
   tone="danger"
   title="Backups of the course videos have not run since Thursday, and the storage will be full in two days"
+  description="Delete old recordings or add space, then the copies will start by themselves."
   action={<Button size="sm" variant="outline">Free up space</Button>}
->
-  Delete old recordings or add space, then the copies will start by themselves.
-</StatusHeadline>`}</CodeBlock>
+/>`}</CodeBlock>
             </div>
 
             <div>
@@ -295,11 +297,15 @@ export default function Example() {
           props={[
             {
               name: "tone",
-              type: '"success" | "warning" | "danger" | "info" | "pending"',
+              type: '"success" | "warning" | "danger" | "question" | "pending"',
               description: t.pTone,
             },
             { name: "title", type: "ReactNode", description: t.pTitle },
-            { name: "children", type: "ReactNode", description: t.pChildren },
+            {
+              name: "description",
+              type: "ReactNode",
+              description: t.pDescription,
+            },
             {
               name: "as",
               type: '"h1" | "h2" | "h3" | "h4" | "h5" | "h6"',

@@ -158,7 +158,7 @@ export function SparklineGapDemo({ locale }: DemoProps) {
             20.9,
             21.3,
           ])}
-          format={
+          formatValue={
             new Intl.NumberFormat(locale, { style: "unit", unit: "celsius" })
               .format
           }

@@ -7,7 +7,7 @@ export default function CardPreview() {
       label="Orders this week"
       value={1284}
       change={12}
-      hint="vs last week"
+      description="vs last week"
     />
   )
 }

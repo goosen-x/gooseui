@@ -34,8 +34,9 @@
   border-radius: 0.375rem;
   touch-action: pan-y;
 }
+/* High contrast themes remove shadows and paint the transparent outline. */
 .goose-sparkline:focus-visible {
-  outline: none;
+  outline: 0.125rem solid transparent;
   box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
@@ -65,14 +66,13 @@
 .goose-sparkline:not([data-fill]) .goose-sparkline__area {
   display: none;
 }
+/* All border: print and high contrast themes leave out backgrounds. */
 .goose-sparkline__dot {
   position: absolute;
   inset-inline-start: var(--x);
   inset-block-start: var(--y);
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
+  border: 0.25rem solid var(--dot);
   border-radius: 50%;
-  background: var(--dot);
   translate: -50% -50%;
   pointer-events: none;
 }
@@ -100,6 +100,7 @@
   color: var(--background);
   font-size: 0.75rem;
   line-height: 1rem;
+  overflow-wrap: anywhere;
   text-align: center;
   translate: calc(var(--x) * -1);
 }

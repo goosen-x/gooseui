@@ -2,6 +2,7 @@
    places, so the card keeps its height. */
 .card {
   position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -36,7 +37,18 @@
   font-size: 1.875rem;
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 2.25rem;
+  line-height: 1.2;
+}
+/* A number stays on one line and gets smaller in a narrow card. A container has no width
+   of its own: 8rem hold a card that is as wide as its text. */
+.figure {
+  display: block;
+  container-type: inline-size;
+  contain-intrinsic-inline-size: 8rem;
+}
+.figure > bdi {
+  font-size: min(1em, calc(100cqi / (var(--signs) * 0.62)));
+  white-space: nowrap;
 }
 /* Small and grey in a line of the same height: nobody takes it for a zero. */
 .missing {
@@ -46,7 +58,7 @@
   letter-spacing: normal;
   line-height: 1.5rem;
 }
-.hint {
+.description {
   color: var(--muted-foreground);
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -56,9 +68,12 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.125rem;
+  max-inline-size: 100%;
   margin-inline: -0.125rem 0.125rem;
   font-weight: 500;
-  white-space: nowrap;
+}
+.change > bdi {
+  min-inline-size: 0;
 }
 .change[data-mood="good"] {
   color: var(--success);
@@ -81,12 +96,20 @@
   rotate: 45deg;
 }
 
-/* margin auto lines the charts of a row up at the bottom. The chart lies above
-   the link of the card and keeps its own hover, taps and arrow keys. */
+/* margin auto lines the charts of a row up at the bottom. */
 .chart {
-  position: relative;
   margin-block-start: auto;
   padding-block-start: 0.5rem;
+}
+/* A chart that takes focus lies above the link of the card and keeps its own hover,
+   taps and arrow keys. Clicks beside it and on a plain picture go to the link. */
+.linked .chart {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.linked .chart :is(a, button, [tabindex]) {
+  pointer-events: auto;
 }
 
 /* The link covers the whole card with its border and draws the focus ring. */
@@ -99,6 +122,7 @@
 .link::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: -0.0625rem;
   border-radius: 0.75rem;
 }

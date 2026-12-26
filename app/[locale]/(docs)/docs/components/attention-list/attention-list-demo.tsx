@@ -5,89 +5,106 @@ import {
   AttentionItem,
   AttentionList,
 } from "@/registry/gooseui/ui/attention-list"
+import { DemoButton } from "../status-headline/demo-button"
 
 type DemoProps = { locale: Locale }
 
 const en = {
-  words: { danger: "Urgent", warning: "Warning", info: "Question" },
+  words: { danger: "Urgent", warning: "Warning", question: "Question" },
   rows: [
     {
       tone: "danger",
       title: "The newsletter did not go out",
-      note: "1,200 readers have been waiting since 10:00",
-      action: "Newsletter",
+      description: "1,200 readers have been waiting since 10:00",
+      linkLabel: "Newsletter",
     },
     {
       tone: "warning",
       title: "The ceramics workshop is running out of clay",
-      note: "What is left will do for two lessons",
-      action: "Supplies",
+      description: "What is left will do for two lessons",
+      linkLabel: "Supplies",
     },
     {
       tone: "warning",
       title: "Three photos on the course page do not open",
-      note: "The files were renamed on Friday",
-      action: "Pages",
+      description: "The files were renamed on Friday",
+      linkLabel: "Pages",
     },
     {
-      tone: "info",
+      tone: "question",
       title: "A student asks to move a lesson to Thursday",
-      note: "The answer is needed before Monday",
-      action: "Messages",
+      description: "The answer is needed before Monday",
+      linkLabel: "Messages",
     },
     {
-      tone: "info",
+      tone: "question",
       title: "The teacher sent a new lesson plan",
-      note: "Look through it before it goes to the students",
-      action: "Plans",
+      description: "Look through it before it goes to the students",
+      linkLabel: "Plans",
     },
   ],
   more: "Show {count} more",
   less: "Show less",
-  plain: "Payments are closed for an update until 15:00",
-  plainNote: "They will open by themselves",
+  export: {
+    title: "The export of orders stopped halfway",
+    text: "The connection broke at 14:20",
+    button: "Try again",
+    answer: "The export has started again",
+  },
+  plain: {
+    title: "Payments are closed for an update until 15:00",
+    text: "They will open by themselves",
+  },
 }
 
 const content: Dict<typeof en> = {
   en,
   ru: {
-    words: { danger: "Срочно", warning: "Внимание", info: "Вопрос" },
+    words: { danger: "Срочно", warning: "Внимание", question: "Вопрос" },
     rows: [
       {
         tone: "danger",
         title: "Рассылка не ушла",
-        note: "1 200 читателей ждут письма с 10:00",
-        action: "Рассылка",
+        description: "1 200 читателей ждут письма с 10:00",
+        linkLabel: "Рассылка",
       },
       {
         tone: "warning",
         title: "В мастерской керамики кончается глина",
-        note: "Остатка хватит на два занятия",
-        action: "Закупки",
+        description: "Остатка хватит на два занятия",
+        linkLabel: "Закупки",
       },
       {
         tone: "warning",
         title: "На странице курса не открываются три фотографии",
-        note: "В пятницу файлы переименовали",
-        action: "Страницы",
+        description: "В пятницу файлы переименовали",
+        linkLabel: "Страницы",
       },
       {
-        tone: "info",
+        tone: "question",
         title: "Ученик просит перенести занятие на четверг",
-        note: "Ответить нужно до понедельника",
-        action: "Сообщения",
+        description: "Ответить нужно до понедельника",
+        linkLabel: "Сообщения",
       },
       {
-        tone: "info",
+        tone: "question",
         title: "Преподаватель прислал новый план занятий",
-        note: "Просмотрите его до отправки ученикам",
-        action: "Планы",
+        description: "Просмотрите его до отправки ученикам",
+        linkLabel: "Планы",
       },
     ],
     more: "Показать ещё {count}",
     less: "Свернуть",
-    plain: "Оплата закрыта на обновление до 15:00",
-    plainNote: "Откроется сама",
+    export: {
+      title: "Выгрузка заказов оборвалась на середине",
+      text: "В 14:20 пропала связь",
+      button: "Повторить",
+      answer: "Выгрузка началась заново",
+    },
+    plain: {
+      title: "Оплата закрыта на обновление до 15:00",
+      text: "Откроется сама",
+    },
   },
 }
 
@@ -109,6 +126,22 @@ function rows(locale: Locale, picks: number[]) {
   })
 }
 
+/** A row with a button in place of the link */
+function ExportRow({ locale }: DemoProps) {
+  const t = content[locale]
+  return (
+    <AttentionItem
+      tone="warning"
+      toneLabel={t.words.warning}
+      title={t.export.title}
+      description={t.export.text}
+      action={
+        <DemoButton answer={t.export.answer}>{t.export.button}</DemoButton>
+      }
+    />
+  )
+}
+
 export function AttentionPreview({ locale }: DemoProps) {
   return <AttentionList>{rows(locale, [0, 1, 3])}</AttentionList>
 }
@@ -121,17 +154,18 @@ export function AttentionLinkDemo({ locale }: DemoProps) {
       <AttentionItem
         tone="warning"
         toneLabel={t.words.warning}
-        note={row.note}
-        action={row.action}
+        description={row.description}
+        linkLabel={row.linkLabel}
         asChild
       >
         <Link href="/docs/components/attention-list#examples">{row.title}</Link>
       </AttentionItem>
+      <ExportRow locale={locale} />
       <AttentionItem
         tone="warning"
         toneLabel={t.words.warning}
-        title={t.plain}
-        note={t.plainNote}
+        title={t.plain.title}
+        description={t.plain.text}
       />
     </AttentionList>
   )
@@ -154,6 +188,7 @@ export function AttentionNarrowDemo({ locale }: DemoProps) {
   return (
     <AttentionList className="mx-auto max-w-72">
       {rows(locale, [0, 1])}
+      <ExportRow locale={locale} />
     </AttentionList>
   )
 }

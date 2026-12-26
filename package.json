@@ -16,7 +16,7 @@
     "registry:build:drafts": "shadcn build registry.drafts.json -o public/r-drafts && node scripts/build-css-pens.mjs --drafts",
     "mcp": "node --import tsx scripts/gooselabs-mcp.ts",
     "check:components": "pnpm html:check && pnpm validate:nav && node scripts/lint-css-modules.mjs && node --import tsx scripts/check-component-release.mjs",
-    "test:component-release": "node --import tsx --test scripts/component-release.test.mjs scripts/slot.test.mjs",
+    "test:component-release": "node --import tsx --test scripts/component-release.test.mjs scripts/slot.test.mjs scripts/dashboard-parts.test.mjs",
     "codepen:verify": "node --import tsx scripts/codepen.mjs",
     "test:blocks": "node --import tsx --test scripts/blocks/*.test.mjs",
     "test:mcp": "node --test scripts/gooselabs-mcp.test.mjs",

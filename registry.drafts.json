@@ -428,7 +428,7 @@
       "name": "attention-list",
       "type": "registry:ui",
       "title": "Attention List",
-      "description": "What needs attention, one row per case: what happened, what it leads to and a link. The rest of a long list folds without JavaScript.",
+      "description": "What needs attention, one row per case: what happened, what it leads to and a link or a button. The rest of a long list folds without JavaScript.",
       "dependencies": [],
       "registryDependencies": [
         "@gooseui/slot"
@@ -458,7 +458,7 @@
       "name": "attention-list-css",
       "type": "registry:ui",
       "title": "Attention List (CSS Modules)",
-      "description": "What needs attention, one row per case: what happened, what it leads to and a link. The rest of a long list folds without JavaScript. Styled with CSS Modules.",
+      "description": "What needs attention, one row per case: what happened, what it leads to and a link or a button. The rest of a long list folds without JavaScript. Styled with CSS Modules.",
       "dependencies": [],
       "registryDependencies": [
         "@gooseui/slot"

@@ -10,7 +10,7 @@ import styles from "./sparkline.module.css"
 export type SparklinePoint = {
   /** Name of the point: a day, an hour, a version */
   label: string
-  /** null is a gap: the line breaks there */
+  /** null is a gap: the line breaks there. A share of zero, NaN or Infinity, is a gap too */
   value: number | null
 }
 
@@ -38,7 +38,7 @@ export type SparklineProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The smallest difference that fills the height. Without it a tremble of 0.01 looks like a jump */
   minSpan?: number
   /** How a number is written. By default Intl.NumberFormat of the locale */
-  format?: (value: number) => string
+  formatValue?: (value: number) => string
   tone?: "default" | "success" | "warning" | "danger" | "info"
   /** Tints the area under the line */
   fill?: boolean
@@ -52,7 +52,7 @@ export function Sparkline({
   points,
   minSpan = 0,
   locale = "en",
-  format = new Intl.NumberFormat(locale).format,
+  formatValue,
   tone = "default",
   fill = false,
   labels: labelsProp,
@@ -60,8 +60,11 @@ export function Sparkline({
   ...props
 }: SparklineProps) {
   const labels = { ...defaultLabels, ...labelsProp }
-  const values = points.flatMap(({ value }) => (value == null ? [] : [value]))
-  if (!values.length) {
+  const values = points.map(({ value }) =>
+    Number.isFinite(value) ? value : null,
+  )
+  const numbers = values.filter((value) => value !== null)
+  if (!numbers.length) {
     return (
       <div
         data-slot="sparkline"
@@ -74,18 +77,22 @@ export function Sparkline({
     )
   }
 
-  const low = Math.min(...values)
-  const high = Math.max(...values)
+  const plain = new Intl.NumberFormat(locale)
+  // Screen readers often skip a hyphen and always read a minus
+  const write =
+    formatValue ?? ((value: number) => plain.format(value).replace("-", "−"))
+  const low = Math.min(...numbers)
+  const high = Math.max(...numbers)
   const span = Math.max(high - low, minSpan) || 1
   const top = (low + high + span) / 2
   const round = (n: number) => Math.round(n * 100) / 100
-  const stops: SparklineStop[] = points.map(({ label, value }, i) => ({
-    label,
-    text: value == null ? labels.empty : format(value),
+  const stops: SparklineStop[] = values.map((value, i) => ({
+    label: points[i].label,
+    text: value === null ? labels.empty : write(value),
     // A single point stands at the end, where the newest one always is
     x: points.length > 1 ? round((i / (points.length - 1)) * 100) : 100,
     // 15% above and below leave room for the line and the dots
-    y: value == null ? null : round(15 + ((top - value) / span) * 70),
+    y: value === null ? null : round(15 + ((top - value) / span) * 70),
   }))
 
   const known = stops.filter((stop) => stop.y !== null)

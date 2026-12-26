@@ -17,10 +17,10 @@ const en = {
     success: "Good",
     warning: "Warning",
     danger: "Problem",
-    info: "Question",
+    question: "Question",
     pending: "Waiting",
   },
-  rowWords: { danger: "Urgent", warning: "Warning", info: "Question" },
+  rowWords: { danger: "Urgent", warning: "Warning", question: "Question" },
   screen: {
     title: "The shop works, three things need you today",
     text: "Orders are up this week. Everything was checked at 14:20.",
@@ -30,26 +30,26 @@ const en = {
       {
         tone: "danger",
         title: "Card payments fail on the workbook page",
-        note: "Four buyers left without paying since 09:10",
-        action: "Payments",
+        description: "Four buyers left without paying since 09:10",
+        linkLabel: "Payments",
       },
       {
         tone: "warning",
         title: "Seats on the photography course run out on Friday",
-        note: "3 of 40 are left, about one is sold a day",
-        action: "Courses",
+        description: "3 of 40 are left, about one is sold a day",
+        linkLabel: "Courses",
       },
       {
-        tone: "info",
+        tone: "question",
         title: "Two refunds are waiting for your answer",
-        note: "The first request came on Monday",
-        action: "Refunds",
+        description: "The first request came on Monday",
+        linkLabel: "Refunds",
       },
     ],
     orders: "Orders this week",
     average: "Average order",
     reply: "Reply time",
-    hint: "vs last week",
+    than: "vs last week",
   },
   tones: [
     {
@@ -68,7 +68,7 @@ const en = {
       text: "The server does not answer. The last order came at 14:02.",
     },
     {
-      tone: "info",
+      tone: "question",
       title: "Which price goes on the winter course?",
       text: "The page is ready and waits only for the number.",
     },
@@ -94,10 +94,10 @@ const content: Dict<typeof en> = {
       success: "Всё хорошо",
       warning: "Внимание",
       danger: "Проблема",
-      info: "Вопрос",
+      question: "Вопрос",
       pending: "Ждём",
     },
-    rowWords: { danger: "Срочно", warning: "Внимание", info: "Вопрос" },
+    rowWords: { danger: "Срочно", warning: "Внимание", question: "Вопрос" },
     screen: {
       title: "Магазин работает, но три дела ждут вас сегодня",
       text: "Заказов на этой неделе больше. Последняя проверка в 14:20.",
@@ -107,26 +107,26 @@ const content: Dict<typeof en> = {
         {
           tone: "danger",
           title: "На странице рабочих тетрадей не проходит оплата картой",
-          note: "С 09:10 четыре покупателя ушли без покупки",
-          action: "Платежи",
+          description: "С 09:10 четыре покупателя ушли без покупки",
+          linkLabel: "Платежи",
         },
         {
           tone: "warning",
           title: "Места на курсе фотографии закончатся в пятницу",
-          note: "Осталось 3 из 40, в день продаётся примерно одно",
-          action: "Курсы",
+          description: "Осталось 3 из 40, в день продаётся примерно одно",
+          linkLabel: "Курсы",
         },
         {
-          tone: "info",
+          tone: "question",
           title: "Два возврата ждут вашего ответа",
-          note: "Первая просьба пришла в понедельник",
-          action: "Возвраты",
+          description: "Первая просьба пришла в понедельник",
+          linkLabel: "Возвраты",
         },
       ],
       orders: "Заказы за неделю",
       average: "Средний чек",
       reply: "Время ответа",
-      hint: "к прошлой неделе",
+      than: "к прошлой неделе",
     },
     tones: [
       {
@@ -145,7 +145,7 @@ const content: Dict<typeof en> = {
         text: "Сервер не отвечает. Последний заказ пришёл в 14:02.",
       },
       {
-        tone: "info",
+        tone: "question",
         title: "Какую цену поставить на зимний курс?",
         text: "Страница готова и ждёт только числа.",
       },
@@ -204,13 +204,12 @@ export function FirstScreenDemo({ locale }: DemoProps) {
           tone="warning"
           as="h4"
           title={t.screen.title}
+          description={t.screen.text}
           toneLabel={t.words.warning}
           action={
             <DemoButton answer={t.screen.answer}>{t.screen.action}</DemoButton>
           }
-        >
-          {t.screen.text}
-        </StatusHeadline>
+        />
 
         <AttentionList>
           {t.screen.rows.map(({ tone, ...row }) => (
@@ -229,7 +228,7 @@ export function FirstScreenDemo({ locale }: DemoProps) {
             label={t.screen.orders}
             value={1284}
             change={12}
-            hint={t.screen.hint}
+            description={t.screen.than}
             href="#examples"
             locale={locale}
             chart={
@@ -244,7 +243,7 @@ export function FirstScreenDemo({ locale }: DemoProps) {
             label={t.screen.average}
             value={money(ru ? 4300 : 48)}
             change={-2}
-            hint={t.screen.hint}
+            description={t.screen.than}
             href="#examples"
             locale={locale}
             chart={
@@ -257,7 +256,7 @@ export function FirstScreenDemo({ locale }: DemoProps) {
                     : [47, 48, 49, 47, 48, 49, 48],
                 )}
                 minSpan={ru ? 1000 : 10}
-                format={money}
+                formatValue={money}
                 {...chart}
               />
             }
@@ -267,14 +266,14 @@ export function FirstScreenDemo({ locale }: DemoProps) {
             value={minutes(52)}
             change={24}
             goodWhen="down"
-            hint={t.screen.hint}
+            description={t.screen.than}
             href="#examples"
             locale={locale}
             chart={
               <Sparkline
                 label={t.screen.reply}
                 points={week(locale, [44, 47, 45, 52, 55, 58, 63])}
-                format={minutes}
+                formatValue={minutes}
                 {...chart}
               />
             }
@@ -298,10 +297,9 @@ export function HeadlinePreview({ locale }: DemoProps) {
       tone="success"
       as="h3"
       title={t.tones[0].title}
+      description={t.tones[0].text}
       toneLabel={t.words.success}
-    >
-      {t.tones[0].text}
-    </StatusHeadline>
+    />
   )
 }
 
@@ -315,10 +313,9 @@ export function TonesDemo({ locale }: DemoProps) {
           tone={tone as keyof typeof t.words}
           as="h4"
           title={title}
+          description={text}
           toneLabel={t.words[tone as keyof typeof t.words]}
-        >
-          {text}
-        </StatusHeadline>
+        />
       ))}
     </div>
   )
@@ -335,14 +332,13 @@ export function LongDemo({ locale }: DemoProps) {
           tone="danger"
           as="h4"
           title={t.long.title}
+          description={t.long.text}
           toneLabel={t.words.danger}
           action={
             <DemoButton answer={t.long.answer}>{t.long.action}</DemoButton>
           }
           className={width}
-        >
-          {t.long.text}
-        </StatusHeadline>
+        />
       ))}
     </div>
   )
