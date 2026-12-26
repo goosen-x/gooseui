@@ -103,6 +103,35 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "header-reveal",
+      "type": "registry:block",
+      "title": "Reveal Header",
+      "description": "Leaves with the page and comes back as a small floating bar when the visitor scrolls up. The scroll is handled by CSS alone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/burger-button",
+        "@gooseui/button",
+        "@gooseui/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/blocks/headers/header-reveal.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-reveal.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/headers/header-reveal.client.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/headers/header-reveal.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/brand/demo-logo.tsx"
+        }
+      ]
     }
   ]
 }

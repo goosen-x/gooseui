@@ -125,6 +125,22 @@ export const blocksMetadata: BlockMetadata[] = [
     dependencies: ["@gooseui/navigation-menu", "@gooseui/burger-button"],
   },
   {
+    id: "header-23",
+    category: "headers",
+    name: "Reveal Header",
+    description: {
+      en: "Leaves with the page and comes back as a small floating bar when the visitor scrolls up. The scroll is handled by CSS alone",
+      ru: "Уезжает вместе со страницей и возвращается маленькой плашкой, когда листают вверх. Скролл считает сам CSS, без JavaScript",
+    },
+    type: "file",
+    iframeHeight: 460,
+    dependencies: [
+      "@gooseui/burger-button",
+      "@gooseui/button",
+      "@gooseui/popover",
+    ],
+  },
+  {
     id: "header-16",
     category: "headers",
     name: "Centered Header",

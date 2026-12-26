@@ -8,7 +8,10 @@
 import type { ComponentType } from "react"
 import { HeaderMorphingDemo } from "@/components/blocks/block-demos"
 // ===== HERO =====
-import { HeaderFloatingDemo } from "@/components/blocks/header-demos"
+import {
+  HeaderFloatingDemo,
+  HeaderRevealDemo,
+} from "@/components/blocks/header-demos"
 import { HeroClassicDemo, HeroSplitDemo } from "@/components/blocks/hero-demos"
 import { NavigationMenuDemo } from "@/components/blocks/navigation-menu-demo"
 import { PricingTableDemo } from "@/components/blocks/pricing-table-demo"
@@ -110,6 +113,7 @@ export const blocksComponents: Record<string, ComponentType> = {
   "header-17": HeaderCapsule,
   "header-20": HeaderTwoTier,
   "header-21": HeaderNewsroom,
+  "header-23": HeaderRevealDemo,
 
   // Web3
   "web3-04": TapToEarn,

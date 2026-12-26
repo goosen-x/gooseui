@@ -353,6 +353,16 @@ export const BLOCK_ITEMS: BlockItem[] = [
     blockId: "header-14",
   },
   {
+    slug: "header-reveal",
+    name: "Reveal Header",
+    description: {
+      en: "Leaves with the page and comes back as a small floating bar when the visitor scrolls up. The scroll is handled by CSS alone",
+      ru: "Уезжает вместе со страницей и возвращается маленькой плашкой, когда листают вверх. Скролл считает сам CSS, без JavaScript",
+    },
+    category: "headers",
+    blockId: "header-23",
+  },
+  {
     slug: "header-centered",
     name: "Centered Header",
     description: {

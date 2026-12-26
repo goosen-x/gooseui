@@ -1484,6 +1484,18 @@ const SECTIONS: Record<
       ru: "При прокрутке панель сжимается. С overlay первая секция начинается прямо под ней. Свои кнопки передайте в tools. С пустым services выпадающего списка не будет.",
     },
   },
+  "header-reveal": {
+    name: "HeaderReveal",
+    file: "headers/header-reveal",
+    props: `brand="Arkelmo"
+  links={[{ label: "Program", href: "#program" }]}
+  cta={{ label: "Apply", href: "#apply" }}
+  revealAfter="40rem"`,
+    note: {
+      en: "The small bar may appear only after revealAfter, and only while the page goes up. Your own buttons go to tools. The header needs the page itself to scroll. Where scroll-driven animations are missing it stays an ordinary sticky header.",
+      ru: "Плашка появляется только после revealAfter и только когда листают вверх. Свои кнопки передайте в tools. Прокручиваться должна сама страница. Где анимаций по скроллу ещё нет, хедер просто остаётся прилипшим наверху.",
+    },
+  },
   "header-centered": {
     name: "HeaderCentered",
     file: "headers/header-centered",

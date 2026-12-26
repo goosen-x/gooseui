@@ -13,12 +13,13 @@ const [base = "http://localhost:3000", ...only] = process.argv.slice(2)
 const OUT = "public/blocks/cards"
 const RATIO = 426 / 720
 
-// `width` is the browser width, `open` clicks a control, `x` moves the crop.
+// `width` is the browser width, `open` clicks a control, `x` moves the crop, `scroll` is a list of wheel steps.
 const SCENES = {
   "header-04": { open: "Components" },
   "header-05": { open: "Explore" },
   "header-14": { open: "Services", x: 30 },
   "header-17": { width: 1300, open: "Settings", x: 560 },
+  "header-23": { x: 140, scroll: [1100, -200] },
   "header-20": { open: "Course catalog" },
   "header-21": { width: 1280, open: "Sections", x: 170 },
   "cta-02": { width: 640 },
@@ -88,6 +89,11 @@ async function shoot({ blockId: id, category }, theme) {
         .locator(`header :is(button, summary, a):is([aria-label^="${scene.open}"], :text-is("${scene.open}"))`)
         .first()
         .click({ timeout: 4000 })
+    for (const step of scene.scroll ?? []) {
+      await page.mouse.move(300, 300)
+      await page.mouse.wheel(0, step)
+      await page.waitForTimeout(500)
+    }
     await page.waitForTimeout(700)
     if (category === "footers") await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
     const view = page.viewportSize()

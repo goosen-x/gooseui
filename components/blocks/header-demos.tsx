@@ -1,9 +1,13 @@
 import { HeaderFloating } from "@/registry/gooseui/blocks/headers/header-floating"
+import { HeaderReveal } from "@/registry/gooseui/blocks/headers/header-reveal"
 
 /** A sketched page, so that a header has something to float over and scroll by. */
-export function DemoPage() {
+export function DemoPage({ hint }: { hint?: string }) {
   return (
     <div data-demo-page aria-hidden="true">
+      {hint && (
+        <p className="pb-6 text-center text-sm text-muted-foreground">{hint}</p>
+      )}
       <img
         src="/demo/carousel/hills.webp"
         alt=""
@@ -40,6 +44,15 @@ export function HeaderFloatingSplitDemo() {
     <>
       <HeaderFloating overlay split />
       <DemoPage />
+    </>
+  )
+}
+
+export function HeaderRevealDemo() {
+  return (
+    <>
+      <HeaderReveal revealAfter="24rem" />
+      <DemoPage hint="↓ Scroll down, then a little up ↑" />
     </>
   )
 }
