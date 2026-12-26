@@ -30,21 +30,12 @@ export const siteKits = {
   },
   dashboard: {
     focus:
-      "Open with the answer in one sentence: is everything fine, or what needs attention, with links to it. Then the relevant trend, then the records.",
-    components: [
-      "data-table",
-      "chart",
-      "badge",
-      "alert",
-      "progress",
-      "relative-time",
-      "empty",
-      "select",
-    ],
+      "Start with the decision the reader needs to make. Put the exception, relevant trend and underlying records in a clear reading order.",
+    components: ["chart", "data-table", "select"],
     integration:
-      "Derive the chart and rows from the same filtered records. Match every series.values length to categories. Show units and time range. Say in words how old the data is and what a colour means. Keep raw errors folded under a plain sentence.",
+      "Derive the chart and rows from the same filtered records. Match every series.values length to categories. Show units and time range.",
     verify:
-      "Change the range, sort records and trigger an empty result. Check that the summary and detail still agree. Run check_screen on every screen at phone and desktop width.",
+      "Change the range, sort records and trigger an empty result. Check that the summary and detail still agree.",
   },
   product: {
     focus:

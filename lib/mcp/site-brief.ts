@@ -14,7 +14,7 @@ const taskSignals: [Task, RegExp][] = [
   ["portfolio", /портфолио|фотограф(?:а| |$)|portfolio|photographer/],
   [
     "dashboard",
-    /дашборд|кабинет|панел\S* управ|пульт|мониторинг|админк|dashboard|admin panel|analytics|monitoring|status page/,
+    /дашборд|кабинет|панел\S* управ|dashboard|admin panel|analytics/,
   ],
   ["editorial", /блог|журнал|редакци|новост|blog|magazine|editorial|newsroom/],
   ["booking", booking],
@@ -73,22 +73,6 @@ const features: Feature[] = [
   [/фильтр|filters?\b/, ["select"]],
   [/поиск|\bsearch\b/, ["searchbar"]],
   [/вкладк|\btabs?\b/, ["tabs"]],
-  [/статус|состояни|бейдж|плашк|\bstatus|\bbadges?\b/, ["badge"]],
-  [/предупрежд|тревог|оповещени|\balerts?\b|\bwarnings?\b/, ["alert"]],
-  [
-    /лимит|квот|прогресс|\bquotas?\b|\blimits?\b|\busage\b|\bprogress\b/,
-    ["progress"],
-  ],
-  [
-    /свежест|последн\S* обновлени|давност|freshness|last updated/,
-    ["relative-time"],
-  ],
-  [
-    /пуст\S* (состояни|экран|списо?к)|нет данных|empty state|no data/,
-    ["empty"],
-  ],
-  [/подсказк|пояснени|\btooltips?\b|\bhints?\b/, ["responsive-hint"]],
-  [/оглавлени|table of contents/, ["toc-scrollspy"]],
   [/график(?!\S* работ)|диаграм|\bcharts?\b|\bgraphs?\b/, ["chart"]],
   [/таблиц|data table|\btables\b|\btable (?:of|view)\b/, ["data-table"]],
   [/сайдбар|боков\S* (меню|панел)|sidebar/, ["sidebar"]],
