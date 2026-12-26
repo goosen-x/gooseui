@@ -1,11 +1,64 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
+  "contact-popover": [
+    "ContactPopover",
+    `<ContactPopover
+      align="start"
+      title="Leave a request"
+      description="We will call you back and help you choose a course."
+      consents={[
+        { name: "consent", required: true, label: <>I agree to the <a href="#privacy">privacy policy</a></> },
+      ]}
+      onSubmit={async (data) => {
+        // Replace the pause with your request, or pass endpoint="/api/request".
+        await new Promise((done) => setTimeout(done, 300))
+        if (data.get("name") === "fail") throw new Error("Not sent")
+        setResult("Sent: " + [...data.keys()].join(", "))
+      }}
+    >
+      Contact us
+    </ContactPopover>`,
+  ],
+  "cart-popover": [
+    "CartPopover",
+    `<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.5rem 0.5rem 0.5rem 1rem", border: "0.0625rem solid var(--border)", borderRadius: "0.625rem" }}>
+      <strong>Arkelmo</strong>
+      <CartPopover
+        checkoutHref="#checkout"
+        cartHref="#cart"
+        onQuantityChange={(id, quantity) => setResult(id + ": " + quantity)}
+        onRemove={(id) => setResult(id + ": removed")}
+        defaultItems={[
+          { id: "web", title: "Web Development Basics", note: "Online course, 8 weeks", price: 180, quantity: 1, href: "#web", image: "https://gooseui.pro/demo/corner-badge/course.webp" },
+          { id: "podcast", title: "Podcast Workbook", note: "Printed, 96 pages", price: 24.1, quantity: 2, href: "#podcast", image: "https://gooseui.pro/demo/corner-badge/product-headphones.webp" },
+        ]}
+      />
+    </div>`,
+  ],
   "category-hero": [
     "CategoryHero",
     `<CategoryHero items={[
       { id: "read", label: "Read", title: "Books", description: "Novels and stories.", count: 18 },
       { id: "listen", label: "Listen", title: "Audio", description: "Read by authors.", count: 6 },
     ]} />`,
+  ],
+  "announcement-bar": [
+    "AnnouncementBar",
+    `<div style={{ display: "grid", gap: "1rem" }}>
+      <AnnouncementBar
+        badge="−30%"
+        endsAt={Date.now() + 2.6 * 86400000}
+        action={<a href="#courses">See courses</a>}
+        storageKey="css-preview-bar"
+      >
+        Winter sale on all courses
+      </AnnouncementBar>
+      <AnnouncementBar tone="inverted" href="#workshops">Spring workshops are open for booking</AnnouncementBar>
+      <AnnouncementBar tone="muted" badge="New" dismissible>
+        The studio has a new address. <a href="#map">See the map</a>
+      </AnnouncementBar>
+      <AnnouncementBar accentColor="var(--destructive)" sticky>Your own accent color</AnnouncementBar>
+    </div>`,
   ],
   "infinite-grid": [
     "InfiniteGrid",
@@ -1792,6 +1845,9 @@ export const examples = {
 
 // Preview frame height in the docs (rem) when the default 17rem is not enough.
 export const heights = {
+"contact-popover": 32,
+"cart-popover": 32,
+"announcement-bar": 18,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,

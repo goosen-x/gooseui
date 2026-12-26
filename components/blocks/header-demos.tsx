@@ -4,6 +4,10 @@ import { HeaderCapsule } from "@/registry/gooseui/blocks/headers/header-capsule"
 import { HeaderFloating } from "@/registry/gooseui/blocks/headers/header-floating"
 import { HeaderMegaMenu } from "@/registry/gooseui/blocks/headers/header-mega-menu"
 import { HeaderReveal } from "@/registry/gooseui/blocks/headers/header-reveal"
+import { HeaderTwoTier } from "@/registry/gooseui/blocks/headers/header-two-tier"
+import { AnnouncementBar } from "@/registry/gooseui/ui/announcement-bar"
+import { CartPopover } from "@/registry/gooseui/ui/cart-popover"
+import { ContactPopover } from "@/registry/gooseui/ui/contact-popover"
 
 /** A page under the header: a photo to lie over and enough length to scroll. */
 export function DemoPage({ hint }: { hint?: string }) {
@@ -146,3 +150,78 @@ export function HeaderMegaMenuFullDemo() {
     </>
   )
 }
+
+/* Separate components in the `tools` slot of a header */
+
+const cart = (
+  <CartPopover
+    checkoutHref="#checkout"
+    cartHref="#cart"
+    defaultItems={[
+      {
+        id: "web",
+        title: "Web development basics",
+        note: "Online course, 8 weeks",
+        price: 180,
+        quantity: 1,
+        max: 1,
+        image: "/demo/corner-badge/course.webp",
+      },
+      {
+        id: "podcast",
+        title: "Podcast workbook",
+        note: "Printed, 96 pages",
+        price: 19,
+        quantity: 2,
+        image: "/demo/corner-badge/product-headphones.webp",
+      },
+    ]}
+  />
+)
+
+const contact = (size?: "sm") => (
+  <ContactPopover
+    size={size}
+    sideOffset={20}
+    description="We will call you back and help you choose a course."
+    consents={[
+      {
+        name: "consent",
+        required: true,
+        label: (
+          <>
+            I agree to the <a href="#privacy">privacy policy</a>
+          </>
+        ),
+      },
+    ]}
+  >
+    Get a call
+  </ContactPopover>
+)
+
+export const HeaderFloatingCartDemo = onDemoPage(() => (
+  <HeaderFloating overlay ctaHref={null} tools={cart} />
+))
+
+export const HeaderMegaMenuContactDemo = onDemoPage(() => (
+  <HeaderMegaMenu signInHref={null} ctaHref={null} tools={contact("sm")} />
+))
+
+export const HeaderRevealContactDemo = onDemoPage(
+  () => <HeaderReveal revealAfter="24rem" cta={null} tools={contact()} />,
+  "↓ Scroll down, then a little up ↑",
+)
+
+export const HeaderTwoTierShopDemo = onDemoPage(() => (
+  <>
+    <AnnouncementBar
+      badge="−30%"
+      action={<a href="#courses">See courses</a>}
+      dismissible
+    >
+      Winter sale on all courses
+    </AnnouncementBar>
+    <HeaderTwoTier tools={cart} />
+  </>
+))
