@@ -15,6 +15,7 @@ const RATIO = 426 / 720
 
 // `width` is the browser width, `open` clicks a control, `x` moves the crop.
 const SCENES = {
+  "header-04": { open: "Components" },
   "header-05": { open: "Explore" },
   "header-12": { open: "Favorite and recent guides", x: 360 },
   "header-14": { open: "Services", x: 30 },
