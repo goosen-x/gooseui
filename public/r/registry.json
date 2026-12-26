@@ -7298,8 +7298,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "@gooseui/slot",
         "@gooseui/mega-menu",
-        "@gooseui/dropdown-menu",
         "@gooseui/sheet"
       ],
       "files": [
@@ -7314,33 +7314,8 @@
           "target": "components/blocks/headers/header-two-tier.client.tsx"
         },
         {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "header-newsroom",
-      "type": "registry:block",
-      "title": "Newsroom Header",
-      "description": "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
-      "dependencies": [
-        "lucide-react",
-        "next-themes"
-      ],
-      "registryDependencies": [
-        "@gooseui/dialog",
-        "@gooseui/sheet",
-        "@gooseui/popover",
-        "@gooseui/drawer",
-        "@gooseui/checkbox"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-newsroom.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-newsroom.tsx"
+          "path": "registry/gooseui/ui/navigation-menu.tsx",
+          "type": "registry:ui"
         },
         {
           "path": "registry/gooseui/blocks/brand/demo-logo.tsx",

@@ -21,7 +21,6 @@ const SCENES = {
   "header-17": { width: 1300, open: "Settings", x: 560 },
   "header-23": { x: 140, scroll: [1100, -200] },
   "header-20": { open: "Course catalog" },
-  "header-21": { width: 1280, open: "Sections", x: 170 },
   "cta-02": { width: 640 },
   "cta-03": { width: 700 },
   "faq-02": { width: 720 },
@@ -44,10 +43,10 @@ function center(height) {
   if (bottom < height && shift > 0) root.style.translate = `0 ${shift}px`
 }
 
-// A header or a footer alone is a thin strip, so the rest of the page is sketched in grey.
-function sketch(footer) {
-  const root = document.querySelector("header, footer")?.closest(".min-h-screen")
-  if (!root || root.querySelector("[data-demo-page]")) return
+// A footer alone is a thin strip, so the rest of the page is sketched in grey.
+function sketch() {
+  const root = document.querySelector("footer")?.closest(".min-h-screen")
+  if (!root) return
   const bar = (w, h, extra = "") =>
     `<div style="width:${w};height:${h}px;border-radius:8px;background:var(--muted);${extra}"></div>`
   const page = document.createElement("div")
@@ -56,8 +55,7 @@ function sketch(footer) {
   page.innerHTML =
     bar("52%", 40) + bar("68%", 16, "opacity:.7") + bar("60%", 16, "opacity:.7") +
     `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px">${bar("100%", 190).repeat(3)}</div>`
-  if (footer) root.prepend(page)
-  else root.append(page)
+  root.prepend(page)
 }
 
 const blocks = BLOCK_ITEMS.filter(
@@ -82,7 +80,8 @@ async function shoot({ blockId: id, category }, theme) {
     const response = await page.goto(`${base}/blocks/preview/${id}`, { waitUntil: "load" })
     if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`)
     await page.evaluate(() => document.fonts.ready)
-    if (bar) await page.evaluate(sketch, category === "footers")
+    if (category === "headers") await page.addStyleTag({ content: "[data-demo-hint]{display:none}" })
+    else if (category === "footers") await page.evaluate(sketch)
     else await page.evaluate(center, height)
     if (scene.open)
       await page

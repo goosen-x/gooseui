@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils"
 import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderFloatingMenu,
-  HeaderFloatingNav,
   HeaderFloatingRoot,
 } from "@/registry/gooseui/blocks/headers/header-floating.client"
 import { Input } from "@/registry/gooseui/ui/input"
 import {
+  NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuList,
@@ -300,7 +300,7 @@ export function HeaderFloating({
   )
 
   const desktopNav = (
-    <HeaderFloatingNav
+    <NavigationMenu
       aria-label={labels.navigation}
       className="min-w-0 max-lg:hidden"
     >
@@ -365,7 +365,7 @@ export function HeaderFloating({
           )
         })}
       </NavigationMenuList>
-    </HeaderFloatingNav>
+    </NavigationMenu>
   )
 
   const mobileItem = cn(

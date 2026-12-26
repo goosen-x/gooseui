@@ -15,14 +15,18 @@ import {
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
-import {
-  HeaderTwoTierDropdown,
-  HeaderTwoTierMenu,
-} from "@/registry/gooseui/blocks/headers/header-two-tier.client"
+import { HeaderTwoTierMenu } from "@/registry/gooseui/blocks/headers/header-two-tier.client"
 import {
   MegaMenu,
   type MegaMenuCategory,
 } from "@/registry/gooseui/ui/mega-menu"
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/registry/gooseui/ui/navigation-menu"
 
 /* -------------------------------------------------------------------------- */
 /* Types and default data. Replace the data through props in your app.        */
@@ -63,8 +67,6 @@ export interface HeaderTwoTierLinkProps {
   href: string
   className?: string
   children: React.ReactNode
-  role?: string
-  tabIndex?: number
   "aria-label"?: string
   "aria-current"?: "page"
 }
@@ -102,6 +104,8 @@ export interface HeaderTwoTierProps {
   signInHref?: string | null
   cta?: HeaderTwoTierLink | null
   cartHref?: string | null
+  /** More buttons before "Sign in": a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
   /** Categories of the course catalog panel */
   catalog?: HeaderTwoTierCatalogCategory[]
   nav?: HeaderTwoTierNavItem[]
@@ -265,8 +269,8 @@ function CatalogIcon() {
  * collapses into the logo, an accent "Sign in" and a burger that opens a sheet
  * with search, the catalog and accordion navigation.
  *
- * Server component. Client islands: the nav dropdowns
- * (GooseUI DropdownMenu) and the mobile sheet. The catalog is GooseUI MegaMenu
+ * Server component. Client islands: the nav dropdowns (GooseUI NavigationMenu,
+ * one panel that slides between the items) and the mobile sheet. The catalog is GooseUI MegaMenu
  * (`<details>`, opens on hover and click). All links are rendered here, so
  * `renderLink` works everywhere.
  */
@@ -282,6 +286,7 @@ export function HeaderTwoTier({
   signInHref = "#sign-in",
   cta,
   cartHref,
+  tools,
   catalog = DEFAULT_CATALOG,
   nav = DEFAULT_NAV,
   activeHref,
@@ -629,6 +634,7 @@ export function HeaderTwoTier({
                   <ShoppingCart aria-hidden="true" className="size-5" />
                 ),
               })}
+            {tools}
             {signInHref &&
               renderLink({
                 href: signInHref,
@@ -671,8 +677,8 @@ export function HeaderTwoTier({
           </div>
         </div>
 
-        {/* Row 2: catalog and navigation. The catalog panel spans the row */}
-        <div className="relative hidden min-h-14 grid-cols-[1fr_auto_1fr] items-center lg:grid">
+        {/* Row 2: catalog and navigation. The catalog panel spans the row and gives way to an open list */}
+        <div className="relative hidden min-h-14 grid-cols-[1fr_auto_1fr] items-center lg:grid [&:has([data-slot=navigation-menu-trigger][aria-expanded=true])_.gm-panel]:invisible! [&:has([data-slot=navigation-menu-trigger][aria-expanded=true])_.gm-panel]:opacity-0!">
           {catalog.length > 0 ? (
             <MegaMenu
               categories={megaCategories}
@@ -698,46 +704,58 @@ export function HeaderTwoTier({
             <span />
           )}
 
-          <nav
-            aria-label={labels.nav}
-            className="flex flex-wrap items-center justify-center gap-1"
-          >
-            {nav.map((item) =>
-              item.items?.length ? (
-                <HeaderTwoTierDropdown
-                  key={item.label}
-                  label={item.label}
-                  active={item.items.some((link) => link.href === activeHref)}
-                >
-                  {item.items.map((link) => (
-                    <span key={link.href + link.label} className="contents">
-                      {renderLink({
-                        href: link.href,
-                        role: "menuitem",
-                        tabIndex: -1,
-                        "aria-current": current(link.href),
-                        className:
-                          "block cursor-pointer rounded-lg px-3 py-2 text-sm whitespace-nowrap text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus:bg-accent focus:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground",
-                        children: link.label,
-                      })}
-                    </span>
-                  ))}
-                </HeaderTwoTierDropdown>
-              ) : (
-                <span key={item.label} className="contents">
-                  {renderLink({
-                    href: item.href ?? "#",
-                    "aria-current": current(item.href),
-                    className: cn(
-                      "inline-flex min-h-10 max-w-48 wrap-anywhere cursor-pointer items-center rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-accent aria-[current=page]:font-semibold",
-                      focusRing,
-                    ),
-                    children: item.label,
-                  })}
-                </span>
-              ),
-            )}
-          </nav>
+          {/* The empty edge on the right lets the last panel open under its item */}
+          <NavigationMenu aria-label={labels.nav} className="-me-40 pe-40">
+            <NavigationMenuList className="justify-center">
+              {nav.map((item) => (
+                <NavigationMenuItem key={item.label} value={item.label}>
+                  {item.items?.length ? (
+                    <>
+                      <NavigationMenuTrigger
+                        data-active={
+                          item.items.some((link) => link.href === activeHref) ||
+                          undefined
+                        }
+                        className={cn(
+                          "h-10 rounded-lg font-normal data-active:font-semibold aria-expanded:[&>svg]:text-[var(--header-accent)]",
+                          focusRing,
+                        )}
+                      >
+                        {item.label}
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent className="w-56 rounded-2xl">
+                        <ul>
+                          {item.items.map((link) => (
+                            <li key={link.href + link.label}>
+                              {renderLink({
+                                href: link.href,
+                                "aria-current": current(link.href),
+                                className: cn(
+                                  "block cursor-pointer rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground",
+                                  focusRing,
+                                ),
+                                children: link.label,
+                              })}
+                            </li>
+                          ))}
+                        </ul>
+                      </NavigationMenuContent>
+                    </>
+                  ) : (
+                    renderLink({
+                      href: item.href ?? "#",
+                      "aria-current": current(item.href),
+                      className: cn(
+                        "inline-flex min-h-10 max-w-48 wrap-anywhere cursor-pointer items-center rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-accent aria-[current=page]:font-semibold",
+                        focusRing,
+                      ),
+                      children: item.label,
+                    })
+                  )}
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
         </div>
       </div>
     </header>

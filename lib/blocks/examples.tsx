@@ -1,5 +1,8 @@
 import type { ComponentType } from "react"
-import { HeaderFloatingSplitDemo } from "@/components/blocks/header-demos"
+import {
+  HeaderFloatingSplitDemo,
+  HeaderMegaMenuFullDemo,
+} from "@/components/blocks/header-demos"
 import type { Localized } from "@/i18n/dict"
 
 /** One more look of a block, shown on its page under the main preview. */
@@ -9,12 +12,27 @@ export interface BlockExample {
   title: Localized
   text: Localized
   code: string
-  /** Height of the preview in px */
-  height: number
   Component: ComponentType
 }
 
 const examples: Record<string, BlockExample[]> = {
+  "header-05": [
+    {
+      id: "header-05-full",
+      title: { en: "Shelf from edge to edge", ru: "Полка от края до края" },
+      text: {
+        en: "For a magazine or a site with many sections: the same menu grows out of the bar and takes the whole width.",
+        ru: "Для журнала или сайта с большим числом разделов: то же меню выезжает из хедера и занимает всю ширину.",
+      },
+      code: `<HeaderMegaMenu
+  panel="full"
+  labels={{ menu: "Sections", cta: "Subscribe" }}
+  signInHref={null}
+  categories={sections}
+/>`,
+      Component: HeaderMegaMenuFullDemo,
+    },
+  ],
   "header-14": [
     {
       id: "header-14-split",
@@ -24,7 +42,6 @@ const examples: Record<string, BlockExample[]> = {
         ru: "Логотип со ссылками и кнопки лежат в отдельных капсулах, между ними видна страница.",
       },
       code: "<HeaderFloating split overlay />",
-      height: 460,
       Component: HeaderFloatingSplitDemo,
     },
   ],

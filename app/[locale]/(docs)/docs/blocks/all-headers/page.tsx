@@ -1,15 +1,11 @@
 import { ChevronLeft, ExternalLink } from "lucide-react"
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
-import {
-  HeaderFrames,
-  HeadersOverview,
-} from "@/components/blocks/headers-overview"
+import { HeaderFrames } from "@/components/blocks/headers-overview"
 import { type Dict, pick } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { blocksMetadata, getBlockById, hasBlockComponent } from "@/lib/blocks"
-import { HEADER_FRAMES } from "@/lib/blocks/header-frames"
 import { BLOCK_ITEMS, isDraftBlock } from "@/lib/config/blocks-registry"
 import { LABS_ENABLED } from "@/lib/config/features"
 import { pageMetadata } from "@/lib/seo/page-metadata"
@@ -26,10 +22,6 @@ const en = {
     "Blocks are live: menus open, search works and the theme follows the site. Desktop is 1440 px scaled to fit, mobile is 390 px.",
   block: "Block",
   liveHint: "live: click, open menus, switch the theme",
-  more: "More room for menus",
-  less: "Collapse",
-  expandAll: "Expand all",
-  collapseAll: "Collapse all",
   desktop: "desktop",
   mobile: "mobile",
   catalog: "In the catalog",
@@ -49,10 +41,6 @@ const content: Dict<typeof en> = {
       "Блоки живые: меню открываются, поиск работает, тема следует за сайтом. Десктоп это 1440 px, уменьшенные под колонку, мобильный 390 px.",
     block: "Блок",
     liveHint: "живой: можно кликать, открывать меню, менять тему",
-    more: "Больше места для меню",
-    less: "Свернуть",
-    expandAll: "Развернуть все",
-    collapseAll: "Свернуть все",
     desktop: "десктоп",
     mobile: "мобильный",
     catalog: "В каталоге",
@@ -81,8 +69,7 @@ const headerIds = blocksMetadata
     (block) =>
       block.category === "headers" &&
       !block.isComingSoon &&
-      hasBlockComponent(block.id) &&
-      block.id in HEADER_FRAMES,
+      hasBlockComponent(block.id),
   )
   .map((block) => block.id)
 
@@ -108,8 +95,7 @@ function HeaderSection({
 }) {
   const t = content[locale as Locale]
   const block = getBlockById(blockId)
-  const size = HEADER_FRAMES[blockId]
-  if (!block || !size) return null
+  if (!block) return null
 
   const catalogSlug = BLOCK_ITEMS.find((item) => item.blockId === blockId)?.slug
 
@@ -156,13 +142,7 @@ function HeaderSection({
         <HeaderFrames
           blockId={blockId}
           name={block.name}
-          size={size}
-          labels={{
-            more: t.more,
-            less: t.less,
-            desktop: t.desktop,
-            mobile: t.mobile,
-          }}
+          labels={{ desktop: t.desktop, mobile: t.mobile }}
         />
       </div>
     </section>
@@ -210,15 +190,11 @@ export default async function AllHeadersPage({ params }: AllHeadersPageProps) {
 
       <IndexLinks ids={headerIds} />
 
-      <HeadersOverview
-        labels={{ expandAll: t.expandAll, collapseAll: t.collapseAll }}
-      >
-        <div className="space-y-6">
-          {headerIds.map((id) => (
-            <HeaderSection key={id} blockId={id} locale={locale} />
-          ))}
-        </div>
-      </HeadersOverview>
+      <div className="space-y-6">
+        {headerIds.map((id) => (
+          <HeaderSection key={id} blockId={id} locale={locale} />
+        ))}
+      </div>
     </div>
   )
 }

@@ -25,7 +25,9 @@ export interface HeaderMorphingProps {
   logoSrc?: string
   links?: HeaderMorphingLink[]
   ctaLabel?: string
-  ctaHref?: string
+  ctaHref?: string | null
+  /** More buttons before the call to action: a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
   /** Scroll distance in px over which the header becomes compact. */
   compactThreshold?: number
   /** Scroll element to follow. By default the nearest scrolling ancestor (or the page). */
@@ -68,6 +70,7 @@ export function HeaderMorphing({
   links = DEFAULT_LINKS,
   ctaLabel = "Get started",
   ctaHref = "#get-started",
+  tools,
   compactThreshold = 80,
   scrollContainer,
   as,
@@ -112,9 +115,12 @@ export function HeaderMorphing({
               </span>
             ))}
           </MorphingNav>
-          <Button size="sm" asChild className="cursor-pointer">
-            <a href={ctaHref}>{ctaLabel}</a>
-          </Button>
+          {tools}
+          {ctaHref && (
+            <Button size="sm" asChild className="cursor-pointer">
+              <a href={ctaHref}>{ctaLabel}</a>
+            </Button>
+          )}
         </div>
       </div>
     </MorphingHeader>

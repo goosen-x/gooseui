@@ -27,7 +27,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Минималистичный хедер с логотипом и навигацией",
     },
     type: "file",
-    iframeHeight: 80,
     isFeatured: true,
     isNew: true,
   },
@@ -40,7 +39,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Навигация с заметной кнопкой призыва к действию",
     },
     type: "file",
-    iframeHeight: 80,
     isNew: true,
   },
   {
@@ -52,7 +50,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Навигация с кнопками входа и регистрации и меню пользователя",
     },
     type: "file",
-    iframeHeight: 80,
     isNew: true,
   },
   {
@@ -64,18 +61,16 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Шапка сайта с выпадающими списками ссылок и клавиатурным управлением",
     },
     type: "file",
-    iframeHeight: 260,
   },
   {
     id: "header-05",
     category: "headers",
     name: "Mega Menu Header",
     description: {
-      en: "Header with full-width mega menu dropdowns",
-      ru: "Хедер с мега-меню на всю ширину",
+      en: "Header with a big menu: sections on the left, links on the right. As a panel or as a shelf from edge to edge",
+      ru: "Хедер с большим меню: слева разделы, справа ссылки. Панелью или полкой от края до края",
     },
     type: "file",
-    iframeHeight: 440,
     isNew: true,
     dependencies: ["@gooseui/mega-menu", "@gooseui/button"],
   },
@@ -88,7 +83,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Липкий хедер, который сжимается при прокрутке: анимации на CSS, а где их нет, небольшой слушатель прокрутки",
     },
     type: "file",
-    iframeHeight: 420,
     isNew: true,
     dependencies: ["@gooseui/morphing-header", "@gooseui/button"],
   },
@@ -101,7 +95,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Хедер документации с поиском, звёздами GitHub и выбором языка",
     },
     type: "file",
-    iframeHeight: 560,
     isNew: true,
     dependencies: [
       "@gooseui/search-panel",
@@ -120,7 +113,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Капсула, которая висит поверх страницы и остаётся на виду: ссылки, список услуг и кнопка призыва. Цельная или из двух частей",
     },
     type: "file",
-    iframeHeight: 460,
     isNew: true,
     dependencies: ["@gooseui/navigation-menu", "@gooseui/burger-button"],
   },
@@ -133,7 +125,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Уезжает вместе со страницей и возвращается маленькой плашкой, когда листают вверх. Скролл считает сам CSS, без JavaScript",
     },
     type: "file",
-    iframeHeight: 460,
     dependencies: [
       "@gooseui/burger-button",
       "@gooseui/button",
@@ -149,7 +140,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Минималистичный хедер с навигацией по центру и сменой темы",
     },
     type: "file",
-    iframeHeight: 220,
     isNew: true,
     dependencies: ["@gooseui/sheet", "@gooseui/theme-toggle"],
   },
@@ -162,7 +152,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Инвертированный хедер-капсула для приложений с большим числом разделов, кнопками входа и настроек",
     },
     type: "file",
-    iframeHeight: 420,
     isNew: true,
     dependencies: [
       "@gooseui/popover",
@@ -179,32 +168,8 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Двухэтажный хедер с поиском, контактами, кнопкой каталога и выпадающей навигацией",
     },
     type: "file",
-    iframeHeight: 520,
     isNew: true,
-    dependencies: [
-      "@gooseui/mega-menu",
-      "@gooseui/dropdown-menu",
-      "@gooseui/sheet",
-    ],
-  },
-  {
-    id: "header-21",
-    category: "headers",
-    name: "Newsroom Header",
-    description: {
-      en: "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
-      ru: "Хедер медиа: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
-    },
-    type: "file",
-    iframeHeight: 520,
-    isNew: true,
-    dependencies: [
-      "@gooseui/dialog",
-      "@gooseui/sheet",
-      "@gooseui/popover",
-      "@gooseui/drawer",
-      "@gooseui/checkbox",
-    ],
+    dependencies: ["@gooseui/mega-menu", "@gooseui/slot", "@gooseui/sheet"],
   },
   {
     id: "header-06",
@@ -215,7 +180,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Навигация со встроенным полем поиска",
     },
     type: "file",
-    iframeHeight: 80,
     isComingSoon: true,
   },
   {
@@ -227,7 +191,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Прозрачный хедер поверх hero-секций и лендингов",
     },
     type: "file",
-    iframeHeight: 400,
     isComingSoon: true,
   },
   {
@@ -239,7 +202,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Фиксированный хедер, который остаётся при скролле и уменьшается",
     },
     type: "file",
-    iframeHeight: 200,
     isComingSoon: true,
   },
   {
@@ -251,7 +213,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Адаптивный хедер с бургер-меню и боковой панелью",
     },
     type: "file",
-    iframeHeight: 80,
     isComingSoon: true,
   },
   {
@@ -263,7 +224,6 @@ export const blocksMetadata: BlockMetadata[] = [
       ru: "Навигация с иконкой уведомлений и выпадающим списком",
     },
     type: "file",
-    iframeHeight: 80,
     isComingSoon: true,
   },
 

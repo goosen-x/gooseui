@@ -151,6 +151,7 @@ export function NavigationMenu({
   openOnHover = true,
   className,
   children,
+  onClick,
   onKeyDown,
   onBlur,
   ref: forwardedRef,
@@ -313,6 +314,15 @@ export function NavigationMenu({
         ref={root}
         data-slot="navigation-menu"
         className={cn("relative max-w-full", className)}
+        onClick={(event) => {
+          onClick?.(event)
+          // Links rendered on the server cannot be NavigationMenuLink
+          if (
+            event.target instanceof Element &&
+            event.target.closest("[data-slot=navigation-menu-content] a[href]")
+          )
+            change("")
+        }}
         onKeyDown={keyboard}
         onBlur={(event) => {
           onBlur?.(event)

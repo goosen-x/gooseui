@@ -37,13 +37,6 @@ const headers = [
     status: "draft",
   },
   {
-    id: "header-21",
-    slug: "header-newsroom",
-    title: "Newsroom",
-    version: 1,
-    status: "draft",
-  },
-  {
     id: "header-01",
     slug: "header-simple",
     title: "Simple",
