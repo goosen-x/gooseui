@@ -85,7 +85,7 @@
   transition: background-color 150ms, box-shadow 150ms;
 }
 
-.goose-cart__trigger:is(:hover, [aria-expanded="true"]) {
+.goose-cart__trigger[aria-expanded="true"] {
   background: var(--accent);
   color: var(--accent-foreground);
 }
@@ -103,7 +103,11 @@
 
 /* The counter covers a corner of the icon: cut a gap around it, on any background */
 .goose-cart__trigger:not(:has([data-empty])) .goose-cart__icon {
-  mask: radial-gradient(circle at 1.1875rem 0.0625rem, transparent 0.59375rem, black 0.625rem);
+  mask: radial-gradient(circle at var(--cart-notch, 1.1875rem) 0.0625rem, transparent 0.59375rem, black 0.625rem);
+}
+
+.goose-cart__trigger:has([data-many]) {
+  --cart-notch: 0.875rem;
 }
 
 .goose-cart__badge {
@@ -122,10 +126,16 @@
   font-size: 0.625rem;
   font-weight: 600;
   line-height: 1rem;
+  letter-spacing: normal;
   text-align: center;
   text-box: trim-both cap alphabetic;
   font-variant-numeric: tabular-nums;
   transition: opacity 150ms, scale 150ms;
+}
+
+/* 99+ is wider than half of the button and must not stick out of it */
+.goose-cart__badge[data-many] {
+  inset-inline: auto 0;
 }
 
 .goose-cart__badge[data-empty] {
@@ -197,6 +207,15 @@
   transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
 }
 
+/* No overlay property (Safari, Firefox): a closed panel leaves the top layer at once and
+   would fade out inside the header, so it goes away without a transition */
+@supports not (overlay: auto) {
+  .goose-cart__panel,
+  .goose-cart__panel::backdrop {
+    transition-property: opacity, scale, translate;
+  }
+}
+
 /* Under the button and aligned to its end; above it when there is more room above */
 @supports (position-area: block-end) {
   .goose-cart__panel {
@@ -207,6 +226,17 @@
     position-area: block-end span-inline-start;
     position-try-order: most-block-size;
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  /* Safari looks at the other side only when the panel does not fit, so it needs a smallest height */
+  @media (width >= 40rem) {
+    .goose-cart__panel {
+      min-block-size: min(15rem, 75dvh);
+    }
+
+    .goose-cart__panel:has(.goose-cart__line + .goose-cart__line) {
+      min-block-size: min(20rem, 75dvh);
+    }
   }
 }
 
@@ -258,6 +288,7 @@
 
 /* A tap must not leave the button highlighted */
 @media (hover: hover) {
+  .goose-cart__trigger:hover,
   .goose-cart__square:hover {
     background: var(--accent);
     color: var(--accent-foreground);
@@ -392,8 +423,9 @@
 
 .goose-cart__bottom {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
   align-items: center;
-  justify-content: space-between;
   margin-block-start: auto;
   padding-block-start: 0.375rem;
 }
@@ -419,6 +451,7 @@
 }
 
 .goose-cart__price {
+  margin-inline-start: auto;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }

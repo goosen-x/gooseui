@@ -59,6 +59,11 @@ const STYLES = `
   opacity: 0;
   transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete;
 }
+/* No overlay property (Safari, Firefox): a closed panel leaves the top layer at once and
+   would fade out inside the header, so it goes away without a transition */
+@supports not (overlay: auto) {
+  [data-slot=cart-popover-panel], [data-slot=cart-popover-panel]::backdrop { transition-property: opacity, scale, translate; }
+}
 /* Under the button and aligned to its end; above it when there is more room above */
 @supports (position-area: block-end) {
   [data-slot=cart-popover-panel] {
@@ -69,6 +74,11 @@ const STYLES = `
     position-area: block-end span-inline-start;
     position-try-order: most-block-size;
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  /* Safari looks at the other side only when the panel does not fit, so it needs a smallest height */
+  @media (width >= 40rem) {
+    [data-slot=cart-popover-panel] { min-block-size: min(15rem, 75dvh); }
+    [data-slot=cart-popover-panel]:has(li + li) { min-block-size: min(20rem, 75dvh); }
   }
 }
 @media (width < 40rem) {
@@ -111,8 +121,9 @@ const STYLES = `
 }
 /* The counter covers a corner of the icon: cut a gap around it, on any background */
 [data-slot=cart-popover-trigger][data-filled] > svg {
-  mask: radial-gradient(circle at 1.1875rem .0625rem, transparent .59375rem, black .625rem);
+  mask: radial-gradient(circle at var(--cart-notch, 1.1875rem) .0625rem, transparent .59375rem, black .625rem);
 }
+[data-slot=cart-popover-trigger][data-filled=many] { --cart-notch: .875rem; }
 @media (prefers-reduced-motion: reduce) {
   [data-slot=cart-popover-panel], [data-slot=cart-popover-panel]::backdrop { transition: none; }
   [data-slot=cart-popover-panel]:is(:popover-open, [open])::backdrop { animation: none; }
@@ -196,10 +207,11 @@ export function CartPopover(props: CartPopoverProps) {
       <Button
         {...cart.triggerProps}
         data-slot="cart-popover-trigger"
-        data-filled={cart.count > 0 || undefined}
+        data-filled={cart.count > 99 ? "many" : cart.count > 0 || undefined}
         variant="ghost"
         size="icon"
-        className="relative size-full [direction:ltr] aria-expanded:bg-accent aria-expanded:text-accent-foreground"
+        // The panel is anchored to the button: with the scale of Button it would shift too
+        className="relative size-full [direction:ltr] hover:scale-100 active:scale-100 aria-expanded:bg-accent aria-expanded:text-accent-foreground"
       >
         <Icon name="cart" className="size-5" />
         <BadgeCount
@@ -207,7 +219,11 @@ export function CartPopover(props: CartPopoverProps) {
           count={cart.count}
           aria-hidden="true"
           data-empty={cart.count === 0 || undefined}
-          className="absolute start-[calc(50%+0.0625rem)] bottom-[calc(50%+0.0625rem)] block h-4 min-w-4 content-center bg-[color-mix(in_oklab,var(--primary)_78%,black)] px-0.75 text-center text-[0.625rem] leading-4 text-primary-foreground ring-0 [text-box:trim-both_cap_alphabetic] transition-[opacity,scale] data-empty:scale-50 data-empty:opacity-0 motion-reduce:transition-none dark:bg-primary"
+          className={cn(
+            "absolute bottom-[calc(50%+0.0625rem)] block h-4 min-w-4 content-center bg-[color-mix(in_oklab,var(--primary)_78%,black)] px-0.75 text-center text-[0.625rem] leading-4 tracking-normal text-primary-foreground ring-0 [text-box:trim-both_cap_alphabetic] transition-[opacity,scale] data-empty:scale-50 data-empty:opacity-0 motion-reduce:transition-none dark:bg-primary",
+            // 99+ is wider than half of the button and must not stick out of it
+            cart.count > 99 ? "end-0" : "start-[calc(50%+0.0625rem)]",
+          )}
         />
       </Button>
 
@@ -290,7 +306,7 @@ export function CartPopover(props: CartPopoverProps) {
                         {item.note}
                       </div>
                     )}
-                    <div className="mt-auto flex min-h-7 items-center gap-3 pt-1.5">
+                    <div className="mt-auto flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1 pt-1.5">
                       {item.max === 1 ? null : cart.canChange ? (
                         <div className="flex items-center rounded-md border">
                           <IconButton
@@ -324,7 +340,11 @@ export function CartPopover(props: CartPopoverProps) {
                           × {item.quantity}
                         </span>
                       )}
-                      <span className="ms-auto font-medium tabular-nums">
+                      {/* Browsers write some currencies differently than Node */}
+                      <span
+                        suppressHydrationWarning
+                        className="ms-auto font-medium tabular-nums"
+                      >
                         {money.line(item)}
                       </span>
                     </div>
@@ -336,7 +356,10 @@ export function CartPopover(props: CartPopoverProps) {
             <div className="flex shrink-0 flex-col border-t p-4 max-sm:pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="mb-3 flex items-baseline justify-between">
                 <span className="text-muted-foreground">{text.subtotal}</span>
-                <span className="text-base font-semibold tabular-nums">
+                <span
+                  suppressHydrationWarning
+                  className="text-base font-semibold tabular-nums"
+                >
                   {money.subtotal}
                 </span>
               </div>
