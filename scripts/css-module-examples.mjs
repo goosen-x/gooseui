@@ -720,8 +720,8 @@ export const examples = {
   marquee: [
     "Marquee",
     `<div style={{ display: "grid", gap: "1rem" }}>
-      <Marquee pauseOnHover duration={18} aria-label="Customers">
-        {["Northwind", "Contoso", "Fabrikam", "Tailspin", "Litware", "Adatum"].map((name) => (
+      <Marquee pauseOnHover duration={18} aria-label="Products">
+        {["Studio", "Cloud", "Pay", "Maps", "Care", "Labs"].map((name) => (
           <span key={name} style={{ fontWeight: 600, fontSize: "1.125rem", whiteSpace: "nowrap" }}>{name}</span>
         ))}
       </Marquee>
@@ -1550,7 +1550,7 @@ export const examples = {
     "SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarBadge",
     `<SidebarProvider id="demo-sidebar" style={{ blockSize: "22rem", border: "0.0625rem solid var(--border)", borderRadius: "0.75rem", overflow: "hidden" }}>
       <Sidebar collapsible="icon">
-        <SidebarHeader><strong style={{ paddingInline: "0.5rem", fontSize: "0.875rem" }}>Acme Inc</strong></SidebarHeader>
+        <SidebarHeader><strong style={{ paddingInline: "0.5rem", fontSize: "0.875rem" }}>Arkelmo</strong></SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Workspace</SidebarGroupLabel>
@@ -1753,12 +1753,12 @@ export const examples = {
         { id: "amount", header: "Amount", accessor: (r) => r.amount, numeric: true, sortable: true, cell: (_, v) => "$" + Number(v).toFixed(2) },
       ]}
       data={[
-        { id: "INV-001", client: "Northwind", status: "Paid", due: "2026-03-02", amount: 1250 },
-        { id: "INV-002", client: "Acme", status: "Pending", due: "2026-03-09", amount: 480.5 },
-        { id: "INV-003", client: "Globex", status: "Overdue", due: "2026-02-20", amount: 3120 },
-        { id: "INV-004", client: "Initech", status: "Paid", due: "2026-03-15", amount: 760 },
-        { id: "INV-005", client: "Umbrella", status: "Pending", due: "2026-03-21", amount: 95 },
-        { id: "INV-006", client: "Hooli", status: "Paid", due: "2026-03-28", amount: 2040 },
+        { id: "INV-001", client: "Arkelmo Studio", status: "Paid", due: "2026-03-02", amount: 1250 },
+        { id: "INV-002", client: "Arkelmo Cloud", status: "Pending", due: "2026-03-09", amount: 480.5 },
+        { id: "INV-003", client: "Arkelmo Maps", status: "Overdue", due: "2026-02-20", amount: 3120 },
+        { id: "INV-004", client: "Arkelmo Pay", status: "Paid", due: "2026-03-15", amount: 760 },
+        { id: "INV-005", client: "Arkelmo Care", status: "Pending", due: "2026-03-21", amount: 95 },
+        { id: "INV-006", client: "Arkelmo Labs", status: "Paid", due: "2026-03-28", amount: 2040 },
       ]}
     />`,
   ],
