@@ -18,7 +18,7 @@
   justify-content: center;
   gap: 0.5rem;
   min-block-size: 2.25rem;
-  padding: 0.5rem 1rem;
+  padding: 0.4375rem 1rem;
   border: 0.0625rem solid transparent;
   border-radius: calc(var(--radius) - 0.125rem);
   background: var(--goose-fill);
@@ -50,12 +50,14 @@
   box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
-/* The panel */
+/* The panel opens on the side with more room and scrolls when it runs out of it, so a
+   message that unfolds does not throw the panel to the other side. It changes sides
+   only with less than 22rem left, or half of a short window. */
 .goose-contact-popover__panel {
   box-sizing: border-box;
   inline-size: 22rem;
   max-inline-size: calc(100vw - 1rem);
-  max-block-size: calc(100dvh - 1rem);
+  max-block-size: max(min(22rem, 50dvh - 2.5rem), 100% - 1rem);
   padding: 1.25rem;
   border: 0.0625rem solid var(--border);
   border-radius: var(--radius);
@@ -64,17 +66,15 @@
   box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, black 14%, transparent);
   font-size: 1rem;
   font-weight: 400;
+  letter-spacing: normal;
   line-height: 1.5;
   text-align: start;
+  text-transform: none;
   white-space: normal;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   overscroll-behavior: contain;
   transform-origin: 100% 0;
-}
-
-/* The last resort when neither side has room: stay in the free space and scroll. */
-@position-try --goose-contact-fit {
-  max-block-size: calc(100% - 1rem);
 }
 
 @supports (anchor-name: --a) {
@@ -84,7 +84,8 @@
     margin: 0.5rem 0;
     position-anchor: --goose-contact;
     position-area: block-end span-inline-start;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --goose-contact-fit;
+    position-try-order: most-block-size;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   }
 }
 
@@ -142,7 +143,7 @@
 
 .goose-contact-popover__field:has(:required) .goose-contact-popover__label::after,
 .goose-contact-popover__field:has(:required) .goose-contact-popover__consent-label::after {
-  content: " *";
+  content: "\a0*";
   color: var(--destructive);
 }
 
@@ -272,6 +273,7 @@
 .goose-contact-popover__button--submit {
   inline-size: 100%;
   margin-block-start: 1.25rem;
+  white-space: normal;
 }
 
 .goose-contact-popover__button--submit[aria-disabled="true"] {
@@ -403,7 +405,7 @@
 
   .goose-contact-popover__input,
   .goose-contact-popover__body .goose-contact-popover__button {
-    block-size: 2.75rem;
+    min-block-size: 2.75rem;
   }
 
   .goose-contact-popover__close {

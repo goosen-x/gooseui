@@ -7,17 +7,24 @@
 .trigger {
   flex-grow: 1;
 }
+/* The panel opens on the side with more room and scrolls when it runs out of it, so a
+   message that unfolds does not throw the panel to the other side. It changes sides
+   only with less than 22rem left, or half of a short window. */
 .panel[popover] {
+  position-try-order: most-block-size;
   inline-size: 22rem;
-  max-block-size: calc(100dvh - 1rem);
+  max-block-size: max(min(22rem, 50dvh - 2.5rem), 100% - 1rem);
   padding: 1.25rem;
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, black 14%, transparent);
   font-size: 1rem;
   font-weight: 400;
+  letter-spacing: normal;
   line-height: 1.5;
   text-align: start;
+  text-transform: none;
   white-space: normal;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -29,17 +36,6 @@
 }
 .panel[data-align="end"] {
   transform-origin: 100% 0;
-}
-/* The last resort when neither side has room: stay in the free space and scroll. */
-@position-try --contact-popover-fit {
-  max-block-size: calc(100% - 1rem);
-}
-.panel[popover]:is([data-side="top"], [data-side="bottom"]) {
-  position-try-fallbacks:
-    flip-block,
-    flip-inline,
-    flip-block flip-inline,
-    --contact-popover-fit;
 }
 
 /* The form and the thank-you message share one cell, so the panel keeps its size. */
@@ -203,7 +199,11 @@
 }
 .form .submit {
   inline-size: 100%;
+  block-size: auto;
+  min-block-size: 2.25rem;
   margin-block-start: 1.25rem;
+  padding-block: 0.4375rem;
+  white-space: normal;
 }
 .form .submit[aria-disabled="true"] {
   opacity: 0.7;
@@ -295,9 +295,11 @@
     background: color-mix(in oklab, black 50%, transparent);
   }
   .fields .control,
-  .form .submit,
   .sent .done {
     block-size: 2.75rem;
+  }
+  .form .submit {
+    min-block-size: 2.75rem;
   }
   .sent .done {
     padding-inline: 1.5rem;

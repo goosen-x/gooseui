@@ -109,9 +109,11 @@ export function ContactPopoverForm({
             <h2 id={`${id}-title`} className={styles.title}>
               {title}
             </h2>
-            <p id={`${id}-description`} className={styles.text}>
-              {description}
-            </p>
+            {description && (
+              <p id={`${id}-description`} className={styles.text}>
+                {description}
+              </p>
+            )}
           </div>
 
           <div className={styles.fields}>
@@ -170,8 +172,7 @@ export function ContactPopoverForm({
                     {label}
                     {required && (
                       <span aria-hidden="true" className={styles.star}>
-                        {" "}
-                        *
+                        {"\u00a0*"}
                       </span>
                     )}
                   </label>
@@ -179,11 +180,6 @@ export function ContactPopoverForm({
                 {error(name)}
               </div>
             ))}
-          </div>
-
-          {/* Bots fill it in, people and autofill cannot reach it. */}
-          <div inert aria-hidden="true" className={styles.trap}>
-            <input name={CONTACT_TRAP} tabIndex={-1} autoComplete="off" />
           </div>
 
           <Note
@@ -197,7 +193,7 @@ export function ContactPopoverForm({
               role={failed ? "alert" : "status"}
               className={styles.message}
             >
-              {failed ? t.failed : status === "checked" && t.checked}
+              {failed ? t.failed : !endpoint && !onSubmit && t.checked}
             </p>
           </Note>
           <Button
@@ -208,6 +204,11 @@ export function ContactPopoverForm({
             {sending && <Spinner aria-hidden="true" />}
             {sending ? t.sending : failed ? t.retry : t.submit}
           </Button>
+
+          {/* Bots fill it in, people and autofill cannot reach it. */}
+          <div inert aria-hidden="true" className={styles.trap}>
+            <input name={CONTACT_TRAP} tabIndex={-1} autoComplete="off" />
+          </div>
         </form>
 
         <div

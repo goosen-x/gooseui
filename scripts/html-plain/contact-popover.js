@@ -61,7 +61,12 @@ for (const panel of document.querySelectorAll(".goose-contact-popover__panel")) 
     try {
       const address = form.getAttribute("action")
       if (address) {
-        const response = await fetch(address, { method: "POST", headers: { Accept: "application/json" }, body })
+        const response = await fetch(address, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+          signal: AbortSignal.timeout(30000),
+        })
         if (!response.ok) throw new Error(String(response.status))
       } else {
         // No address in the example: only a pause instead of a request.
@@ -99,10 +104,11 @@ for (const panel of document.querySelectorAll(".goose-contact-popover__panel")) 
 
   // Phones: an on-screen keyboard shrinks only the visual viewport and would cover the sheet.
   const view = window.visualViewport
-  const fit = () => {
+  const fit = ({ type }) => {
     if (view.scale > 1.01) return
     panel.style.setProperty("--contact-keyboard", Math.max(0, innerHeight - view.height - view.offsetTop) + "px")
     panel.style.setProperty("--contact-visible", view.height + "px")
+    if (type === "resize" && panel.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: "nearest" })
   }
   view?.addEventListener("resize", fit)
   view?.addEventListener("scroll", fit)
