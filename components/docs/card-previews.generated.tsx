@@ -36,6 +36,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/alert-dialog/card-preview"),
     { ssr: false },
   ),
+  "announcement-bar": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/announcement-bar/card-preview"
+      ),
+    { ssr: false },
+  ),
   "aspect-ratio": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/aspect-ratio/card-preview"),
@@ -102,6 +109,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/carousel/card-preview"),
     { ssr: false },
   ),
+  "cart-popover": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/cart-popover/card-preview"),
+    { ssr: false },
+  ),
   "category-hero": dynamic(
     () =>
       import(
@@ -131,6 +143,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () =>
       import(
         "@/app/[locale]/(docs)/docs/components/compare-slider/card-preview"
+      ),
+    { ssr: false },
+  ),
+  "contact-popover": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/contact-popover/card-preview"
       ),
     { ssr: false },
   ),

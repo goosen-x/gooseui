@@ -183,16 +183,6 @@ export const BLOCK_ITEMS: BlockItem[] = [
     isComingSoon: true,
   },
   {
-    slug: "announcement-bar",
-    name: "Announcement Bar",
-    description: {
-      en: "Top bar for site-wide announcements",
-      ru: "Верхняя панель для объявлений на всём сайте",
-    },
-    category: "marketing",
-    isComingSoon: true,
-  },
-  {
     slug: "price-tag",
     name: "Price Tag",
     description: {
@@ -312,8 +302,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-mega-menu",
     name: "Mega Menu Header",
     description: {
-      en: "Header with full-width mega menu dropdowns",
-      ru: "Хедер с мега-меню на всю ширину",
+      en: "Header with a big menu: sections on the left, links on the right. As a panel or as a shelf from edge to edge",
+      ru: "Хедер с большим меню: слева разделы, справа ссылки. Панелью или полкой от края до края",
     },
     category: "headers",
     isNew: true,
@@ -331,17 +321,6 @@ export const BLOCK_ITEMS: BlockItem[] = [
     blockId: "header-11",
   },
   {
-    slug: "header-announcement",
-    name: "Announcement Header",
-    description: {
-      en: "Dismissible announcement bar above a header with pill navigation, a ⌘K search button, favorites and a theme toggle",
-      ru: "Закрываемая полоса объявления над хедером с навигацией-пилюлями, поиском по ⌘K, избранным и сменой темы",
-    },
-    category: "headers",
-    isNew: true,
-    blockId: "header-12",
-  },
-  {
     slug: "header-docs",
     name: "Docs Header",
     description: {
@@ -356,23 +335,22 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-floating",
     name: "Floating Header",
     description: {
-      en: "Floating capsule header with a services dropdown and a call-to-action button with an arrow",
-      ru: "Плавающий хедер-капсула с выпадающим меню услуг и кнопкой призыва к действию со стрелкой",
+      en: "A capsule that hangs over the page and stays in view: links, a services dropdown and a call to action. In one piece or in two",
+      ru: "Капсула, которая висит поверх страницы и остаётся на виду: ссылки, список услуг и кнопка призыва. Цельная или из двух частей",
     },
     category: "headers",
     isNew: true,
     blockId: "header-14",
   },
   {
-    slug: "header-portfolio",
-    name: "Portfolio Header",
+    slug: "header-reveal",
+    name: "Reveal Header",
     description: {
-      en: "Personal site header with an underlined active link, a résumé download, a language select and a theme toggle",
-      ru: "Хедер личного сайта с подчёркнутым активным пунктом, скачиванием резюме, выбором языка и сменой темы",
+      en: "Leaves with the page and comes back as a small floating bar when the visitor scrolls up. The scroll is handled by CSS alone",
+      ru: "Уезжает вместе со страницей и возвращается маленькой плашкой, когда листают вверх. Скролл считает сам CSS, без JavaScript",
     },
     category: "headers",
-    isNew: true,
-    blockId: "header-15",
+    blockId: "header-23",
   },
   {
     slug: "header-centered",
@@ -397,59 +375,15 @@ export const BLOCK_ITEMS: BlockItem[] = [
     blockId: "header-17",
   },
   {
-    slug: "header-game",
-    name: "Game Header",
-    description: {
-      en: "Game header with a streak counter and a coin balance that opens a drawer",
-      ru: "Игровой хедер со счётчиком серии и балансом монет, который открывает панель",
-    },
-    category: "headers",
-    isNew: true,
-    blockId: "header-18",
-  },
-  {
-    slug: "header-shop",
-    name: "Shop Header",
-    description: {
-      en: "Store header with uppercase navigation, a phone number and a cart with an item count",
-      ru: "Хедер магазина с навигацией заглавными буквами, телефоном и корзиной со счётчиком товаров",
-    },
-    category: "headers",
-    isNew: true,
-    blockId: "header-19",
-  },
-  {
     slug: "header-two-tier",
     name: "Two-Tier Header",
     description: {
-      en: "Two-row header with a promo countdown bar, search, contacts, a catalog button and dropdown navigation",
-      ru: "Двухэтажный хедер с промо-полосой и обратным отсчётом, поиском, контактами, кнопкой каталога и выпадающей навигацией",
+      en: "Two-row header with search, contacts, a catalog button and dropdown navigation",
+      ru: "Двухэтажный хедер с поиском, контактами, кнопкой каталога и выпадающей навигацией",
     },
     category: "headers",
     isNew: true,
     blockId: "header-20",
-  },
-  {
-    slug: "header-newsroom",
-    name: "Newsroom Header",
-    description: {
-      en: "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
-      ru: "Хедер медиа: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
-    },
-    category: "headers",
-    isNew: true,
-    blockId: "header-21",
-  },
-  {
-    slug: "header-cobrand",
-    name: "Co-Branded Header",
-    description: {
-      en: "Header with two logos side by side, secondary links and a primary call-to-action",
-      ru: "Хедер с двумя логотипами рядом, второстепенными ссылками и главной кнопкой",
-    },
-    category: "headers",
-    isNew: true,
-    blockId: "header-22",
   },
   {
     slug: "header-search",

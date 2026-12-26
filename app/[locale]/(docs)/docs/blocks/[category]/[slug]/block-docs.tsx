@@ -121,8 +121,30 @@ const megaEn = {
       "English texts",
       "Texts of the logo link, menu trigger and buttons",
     ],
-    ["signInHref", "string", '"#sign-in"', "Where the ghost button leads"],
-    ["ctaHref", "string", '"#get-started"', "Where the main button leads"],
+    [
+      "panel",
+      '"card" | "full"',
+      '"card"',
+      "A panel under the bar, or a shelf from edge to edge",
+    ],
+    [
+      "tools",
+      "ReactNode",
+      "-",
+      "Your buttons on the right: a cart, a contact form, a theme switch",
+    ],
+    [
+      "signInHref",
+      "string | null",
+      '"#sign-in"',
+      "Where the ghost button leads, null hides it",
+    ],
+    [
+      "ctaHref",
+      "string | null",
+      '"#get-started"',
+      "Where the main button leads, null hides it",
+    ],
     ["className", "string", "-", "Classes for the header"],
     [
       "renderLink",
@@ -215,8 +237,30 @@ const megaRu: typeof megaEn = {
       "английские тексты",
       "Тексты ссылки на главную, кнопки меню и кнопок справа",
     ],
-    ["signInHref", "string", '"#sign-in"', "Куда ведёт прозрачная кнопка"],
-    ["ctaHref", "string", '"#get-started"', "Куда ведёт главная кнопка"],
+    [
+      "panel",
+      '"card" | "full"',
+      '"card"',
+      "Панель под хедером или полка от края до края",
+    ],
+    [
+      "tools",
+      "ReactNode",
+      "-",
+      "Свои кнопки справа: корзина, форма заявки, смена темы",
+    ],
+    [
+      "signInHref",
+      "string | null",
+      '"#sign-in"',
+      "Куда ведёт прозрачная кнопка, null её убирает",
+    ],
+    [
+      "ctaHref",
+      "string | null",
+      '"#get-started"',
+      "Куда ведёт главная кнопка, null её убирает",
+    ],
     ["className", "string", "-", "Классы хедера"],
     [
       "renderLink",
@@ -1461,17 +1505,6 @@ const SECTIONS: Record<
   string,
   { name: string; file: string; props: string; note: Dict<string> }
 > = {
-  "header-announcement": {
-    name: "HeaderAnnouncement",
-    file: "headers/header-announcement",
-    props: `brand="Arkelmo"
-  links={[{ label: "Courses", href: "/courses" }]}
-  announcement={{ text: "New course is open", href: "/courses/new" }}`,
-    note: {
-      en: "Pass announcement={null} to hide the bar. With storageKey a closed bar stays closed on the next visit.",
-      ru: "announcement={null} убирает полосу. С storageKey закрытая полоса не появится при следующем визите.",
-    },
-  },
   "header-docs": {
     name: "HeaderDocs",
     file: "headers/header-docs",
@@ -1491,19 +1524,20 @@ const SECTIONS: Record<
   services={[{ title: "Product design", href: "#design" }]}
   ctaHref="#start"`,
     note: {
-      en: "The bar shrinks on scroll. An empty services list removes the dropdown.",
-      ru: "При прокрутке панель сжимается. С пустым services выпадающего списка не будет.",
+      en: "The bar shrinks on scroll. With overlay the first section starts under it. Your own buttons go to tools. An empty services list removes the dropdown.",
+      ru: "При прокрутке панель сжимается. С overlay первая секция начинается прямо под ней. Свои кнопки передайте в tools. С пустым services выпадающего списка не будет.",
     },
   },
-  "header-portfolio": {
-    name: "HeaderPortfolio",
-    file: "headers/header-portfolio",
+  "header-reveal": {
+    name: "HeaderReveal",
+    file: "headers/header-reveal",
     props: `brand="Arkelmo"
-  links={[{ label: "Projects", href: "/projects" }]}
-  cvHref="/cv.pdf"`,
+  links={[{ label: "Program", href: "#program" }]}
+  cta={{ label: "Apply", href: "#apply" }}
+  revealAfter="40rem"`,
     note: {
-      en: "Pass breadcrumbs on inner pages: the trail appears after the name.",
-      ru: "На внутренних страницах передайте breadcrumbs: путь появится после имени.",
+      en: "The small bar may appear only after revealAfter, and only while the page goes up. Your own buttons go to tools. The header needs the page itself to scroll. Where scroll-driven animations are missing it stays an ordinary sticky header.",
+      ru: "Плашка появляется только после revealAfter и только когда листают вверх. Свои кнопки передайте в tools. Прокручиваться должна сама страница. Где анимаций по скроллу ещё нет, хедер просто остаётся прилипшим наверху.",
     },
   },
   "header-centered": {
@@ -1529,65 +1563,15 @@ const SECTIONS: Record<
       ru: "В светлой теме тёмный, в тёмной светлый. До 1280px ссылки уходят в меню.",
     },
   },
-  "header-game": {
-    name: "HeaderGame",
-    file: "headers/header-game",
-    props: `brand="Arkelmo"
-  streak={5}
-  coins={120}`,
-    note: {
-      en: "The coins open a drawer with the balance, ways to earn and history.",
-      ru: "Монеты открывают шторку с балансом, способами заработать и историей.",
-    },
-  },
-  "header-shop": {
-    name: "HeaderShop",
-    file: "headers/header-shop",
-    props: `brand="Arkelmo"
-  links={[{ label: "Catalog", href: "/catalog" }]}
-  phone={{ label: "+1 202 555 0147", href: "tel:+12025550147" }}
-  cartCount={2}`,
-    note: {
-      en: "Pass cartHref={null} to hide the cart.",
-      ru: "cartHref={null} убирает корзину.",
-    },
-  },
   "header-two-tier": {
     name: "HeaderTwoTier",
     file: "headers/header-two-tier",
     props: `brand="Arkelmo"
   searchAction="/search"
-  promoEndsAt="2027-03-01T10:00:00Z"`,
+  catalog={[{ id: "design", label: "Design", links: [{ label: "Typography", href: "/typography" }] }]}`,
     note: {
-      en: "The text of the top bar comes from promo, the countdown from promoEndsAt, the wide panel from catalog. Without promoEndsAt the timer counts down to a demo date.",
-      ru: "Текст верхней полосы берётся из promo, срок отсчёта из promoEndsAt, широкая панель из catalog. Без promoEndsAt таймер идёт до демонстрационной даты.",
-    },
-  },
-  "header-newsroom": {
-    name: "HeaderNewsroom",
-    file: "headers/header-newsroom",
-    props: `brand="Arkelmo"
-  categories={[{
-    slug: "tech",
-    name: "Tech",
-    articles: [{ slug: "chips", title: "New chips", date: "2026-05-12" }],
-  }]}`,
-    note: {
-      en: "Sections, formats and search open on top of the page. Articles for the panels come through categories.",
-      ru: "Разделы, форматы и поиск открываются поверх страницы. Статьи для панелей передаются в categories.",
-    },
-  },
-  "header-cobrand": {
-    name: "HeaderCobrand",
-    file: "headers/header-cobrand",
-    props: `links={[{ label: "Features", href: "/features" }]}
-  secondaryLinks={[]}
-  mobileLinks={[]}
-  signIn={{ label: "Sign in", href: "/login" }}
-  cta={{ label: "Start", href: "/start" }}`,
-    note: {
-      en: "Put your marks into partnerLogo and productLogo, a thin divider separates them.",
-      ru: "Свои знаки передайте в partnerLogo и productLogo, между ними встанет тонкая черта.",
+      en: "The wide panel comes from catalog, the links next to it from nav. An empty catalog removes the button.",
+      ru: "Широкая панель берётся из catalog, ссылки рядом из nav. С пустым catalog кнопки не будет.",
     },
   },
   "hero-cover": {

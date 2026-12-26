@@ -79,6 +79,7 @@ import {
   MessageSquare,
   MessageSquareHeart,
   MessageSquareQuote,
+  MessageSquareText,
   MonitorPlay,
   MousePointer,
   MousePointerClick,
@@ -106,6 +107,7 @@ import {
   Shapes,
   Share2,
   ShieldAlert,
+  ShoppingCart,
   Signature,
   SlidersHorizontal,
   Smartphone,
@@ -201,7 +203,7 @@ export interface NavItem {
   isNew?: boolean
   /** Mark as draft (hidden in production) */
   isDraft?: boolean
-  /** Show this draft on preview too. Its page has to be open there as well */
+  /** List this draft in the menu and the catalog on preview too */
   onPreview?: boolean
   /** Section still in development: the sidebar shows a reminder badge */
   inDevelopment?: boolean
@@ -556,6 +558,30 @@ const rawNavigation: NavSection[] = [
         category: "Display",
         icon: Clock,
         keywords: ["countdown", "timer", "flip", "animation"],
+      },
+      {
+        slug: "announcement-bar",
+        title: "Announcement Bar",
+        href: "/docs/components/announcement-bar",
+        description: {
+          en: "A strip above the header for news, sales and service notes",
+          ru: "Полоса над хедером для новостей, скидок и служебных сообщений",
+        },
+        category: "Marketing",
+        icon: PanelTop,
+        keywords: [
+          "announcement",
+          "banner",
+          "top bar",
+          "notice",
+          "countdown",
+          "sale",
+          "promo",
+          "полоса",
+          "объявление",
+          "баннер",
+        ],
+        onPreview: true,
       },
       {
         slug: "separator",
@@ -1097,6 +1123,30 @@ const rawNavigation: NavSection[] = [
         icon: Layers,
         isDraft: true,
         keywords: ["cards", "stack", "sticky", "scroll"],
+      },
+      {
+        slug: "cart-popover",
+        title: "Cart Popover",
+        href: "/docs/components/cart-popover",
+        description: {
+          en: "Cart button for a header with an item counter that opens the cart right there",
+          ru: "Кнопка корзины для шапки со счётчиком товаров, которая открывает корзину на месте",
+        },
+        category: "Overlay",
+        icon: ShoppingCart,
+        keywords: [
+          "cart",
+          "shop",
+          "basket",
+          "checkout",
+          "header",
+          "counter",
+          "mini cart",
+          "корзина",
+          "магазин",
+          "шапка",
+        ],
+        onPreview: true,
       },
       {
         slug: "popover",
@@ -2134,6 +2184,32 @@ const rawNavigation: NavSection[] = [
         keywords: ["burger", "hamburger", "menu", "toggle", "button"],
       },
       {
+        slug: "contact-popover",
+        title: "Contact Popover",
+        href: "/docs/components/contact-popover",
+        description: {
+          en: "A button that opens a short contact form in a popover, to collect leads",
+          ru: "Кнопка, которая открывает короткую форму заявки во всплывающем окне",
+        },
+        category: "Marketing",
+        icon: MessageSquareText,
+        keywords: [
+          "contact",
+          "contact form",
+          "lead",
+          "lead form",
+          "feedback",
+          "call to action",
+          "cta",
+          "request",
+          "callback",
+          "popover",
+          "header",
+          "consent",
+        ],
+        onPreview: true,
+      },
+      {
         slug: "cookie-consent",
         title: "Cookie Consent",
         href: "/docs/components/cookie-consent",
@@ -2975,6 +3051,9 @@ const NEW_LIMIT = 10
  * Drafts wait here without taking a place.
  */
 export const LATEST_ITEMS = [
+  "announcement-bar",
+  "cart-popover",
+  "contact-popover",
   "infinite-grid",
   "3d-decorations",
   "category-hero",

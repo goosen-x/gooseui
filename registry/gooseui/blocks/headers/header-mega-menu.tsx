@@ -35,9 +35,13 @@ export interface HeaderMegaMenuProps {
   /** Plain links next to the mega menu trigger. */
   links?: HeaderMegaMenuLink[]
   labels?: Partial<HeaderMegaMenuLabels>
-  /** Where the buttons on the right lead. */
-  signInHref?: string
-  ctaHref?: string
+  /** "card" is a panel under the bar, "full" is a shelf from edge to edge that grows out of the bar. */
+  panel?: "card" | "full"
+  /** More buttons before "Sign in": a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
+  /** Where the buttons on the right lead. `null` hides a button. */
+  signInHref?: string | null
+  ctaHref?: string | null
   className?: string
   /** Render links with your router's link component. */
   renderLink?: (props: {
@@ -131,6 +135,17 @@ const defaultRenderLink: NonNullable<HeaderMegaMenuProps["renderLink"]> = ({
 const barLink =
   "inline-flex h-9 cursor-pointer items-center rounded-md px-3 text-sm font-medium text-foreground transition-colors hover:bg-accent outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
 
+// The menu root is static, so from the md breakpoint the panel sits right under
+// the header, spreads over its whole width and lines up with the logo and the
+// buttons. On phones it hangs just below the bar.
+const PANEL =
+  "max-md:pt-4.5! md:absolute! md:top-full! md:left-0! md:right-0! md:flex md:justify-center md:px-6 md:[&>.gm-cols]:w-full! md:[&>.gm-cols]:max-w-[69rem]"
+
+const PANELS = {
+  card: "md:pointer-events-none [&>*]:pointer-events-auto",
+  full: "md:border-b md:bg-background md:py-6 md:shadow-lg md:[&>.gm-cols]:rounded-none md:[&>.gm-cols]:border-0 md:[&>.gm-cols]:shadow-none md:[&>.gm-cols]:overflow-visible md:[&_.gm-cats]:-ml-4.5 md:[&_.gm-cats]:border-r-0 md:[&_.gm-cats]:bg-transparent md:[&_.gm-sub]:border-l",
+}
+
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -140,7 +155,8 @@ const barLink =
  *
  * Built on the MegaMenu component: the open state lives in a native `<details>`,
  * hover and keyboard work without JavaScript. Below 768px the menu turns into
- * an accordion.
+ * an accordion. `panel="full"` suits sites with many sections, like a magazine:
+ * the same menu becomes a shelf from edge to edge.
  */
 export function HeaderMegaMenu({
   brand = "Arkelmo",
@@ -148,6 +164,8 @@ export function HeaderMegaMenu({
   categories = DEFAULT_CATEGORIES,
   links = DEFAULT_LINKS,
   labels: labelsProp,
+  panel = "card",
+  tools,
   signInHref = "#sign-in",
   ctaHref = "#get-started",
   className,
@@ -175,12 +193,20 @@ export function HeaderMegaMenu({
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
         {renderLink({
           href: "/",
-          className: "mr-4 flex cursor-pointer items-center gap-2",
+          className: "mr-1 flex cursor-pointer items-center gap-2 sm:mr-4",
           children: (
             <>
               <span className="sr-only">{labels.home}</span>
               {logo}
-              <span className="font-bold">{brand}</span>
+              {/* On a narrow phone the mark alone leaves room for the buttons */}
+              <span
+                className={cn(
+                  "font-bold",
+                  tools ? "max-[26rem]:hidden" : "max-[22.5rem]:hidden",
+                )}
+              >
+                {brand}
+              </span>
             </>
           ),
         })}
@@ -189,13 +215,11 @@ export function HeaderMegaMenu({
           aria-label={brand}
           className="flex flex-1 items-center gap-1 text-sm"
         >
-          {/* The menu root is static, so from the md breakpoint the panel sits
-              right under the header and spreads over its whole width. */}
           <MegaMenu
             categories={categories}
             labels={{ trigger: labels.menu }}
             className="static"
-            panelClassName="md:absolute! md:top-full! md:left-0! md:right-0! md:flex md:justify-center md:px-4 md:pointer-events-none [&>*]:pointer-events-auto md:[&>.gm-cols]:w-full! md:[&>.gm-cols]:max-w-5xl"
+            panelClassName={cn(PANEL, PANELS[panel])}
             renderLink={(_link, props: MegaMenuLinkRenderProps) =>
               renderLink({
                 href: props.href,
@@ -208,17 +232,22 @@ export function HeaderMegaMenu({
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="hidden cursor-pointer sm:inline-flex"
-          >
-            <a href={signInHref}>{labels.signIn}</a>
-          </Button>
-          <Button size="sm" asChild className="cursor-pointer">
-            <a href={ctaHref}>{labels.cta}</a>
-          </Button>
+          {tools}
+          {signInHref && (
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="hidden cursor-pointer sm:inline-flex"
+            >
+              <a href={signInHref}>{labels.signIn}</a>
+            </Button>
+          )}
+          {ctaHref && (
+            <Button size="sm" asChild className="cursor-pointer">
+              <a href={ctaHref}>{labels.cta}</a>
+            </Button>
+          )}
         </div>
       </div>
 

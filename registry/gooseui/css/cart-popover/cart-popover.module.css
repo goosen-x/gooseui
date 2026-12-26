@@ -1,0 +1,638 @@
+/* Cart Popover: one <dialog popover>. On a wide screen it is an anchored popover, on a
+   phone the same element is a modal bottom sheet. --cart-anchor comes from the component,
+   --cart-top and --cart-end only in browsers without anchor positioning. */
+/* The button: a square that takes the text colour of the header */
+.root {
+  display: inline-flex;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  direction: ltr;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.trigger[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.icon {
+  display: block;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.trigger .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* The counter covers a corner of the icon: cut a gap around it, on any background */
+.trigger:not(:has([data-empty])) .icon {
+  mask: radial-gradient(circle at var(--cart-notch, 1.1875rem) 0.0625rem, transparent 0.59375rem, black 0.625rem);
+}
+
+.trigger:has([data-many]) {
+  --cart-notch: 0.875rem;
+}
+
+.badge {
+  position: absolute;
+  inset-inline-start: calc(50% + 0.0625rem);
+  inset-block-end: calc(50% + 0.0625rem);
+  /* Digits are centred by their own height, whatever the font */
+  align-content: center;
+  box-sizing: border-box;
+  min-inline-size: 1rem;
+  block-size: 1rem;
+  padding-inline: 0.1875rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: normal;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 150ms, scale 150ms;
+}
+
+/* 99+ is wider than half of the button and must not stick out of it */
+.badge[data-many] {
+  inset-inline: auto 0;
+}
+
+.badge[data-empty] {
+  opacity: 0;
+  scale: 0.5;
+}
+
+:global(.dark) .badge,
+:global(.dark) .buttonPrimary {
+  background: var(--primary);
+}
+
+/* The panel */
+.panel {
+  position: fixed;
+  inset: auto;
+  inset-block-start: var(--cart-top, 4rem);
+  inset-inline-end: var(--cart-end, 0.5rem);
+  box-sizing: border-box;
+  flex-direction: column;
+  inline-size: 22rem;
+  max-inline-size: calc(100vw - 1rem);
+  max-block-size: min(36rem, 100dvh - 1.5rem);
+  margin: 0.75rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  outline: none;
+  box-shadow:
+    0 0.625rem 1rem -0.1875rem color-mix(in oklab, black 10%, transparent),
+    0 0.25rem 0.375rem -0.25rem color-mix(in oklab, black 10%, transparent);
+  opacity: 0;
+  scale: 0.97;
+  translate: 0 -0.25rem;
+  transform-origin: top right;
+  transition: opacity 150ms, scale 150ms, translate 150ms, display 150ms allow-discrete, overlay 150ms allow-discrete;
+}
+
+.panel:is(:popover-open, [open]) {
+  display: flex;
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@starting-style {
+  .panel:is(:popover-open, [open]) {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 -0.25rem;
+  }
+}
+
+.panel::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+  opacity: 0;
+  transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+
+/* No overlay property (Safari, Firefox): a closed panel leaves the top layer at once and
+   would fade out inside the header, so it goes away without a transition */
+@supports not (overlay: auto) {
+  .panel,
+  .panel::backdrop {
+    transition-property: opacity, scale, translate;
+  }
+}
+
+/* Under the button and aligned to its end; above it when there is more room above */
+@supports (position-area: block-end) {
+  .panel {
+    inset: auto;
+    max-block-size: min(36rem, 100% - 1.5rem);
+    margin: 0.75rem 0;
+    position-anchor: var(--cart-anchor);
+    position-area: block-end span-inline-start;
+    position-try-order: most-block-size;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  /* Safari looks at the other side only when the panel does not fit, so it needs a smallest height */
+  @media (width >= 40rem) {
+    .panel {
+      min-block-size: min(15rem, 75dvh);
+    }
+
+    .panel:has(.line + .line) {
+      min-block-size: min(20rem, 75dvh);
+    }
+  }
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 3.25rem;
+  padding-inline: 1rem;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.count,
+.sumLabel {
+  color: var(--muted-foreground);
+}
+
+/* Small square buttons */
+.square {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.1875rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+/* A tap must not leave the button highlighted */
+@media (hover: hover) {
+  .trigger:hover,
+  .square:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+.square[aria-disabled="true"] {
+  background: transparent;
+  color: var(--muted-foreground);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.close {
+  display: none;
+  border-radius: 50%;
+}
+
+.lines {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-block-start: 0.0625rem solid var(--border);
+  list-style: none;
+}
+
+/* A long list fades out at the bottom while there is more to scroll. The timeline is off
+   when everything fits, so a short list has no fade */
+@property --cart-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes cart-more {
+  0%,
+  90% {
+    --cart-fade: 2.5rem;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .lines {
+    mask: linear-gradient(black calc(100% - var(--cart-fade)), transparent);
+    animation: cart-more linear;
+    animation-timeline: scroll(self);
+  }
+}
+
+.line {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+.line + .line {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.picture > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.itemTitle {
+  min-inline-size: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  border-radius: 0.125rem;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* The picture belongs to the link too, without a second tab stop */
+.linkPicture::after {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 0;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  content: "";
+}
+
+.remove {
+  margin: -0.25rem -0.4375rem -0.25rem 0;
+}
+
+.note {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  min-block-size: 1.75rem;
+  margin-block-start: auto;
+  padding-block-start: 0.375rem;
+}
+
+/* The frame is a part of the button height */
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+}
+
+.stepper .square {
+  inline-size: 1.75rem;
+  block-size: 1.625rem;
+}
+
+.quantity {
+  min-inline-size: 1.75rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.times {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.price {
+  margin-inline-start: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 0.75rem;
+}
+
+.sumValue {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  block-size: 2.5rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+.buttonPrimary {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+
+.buttonPrimary:hover {
+  background: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+:global(.dark) .buttonPrimary:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.buttonGhost {
+  block-size: 2.25rem;
+  margin-block: 0.25rem -0.5rem;
+  color: var(--muted-foreground);
+}
+
+.buttonGhost:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.empty {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.5rem 3rem;
+  border-block-start: 0.0625rem solid var(--border);
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-block-end: 1rem;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.picture .icon,
+.emptyIcon .icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.emptyTitle,
+.emptyText {
+  margin: 0;
+}
+
+.emptyTitle {
+  font-weight: 500;
+}
+
+.emptyText {
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+.status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.trigger:focus-visible,
+.square:focus-visible,
+.link:focus-visible,
+.button:focus-visible {
+  z-index: 1;
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Phone: a bottom sheet with larger buttons */
+@media (width < 40rem) {
+  html:has(.panel:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .panel {
+    position-area: none;
+    inset: auto 0 0;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: 85dvh;
+    margin: 0;
+    border-width: 0.0625rem 0 0;
+    border-radius: 1rem 1rem 0 0;
+    opacity: 1;
+    scale: 1;
+    translate: 0 100%;
+    transition-duration: 250ms;
+  }
+
+  .panel:is(:popover-open, [open]) {
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Keyframes and not @starting-style: Safari runs the latter again on ::backdrop and the page flashes */
+  .panel:is(:popover-open, [open])::backdrop {
+    opacity: 1;
+    transition: none;
+    animation: cart-dim 300ms;
+  }
+
+  @starting-style {
+    .panel:is(:popover-open, [open]) {
+      opacity: 1;
+      scale: 1;
+      translate: 0 100%;
+    }
+  }
+
+  .header {
+    block-size: 3.75rem;
+  }
+
+  .close {
+    display: grid;
+    margin-inline-end: -0.875rem;
+  }
+
+  .square {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .stepper .square {
+    inline-size: 2.75rem;
+    block-size: 2.625rem;
+  }
+
+  .icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .picture,
+  .linkPicture::after {
+    inline-size: 5.5rem;
+    block-size: 5.5rem;
+  }
+
+  .remove {
+    margin: -0.75rem -0.875rem -0.75rem 0;
+  }
+
+  .quantity {
+    min-inline-size: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .button {
+    block-size: 3rem;
+  }
+
+  .buttonGhost {
+    block-size: 2.75rem;
+  }
+
+  .footer {
+    padding-block-end: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes cart-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel:is(:popover-open, [open])::backdrop {
+    animation: none;
+  }
+
+  .panel,
+  .panel::backdrop,
+  .trigger,
+  .badge,
+  .square,
+  .button {
+    transition: none;
+  }
+}

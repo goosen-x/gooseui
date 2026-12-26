@@ -6,8 +6,13 @@
  */
 
 import type { ComponentType } from "react"
-import { HeaderMorphingDemo } from "@/components/blocks/block-demos"
 // ===== HERO =====
+import {
+  HeaderCapsuleDemo,
+  HeaderFloatingDemo,
+  HeaderRevealDemo,
+  onDemoPage,
+} from "@/components/blocks/header-demos"
 import { HeroClassicDemo, HeroSplitDemo } from "@/components/blocks/hero-demos"
 import { NavigationMenuDemo } from "@/components/blocks/navigation-menu-demo"
 import { PricingTableDemo } from "@/components/blocks/pricing-table-demo"
@@ -74,19 +79,12 @@ import {
   BrandsCarousel,
   BrandsCarouselDouble,
 } from "@/registry/gooseui/blocks/brands/brands-carousel"
-import { HeaderAnnouncement } from "@/registry/gooseui/blocks/headers/header-announcement"
 import { HeaderAuth } from "@/registry/gooseui/blocks/headers/header-auth"
-import { HeaderCapsule } from "@/registry/gooseui/blocks/headers/header-capsule"
 import { HeaderCentered } from "@/registry/gooseui/blocks/headers/header-centered"
-import { HeaderCobrand } from "@/registry/gooseui/blocks/headers/header-cobrand"
 import { HeaderDocs } from "@/registry/gooseui/blocks/headers/header-docs"
-import { HeaderFloating } from "@/registry/gooseui/blocks/headers/header-floating"
-import { HeaderGame } from "@/registry/gooseui/blocks/headers/header-game"
 // ===== HEADERS =====
 import { HeaderMegaMenu } from "@/registry/gooseui/blocks/headers/header-mega-menu"
-import { HeaderNewsroom } from "@/registry/gooseui/blocks/headers/header-newsroom"
-import { HeaderPortfolio } from "@/registry/gooseui/blocks/headers/header-portfolio"
-import { HeaderShop } from "@/registry/gooseui/blocks/headers/header-shop"
+import { HeaderMorphing } from "@/registry/gooseui/blocks/headers/header-morphing"
 import { HeaderSimple } from "@/registry/gooseui/blocks/headers/header-simple"
 import { HeaderTwoTier } from "@/registry/gooseui/blocks/headers/header-two-tier"
 import { HeaderWithCta } from "@/registry/gooseui/blocks/headers/header-with-cta"
@@ -103,23 +101,21 @@ import { TapToEarn } from "@/registry/gooseui/blocks/web3/tap-coin"
  */
 export const blocksComponents: Record<string, ComponentType> = {
   // Headers
-  "header-01": HeaderSimple,
-  "header-02": HeaderWithCta,
-  "header-03": HeaderAuth,
-  "header-04": NavigationMenuDemo,
-  "header-05": HeaderMegaMenu,
-  "header-11": HeaderMorphingDemo,
-  "header-12": HeaderAnnouncement,
-  "header-13": HeaderDocs,
-  "header-14": HeaderFloating,
-  "header-15": HeaderPortfolio,
-  "header-16": HeaderCentered,
-  "header-17": HeaderCapsule,
-  "header-18": HeaderGame,
-  "header-19": HeaderShop,
-  "header-20": HeaderTwoTier,
-  "header-21": HeaderNewsroom,
-  "header-22": HeaderCobrand,
+  "header-01": onDemoPage(HeaderSimple),
+  "header-02": onDemoPage(HeaderWithCta),
+  "header-03": onDemoPage(HeaderAuth),
+  "header-04": onDemoPage(NavigationMenuDemo),
+  "header-05": onDemoPage(HeaderMegaMenu),
+  "header-11": onDemoPage(
+    HeaderMorphing,
+    "↓ Scroll to see the header shrink ↓",
+  ),
+  "header-13": onDemoPage(HeaderDocs),
+  "header-14": HeaderFloatingDemo,
+  "header-16": onDemoPage(HeaderCentered),
+  "header-17": HeaderCapsuleDemo,
+  "header-20": onDemoPage(HeaderTwoTier),
+  "header-23": HeaderRevealDemo,
 
   // Web3
   "web3-04": TapToEarn,

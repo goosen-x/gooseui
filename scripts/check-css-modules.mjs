@@ -309,6 +309,87 @@ async function exercise(page, slug) {
       await wait('[data-slot="category-hero"][data-value="read"]')
       break
     }
+    case "announcement-bar": {
+      const bar = page.locator("[data-slot=announcement-bar]").first()
+      const timer = bar.locator("[role=timer]")
+      // The time in words is for screen readers and changes once a minute
+      assert.match(await timer.locator(":scope > span").last().innerText(), /^Time left: 2 days 14 hours \d+ minutes?$/)
+      const width = () => timer.evaluate((el) => el.getBoundingClientRect().width)
+      const before = [await timer.innerText(), await width()]
+      await page.waitForTimeout(1100)
+      const after = [await timer.innerText(), await width()]
+      assert.notEqual(after[0], before[0], "countdown ticks")
+      assert.equal(after[1], before[1], "countdown keeps its width")
+      // Bringing the bar back while it is still closing turns it around
+      await bar.evaluate((el) => {
+        el.querySelector("[data-slot=announcement-bar-close]").click()
+        localStorage.removeItem(el.dataset.storageKey)
+        window.dispatchEvent(new StorageEvent("storage", { key: el.dataset.storageKey }))
+      })
+      await page.waitForTimeout(400)
+      assert.equal(await bar.isVisible(), true, "a reopened bar stays open")
+      // Closing collapses the height, leaves the layout and is remembered
+      await bar.getByRole("button", { name: "Close announcement" }).click()
+      await bar.waitFor({ state: "hidden" })
+      await page.waitForFunction(() => document.querySelector("[data-slot=announcement-bar]").hidden)
+      await page.reload()
+      await page.waitForSelector("[data-slot=announcement-bar]", { state: "attached" })
+      assert.equal(await bar.isVisible(), false, "a closed bar stays closed")
+      // The next theme run loads the page again: start without a stored choice
+      await page.evaluate(() => localStorage.removeItem("css-preview-bar"))
+      break
+    }
+    case "contact-popover": {
+      const panel = page.locator("[data-slot=popover-content]")
+      const field = (name) => panel.locator(`[name=${name}]`)
+      const focused = () => page.evaluate(() => document.activeElement.getAttribute("name"))
+      const size = () => panel.evaluate((el) => [el.offsetWidth, el.offsetHeight])
+      const settled = () => page.waitForTimeout(450)
+      await click("[data-slot=popover-trigger]")
+      await wait("[data-slot=popover-content]:popover-open")
+      await settled()
+      assert.equal(await focused(), "name", "focus moves to the first field")
+      if (page.viewportSize().width < 640) {
+        const box = await panel.boundingBox()
+        assert.deepEqual([box.x, box.width, box.y + box.height], [0, page.viewportSize().width, 720], "a sheet at the bottom of a phone")
+        assert.equal(await field("phone").evaluate((el) => getComputedStyle(el).fontSize), "16px", "iOS must not zoom in")
+      }
+      await page.keyboard.press("Enter")
+      await wait("[name=phone][aria-invalid=true]")
+      assert.equal(await focused(), "phone", "focus moves to the first mistake")
+      assert.equal(await panel.locator("[aria-invalid=true]").count(), 2)
+      await field("phone").fill("+1 555 0100")
+      await field("name").fill("fail")
+      await page.keyboard.press("Escape")
+      await page.waitForSelector("[data-slot=popover-content]:popover-open", { state: "detached" })
+      await page.waitForFunction(() => document.activeElement.matches("[data-slot=popover-trigger]"))
+      await page.keyboard.press("Enter")
+      await wait("[data-slot=popover-content]:popover-open")
+      assert.equal(await field("phone").inputValue(), "+1 555 0100", "typed text survives closing")
+      await field("consent").press("Space")
+      await field("phone").press("Enter")
+      await wait("[role=alert]:has-text('not sent')")
+      assert.equal(await field("phone").inputValue(), "+1 555 0100", "a failed form stays filled in")
+      await settled()
+      assert(!(await panel.evaluate((el) => el.innerHTML)).includes("555 0100"), "values stay out of the markup")
+      const before = await size()
+      await field("name").fill("Dana")
+      await click("button:has-text('Try again')")
+      await wait("[data-slot=contact-popover-sent]:not([inert])")
+      await settled()
+      assert.deepEqual(await size(), before, "the panel keeps its size")
+      assert.equal(await field("phone").inputValue(), "", "the form is cleared")
+      assert.equal(await page.evaluate(() => document.activeElement.textContent), "Close")
+      await page.keyboard.press("Enter")
+      await page.waitForSelector("[data-slot=popover-content]:popover-open", { state: "detached" })
+      // The trap for bots is not sent while it is empty.
+      await wait("[role=status]:text-is('Sent: name, phone, consent')")
+      await click("[data-slot=popover-trigger]")
+      await wait("[data-slot=contact-popover-form]:not([inert])")
+      await page.waitForFunction(() => document.activeElement.getAttribute("name") === "name")
+      await page.keyboard.press("Escape")
+      break
+    }
     case "infinite-grid": {
       const grid = page.locator('[data-slot="infinite-grid"]')
       const stage = grid.locator(":scope > [aria-hidden=true]")
@@ -421,6 +502,29 @@ async function exercise(page, slug) {
       await page.waitForSelector("dialog[open]", { state: "detached" })
       await wait("[role=status]:has-text('Closed')")
       break
+    case "cart-popover": {
+      const panel = page.locator("[data-slot=cart-popover-panel]")
+      const phone = page.viewportSize().width < 640
+      await click("[data-slot=cart-popover-trigger]")
+      await wait("[data-slot=cart-popover-panel]")
+      // A sheet on a phone is modal, the popover on a wide screen is not
+      assert.equal(await panel.evaluate((el) => el.matches(":modal")), phone)
+      await click("button[aria-label='Increase quantity of Podcast Workbook']")
+      await wait("[data-slot=cart-popover-trigger][aria-label='Cart, 4 items']")
+      await wait("[data-slot=cart-popover-panel]:has-text('$252.30')")
+      // The focus goes on to the next item, then to the empty cart
+      const focused = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.dataset.slot)
+      await page.locator("button[aria-label^='Remove Web']").press("Enter")
+      assert.equal(await focused(), "Remove Podcast Workbook")
+      await page.keyboard.press("Enter")
+      await wait("[data-cart-empty]")
+      assert.equal(await focused(), "cart-popover-panel")
+      await page.keyboard.press("Escape")
+      await page.waitForSelector("[data-slot=cart-popover-panel]", { state: "hidden" })
+      assert.equal(await focused(), "Cart, 0 items")
+      await wait("[role=status]:has-text('podcast: removed')")
+      break
+    }
     case "popover":
       await click("[data-slot=popover-trigger]")
       await wait("[role=dialog]:popover-open")
@@ -1000,8 +1104,8 @@ async function exercise(page, slug) {
       await wait("tbody tr:first-child:has-text('INV-005')")
       await click("[data-page-step='1']")
       await wait("[role=status]:has-text('Page 2')")
-      await page.locator("input[data-table-search]").fill("glob")
-      await wait("tbody tr:visible:has-text('Globex')")
+      await page.locator("input[data-table-search]").fill("maps")
+      await wait("tbody tr:visible:has-text('Arkelmo Maps')")
       assert.equal(await page.locator("tbody tr[data-slot=data-table-row]:visible").count(), 1)
       // The checkbox mark is drawn over the input: toggle it from the keyboard
       await page.locator("tbody tr:visible input[data-row-select]").focus()

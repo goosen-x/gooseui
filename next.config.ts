@@ -31,6 +31,22 @@ const movedToBlocks = (
   ]
 }
 
+// Removed on 2026-12-26: a bar, a cart or a form is a component of its own, not one more header
+const removedHeaders = ["announcement", "portfolio", "game", "shop", "cobrand"].flatMap((slug) =>
+  ["", "/ru"].map((prefix) => ({
+    source: `${prefix}/docs/blocks/headers/header-${slug}`,
+    destination: `${prefix}/docs/blocks/headers`,
+    permanent: true,
+  })),
+)
+
+// The newsroom header was the mega menu with another panel, now it is `panel="full"`
+const newsroomHeader = ["", "/ru"].map((prefix) => ({
+  source: `${prefix}/docs/blocks/headers/header-newsroom`,
+  destination: `${prefix}/docs/blocks/headers/header-mega-menu`,
+  permanent: true,
+}))
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   // DISABLED: cacheComponents causes CPU usage on static routes in Next.js 16
@@ -285,6 +301,8 @@ const nextConfig: NextConfig = {
         destination: "/ru/docs/components/toast",
         permanent: true,
       },
+      ...removedHeaders,
+      ...newsroomHeader,
       ...movedToBlocks("mega-menu", "header-mega-menu"),
       ...movedToBlocks("navigation-menu", "navigation-menu", "headers", "components", true),
       ...movedToBlocks("morphing-header", "header-morphing"),

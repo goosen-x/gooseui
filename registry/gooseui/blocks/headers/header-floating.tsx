@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils"
 import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderFloatingMenu,
-  HeaderFloatingNav,
   HeaderFloatingRoot,
 } from "@/registry/gooseui/blocks/headers/header-floating.client"
 import { Input } from "@/registry/gooseui/ui/input"
 import {
+  NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuList,
@@ -84,8 +84,12 @@ export interface HeaderFloatingProps {
   accentColor?: string
   /** Text colour on the accent. Default: `var(--primary-foreground)`. */
   accentForeground?: string
-  /** Put the capsule on a contrasting band with a rounded page edge under it. */
-  band?: boolean
+  /** Two capsules, the logo with links and the buttons, instead of one. */
+  split?: boolean
+  /** Take no room, so that the first section starts under the capsule. */
+  overlay?: boolean
+  /** More buttons before the call to action: a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
   className?: string
   /** Render links with your router's link component. */
   renderLink?: (props: HeaderFloatingLinkProps) => React.ReactNode
@@ -138,20 +142,26 @@ const focusRing =
 const tint =
   "hover:bg-(--header-accent-tint) focus-visible:bg-(--header-accent-tint)"
 
+// No border: the shadow alone lifts the capsule off the page.
+const capsule =
+  "pointer-events-auto flex min-h-14 items-center rounded-full bg-background/80 px-2 text-foreground shadow-lg shadow-black/10 backdrop-blur-md group-data-compact/floating:min-h-12 motion-safe:transition-[min-height] motion-safe:duration-200 dark:bg-muted/80 dark:shadow-black/40"
+
 /* -------------------------------------------------------------------------- */
 /* Component                                                                  */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Floating capsule header: a rounded, translucent bar inset from the page
- * edges, with a services dropdown, plain links and a call-to-action pill.
+ * Floating capsule header: a rounded, translucent bar that hangs over the page
+ * and stays in view, with a services dropdown, plain links and a
+ * call-to-action pill. `split` breaks it into two capsules with the page
+ * showing between them.
  *
  * Server component. The dropdown is the NavigationMenu (keyboard, Escape and
  * outside clicks built in) and the mobile panel drops out of the capsule; both
  * live in a small client island and get their links as server-rendered
  * children.
- * The header is sticky; pass `band={false}` for a transparent strip so the
- * capsule floats over the content.
+ * The header is sticky. With `overlay` it takes no room, so a photo or a colour
+ * of the first section reaches the top edge of the page.
  */
 export function HeaderFloating({
   brand = "Arkelmo",
@@ -168,7 +178,9 @@ export function HeaderFloating({
   ctaHref = "#start",
   accentColor,
   accentForeground,
-  band = true,
+  split = false,
+  overlay = false,
+  tools,
   className,
   renderLink = defaultRenderLink,
 }: HeaderFloatingProps) {
@@ -288,7 +300,7 @@ export function HeaderFloating({
   )
 
   const desktopNav = (
-    <HeaderFloatingNav
+    <NavigationMenu
       aria-label={labels.navigation}
       className="min-w-0 max-lg:hidden"
     >
@@ -353,7 +365,7 @@ export function HeaderFloating({
           )
         })}
       </NavigationMenuList>
-    </HeaderFloatingNav>
+    </NavigationMenu>
   )
 
   const mobileItem = cn(
@@ -431,68 +443,88 @@ export function HeaderFloating({
     </>
   )
 
+  const buttons = (
+    <div
+      className={cn(
+        "flex min-w-0 items-center justify-self-end",
+        (expandedActions || tools || split) && "shrink-0",
+      )}
+    >
+      <div className="hidden min-w-0 items-center gap-1 lg:flex">
+        {actions(false)}
+      </div>
+      {tools && <div className="flex shrink-0 items-center gap-1">{tools}</div>}
+      {ctaHref && (
+        <div
+          className={cn(
+            "hidden min-w-0 lg:block",
+            tools && "ms-1",
+            expandedActions && "max-w-52",
+          )}
+        >
+          {cta()}
+        </div>
+      )}
+      {cartHref &&
+        renderLink({
+          href: cartHref,
+          title: labels.cart,
+          className: cn(
+            "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full",
+            tint,
+            focusRing,
+          ),
+          children: (
+            <>
+              <ShoppingCart className="size-5" aria-hidden="true" />
+              <span className="sr-only">{labels.cart}</span>
+            </>
+          ),
+        })}
+      <HeaderFloatingMenu
+        labels={{ open: labels.openMenu, close: labels.closeMenu }}
+        // The panel hangs from its capsule, and the right one is narrow
+        panelClassName={
+          split ? "start-auto end-0 w-[calc(100vw-2rem)]" : undefined
+        }
+      >
+        {mobilePanel}
+      </HeaderFloatingMenu>
+    </div>
+  )
+
   return (
     <HeaderFloatingRoot
       data-slot="header-floating"
       className={cn(
-        "group/floating sticky top-0 z-50 w-full",
-        band ? "bg-foreground pt-2.5 dark:bg-muted" : "pointer-events-none",
+        "group/floating pointer-events-none sticky top-0 z-50 w-full",
+        overlay && "h-0",
         className,
       )}
       style={style}
     >
-      <div
-        className={cn(
-          "px-4 pt-4 pb-3 lg:px-8 lg:pt-[1.1875rem] group-data-compact/floating:pt-[0.4375rem] motion-safe:transition-[padding] motion-safe:duration-200",
-          band &&
-            "rounded-t-[1.75rem] bg-linear-to-b from-muted to-background dark:from-background",
-        )}
-      >
-        <div
-          className={cn(
-            "pointer-events-auto relative mx-auto flex min-h-14 group-data-compact/floating:min-h-12 motion-safe:transition-[min-height] motion-safe:duration-200 max-w-[90rem] items-center justify-between gap-4 rounded-full border bg-background/70 px-2 text-foreground shadow-sm backdrop-blur-md",
-            !expandedActions && "lg:grid lg:grid-cols-[1fr_auto_1fr]",
-          )}
-        >
-          {home}
-          {desktopNav}
+      <div className="px-4 pt-4 pb-3 group-data-compact/floating:pt-2 motion-safe:transition-[padding] motion-safe:duration-200 lg:px-8">
+        {split ? (
+          <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3">
+            <div className={cn(capsule, "relative min-w-0 gap-6 pe-4 lg:pe-2")}>
+              {home}
+              {desktopNav}
+            </div>
+            <div className={cn(capsule, "relative shrink-0")}>{buttons}</div>
+          </div>
+        ) : (
           <div
             className={cn(
-              "flex min-w-0 items-center justify-self-end",
-              expandedActions && "shrink-0",
+              capsule,
+              "relative mx-auto max-w-[90rem] justify-between gap-4",
+              !expandedActions && "lg:grid lg:grid-cols-[1fr_auto_1fr]",
             )}
           >
-            <div className="hidden min-w-0 items-center gap-1 lg:flex">
-              {actions(false)}
-              {ctaHref && (
-                <div className={cn("min-w-0", expandedActions && "max-w-52")}>
-                  {cta()}
-                </div>
-              )}
-            </div>
-            {cartHref &&
-              renderLink({
-                href: cartHref,
-                title: labels.cart,
-                className: cn(
-                  "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full",
-                  tint,
-                  focusRing,
-                ),
-                children: (
-                  <>
-                    <ShoppingCart className="size-5" aria-hidden="true" />
-                    <span className="sr-only">{labels.cart}</span>
-                  </>
-                ),
-              })}
-            <HeaderFloatingMenu
-              labels={{ open: labels.openMenu, close: labels.closeMenu }}
-            >
-              {mobilePanel}
-            </HeaderFloatingMenu>
+            {home}
+            {desktopNav}
+            {buttons}
           </div>
-        </div>
+        )}
       </div>
     </HeaderFloatingRoot>
   )
