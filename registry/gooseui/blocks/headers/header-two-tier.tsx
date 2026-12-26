@@ -641,12 +641,12 @@ export function HeaderTwoTier({
                 className: cn(
                   accentButton,
                   "h-auto min-h-10 py-1 lg:min-h-9 lg:rounded-lg lg:border lg:border-border lg:bg-background lg:text-foreground lg:shadow-xs lg:hover:bg-accent lg:hover:brightness-100 lg:dark:bg-input/30",
-                  cartHref && "max-lg:size-10 max-lg:px-0",
+                  (cartHref || tools) && "max-lg:size-10 max-lg:px-0",
                   focusRing,
                 ),
                 children: (
                   <>
-                    {cartHref && (
+                    {(cartHref || tools) && (
                       <UserRound
                         aria-hidden="true"
                         className="size-5 lg:hidden"
@@ -654,7 +654,7 @@ export function HeaderTwoTier({
                     )}
                     <span
                       className={cn(
-                        cartHref && "max-lg:sr-only",
+                        (cartHref || tools) && "max-lg:sr-only",
                         "max-w-[30vw] wrap-anywhere whitespace-normal text-center leading-tight lg:max-w-[14rem]",
                       )}
                     >
