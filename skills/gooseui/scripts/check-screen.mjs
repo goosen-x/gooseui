@@ -243,7 +243,12 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
   }))
 
   // ── state of the data ──────────────────────────────────────────────────
-  const stale = lines.filter((l) => l.text.length < 60 && /устарел|давно не обнов|сбор отстаёт|\bstale\b|\boutdated\b/i.test(l.text))
+  // What the first view already tells: its headings and alerts are the answer of the screen, the rest are details.
+  const early = (el) => !nav(el) && top(el) < view * 0.95
+  const calm = /(?:ничего|никто) не (?:требу|жд)[а-яё]*(?: внимания)?|внимани[ея] не требу[а-яё]*|(?:сбоев|ошибок|просроченных|проблем) нет|(?:нет|без) (?:сбоев|ошибок|просроченных|проблем)|nothing (?:needs|requires|to)|\b(?:no|zero|0|without) (?:errors?|failures?|problems?|issues?)/gi
+  const answer = all.filter((el) => el.matches("h1, h2, h3, [role=alert], [role=status], [data-slot=alert]") && shown(el) && early(el)).map((el) => plain(el.textContent).replace(calm, "")).join(". ")
+  const OLD = /устарел|давно не обнов|отста[её]т|отстают|перестал|не обновля|не приход|\b(?:stale|outdated|out of date|behind|stopped|(?:hours?|days?|weeks?) old)\b/i
+  const stale = OLD.test(answer) ? [] : lines.filter((l) => l.text.length < 60 && /устарел|давно не обнов|сбор отстаёт|\bstale\b|\boutdated\b/i.test(l.text))
   add("stale-data", stale.some((l) => top(l.el) < view) ? "high" : "medium", stale)
   const NONE = /^(?:—|–|-|−|n\/a|нет|нет данных|пусто|none|empty|no data|null)?$/i
   const gaps = tables.flatMap((t) =>
@@ -265,10 +270,13 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
       const loud = ["red", "amber"].includes(signal(css(el).color) || signal(css(el).backgroundColor))
       return loud ? text.length < 90 && /\p{L}{2}/u.test(text) && (/\d/.test(text) || ALARM.test(text)) : text.length < 48 && ALARM.test(text)
     })
+  // A wider list than ALARM: here it only decides whether the screen speaks, so a vague word does no harm.
+  const TROUBLE = new RegExp(`${ALARM.source}|${OLD.source}|внимани|срочно|кончи|кончают|застря|зависл|не дош|не сделан|не собран|неизвестно|хватит на|останови|сломал|\\battention\\b|\\burgent|\\bruns? out\\b|\\brunning out\\b|\\bstuck\\b|\\bbroken\\b|\\bblocked\\b|\\bmissing\\b|\\bunknown\\b`, "i")
+  const speaks = TROUBLE.test(answer) || lines.some((l) => early(l.el) && TROUBLE.test(plain(l.el.textContent).replace(calm, "")))
   // The same mark on many rows is a state in a list, not an alarm.
   const kinds = Map.groupBy(alarms, (l) => l.text.replace(/\d+/g, "0"))
   const rare = alarms.filter((l) => kinds.get(l.text.replace(/\d+/g, "0")).length <= 3)
-  if (rare.length && !rare.some((l) => top(l.el) < view * 0.95)) {
+  if (rare.length && !TROUBLE.test(answer) && !rare.some((l) => top(l.el) < view * 0.95)) {
     const screens = top(rare[0].el) / view
     add("alarm-below", screens > 1.5 ? "high" : "medium", rare, { screens: Math.ceil(screens) })
   }
@@ -367,6 +375,7 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
     screens: +screens.toFixed(1),
     height: Math.round(root.scrollHeight + H - view),
     alarms: rare.slice(0, 8).map((t) => t.text.slice(0, 80)),
+    speaks,
     findings: found.sort((a, b) => order[a.level] - order[b.level]),
   }
 }
@@ -377,7 +386,7 @@ export function compareScreens(reports) {
   const wide = reports.filter((r) => r.width === widest)
   const [home, ...rest] = wide
   const loud = rest.filter((r) => r.alarms.length)
-  if (home && !home.alarms.length && loud.length) {
+  if (home && !home.alarms.length && !home.speaks && loud.length) {
     home.findings.unshift({
       id: "home-silent", level: "high", count: loud.length, measure: { screens: loud.length },
       where: loud.slice(0, 5).map((r) => ({ section: r.title, text: r.alarms[0], selector: "", top: 0, url: r.url })),

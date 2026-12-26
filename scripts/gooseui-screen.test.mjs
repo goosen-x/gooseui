@@ -83,6 +83,13 @@ test("a silent first screen and shared places are told once", () => {
     screen("stock", [], ["Backup failed"]),
   ])
   assert.deepEqual(loud[0].findings, [])
+
+  // Or tells about it in its own words, for example in a link
+  const told = compareScreens([
+    { ...screen("home"), speaks: true },
+    screen("stock", [], ["Backup failed"]),
+  ])
+  assert.deepEqual(told[0].findings, [])
 })
 
 test("reports name the place, the advice and the component", () => {
@@ -145,6 +152,11 @@ const pages = {
     <div aria-hidden="true"><a href="/good" tabindex="-1" style="display:inline-block;width:44px;height:44px"></a></div>
     <div inert><button style="width:44px;height:44px"></button><p style="color:#bbb">закрытое окно</p></div>
     <style>@keyframes show{from{opacity:.2}}</style><p style="animation:show 1s both">Показаны заказы за неделю.</p>`),
+  // The screen answers at the top, the same words below are details
+  "/told": shell(`<h1>Копии</h1><h2>Копию не сделали, данные устарели</h2><p><a href="/bad">Деньги на сервере кончаются через 6 дней</a></p>
+    <p>база: данные устарели</p><div style="height:2600px"></div><p style="color:#c00">Копия базы: сбой, 3 дня</p>`),
+  // Calm words are not a warning, so the late order below is still news
+  "/calm": shell(`<h1>Заказы</h1><h2>Ничего не требует внимания, сбоев нет</h2><div style="height:2600px"></div><p style="color:#c00">Копия базы: сбой, 3 дня</p>`),
   "/site": shell(`<h1 style="position:absolute;width:1px;height:1px;overflow:hidden">Мастерская</h1><p>Чиним велосипеды.</p><div style="height:9000px"></div><p style="color:#c00">Скачать прайс</p><footer>© 2026</footer>`),
 }
 
@@ -161,7 +173,7 @@ test("finds what people stumble over and keeps quiet about good screens", { time
     readdirSync(tmpdir()).filter((name) => /^gooseui-screen-(?!test)/.test(name))
   const before = profiles()
   const at = (path) => `http://127.0.0.1:${server.address().port}${path}`
-  const reports = await checkScreens(["/", "/bad", "/good", "/site", "/missing"].map(at), { wait: 50, shots: true, lang: "ru" })
+  const reports = await checkScreens(["/", "/bad", "/good", "/told", "/calm", "/site", "/missing"].map(at), { wait: 50, shots: true, lang: "ru" })
   const ids = (path, width) => reports.find((r) => r.url === at(path) && r.width === width).findings.map((f) => f.id)
 
   for (const width of [390, 1440]) {
@@ -169,12 +181,16 @@ test("finds what people stumble over and keeps quiet about good screens", { time
     for (const id of ["raw-error", "broken-value", "stale-data", "said-many-times", "bare-number", "machine-words", "iso-date", "low-contrast", "alarm-below", "colour-only", "control-without-name", "field-without-label", "system-control", "bar-without-value", "icons-without-words", "no-page-title"])
       assert(bad.includes(id), `${width}: ${id} is missing in ${bad}`)
     assert.deepEqual(ids("/good", width), [], `good ${width}`)
+    assert.deepEqual(ids("/told", width), [], `told ${width}`)
+    assert.deepEqual(ids("/calm", width), ["alarm-below"], `calm ${width}`)
     // A long public page may put a price link at its end
     assert.deepEqual(ids("/site", width), [], `site ${width}`)
   }
   assert(ids("/bad", 390).includes("columns-cut"))
   assert(!ids("/bad", 1440).includes("columns-cut"))
   assert(ids("/", 1440).includes("home-silent"))
+  const speaks = (path) => reports.find((r) => r.url === at(path)).speaks
+  assert.deepEqual([speaks("/"), speaks("/told"), speaks("/calm"), speaks("/good")], [false, true, false, false])
   const pale = reports.find((r) => r.url === at("/bad")).findings.find((f) => f.id === "low-contrast")
   assert(pale.measure.worst > 2 && pale.measure.worst < 4.5, `${pale.measure.worst}`)
   const missing = reports.find((r) => r.url === at("/missing"))

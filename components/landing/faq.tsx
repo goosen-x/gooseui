@@ -102,7 +102,8 @@ export function FAQ() {
           numbered
           name="landing-faq"
           items={items}
-          className="mx-auto max-w-4xl"
+          // The numbers of the component are too pale to read on this background
+          className="mx-auto max-w-4xl [&_details:not([open])>summary_.font-mono]:text-muted-foreground/85"
         />
       </div>
     </section>
