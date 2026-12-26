@@ -3,18 +3,19 @@ import { join } from "node:path"
 import { McpServer } from "@modelcontextprotocol/server"
 import { z } from "zod"
 import registry from "../../public/r/registry.json"
+import { questions, rules } from "../../skills/gooseui/scripts/screen-rules.mjs"
 import { PUBLISHED_BLOCKS } from "../config/blocks-registry"
 import { getNavItemBySlug } from "../config/docs-navigation"
 import { getInstallPackageName } from "../config/registry"
 import { matchInteraction, planSite } from "./site-brief"
 import { siteKits } from "./site-kits"
-import { readControlAudit, readGooseUISkill } from "./skill"
+import { readControlAudit, readGooseUISkill, readScreenCheck } from "./skill"
 
 const behaviorPolicy =
   "Start with the unmodified component. Preserve its documented placement, visibility, interaction, keyboard and focus behavior unless the user requests a change. Use variants and theme tokens first. Keep one focus target per action. Avoid styling decorative icons as extra buttons. Check focus outlines clear labels, icons and adjacent content. Compare the rendered page with the reference before and after the action, on desktop and phone. Avoid forcing visibility or scrolling a control into view to make a test pass."
 
 const componentPolicy =
-  "Map every interaction including footer links, nested and mobile controls. Pass late additions through interactions again. Search the main registry by behavior before using a generic Button, icon or link. Check the theme, review the local interaction inventory and run the audit before handoff. Ask before adding an unavailable control. " +
+  "Map every interaction including footer links, nested and mobile controls. Pass late additions through interactions again. Search the main registry by behavior before using a generic Button, icon or link. Check the theme, review the local interaction inventory, run the audit and check_screen before handoff. Ask before adding an unavailable control. " +
   behaviorPolicy
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]*$/)
@@ -46,9 +47,11 @@ const catalog = registry.items.map(({ name, title, type, description }) => {
   ]
     .join(" ")
     .toLowerCase()
-  return { name, title, type, description, docs, keywords, russian }
+  const aliases = page?.keywords?.map((word) => word.toLowerCase())
+  return { name, title, type, description, docs, keywords, russian, aliases }
 })
 const items = new Map(catalog.map((item) => [item.name, item]))
+const describe = (name: string) => ({ name, docs: items.get(name)?.docs })
 
 function result(data: unknown) {
   return { content: [{ type: "text" as const, text: JSON.stringify(data) }] }
@@ -69,7 +72,7 @@ function install(names: readonly string[], manager: keyof typeof runners) {
 
 export function createGooseUIServer() {
   const server = new McpServer(
-    { name: "gooselabs", version: "1.3.0" },
+    { name: "gooselabs", version: "1.4.0" },
     {
       instructions:
         "For full GooseUI sites, pass the feature brief without private data to get_site_kit. Use search_components and get_component for each control. The build_site prompt provides the complete workflow. " +
@@ -122,7 +125,6 @@ export function createGooseUIServer() {
       if (!task && !brief) return failure("Provide a task or feature brief.")
       const plan = planSite(task, brief)
       const published = (name: string) => items.has(name)
-      const describe = (name: string) => ({ name, docs: items.get(name)?.docs })
       const review = interactions.map((action) => {
         const exact = action.toLowerCase().replace(/^@gooseui\//, "")
         const matches = published(exact)
@@ -168,6 +170,55 @@ export function createGooseUIServer() {
   )
 
   server.registerTool(
+    "check_screen",
+    {
+      description:
+        "Get the local checker for finished screens. It opens them in Chrome at phone and desktop width and lists what people stumble over: cut tables, raw errors, old data that looks fresh, meaning carried by colour alone, icons without words. Pass finding ids from its JSON report to get the components that fix them. Never send screens or reports, they stay on the computer.",
+      inputSchema: z.object({
+        findings: z.array(z.string().max(40)).max(60).optional(),
+        language: z.enum(["en", "ru"]).default("en"),
+        includeSource: z.boolean().optional(),
+        packageManager: packageManagerSchema,
+      }),
+      annotations,
+    },
+    ({ findings = [], language, includeSource, packageManager }) => {
+      const known = Object.keys(rules) as (keyof typeof rules)[]
+      const ids = known.filter(
+        (id) => !findings.length || findings.includes(id),
+      )
+      const unknown = findings.filter((id) => !ids.some((one) => one === id))
+      if (unknown.length)
+        return failure(
+          `Unknown findings: ${unknown.join(", ")}. Use ids from the JSON report: ${known.join(", ")}.`,
+        )
+      const names = [...new Set(ids.flatMap((id): string[] => rules[id].use))]
+      return result({
+        download: `${registry.homepage}/gooseui-screen.mjs`,
+        ...(includeSource ? { source: readScreenCheck() } : {}),
+        command: `node check-screen.mjs http://localhost:3000/ http://localhost:3000/orders --lang ${language} --json screens.json --html screens.html`,
+        instructions:
+          "Save the source as check-screen.mjs, inspect it and run it on every screen of the running project, the first screen first. It needs Node 22 and an installed Chrome. Fix important findings before handoff and run it again. Look at the screenshots in the HTML report and answer the questions yourself, a program cannot. Show the owner what is left in plain words.",
+        findings: ids.map((id) => {
+          const [title, why, fix] = rules[id][language]
+          return {
+            id,
+            title,
+            why,
+            fix,
+            components: rules[id].use.map(describe),
+          }
+        }),
+        install:
+          findings.length && names.length
+            ? install(names, packageManager)
+            : null,
+        questions: questions[language],
+      })
+    },
+  )
+
+  server.registerTool(
     "search_components",
     {
       description:
@@ -181,16 +232,24 @@ export function createGooseUIServer() {
     },
     ({ query, offset, limit }) => {
       const phrase = query.toLowerCase().replace(/^@gooseui\//, "")
-      const words = phrase.split(/\s+/)
+      // Russian endings differ: “лимиты” must find “лимит”.
+      const words = phrase
+        .split(/\s+/)
+        .map((word) =>
+          /^[а-яё]{5,}$/.test(word)
+            ? word.slice(0, word.length > 6 ? -2 : -1)
+            : word,
+        )
       const matches = catalog.filter((item) =>
         words.every((word) => item.keywords.includes(word)),
       )
       const rank = (item: (typeof catalog)[number]) => {
         if (item.name === phrase || item.title.toLowerCase() === phrase)
           return 0
+        if (item.aliases?.includes(phrase)) return 1
         if (item.name.startsWith(phrase) || item.russian?.startsWith(phrase))
-          return 1
-        return 2
+          return 2
+        return 3
       }
       matches.sort(
         (a, b) =>
@@ -202,7 +261,7 @@ export function createGooseUIServer() {
         total: matches.length,
         items: matches
           .slice(offset, offset + limit)
-          .map(({ keywords, russian, ...item }) => item),
+          .map(({ keywords, russian, aliases, ...item }) => item),
       })
     },
   )
