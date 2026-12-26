@@ -3,7 +3,6 @@ import { headerProps } from "@/lib/blocks/header-props"
 import { HeaderCentered } from "@/registry/gooseui/blocks/headers/header-centered"
 import { HeaderDocs } from "@/registry/gooseui/blocks/headers/header-docs"
 import { HeaderFloating } from "@/registry/gooseui/blocks/headers/header-floating"
-import { HeaderNewsroom } from "@/registry/gooseui/blocks/headers/header-newsroom"
 import { HeaderTwoTier } from "@/registry/gooseui/blocks/headers/header-two-tier"
 import { ClassicHeader } from "./classic-header"
 import { HeaderActions } from "./header-actions"
@@ -85,7 +84,5 @@ export function HeaderRenderer({
       return <HeaderDocs {...base} github={null} />
     case "header-16":
       return <HeaderCentered {...base} />
-    case "header-21":
-      return <HeaderNewsroom {...base} featuredLinks={links} />
   }
 }

@@ -312,8 +312,8 @@ export const BLOCK_ITEMS: BlockItem[] = [
     slug: "header-mega-menu",
     name: "Mega Menu Header",
     description: {
-      en: "Header with full-width mega menu dropdowns",
-      ru: "Хедер с мега-меню на всю ширину",
+      en: "Header with a big menu: sections on the left, links on the right. As a panel or as a shelf from edge to edge",
+      ru: "Хедер с большим меню: слева разделы, справа ссылки. Панелью или полкой от края до края",
     },
     category: "headers",
     isNew: true,
@@ -394,17 +394,6 @@ export const BLOCK_ITEMS: BlockItem[] = [
     category: "headers",
     isNew: true,
     blockId: "header-20",
-  },
-  {
-    slug: "header-newsroom",
-    name: "Newsroom Header",
-    description: {
-      en: "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form",
-      ru: "Хедер медиа: панель разделов с превью статей, панели «Форматы» и «Ещё», живой поиск, анимированная смена темы и форма подписки",
-    },
-    category: "headers",
-    isNew: true,
-    blockId: "header-21",
   },
   {
     slug: "header-search",

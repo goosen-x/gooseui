@@ -1437,8 +1437,8 @@
       "comment": ""
     },
     "header-newsroom": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "похож на мегаменю хедер, если одинаковые, то пропсы"
     },
     "header-cobrand": {
       "status": "delete",

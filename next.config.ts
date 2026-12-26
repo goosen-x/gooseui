@@ -40,6 +40,13 @@ const removedHeaders = ["announcement", "portfolio", "game", "shop", "cobrand"].
   })),
 )
 
+// The newsroom header was the mega menu with another panel, now it is `panel="full"`
+const newsroomHeader = ["", "/ru"].map((prefix) => ({
+  source: `${prefix}/docs/blocks/headers/header-newsroom`,
+  destination: `${prefix}/docs/blocks/headers/header-mega-menu`,
+  permanent: true,
+}))
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   // DISABLED: cacheComponents causes CPU usage on static routes in Next.js 16
@@ -295,6 +302,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       ...removedHeaders,
+      ...newsroomHeader,
       ...movedToBlocks("mega-menu", "header-mega-menu"),
       ...movedToBlocks("navigation-menu", "navigation-menu", "headers", "components", true),
       ...movedToBlocks("morphing-header", "header-morphing"),

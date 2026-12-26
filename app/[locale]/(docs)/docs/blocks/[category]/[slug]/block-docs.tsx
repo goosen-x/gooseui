@@ -121,8 +121,30 @@ const megaEn = {
       "English texts",
       "Texts of the logo link, menu trigger and buttons",
     ],
-    ["signInHref", "string", '"#sign-in"', "Where the ghost button leads"],
-    ["ctaHref", "string", '"#get-started"', "Where the main button leads"],
+    [
+      "panel",
+      '"card" | "full"',
+      '"card"',
+      "A panel under the bar, or a shelf from edge to edge",
+    ],
+    [
+      "tools",
+      "ReactNode",
+      "-",
+      "Your buttons on the right: a cart, a contact form, a theme switch",
+    ],
+    [
+      "signInHref",
+      "string | null",
+      '"#sign-in"',
+      "Where the ghost button leads, null hides it",
+    ],
+    [
+      "ctaHref",
+      "string | null",
+      '"#get-started"',
+      "Where the main button leads, null hides it",
+    ],
     ["className", "string", "-", "Classes for the header"],
     [
       "renderLink",
@@ -215,8 +237,30 @@ const megaRu: typeof megaEn = {
       "английские тексты",
       "Тексты ссылки на главную, кнопки меню и кнопок справа",
     ],
-    ["signInHref", "string", '"#sign-in"', "Куда ведёт прозрачная кнопка"],
-    ["ctaHref", "string", '"#get-started"', "Куда ведёт главная кнопка"],
+    [
+      "panel",
+      '"card" | "full"',
+      '"card"',
+      "Панель под хедером или полка от края до края",
+    ],
+    [
+      "tools",
+      "ReactNode",
+      "-",
+      "Свои кнопки справа: корзина, форма заявки, смена темы",
+    ],
+    [
+      "signInHref",
+      "string | null",
+      '"#sign-in"',
+      "Куда ведёт прозрачная кнопка, null её убирает",
+    ],
+    [
+      "ctaHref",
+      "string | null",
+      '"#get-started"',
+      "Куда ведёт главная кнопка, null её убирает",
+    ],
     ["className", "string", "-", "Классы хедера"],
     [
       "renderLink",
@@ -1528,20 +1572,6 @@ const SECTIONS: Record<
     note: {
       en: "The wide panel comes from catalog, the links next to it from nav. An empty catalog removes the button.",
       ru: "Широкая панель берётся из catalog, ссылки рядом из nav. С пустым catalog кнопки не будет.",
-    },
-  },
-  "header-newsroom": {
-    name: "HeaderNewsroom",
-    file: "headers/header-newsroom",
-    props: `brand="Arkelmo"
-  categories={[{
-    slug: "tech",
-    name: "Tech",
-    articles: [{ slug: "chips", title: "New chips", date: "2026-05-12" }],
-  }]}`,
-    note: {
-      en: "Sections, formats and search open on top of the page. Articles for the panels come through categories.",
-      ru: "Разделы, форматы и поиск открываются поверх страницы. Статьи для панелей передаются в categories.",
     },
   },
   "hero-cover": {

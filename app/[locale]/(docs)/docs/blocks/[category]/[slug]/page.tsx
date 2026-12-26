@@ -33,7 +33,7 @@ const en = {
   working:
     "We're working on this block. Join the waitlist to get notified when it's ready.",
   waitlist: "Join Waitlist",
-  examples: "Examples",
+  examples: "Variants",
   more: (name: string) => `More ${name} Blocks`,
 }
 
@@ -158,7 +158,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
       {examples.length > 0 && (
         <section className="space-y-6">
           <h2
-            id="examples"
+            id="variants"
             className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
           >
             {t.examples}
@@ -175,7 +175,6 @@ export default async function BlockPage({ params }: BlockPageProps) {
                 blockId={example.id}
                 title={`${block.name}: ${pick(example.title, locale)}`}
                 device="desktop"
-                height={example.height}
               />
               <CodeBlock className="mt-4">{example.code}</CodeBlock>
             </div>

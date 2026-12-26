@@ -1,13 +1,8 @@
 "use client"
 
-import { ChevronDown, X } from "lucide-react"
+import { X } from "lucide-react"
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/registry/gooseui/ui/dropdown-menu"
 import {
   Sheet,
   SheetClose,
@@ -19,54 +14,6 @@ import {
 
 const focusRing =
   "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-
-/* -------------------------------------------------------------------------- */
-/* Nav dropdown                                                               */
-/* -------------------------------------------------------------------------- */
-
-export interface HeaderTwoTierDropdownProps {
-  label: string
-  /** Server-rendered links with role="menuitem" */
-  children: React.ReactNode
-  /** Marks the trigger when one of its links is the current page */
-  active?: boolean
-}
-
-/** GooseUI DropdownMenu that also closes when one of its links is clicked */
-export function HeaderTwoTierDropdown({
-  label,
-  children,
-  active,
-}: HeaderTwoTierDropdownProps) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        data-active={active || undefined}
-        className={cn(
-          "group/dd inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm text-foreground transition-colors hover:bg-accent aria-expanded:bg-accent data-active:font-semibold",
-          focusRing,
-        )}
-      >
-        {label}
-        <ChevronDown
-          aria-hidden="true"
-          className="size-4 transition-[rotate,color] duration-200 group-aria-expanded/dd:rotate-180 group-aria-expanded/dd:text-[var(--header-accent)] motion-reduce:transition-none"
-        />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        sideOffset={6}
-        className="min-w-56 rounded-2xl border bg-popover p-2 shadow-lg"
-        onClick={(event) => {
-          if (event.target instanceof Element && event.target.closest("a"))
-            event.currentTarget.hidePopover()
-        }}
-      >
-        {children}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
 
 /* -------------------------------------------------------------------------- */
 /* Mobile menu                                                                */
