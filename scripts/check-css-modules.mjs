@@ -451,6 +451,29 @@ async function exercise(page, slug) {
       await page.waitForSelector("dialog[open]", { state: "detached" })
       await wait("[role=status]:has-text('Closed')")
       break
+    case "cart-popover": {
+      const panel = page.locator("[data-slot=cart-popover-panel]")
+      const phone = page.viewportSize().width < 640
+      await click("[data-slot=cart-popover-trigger]")
+      await wait("[data-slot=cart-popover-panel]")
+      // A sheet on a phone is modal, the popover on a wide screen is not
+      assert.equal(await panel.evaluate((el) => el.matches(":modal")), phone)
+      await click("button[aria-label='Increase quantity of Podcast Workbook']")
+      await wait("[data-slot=cart-popover-trigger][aria-label='Cart, 4 items']")
+      await wait("[data-slot=cart-popover-panel]:has-text('$252.30')")
+      // The focus goes on to the next item, then to the empty cart
+      const focused = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.dataset.slot)
+      await page.locator("button[aria-label^='Remove Web']").press("Enter")
+      assert.equal(await focused(), "Remove Podcast Workbook")
+      await page.keyboard.press("Enter")
+      await wait("[data-cart-empty]")
+      assert.equal(await focused(), "cart-popover-panel")
+      await page.keyboard.press("Escape")
+      await page.waitForSelector("[data-slot=cart-popover-panel]", { state: "hidden" })
+      assert.equal(await focused(), "Cart, 0 items")
+      await wait("[role=status]:has-text('podcast: removed')")
+      break
+    }
     case "popover":
       await click("[data-slot=popover-trigger]")
       await wait("[role=dialog]:popover-open")

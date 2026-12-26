@@ -106,6 +106,7 @@ import {
   Shapes,
   Share2,
   ShieldAlert,
+  ShoppingCart,
   Signature,
   SlidersHorizontal,
   Smartphone,
@@ -1134,6 +1135,29 @@ const rawNavigation: NavSection[] = [
         icon: Layers,
         isDraft: true,
         keywords: ["cards", "stack", "sticky", "scroll"],
+      },
+      {
+        slug: "cart-popover",
+        title: "Cart Popover",
+        href: "/docs/components/cart-popover",
+        description: {
+          en: "Cart button for a header with an item counter that opens the cart right there",
+          ru: "Кнопка корзины для шапки со счётчиком товаров, которая открывает корзину на месте",
+        },
+        category: "Overlay",
+        icon: ShoppingCart,
+        keywords: [
+          "cart",
+          "shop",
+          "basket",
+          "checkout",
+          "header",
+          "counter",
+          "mini cart",
+          "корзина",
+          "магазин",
+          "шапка",
+        ],
       },
       {
         slug: "popover",
@@ -3125,6 +3149,7 @@ const NEW_LIMIT = 10
  */
 export const LATEST_ITEMS = [
   "announcement-bar",
+  "cart-popover",
   "infinite-grid",
   "3d-decorations",
   "category-hero",

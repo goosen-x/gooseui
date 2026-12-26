@@ -1,0 +1,660 @@
+/* Cart Popover: one <dialog popover>. On a wide screen the button opens it natively under
+   itself (popovertarget, CSS anchor positioning), Escape and a click outside close it. On a
+   phone the script opens the same element with showModal(): a bottom sheet with the page
+   behind it inert. The script also keeps the quantities, the counter and the subtotal. */
+.goose-cart-demo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.goose-cart-demo__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.25rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.goose-cart-demo__logo {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--primary);
+}
+
+.goose-cart-demo__nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.goose-cart-demo__link {
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.goose-cart-demo__link:hover {
+  color: var(--foreground);
+}
+
+@media (width < 40rem) {
+  .goose-cart-demo__nav {
+    display: none;
+  }
+}
+
+/* The button: a square that takes the text colour of the header */
+.goose-cart {
+  display: inline-flex;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-inline-start: auto;
+}
+
+.goose-cart__trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  anchor-name: --goose-cart;
+  direction: ltr;
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.goose-cart__trigger:is(:hover, [aria-expanded="true"]) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-cart__icon {
+  display: block;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.goose-cart__trigger .goose-cart__icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* The counter covers a corner of the icon: cut a gap around it, on any background */
+.goose-cart__trigger:not(:has([data-empty])) .goose-cart__icon {
+  mask: radial-gradient(circle at 1.1875rem 0.0625rem, transparent 0.59375rem, black 0.625rem);
+}
+
+.goose-cart__badge {
+  position: absolute;
+  inset-inline-start: calc(50% + 0.0625rem);
+  inset-block-end: calc(50% + 0.0625rem);
+  /* Digits are centred by their own height, whatever the font */
+  align-content: center;
+  box-sizing: border-box;
+  min-inline-size: 1rem;
+  block-size: 1rem;
+  padding-inline: 0.1875rem;
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1rem;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 150ms, scale 150ms;
+}
+
+.goose-cart__badge[data-empty] {
+  opacity: 0;
+  scale: 0.5;
+}
+
+.dark .goose-cart__badge,
+.dark .goose-cart__button--primary {
+  background: var(--primary);
+}
+
+/* The panel */
+.goose-cart__panel {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4rem;
+  inset-inline-end: 0.5rem;
+  box-sizing: border-box;
+  flex-direction: column;
+  inline-size: 22rem;
+  max-inline-size: calc(100vw - 1rem);
+  max-block-size: min(36rem, 100dvh - 5rem);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  outline: none;
+  box-shadow:
+    0 0.625rem 1rem -0.1875rem color-mix(in oklab, black 10%, transparent),
+    0 0.25rem 0.375rem -0.25rem color-mix(in oklab, black 10%, transparent);
+  opacity: 0;
+  scale: 0.97;
+  translate: 0 -0.25rem;
+  transform-origin: top right;
+  transition: opacity 150ms, scale 150ms, translate 150ms, display 150ms allow-discrete, overlay 150ms allow-discrete;
+}
+
+.goose-cart__panel:is(:popover-open, [open]) {
+  display: flex;
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@starting-style {
+  .goose-cart__panel:is(:popover-open, [open]) {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 -0.25rem;
+  }
+}
+
+.goose-cart__panel::backdrop {
+  background: color-mix(in oklab, black 50%, transparent);
+  opacity: 0;
+  transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+}
+
+/* Under the button and aligned to its end; above it when there is more room above */
+@supports (position-area: block-end) {
+  .goose-cart__panel {
+    inset: auto;
+    max-block-size: min(36rem, 100% - 1.5rem);
+    margin: 0.75rem 0;
+    position-anchor: --goose-cart;
+    position-area: block-end span-inline-start;
+    position-try-order: most-block-size;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+.goose-cart__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 3.25rem;
+  padding-inline: 1rem;
+}
+
+.goose-cart__heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.goose-cart__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.goose-cart__count,
+.goose-cart__sum-label {
+  color: var(--muted-foreground);
+}
+
+/* Small square buttons */
+.goose-cart__square {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.1875rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+/* A tap must not leave the button highlighted */
+@media (hover: hover) {
+  .goose-cart__square:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+.goose-cart__square[aria-disabled="true"] {
+  background: transparent;
+  color: var(--muted-foreground);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.goose-cart__close {
+  display: none;
+  border-radius: 50%;
+}
+
+.goose-cart__lines {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-block-start: 0.0625rem solid var(--border);
+  list-style: none;
+}
+
+/* A long list fades out at the bottom while there is more to scroll. The timeline is off
+   when everything fits, so a short list has no fade */
+@property --cart-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes goose-cart-more {
+  0%,
+  90% {
+    --cart-fade: 2.5rem;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .goose-cart__lines {
+    mask: linear-gradient(black calc(100% - var(--cart-fade)), transparent);
+    animation: goose-cart-more linear;
+    animation-timeline: scroll(self);
+  }
+}
+
+.goose-cart__line {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+.goose-cart__line + .goose-cart__line {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-cart__picture {
+  flex: none;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--muted);
+}
+
+.goose-cart__picture img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.goose-cart__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.goose-cart__name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.goose-cart__item-title {
+  min-inline-size: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.goose-cart__link {
+  border-radius: 0.125rem;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+}
+
+.goose-cart__link:hover {
+  text-decoration: underline;
+}
+
+/* The picture belongs to the link too, without a second tab stop */
+.goose-cart__link::after {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 0;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  content: "";
+}
+
+.goose-cart__remove {
+  margin: -0.25rem -0.4375rem -0.25rem 0;
+}
+
+.goose-cart__note {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.goose-cart__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: auto;
+  padding-block-start: 0.375rem;
+}
+
+/* The frame is a part of the button height */
+.goose-cart__stepper {
+  display: flex;
+  align-items: center;
+  border: 0.0625rem solid var(--border);
+  border-radius: calc(var(--radius) - 0.125rem);
+}
+
+.goose-cart__stepper .goose-cart__square {
+  inline-size: 1.75rem;
+  block-size: 1.625rem;
+}
+
+.goose-cart__quantity {
+  min-inline-size: 1.75rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.goose-cart__price {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-cart__footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: 1rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-cart__sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 0.75rem;
+}
+
+.goose-cart__sum-value {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-cart__button {
+  display: grid;
+  place-items: center;
+  block-size: 2.5rem;
+  border-radius: calc(var(--radius) - 0.125rem);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+.goose-cart__button--primary {
+  background: color-mix(in oklab, var(--primary) 78%, black);
+  color: var(--primary-foreground);
+}
+
+.goose-cart__button--primary:hover {
+  background: color-mix(in oklab, var(--primary) 70%, black);
+}
+
+.dark .goose-cart__button--primary:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.goose-cart__button--ghost {
+  block-size: 2.25rem;
+  margin-block: 0.25rem -0.5rem;
+  color: var(--muted-foreground);
+}
+
+.goose-cart__button--ghost:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-cart__empty {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.5rem 3rem;
+  border-block-start: 0.0625rem solid var(--border);
+  text-align: center;
+}
+
+.goose-cart__footer[hidden],
+.goose-cart__empty[hidden] {
+  display: none;
+}
+
+.goose-cart__empty-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  margin-block-end: 1rem;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.goose-cart__empty-icon .goose-cart__icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.goose-cart__empty-title,
+.goose-cart__empty-text {
+  margin: 0;
+}
+
+.goose-cart__empty-title {
+  font-weight: 500;
+}
+
+.goose-cart__empty-text {
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+.goose-cart__status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-cart-demo__brand:focus-visible,
+.goose-cart-demo__link:focus-visible,
+.goose-cart__trigger:focus-visible,
+.goose-cart__square:focus-visible,
+.goose-cart__link:focus-visible,
+.goose-cart__button:focus-visible {
+  z-index: 1;
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* Phone: a bottom sheet with larger buttons */
+@media (width < 40rem) {
+  html:has(.goose-cart__panel:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .goose-cart__panel {
+    position-area: none;
+    inset: auto 0 0;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: 85dvh;
+    margin: 0;
+    border-width: 0.0625rem 0 0;
+    border-radius: 1rem 1rem 0 0;
+    opacity: 1;
+    scale: 1;
+    translate: 0 100%;
+    transition-duration: 250ms;
+  }
+
+  .goose-cart__panel:is(:popover-open, [open]) {
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Keyframes and not @starting-style: Safari runs the latter again on ::backdrop and the page flashes */
+  .goose-cart__panel:is(:popover-open, [open])::backdrop {
+    opacity: 1;
+    transition: none;
+    animation: goose-cart-dim 300ms;
+  }
+
+  @starting-style {
+    .goose-cart__panel:is(:popover-open, [open]) {
+      opacity: 1;
+      scale: 1;
+      translate: 0 100%;
+    }
+  }
+
+  .goose-cart__header {
+    block-size: 3.75rem;
+  }
+
+  .goose-cart__close {
+    display: grid;
+    margin-inline-end: -0.875rem;
+  }
+
+  .goose-cart__square {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .goose-cart__stepper .goose-cart__square {
+    inline-size: 2.75rem;
+    block-size: 2.625rem;
+  }
+
+  .goose-cart__icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .goose-cart__picture,
+  .goose-cart__link::after {
+    inline-size: 5.5rem;
+    block-size: 5.5rem;
+  }
+
+  .goose-cart__remove {
+    margin: -0.75rem -0.875rem -0.75rem 0;
+  }
+
+  .goose-cart__quantity {
+    min-inline-size: 2rem;
+    font-size: 0.875rem;
+  }
+
+  .goose-cart__button {
+    block-size: 3rem;
+  }
+
+  .goose-cart__button--ghost {
+    block-size: 2.75rem;
+  }
+
+  .goose-cart__footer {
+    padding-block-end: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes goose-cart-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-cart__panel:is(:popover-open, [open])::backdrop {
+    animation: none;
+  }
+
+  .goose-cart__panel,
+  .goose-cart__panel::backdrop,
+  .goose-cart__trigger,
+  .goose-cart__badge,
+  .goose-cart__square,
+  .goose-cart__button {
+    transition: none;
+  }
+}

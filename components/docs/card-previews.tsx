@@ -23,6 +23,7 @@ const SLUGS = [
   "button-group",
   "calendar",
   "carousel",
+  "cart-popover",
   "category-hero",
   "chart",
   "code-block",
