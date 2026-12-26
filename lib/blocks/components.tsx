@@ -8,6 +8,7 @@
 import type { ComponentType } from "react"
 // ===== HERO =====
 import {
+  HeaderCapsuleDemo,
   HeaderFloatingDemo,
   HeaderRevealDemo,
   onDemoPage,
@@ -79,7 +80,6 @@ import {
   BrandsCarouselDouble,
 } from "@/registry/gooseui/blocks/brands/brands-carousel"
 import { HeaderAuth } from "@/registry/gooseui/blocks/headers/header-auth"
-import { HeaderCapsule } from "@/registry/gooseui/blocks/headers/header-capsule"
 import { HeaderCentered } from "@/registry/gooseui/blocks/headers/header-centered"
 import { HeaderDocs } from "@/registry/gooseui/blocks/headers/header-docs"
 // ===== HEADERS =====
@@ -113,7 +113,7 @@ export const blocksComponents: Record<string, ComponentType> = {
   "header-13": onDemoPage(HeaderDocs),
   "header-14": HeaderFloatingDemo,
   "header-16": onDemoPage(HeaderCentered),
-  "header-17": onDemoPage(HeaderCapsule),
+  "header-17": HeaderCapsuleDemo,
   "header-20": onDemoPage(HeaderTwoTier),
   "header-23": HeaderRevealDemo,
 

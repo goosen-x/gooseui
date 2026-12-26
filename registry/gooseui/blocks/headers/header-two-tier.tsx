@@ -705,7 +705,10 @@ export function HeaderTwoTier({
           )}
 
           {/* The empty edge on the right lets the last panel open under its item */}
-          <NavigationMenu aria-label={labels.nav} className="-me-40 pe-40">
+          <NavigationMenu
+            aria-label={labels.nav}
+            className="-me-40 max-w-none pe-40"
+          >
             <NavigationMenuList className="justify-center">
               {nav.map((item) => (
                 <NavigationMenuItem key={item.label} value={item.label}>
@@ -723,7 +726,7 @@ export function HeaderTwoTier({
                       >
                         {item.label}
                       </NavigationMenuTrigger>
-                      <NavigationMenuContent className="w-56 rounded-2xl">
+                      <NavigationMenuContent className="mt-4 w-56 rounded-2xl">
                         <ul>
                           {item.items.map((link) => (
                             <li key={link.href + link.label}>

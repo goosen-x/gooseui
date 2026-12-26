@@ -19,7 +19,7 @@ const SCENES = {
   "header-05": { open: "Explore" },
   "header-14": { open: "Services", x: 30 },
   "header-17": { width: 1300, open: "Settings", x: 560 },
-  "header-23": { x: 140, scroll: [1100, -200] },
+  "header-23": { x: 140, scroll: [540, -110] },
   "header-20": { open: "Course catalog" },
   "cta-02": { width: 640 },
   "cta-03": { width: 700 },

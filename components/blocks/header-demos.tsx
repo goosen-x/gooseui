@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react"
 import type { ComponentType } from "react"
+import { HeaderCapsule } from "@/registry/gooseui/blocks/headers/header-capsule"
 import { HeaderFloating } from "@/registry/gooseui/blocks/headers/header-floating"
 import { HeaderMegaMenu } from "@/registry/gooseui/blocks/headers/header-mega-menu"
 import { HeaderReveal } from "@/registry/gooseui/blocks/headers/header-reveal"
@@ -12,7 +13,7 @@ export function DemoPage({ hint }: { hint?: string }) {
         <img
           src="/demo/carousel/hills.webp"
           alt=""
-          className="h-[34rem] w-full object-cover"
+          className="h-[40rem] w-full object-cover"
         />
         {hint && (
           <p
@@ -66,6 +67,18 @@ export function HeaderFloatingSplitDemo() {
     <>
       <HeaderFloating overlay split />
       <DemoPage />
+    </>
+  )
+}
+
+/** The capsule hangs over the photo, so the page starts under it */
+export function HeaderCapsuleDemo() {
+  return (
+    <>
+      <HeaderCapsule />
+      <div className="md:-mt-[4.625rem]">
+        <DemoPage />
+      </div>
     </>
   )
 }

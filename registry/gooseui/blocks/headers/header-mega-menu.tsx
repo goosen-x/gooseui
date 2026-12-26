@@ -143,7 +143,7 @@ const PANEL =
 
 const PANELS = {
   card: "md:pointer-events-none [&>*]:pointer-events-auto",
-  full: "md:border-b md:bg-background md:py-6 md:shadow-lg md:[&>.gm-cols]:rounded-none md:[&>.gm-cols]:border-0 md:[&>.gm-cols]:shadow-none md:[&_.gm-cats]:-ml-4.5 md:[&_.gm-cats]:border-r-0 md:[&_.gm-cats]:bg-transparent md:[&_.gm-sub]:border-l",
+  full: "md:border-b md:bg-background md:py-6 md:shadow-lg md:[&>.gm-cols]:rounded-none md:[&>.gm-cols]:border-0 md:[&>.gm-cols]:shadow-none md:[&>.gm-cols]:overflow-visible md:[&_.gm-cats]:-ml-4.5 md:[&_.gm-cats]:border-r-0 md:[&_.gm-cats]:bg-transparent md:[&_.gm-sub]:border-l",
 }
 
 /* -------------------------------------------------------------------------- */

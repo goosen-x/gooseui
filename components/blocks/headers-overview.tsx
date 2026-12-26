@@ -2,9 +2,11 @@
 
 import { useElementWidth } from "@/components/blocks/block-frame"
 
+/** Both frames of a row are equally tall. `ratio` keeps the desktop one low on a phone */
+const HEIGHT = 480
 const FRAMES = {
-  desktop: { width: 1440, height: 640 },
-  mobile: { width: 390, height: 720 },
+  desktop: { width: 1440, ratio: 0.72 },
+  mobile: { width: 390, ratio: 2 },
 }
 
 function Frame({
@@ -17,14 +19,15 @@ function Frame({
   device: keyof typeof FRAMES
 }) {
   const [ref, available] = useElementWidth()
-  const { width, height } = FRAMES[device]
+  const { width, ratio } = FRAMES[device]
   const scale = available > 0 ? Math.min(1, available / width) : 1
+  const shown = Math.min(HEIGHT, (available || width) * ratio)
 
   return (
     <div
       ref={ref}
       className="relative w-full overflow-hidden rounded-lg border bg-background"
-      style={{ maxWidth: width + 2, height: Math.ceil(height * scale) }}
+      style={{ maxWidth: width + 2, height: shown }}
     >
       <iframe
         title={title}
@@ -33,7 +36,7 @@ function Frame({
         className="absolute top-0 left-0 border-0"
         style={{
           width,
-          height,
+          height: shown / scale,
           transform: `scale(${scale})`,
           transformOrigin: "0 0",
         }}
