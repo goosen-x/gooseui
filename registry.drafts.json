@@ -103,6 +103,142 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "contact-popover",
+      "type": "registry:ui",
+      "title": "Contact Popover",
+      "description": "A call-to-action button that opens a short contact form in a popover, or in a bottom sheet on phones: fields, consents, sending, thank-you message and retry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/field",
+        "@gooseui/input",
+        "@gooseui/popover",
+        "@gooseui/spinner",
+        "@gooseui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/contact-popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/contact-popover.client.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/lib/use-contact-form.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-popover-css",
+      "type": "registry:ui",
+      "title": "Contact Popover (CSS Modules)",
+      "description": "A call-to-action button that opens a short contact form in a popover, or in a bottom sheet on phones: fields, consents, sending, thank-you message and retry. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/contact-popover/contact-popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/contact-popover/contact-popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/contact-popover/contact-popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/contact-popover/contact-popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/contact-popover/contact-popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/contact-popover/contact-popover.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/spinner/spinner.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.module.css"
+        },
+        {
+          "path": "registry/gooseui/lib/use-contact-form.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

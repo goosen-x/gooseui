@@ -1,0 +1,556 @@
+/* Contact Popover: a button with a native popover that holds a short form. Opening, Escape,
+   a click outside, focus return and the top layer come from the browser. CSS anchor
+   positioning places the panel under the button; without it the panel opens in the middle
+   of the screen. Below 40rem the same panel is a sheet at the bottom of the screen. */
+.goose-contact-popover {
+  display: inline-flex;
+  anchor-scope: --goose-contact;
+}
+
+/* Contrast: the light theme's --primary under white text is about 3:1, so the fill is
+   darkened locally to keep 4.5:1. The dark theme pairs --primary with dark text and stays. */
+.goose-contact-popover__button {
+  --goose-fill: color-mix(in oklab, var(--primary) 78%, black);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 70%, black);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  padding: 0.5rem 1rem;
+  border: 0.0625rem solid transparent;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: var(--goose-fill);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.goose-contact-popover__button:hover {
+  background: var(--goose-fill-hover);
+}
+
+.dark .goose-contact-popover__button {
+  --goose-fill: var(--primary);
+  --goose-fill-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.goose-contact-popover > .goose-contact-popover__button {
+  anchor-name: --goose-contact;
+}
+
+.goose-contact-popover__button:focus-visible,
+.goose-contact-popover__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+/* The panel */
+.goose-contact-popover__panel {
+  box-sizing: border-box;
+  inline-size: 22rem;
+  max-inline-size: calc(100vw - 1rem);
+  max-block-size: calc(100dvh - 1rem);
+  padding: 1.25rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, black 14%, transparent);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  white-space: normal;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: 100% 0;
+}
+
+/* The last resort when neither side has room: stay in the free space and scroll. */
+@position-try --goose-contact-fit {
+  max-block-size: calc(100% - 1rem);
+}
+
+@supports (anchor-name: --a) {
+  .goose-contact-popover__panel {
+    position: fixed;
+    inset: auto;
+    margin: 0.5rem 0;
+    position-anchor: --goose-contact;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --goose-contact-fit;
+  }
+}
+
+/* The form and the thank-you message share one cell, so the panel keeps its size. */
+.goose-contact-popover__body {
+  display: grid;
+}
+
+.goose-contact-popover__form,
+.goose-contact-popover__sent {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.goose-contact-popover__form[inert],
+.goose-contact-popover__sent[inert] {
+  opacity: 0;
+}
+
+.goose-contact-popover__header {
+  display: grid;
+  gap: 0.375rem;
+  padding-inline-end: 2rem;
+}
+
+.goose-contact-popover__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.goose-contact-popover__text {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-wrap: pretty;
+}
+
+/* Fields. 1rem keeps iOS from zooming in, a precise pointer gets the denser size. */
+.goose-contact-popover__fields {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.25rem;
+}
+
+.goose-contact-popover__label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.goose-contact-popover__field:has(:required) .goose-contact-popover__label::after,
+.goose-contact-popover__field:has(:required) .goose-contact-popover__consent-label::after {
+  content: " *";
+  color: var(--destructive);
+}
+
+.goose-contact-popover__field:has([aria-invalid="true"]) .goose-contact-popover__label {
+  color: var(--destructive);
+}
+
+.goose-contact-popover__input {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.dark .goose-contact-popover__input {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+.goose-contact-popover__input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.goose-contact-popover__input:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-contact-popover__input[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.goose-contact-popover__input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.goose-contact-popover__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.goose-contact-popover__checkbox {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.goose-contact-popover__checkbox:focus-visible,
+.goose-contact-popover__link:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+
+.goose-contact-popover__checkbox[aria-invalid="true"]:not(:focus-visible) {
+  outline: 0.0625rem solid var(--destructive);
+}
+
+.goose-contact-popover__consent-label {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+
+.goose-contact-popover__link {
+  border-radius: 0.125rem;
+  color: var(--foreground);
+  text-underline-offset: 0.25rem;
+}
+
+/* A message unfolds under its control, so the rest of the form moves smoothly. */
+.goose-contact-popover__note {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.goose-contact-popover__note[data-shown] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.goose-contact-popover__note--consent {
+  padding-inline-start: 1.625rem;
+}
+
+.goose-contact-popover__error {
+  min-block-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--destructive);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.goose-contact-popover__error:not(:empty)::before {
+  content: "";
+  display: block;
+  block-size: 0.375rem;
+}
+
+.goose-contact-popover__error--form:not(:empty)::before {
+  block-size: 1rem;
+}
+
+.goose-contact-popover__trap {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.goose-contact-popover__button--submit {
+  inline-size: 100%;
+  margin-block-start: 1.25rem;
+}
+
+.goose-contact-popover__button--submit[aria-disabled="true"] {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.goose-contact-popover__button--submit[aria-disabled="true"]::before {
+  content: "";
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 0.125rem solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: goose-contact-turn 1s linear infinite;
+}
+
+@keyframes goose-contact-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* The thank-you message */
+.goose-contact-popover__sent {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.goose-contact-popover__sent .goose-contact-popover__text {
+  max-inline-size: 30ch;
+  margin-block-start: 0.25rem;
+}
+
+.goose-contact-popover__badge {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+
+.goose-contact-popover__badge svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.goose-contact-popover__tick {
+  stroke-dasharray: 1.1;
+  stroke-dashoffset: 0;
+}
+
+.goose-contact-popover__sent[inert] .goose-contact-popover__tick {
+  stroke-dashoffset: 1.1;
+}
+
+.goose-contact-popover__sent-title {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
+.goose-contact-popover__button--outline,
+.dark .goose-contact-popover__button--outline {
+  --goose-fill: var(--background);
+  --goose-fill-hover: var(--accent);
+  margin-block-start: 1.25rem;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.goose-contact-popover__close {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 0.75rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.goose-contact-popover__close:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-contact-popover__close svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (width >= 40rem) and (pointer: fine) {
+  .goose-contact-popover__input {
+    font-size: 0.875rem;
+  }
+}
+
+/* The sheet. --contact-keyboard and --contact-visible come from the visual viewport, so the
+   on-screen keyboard never covers the form. */
+@media (width < 40rem) {
+  .goose-contact-popover__panel {
+    position: fixed;
+    inset: auto 0 var(--contact-keyboard, 0);
+    margin: 0;
+    position-area: none;
+    position-try-fallbacks: none;
+    position-visibility: always;
+    inline-size: 100%;
+    max-inline-size: none;
+    max-block-size: calc(var(--contact-visible, 100dvh) - 1.5rem);
+    padding-block-end: max(1.25rem, env(safe-area-inset-bottom));
+    border-width: 0.0625rem 0 0;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .goose-contact-popover__panel::backdrop {
+    background: color-mix(in oklab, black 50%, transparent);
+  }
+
+  .goose-contact-popover__input,
+  .goose-contact-popover__body .goose-contact-popover__button {
+    block-size: 2.75rem;
+  }
+
+  .goose-contact-popover__close {
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.5rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+}
+
+@media (width < 40rem) and (pointer: coarse) {
+  html:has(.goose-contact-popover__panel:popover-open) {
+    overflow: hidden;
+  }
+}
+
+/* The header around the example */
+.goose-contact-demo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.goose-contact-demo .goose-contact-popover {
+  margin-inline-start: auto;
+}
+
+.goose-contact-demo__brand,
+.goose-contact-demo__link {
+  border-radius: 0.125rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.goose-contact-demo__brand {
+  font-weight: 600;
+}
+
+.goose-contact-demo__nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.goose-contact-demo__link {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.goose-contact-demo__link:hover {
+  color: var(--foreground);
+}
+
+.goose-contact-demo__brand:focus-visible,
+.goose-contact-demo__link:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.25rem;
+}
+
+@media (width < 40rem) {
+  .goose-contact-demo__nav {
+    display: none;
+  }
+}
+
+/* Motion: the popover grows from the button, the sheet slides up from below. */
+@media (prefers-reduced-motion: no-preference) {
+  .goose-contact-popover__button,
+  .goose-contact-popover__close {
+    transition: background-color 150ms, box-shadow 150ms;
+  }
+
+  .goose-contact-popover__input {
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+
+  .goose-contact-popover__form,
+  .goose-contact-popover__sent {
+    transition: opacity 200ms;
+  }
+
+  .goose-contact-popover__note {
+    transition: grid-template-rows 200ms ease-out, opacity 200ms ease-out, visibility 200ms;
+  }
+
+  .goose-contact-popover__tick {
+    transition: stroke-dashoffset 300ms ease-out 150ms;
+  }
+
+  .goose-contact-popover__panel {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -0.25rem;
+    transition: opacity 150ms, scale 150ms, translate 150ms, display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+
+  .goose-contact-popover__panel:popover-open {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .goose-contact-popover__panel:popover-open {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width < 40rem) {
+  .goose-contact-popover__panel {
+    opacity: 1;
+    scale: 1;
+    translate: 0 100%;
+    transition: translate 300ms cubic-bezier(0.32, 0.72, 0, 1), inset-block-end 200ms ease-out, display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .goose-contact-popover__panel::backdrop {
+    opacity: 0;
+    transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .goose-contact-popover__panel:popover-open::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .goose-contact-popover__panel:popover-open {
+      opacity: 1;
+      scale: 1;
+      translate: 0 100%;
+    }
+
+    .goose-contact-popover__panel:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-contact-popover__button--submit[aria-disabled="true"]::before {
+    animation-duration: 2s;
+  }
+}

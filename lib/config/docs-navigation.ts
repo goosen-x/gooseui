@@ -79,6 +79,7 @@ import {
   MessageSquare,
   MessageSquareHeart,
   MessageSquareQuote,
+  MessageSquareText,
   MonitorPlay,
   MousePointer,
   MousePointerClick,
@@ -2134,6 +2135,31 @@ const rawNavigation: NavSection[] = [
         keywords: ["burger", "hamburger", "menu", "toggle", "button"],
       },
       {
+        slug: "contact-popover",
+        title: "Contact Popover",
+        href: "/docs/components/contact-popover",
+        description: {
+          en: "A button that opens a short contact form in a popover, to collect leads",
+          ru: "Кнопка, которая открывает короткую форму заявки во всплывающем окне",
+        },
+        category: "Marketing",
+        icon: MessageSquareText,
+        keywords: [
+          "contact",
+          "contact form",
+          "lead",
+          "lead form",
+          "feedback",
+          "call to action",
+          "cta",
+          "request",
+          "callback",
+          "popover",
+          "header",
+          "consent",
+        ],
+      },
+      {
         slug: "cookie-consent",
         title: "Cookie Consent",
         href: "/docs/components/cookie-consent",
@@ -2975,6 +3001,7 @@ const NEW_LIMIT = 10
  * Drafts wait here without taking a place.
  */
 export const LATEST_ITEMS = [
+  "contact-popover",
   "infinite-grid",
   "3d-decorations",
   "category-hero",
