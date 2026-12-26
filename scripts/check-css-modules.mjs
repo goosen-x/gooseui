@@ -339,6 +339,121 @@ async function exercise(page, slug) {
       await page.evaluate(() => localStorage.removeItem("css-preview-bar"))
       break
     }
+    case "status-headline": {
+      const headlines = page.locator("[data-slot=status-headline]")
+      // The meaning does not rest on colour: a word before the title, read aloud
+      assert.deepEqual(
+        await page.locator("h2, h3").evaluateAll((all) => all.map((el) => el.textContent.split(":")[0])),
+        ["Good", "Problem", "Warning", "Question", "Not yet"],
+      )
+      const [icon, text, action] = await headlines.nth(1).evaluate((el) => {
+        const line = el.querySelector("h2").getClientRects()[0]
+        const link = el.querySelector("a").getBoundingClientRect()
+        const mark = el.querySelector("svg").getBoundingClientRect()
+        return [
+          { middle: mark.top + mark.height / 2 },
+          { top: line.top, bottom: el.querySelector("h2").parentElement.getBoundingClientRect().bottom, right: el.querySelector("h2").parentElement.getBoundingClientRect().right },
+          { top: link.top, left: link.left },
+        ]
+      })
+      assert(Math.abs(icon.middle - text.top - 16) < 1, "the icon stays with the first line of a long title")
+      if (page.viewportSize().width < 600) assert(action.top >= text.bottom, "the action is under the text on a phone")
+      else assert(action.left >= text.right && action.top < text.bottom, "the action is beside the text")
+      break
+    }
+    case "attention-list": {
+      const rows = page.locator("[data-slot=attention-item]")
+      const wide = page.viewportSize().width > 600
+      const hash = () => page.evaluate(() => location.hash)
+      assert.equal(await rows.filter({ visible: true }).count(), 3, "limit keeps three rows")
+      // The whole row is the link: a click in its corner, away from the title
+      for (const [i, target] of [[0, "#newsletter"], [1, "#supplies"]]) {
+        const box = await rows.nth(i).boundingBox()
+        await page.mouse.click(box.x + box.width - 6, box.y + box.height - 6)
+        assert.equal(await hash(), target)
+      }
+      assert.deepEqual(
+        await rows.nth(2).evaluate((el) => [el.querySelectorAll("a, svg").length, getComputedStyle(el).cursor]),
+        [1, "auto"],
+        "a row without a link has no arrow and no hand",
+      )
+      assert.equal(await page.getByText("Newsletter", { exact: true }).isVisible(), wide, "a narrow list keeps only the arrow")
+      const more = page.locator("summary")
+      assert.equal((await more.innerText()).trim(), "Show 2 more")
+      await more.press("Enter")
+      assert.equal((await more.innerText()).trim(), "Show less")
+      assert.equal(await rows.filter({ visible: true }).count(), 5, "the rest opens without JavaScript")
+      break
+    }
+    case "stat-card": {
+      const cards = page.locator("[data-slot=stat-card]")
+      const text = async (i) => (await cards.nth(i).innerText()).replace(/\s+/g, " ")
+      assert.match(await text(0), /1,284 \+12% vs last week/)
+      assert.match(await text(1), /9 \+50%/)
+      assert.match(await text(2), /\$48 −2%/, "a real minus")
+      assert.match(await text(4), /No data The report comes at 18:00/)
+      assert.match(await text(5), /Refunds today 0 −2 since yesterday/, "zero is a number")
+      // Good and bad have a colour, a small change and goodWhen="none" are grey
+      const colours = await cards.evaluateAll((all) => [0, 1, 2, 5].map((i) => {
+        const probe = document.body.appendChild(document.createElement("i"))
+        const token = (name) => ((probe.style.color = `var(--${name})`), getComputedStyle(probe).color)
+        const names = ["success", "destructive", "muted-foreground"].map((name) => [token(name), name])
+        probe.remove()
+        const change = [...all[i].querySelectorAll("span")].find((el) => /^[+−]/.test(el.textContent) && el.querySelector("svg"))
+        return Object.fromEntries(names)[getComputedStyle(change).color]
+      }))
+      assert.deepEqual(colours, ["success", "destructive", "muted-foreground", "muted-foreground"])
+      // The number arrives and nothing jumps: loading, a number and no data are of one height
+      const heights = await cards.evaluateAll((all) => {
+        all[0].parentElement.style.alignItems = "start"
+        const found = [1, 3, 4].map((i) => all[i].getBoundingClientRect().height)
+        all[0].parentElement.style.alignItems = ""
+        return found
+      })
+      assert.equal(new Set(heights).size, 1, "heights " + heights)
+      assert.equal(await cards.nth(3).getAttribute("aria-busy"), "true")
+      // The whole card is the link, the chart above it keeps its own clicks
+      const hash = () => page.evaluate(() => location.hash)
+      const chart = await cards.first().locator("svg[role=img]").boundingBox()
+      await page.mouse.click(chart.x + chart.width / 2, chart.y + chart.height / 2)
+      assert.equal(await hash(), "", "a click on the chart stays on the page")
+      const box = await cards.first().boundingBox()
+      await page.mouse.click(box.x + box.width / 2, box.y + 60)
+      assert.equal(await hash(), "#orders")
+      break
+    }
+    case "sparkline": {
+      const charts = page.locator("[data-slot=sparkline]")
+      const tip = page.locator("[data-slot=sparkline-tip]")
+      const said = async () => ((await tip.count()) ? (await tip.innerText()).replace(/\s+/g, " ") : null)
+      assert.equal(await charts.first().getAttribute("aria-label"), "Visits: first 820 (Mon), last 1,040 (Fri)")
+      assert.equal(await charts.nth(3).getAttribute("aria-label"), "Refunds: 2 (Mon)")
+      const heights = await charts.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height))
+      assert.equal(new Set(heights).size, 1, "an empty chart keeps the height: " + heights)
+      assert.equal(await charts.last().textContent(), "Orders: No data")
+      // Under the mouse the number follows the nearest point and stays inside the chart
+      const box = await charts.first().boundingBox()
+      for (const [part, words] of [[0.02, "820 Mon"], [0.52, "870 Wed"], [0.98, "1,040 Fri"]]) {
+        await page.mouse.move(box.x + box.width * part, box.y + box.height / 2)
+        assert.equal(await said(), words)
+        const at = await tip.boundingBox()
+        assert(at.x >= box.x - 1 && at.x + at.width <= box.x + box.width + 1, "the number sticks out of the chart")
+      }
+      await page.mouse.move(1, 1)
+      assert.equal(await said(), null, "the number leaves with the mouse")
+      // The keyboard: the last point first, then the arrows
+      await page.keyboard.press("Tab")
+      await page.keyboard.press("Tab")
+      assert.equal(await said(), "20.2 °C Sat")
+      for (const [key, words] of [["ArrowLeft", "20.6 °C Fri"], ["ArrowLeft", "No data Thu"], ["Home", "20.4 °C Mon"], ["ArrowLeft", "20.4 °C Mon"], ["End", "20.2 °C Sat"]]) {
+        await page.keyboard.press(key)
+        assert.equal(await said(), words, key)
+      }
+      // The gaps split the line in three, the day between them is a dot
+      const parts = await charts.nth(1).locator("path").last().getAttribute("d")
+      assert.equal(parts.match(/M/g).length, 3)
+      break
+    }
     case "contact-popover": {
       const panel = page.locator("[data-slot=popover-content]")
       const field = (name) => panel.locator(`[name=${name}]`)

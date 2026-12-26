@@ -1,0 +1,132 @@
+/* Sparkline: a line without axes, as tall as two lines of text. The script draws the line
+   from data-points and shows the exact number of one point. */
+.goose-sparkline {
+  --line: var(--muted-foreground);
+  --dot: var(--line);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+/* The newest number matters most: a grey line ends with a dark dot. */
+.goose-sparkline:not([data-tone]) {
+  --dot: var(--foreground);
+}
+.goose-sparkline[data-tone="success"] {
+  --line: var(--success);
+}
+.goose-sparkline[data-tone="warning"] {
+  --line: var(--warning);
+}
+.goose-sparkline[data-tone="danger"] {
+  --line: var(--destructive);
+}
+.goose-sparkline[data-tone="info"] {
+  --line: var(--info);
+}
+/* Set by the script when the line is drawn. */
+.goose-sparkline[role="img"] {
+  padding-inline: 0.375rem;
+  border-radius: 0.375rem;
+  touch-action: pan-y;
+}
+.goose-sparkline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-sparkline__plot {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.goose-sparkline__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.goose-sparkline__line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.125rem;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.goose-sparkline__area {
+  fill: var(--line);
+  fill-opacity: 0.12;
+}
+.goose-sparkline:not([data-fill]) .goose-sparkline__area {
+  display: none;
+}
+.goose-sparkline__dot {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--dot);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.goose-sparkline__dot[data-chosen] {
+  box-shadow: 0 0 0 0.125rem var(--card);
+}
+
+/* The tip slides by its own width too, so it never sticks out of the chart. */
+.goose-sparkline__rail {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.goose-sparkline__tip {
+  box-sizing: border-box;
+  display: block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-inline-start: var(--x);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-align: center;
+  translate: calc(var(--x) * -1);
+}
+.goose-sparkline__value {
+  font-weight: 500;
+}
+.goose-sparkline__name {
+  opacity: 0.7;
+}
+
+.goose-sparkline-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  inline-size: min(100%, 36rem);
+}
+.goose-sparkline-demo__card {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+.goose-sparkline-demo__name {
+  margin: 0 0 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}

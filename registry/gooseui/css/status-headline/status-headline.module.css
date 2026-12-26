@@ -1,0 +1,75 @@
+/* StatusHeadline: an icon and a phrase. The text asks for 20rem and the action
+   wraps under it when both do not fit, so there are no breakpoints. */
+.headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.headline[data-tone="success"] {
+  --headline-tone: var(--success);
+}
+.headline[data-tone="warning"] {
+  --headline-tone: var(--warning);
+}
+.headline[data-tone="danger"] {
+  --headline-tone: var(--destructive);
+}
+.headline[data-tone="info"] {
+  --headline-tone: var(--info);
+}
+.headline[data-tone="pending"] {
+  --headline-tone: var(--muted-foreground);
+}
+
+/* As tall as one line of the title, so it stays with the first line. */
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 2rem;
+  color: var(--headline-tone);
+}
+.icon > svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  min-inline-size: 0;
+}
+.text {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 2rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.note {
+  max-inline-size: 65ch;
+  margin-block-start: 0.25rem;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.action {
+  max-inline-size: 100%;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

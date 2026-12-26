@@ -1,0 +1,162 @@
+/* StatCard: one number. The states change only the look, the lines stay in their
+   places, so the card keeps its height. */
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  padding: 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 0.0625rem 0.1875rem oklch(0 0 0 / 10%);
+  color: var(--card-foreground);
+  overflow-wrap: anywhere;
+}
+.card[data-state="missing"] {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.label {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.name {
+  min-inline-size: 0;
+}
+.value {
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 2.25rem;
+}
+/* Small and grey in a line of the same height: nobody takes it for a zero. */
+.missing {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5rem;
+}
+.hint {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.change {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.125rem;
+  margin-inline: -0.125rem 0.125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.change[data-mood="good"] {
+  color: var(--success);
+}
+.change[data-mood="bad"] {
+  color: var(--destructive);
+}
+.arrow {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.change > .arrow {
+  align-self: center;
+}
+.change[data-step="1"] > .arrow {
+  rotate: -45deg;
+}
+.change[data-step="-1"] > .arrow {
+  rotate: 45deg;
+}
+
+/* margin auto lines the charts of a row up at the bottom. The chart lies above
+   the link of the card and keeps its own hover, taps and arrow keys. */
+.chart {
+  position: relative;
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+}
+
+/* The link covers the whole card with its border and draws the focus ring. */
+.link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  inset: -0.0625rem;
+  border-radius: 0.75rem;
+}
+.link:focus-visible::after {
+  border: 0.0625rem solid var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.linked {
+  transition: background-color 0.15s ease;
+}
+.linked:hover {
+  background: color-mix(in oklab, var(--accent) 50%, var(--card));
+}
+.label > .arrow {
+  margin-block-start: 0.125rem;
+  transition: transform 0.15s ease;
+}
+.linked:hover .label > .arrow {
+  transform: translateX(0.125rem);
+}
+.label > .arrow:dir(rtl) {
+  scale: -1 1;
+}
+
+/* A grey bar is as large as the hidden text or chart inside: nothing jumps. */
+.bar {
+  inline-size: fit-content;
+  border-radius: 0.375rem;
+  background: var(--muted);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.chart > .bar {
+  inline-size: auto;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+.unseen {
+  visibility: hidden;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linked,
+  .label > .arrow {
+    transition: none;
+  }
+  .bar {
+    animation: none;
+  }
+}

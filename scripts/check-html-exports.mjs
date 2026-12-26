@@ -159,7 +159,9 @@ async function focusProblems(page) {
       const visible = (0, eval)(fn)
       const el = document.activeElement
       if (!el || el === document.body) return null
-      const target = visible(el) && el.getBoundingClientRect().width > 4 ? el : (el.closest("label, summary") ?? el.parentElement)
+      // A link stretched over a card with ::after draws the ring at the edge of the card
+      const stretched = el.localName === "a" && getComputedStyle(el, "::after").position === "absolute"
+      const target = stretched ? (el.offsetParent ?? el) : visible(el) && el.getBoundingClientRect().width > 4 ? el : (el.closest("label, summary") ?? el.parentElement)
       // A hidden radio sits at the top of its group, the ring is on its label, possibly below the fold.
       if (target === el.parentElement) [...(el.labels ?? [])].find(visible)?.scrollIntoView({ block: "center" })
       const r = target.getBoundingClientRect()
@@ -251,6 +253,72 @@ const INTERACTIONS = {
     await page.locator(".goose-announcement-bar-demo__reset").click()
     await settle(page, mode)
     assert.equal((await bar.boundingBox()).height, height, "the bar comes back at full height")
+  },
+  async "status-headline"(page) {
+    const headlines = page.locator(".goose-status-headline")
+    // Each tone has a word for screen readers, so the meaning does not rest on colour
+    assert.deepEqual(await page.locator("h2 > span").allTextContents(), ["Good: ", "Problem: ", "Warning: ", "Question: ", "Waiting: "])
+    const box = (selector) => headlines.nth(1).locator(selector).boundingBox()
+    const [icon, title, text, action] = [await box("svg"), await box("h2"), await box(".goose-status-headline__text"), await box("a")]
+    assert(title.height > 40, "the title wraps")
+    assert(Math.abs(icon.y + icon.height / 2 - title.y - 16) < 1, "the icon stays with the first line")
+    if (page.viewportSize().width < 600) assert(action.y >= text.y + text.height, "the action is under the text on a phone")
+    else assert(action.x >= text.x + text.width, "the action is beside the text")
+  },
+  async "attention-list"(page) {
+    const rows = page.locator(".goose-attention-list__item")
+    const hash = () => page.evaluate(() => location.hash)
+    assert.equal(await rows.filter({ visible: true }).count(), 3)
+    // The whole row is the link: a click in its corner, away from the title
+    const box = await rows.nth(1).boundingBox()
+    await page.mouse.click(box.x + box.width - 6, box.y + box.height - 6)
+    assert.equal(await hash(), "#supplies")
+    assert.equal(await isVisible(page, ".goose-attention-list__word"), page.viewportSize().width > 600, "a narrow list keeps only the arrow")
+    const more = page.locator("summary")
+    assert.equal((await more.innerText()).trim(), "Show 2 more")
+    await more.press("Enter")
+    assert.equal((await more.innerText()).trim(), "Show less")
+    assert.equal(await rows.filter({ visible: true }).count(), 5, "the rest opens")
+  },
+  async "stat-card"(page) {
+    const cards = page.locator(".goose-stat-card")
+    const hash = () => page.evaluate(() => location.hash)
+    const chart = await cards.first().locator(".goose-stat-card__chart").boundingBox()
+    await page.mouse.click(chart.x + chart.width / 2, chart.y + chart.height / 2)
+    assert.equal(await hash(), "", "a click on the chart stays on the page")
+    const box = await cards.first().boundingBox()
+    await page.mouse.click(box.x + box.width / 2, box.y + 60)
+    assert.equal(await hash(), "#orders", "the rest of the card is the link")
+    // Loading, a number and no data are of one height: nothing jumps
+    const heights = await cards.evaluateAll((all) => {
+      all[0].parentElement.style.alignItems = "start"
+      return [1, 3, 4].map((i) => all[i].getBoundingClientRect().height)
+    })
+    assert.equal(new Set(heights).size, 1, "heights " + heights)
+  },
+  async sparkline(page) {
+    const charts = page.locator(".goose-sparkline")
+    const tip = charts.first().locator(".goose-sparkline__tip")
+    assert.equal(await charts.first().getAttribute("aria-label"), "Visits: first 820 (Mon), last 1,190 (Sun)")
+    const heights = await charts.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height))
+    assert.equal(new Set(heights).size, 1, "an empty chart keeps the height")
+    const box = await charts.first().boundingBox()
+    for (const [part, words] of [[0.02, "820 Mon"], [0.5, "990 Thu"], [0.98, "1,190 Sun"]]) {
+      await page.mouse.move(box.x + box.width * part, box.y + box.height / 2)
+      assert.equal(await tip.innerText(), words)
+      const at = await tip.boundingBox()
+      assert(at.x >= box.x - 1 && at.x + at.width <= box.x + box.width + 1, "the number sticks out of the chart")
+    }
+    await page.mouse.move(1, 1)
+    assert.equal(await tip.isVisible(), false, "the number leaves with the mouse")
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Tab")
+    const gaps = charts.nth(1).locator(".goose-sparkline__tip")
+    assert.equal(await gaps.innerText(), "20.9 °C Sun")
+    for (const [key, words] of [["Home", "20.4 °C Mon"], ["ArrowRight", "No data Tue"], ["ArrowRight", "21 °C Wed"], ["End", "20.9 °C Sun"]]) {
+      await page.keyboard.press(key)
+      assert.equal(await gaps.innerText(), words)
+    }
   },
   async "contact-popover"(page, mode) {
     const button = page.locator(".goose-contact-popover > button")

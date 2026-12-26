@@ -1,0 +1,102 @@
+/* Sparkline: a stretched line with round dots of plain HTML over it. The colour
+   of the line is the colour of the root. */
+.sparkline {
+  --sparkline-dot: currentColor;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.375rem;
+  outline: none;
+  touch-action: pan-y;
+}
+.sparkline:focus-visible {
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+/* The newest number matters most: a grey line ends with a dark dot. */
+.sparkline[data-tone="default"] {
+  --sparkline-dot: var(--foreground);
+  color: var(--muted-foreground);
+}
+.sparkline[data-tone="success"] {
+  color: var(--success);
+}
+.sparkline[data-tone="warning"] {
+  color: var(--warning);
+}
+.sparkline[data-tone="danger"] {
+  color: var(--destructive);
+}
+.sparkline[data-tone="info"] {
+  color: var(--info);
+}
+
+.plot {
+  position: relative;
+  block-size: 100%;
+}
+.plot > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.dot,
+.chosen {
+  position: absolute;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--sparkline-dot);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.chosen {
+  box-shadow: 0 0 0 0.125rem var(--card);
+}
+
+/* The number above the chosen point, always within the width of the chart. */
+.rail {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  z-index: 10;
+  display: block;
+  pointer-events: none;
+}
+.tip {
+  box-sizing: border-box;
+  display: block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  text-align: center;
+}
+.name {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* No numbers: the same height and a phrase. */
+.empty {
+  display: flex;
+  align-items: center;
+  block-size: 2.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,109 @@
+/* Status Headline: the answer of a dashboard in one phrase. data-tone sets the colour, the
+   icon and the word for screen readers are in the markup. The text asks for 20rem and the
+   action wraps under it when both do not fit, so there are no breakpoints. */
+.goose-status-headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--foreground);
+}
+.goose-status-headline[data-tone="success"] {
+  --headline-tone: var(--success);
+}
+.goose-status-headline[data-tone="warning"] {
+  --headline-tone: var(--warning);
+}
+.goose-status-headline[data-tone="danger"] {
+  --headline-tone: var(--destructive);
+}
+.goose-status-headline[data-tone="info"] {
+  --headline-tone: var(--info);
+}
+.goose-status-headline[data-tone="pending"] {
+  --headline-tone: var(--muted-foreground);
+}
+
+/* The margin puts the icon in the middle of the first line of the title. */
+.goose-status-headline__icon {
+  flex-shrink: 0;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-block-start: 0.125rem;
+  color: var(--headline-tone);
+}
+.goose-status-headline__body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1.5rem;
+  min-inline-size: 0;
+}
+.goose-status-headline__text {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+.goose-status-headline__title {
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 2rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.goose-status-headline__note {
+  max-inline-size: 65ch;
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.5rem;
+  text-wrap: pretty;
+}
+
+/* Read aloud before the title, so the meaning does not rest on the colour. */
+.goose-status-headline__word {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-status-headline__action {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.3125rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.goose-status-headline__action:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.goose-status-headline__action:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.goose-status-headline-demo {
+  display: grid;
+  gap: 2rem;
+  inline-size: min(100%, 44rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-status-headline__action {
+    transition: none;
+  }
+}

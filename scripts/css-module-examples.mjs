@@ -60,6 +60,117 @@ export const examples = {
       <AnnouncementBar accentColor="var(--destructive)" sticky>Your own accent color</AnnouncementBar>
     </div>`,
   ],
+  "status-headline": [
+    "StatusHeadline",
+    `<div style={{ display: "grid", gap: "1.5rem" }}>
+      <StatusHeadline tone="success" title="All is well, you can close this page">
+        The last order came five minutes ago.
+      </StatusHeadline>
+      <StatusHeadline
+        tone="danger"
+        title="Backups of the course videos have not run since Thursday, and the storage will be full in two days"
+        action={<a href="#space">Free up space</a>}
+      >
+        Delete old recordings or add space, then the copies will start by themselves.
+      </StatusHeadline>
+      <StatusHeadline tone="warning" title="The certificate of the shop expires on Sunday" />
+      <StatusHeadline tone="info" title="Which price goes on the winter course?" />
+      <StatusHeadline tone="pending" title="Too early to judge the new checkout" as="h3" toneLabel="Not yet">
+        It needs 200 orders, 64 came so far.
+      </StatusHeadline>
+    </div>`,
+  ],
+  "attention-list": [
+    "AttentionList, AttentionItem",
+    `<AttentionList limit={3}>
+      <AttentionItem
+        tone="danger"
+        title="The newsletter did not go out"
+        note="1,200 readers have been waiting since 10:00"
+        action="Newsletter"
+        href="#newsletter"
+      />
+      <AttentionItem note="What is left will do for two lessons" action="Supplies" asChild>
+        <a href="#supplies">The ceramics workshop is running out of clay</a>
+      </AttentionItem>
+      <AttentionItem title="Payments are closed for an update until 15:00" note="They will open by themselves" />
+      <AttentionItem
+        tone="info"
+        title="A student asks to move a lesson to Thursday"
+        note="The answer is needed before Monday"
+        action="Messages"
+        href="#messages"
+      />
+      <AttentionItem
+        tone="info"
+        title="The teacher sent a new lesson plan"
+        note="Look through it before it goes to the students"
+        action="Plans"
+        href="#plans"
+      />
+    </AttentionList>`,
+  ],
+  "stat-card": [
+    "StatCard",
+    `<div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))" }}>
+      <StatCard
+        label="Orders this week"
+        value={1284}
+        change={12}
+        hint="vs last week"
+        href="#orders"
+        chart={
+          <svg viewBox="0 0 100 20" preserveAspectRatio="none" role="img" aria-label="From 148 to 213 orders a day" style={{ display: "block", inlineSize: "100%", blockSize: "2rem", color: "var(--muted-foreground)", overflow: "visible" }}>
+            <path d="M0 18 17 12 33 14 50 8 67 5 83 6 100 2" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+        }
+      />
+      <StatCard label="Refunds" value={9} change={50} goodWhen="down" hint="vs last week" />
+      <StatCard label="Average order" value="$48" change={-2} hint="vs last week" />
+      <StatCard label="Visits" state="loading" hint="vs last week" />
+      <StatCard label="Bank payments" value={null} hint="The report comes at 18:00" />
+      <StatCard value={0} change="−2" goodWhen="none" hint="since yesterday" asChild>
+        <a href="#refunds">Refunds today</a>
+      </StatCard>
+    </div>`,
+  ],
+  sparkline: [
+    "Sparkline",
+    `<div style={{ display: "grid", gap: "2rem", maxInlineSize: "20rem", paddingBlockStart: "1.5rem" }}>
+      <Sparkline
+        label="Visits"
+        points={[
+          { label: "Mon", value: 820 },
+          { label: "Tue", value: 910 },
+          { label: "Wed", value: 870 },
+          { label: "Thu", value: 990 },
+          { label: "Fri", value: 1040 },
+        ]}
+      />
+      <Sparkline
+        label="Room temperature"
+        tone="info"
+        fill
+        format={(value) => value + " °C"}
+        points={[
+          { label: "Mon", value: 20.4 },
+          { label: "Tue", value: null },
+          { label: "Wed", value: 21 },
+          { label: "Thu", value: null },
+          { label: "Fri", value: 20.6 },
+          { label: "Sat", value: 20.2 },
+        ]}
+      />
+      <Sparkline
+        label="Rating"
+        tone="success"
+        minSpan={0.5}
+        points={[{ label: "Mon", value: 4.82 }, { label: "Tue", value: 4.83 }, { label: "Wed", value: 4.81 }]}
+      />
+      <Sparkline label="Refunds" tone="danger" points={[{ label: "Mon", value: 2 }]} />
+      <Sparkline label="Orders" points={[]} />
+    </div>`,
+  ],
   "infinite-grid": [
     "InfiniteGrid",
     `<InfiniteGrid items={["trefoil", "wave", "links", "star", "knot", "curl", "bloom"].map((name) => ({
@@ -1856,6 +1967,10 @@ export const heights = {
 "contact-popover": 32,
 "cart-popover": 32,
 "announcement-bar": 18,
+"status-headline": 30,
+"attention-list": 24,
+"stat-card": 26,
+sparkline: 26,
 alert: 22,
 "search-panel": 30,
 "data-table": 30,

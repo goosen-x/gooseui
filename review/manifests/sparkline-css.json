@@ -1,0 +1,34 @@
+{
+  "slug": "sparkline-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/sparkline/sparkline.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sparkline/sparkline.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/sparkline/sparkline.client.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/sparkline/sparkline.client.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/sparkline/sparkline.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/sparkline/sparkline.module.css"
+    }
+  ],
+  "features": [
+    "individual-transforms"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Sparkline with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Sparkline с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}
