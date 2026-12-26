@@ -24,7 +24,10 @@ for (const cart of document.querySelectorAll(".goose-cart")) {
   }
 
   function glide(node, from, to) {
-    if (!calm.matches) node.animate([from, to], { id: "goose-cart", duration: 260, easing: "cubic-bezier(.2, .8, .2, 1)" })
+    if (calm.matches) return
+    // Safari may show the first frame once more at the end, so the last one is held
+    const animation = node.animate([from, to], { id: "goose-cart", duration: 260, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "both" })
+    animation.onfinish = () => animation.cancel()
   }
 
   function update() {
@@ -42,6 +45,7 @@ for (const cart of document.querySelectorAll(".goose-cart")) {
     trigger.setAttribute("aria-label", "Cart, " + words)
     badge.textContent = count > 99 ? "99+" : count
     badge.toggleAttribute("data-empty", count === 0)
+    badge.toggleAttribute("data-many", count > 99)
     glide(badge, { scale: 1.3 }, { scale: 1 })
     find("count").textContent = count ? words : ""
     find("sum-value").textContent = money(rows.reduce((sum, line) => sum + total(line), 0))
@@ -75,9 +79,17 @@ for (const cart of document.querySelectorAll(".goose-cart")) {
   }
 
   const isOpen = () => panel.open || panel.matches(":popover-open")
+  // Safari and Firefox have no overlay property and take a closed dialog off the screen at
+  // once. There the sheet slides down first and closes after that
+  const slidesFirst = () => phone.matches && !calm.matches && !CSS.supports("overlay", "auto")
+  let leaving = []
   function close() {
-    if (panel.open) panel.close()
-    else if (isOpen()) panel.hidePopover()
+    if (!isOpen() || leaving.length) return
+    if (!panel.open) return panel.hidePopover()
+    if (!slidesFirst()) return panel.close()
+    const options = { duration: 250, easing: "ease", fill: "forwards" }
+    leaving = [panel.animate({ translate: "0 100%" }, options), panel.animate({ opacity: 0 }, { ...options, pseudoElement: "::backdrop" })]
+    leaving[0].onfinish = () => panel.close()
   }
   function opened() {
     trigger.setAttribute("aria-expanded", "true")
@@ -85,6 +97,7 @@ for (const cart of document.querySelectorAll(".goose-cart")) {
   }
   function closed() {
     trigger.setAttribute("aria-expanded", "false")
+    for (const animation of leaving.splice(0)) animation.cancel()
     const active = document.activeElement
     if (active === document.body || panel.contains(active)) trigger.focus({ preventScroll: true })
   }
@@ -96,6 +109,12 @@ for (const cart of document.querySelectorAll(".goose-cart")) {
     opened()
   })
   panel.addEventListener("toggle", (event) => (event.newState === "open" ? opened() : closed()))
+  panel.addEventListener("cancel", (event) => {
+    // Escape or a tap outside the sheet
+    if (!slidesFirst()) return
+    event.preventDefault()
+    close()
+  })
   panel.addEventListener("close", closed)
   // Tab has left the popover: do not cover what is focused now
   panel.addEventListener("focusout", (event) => {

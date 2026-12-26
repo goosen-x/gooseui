@@ -27,7 +27,7 @@
   transition: background-color 150ms, box-shadow 150ms;
 }
 
-.trigger:is(:hover, [aria-expanded="true"]) {
+.trigger[aria-expanded="true"] {
   background: var(--accent);
   color: var(--accent-foreground);
 }
@@ -45,7 +45,11 @@
 
 /* The counter covers a corner of the icon: cut a gap around it, on any background */
 .trigger:not(:has([data-empty])) .icon {
-  mask: radial-gradient(circle at 1.1875rem 0.0625rem, transparent 0.59375rem, black 0.625rem);
+  mask: radial-gradient(circle at var(--cart-notch, 1.1875rem) 0.0625rem, transparent 0.59375rem, black 0.625rem);
+}
+
+.trigger:has([data-many]) {
+  --cart-notch: 0.875rem;
 }
 
 .badge {
@@ -64,10 +68,16 @@
   font-size: 0.625rem;
   font-weight: 600;
   line-height: 1rem;
+  letter-spacing: normal;
   text-align: center;
   text-box: trim-both cap alphabetic;
   font-variant-numeric: tabular-nums;
   transition: opacity 150ms, scale 150ms;
+}
+
+/* 99+ is wider than half of the button and must not stick out of it */
+.badge[data-many] {
+  inset-inline: auto 0;
 }
 
 .badge[data-empty] {
@@ -139,6 +149,15 @@
   transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
 }
 
+/* No overlay property (Safari, Firefox): a closed panel leaves the top layer at once and
+   would fade out inside the header, so it goes away without a transition */
+@supports not (overlay: auto) {
+  .panel,
+  .panel::backdrop {
+    transition-property: opacity, scale, translate;
+  }
+}
+
 /* Under the button and aligned to its end; above it when there is more room above */
 @supports (position-area: block-end) {
   .panel {
@@ -149,6 +168,17 @@
     position-area: block-end span-inline-start;
     position-try-order: most-block-size;
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  /* Safari looks at the other side only when the panel does not fit, so it needs a smallest height */
+  @media (width >= 40rem) {
+    .panel {
+      min-block-size: min(15rem, 75dvh);
+    }
+
+    .panel:has(.line + .line) {
+      min-block-size: min(20rem, 75dvh);
+    }
   }
 }
 
@@ -200,6 +230,7 @@
 
 /* A tap must not leave the button highlighted */
 @media (hover: hover) {
+  .trigger:hover,
   .square:hover {
     background: var(--accent);
     color: var(--accent-foreground);
@@ -337,6 +368,8 @@
 
 .bottom {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
   align-items: center;
   min-block-size: 1.75rem;
   margin-block-start: auto;

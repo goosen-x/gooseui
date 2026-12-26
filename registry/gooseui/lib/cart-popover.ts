@@ -125,7 +125,9 @@ function money(items: CartItem[], locale: string, currency: string) {
 
 /** Same width as in the CSS: below it the panel is a sheet */
 const PHONE = "(width < 40rem)"
+const CALM = "(prefers-reduced-motion: reduce)"
 const MOTION = "cart-popover"
+const LEAVING = "cart-popover-leaving"
 
 /** One short animation from the old look to the new one, off for reduced motion */
 function glide(
@@ -134,12 +136,15 @@ function glide(
   to: Keyframe,
   duration = 260,
 ) {
-  if (!node || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-  node.animate([from, to], {
+  if (!node || matchMedia(CALM).matches) return
+  const animation = node.animate([from, to], {
     id: MOTION,
     duration,
     easing: "cubic-bezier(.2, .8, .2, 1)",
+    // Safari may show the first frame once more at the end, so the last one is held
+    fill: "both",
   })
+  animation.onfinish = () => animation.cancel()
 }
 
 const linesOf = (panel: HTMLElement) => [
@@ -157,9 +162,38 @@ function topsOf(panel: HTMLElement) {
   )
 }
 
+/**
+ * Safari and Firefox have no overlay property and take a closed dialog off the screen
+ * at once. There the sheet slides down first and closes after that.
+ */
+const slidesFirst = () =>
+  matchMedia(PHONE).matches &&
+  !matchMedia(CALM).matches &&
+  !CSS.supports("overlay", "auto")
+
 function close(panel: HTMLDialogElement) {
-  if (panel.open) panel.close()
-  else if (panel.matches(":popover-open")) panel.hidePopover()
+  if (!panel.open) {
+    if (panel.matches(":popover-open")) panel.hidePopover()
+    return
+  }
+  if (!slidesFirst()) {
+    panel.close()
+    return
+  }
+  if (panel.getAnimations().some(({ id }) => id === LEAVING)) return
+  const options: KeyframeAnimationOptions = {
+    id: LEAVING,
+    duration: 250,
+    easing: "ease",
+    fill: "forwards",
+  }
+  panel.animate({ opacity: 0 }, { ...options, pseudoElement: "::backdrop" })
+  panel.animate({ translate: "0 100%" }, options).onfinish = () => panel.close()
+}
+
+function cancelAll(panel: HTMLElement, name: string) {
+  for (const animation of panel.getAnimations({ subtree: true }))
+    if (animation.id === name) animation.cancel()
 }
 
 export function useCartPopover({
@@ -234,8 +268,7 @@ export function useCartPopover({
     const gone = leaving.current
     if (!node || !gone || lines.some((item) => item.id === gone.id)) return
     leaving.current = null
-    for (const animation of node.getAnimations({ subtree: true }))
-      if (animation.id === MOTION) animation.cancel()
+    cancelAll(node, MOTION)
 
     const rows = linesOf(node)
     const next = rows[Math.min(gone.index, rows.length - 1)]
@@ -268,6 +301,11 @@ export function useCartPopover({
     shown.current = count
   }, [count])
 
+  // The button works before hydration: the panel may already be open
+  React.useEffect(() => {
+    if (panel.current?.matches(":popover-open")) setOpen(true)
+  }, [])
+
   // Browsers without anchor positioning: keep the panel under the button
   React.useEffect(() => {
     if (!open || CSS.supports("position-area", "block-end")) return
@@ -276,10 +314,12 @@ export function useCartPopover({
       const box = trigger.current?.getBoundingClientRect()
       if (!node || !box) return
       const top = Math.min(box.bottom, innerHeight - node.offsetHeight - 24)
+      const { clientWidth } = document.documentElement
       const rtl = getComputedStyle(node).direction === "rtl"
-      const end = rtl
-        ? box.left
-        : document.documentElement.clientWidth - box.right
+      const end = Math.min(
+        rtl ? box.left : clientWidth - box.right,
+        clientWidth - node.offsetWidth - 8,
+      )
       node.style.setProperty("--cart-top", `${Math.max(0, top)}px`)
       node.style.setProperty("--cart-end", `${Math.max(8, end)}px`)
     }
@@ -300,6 +340,7 @@ export function useCartPopover({
 
   function closed(node: HTMLDialogElement) {
     setOpen(false)
+    cancelAll(node, LEAVING)
     const active = document.activeElement
     if (!active || active === document.body || node.contains(active))
       trigger.current?.focus({ preventScroll: true })
@@ -348,6 +389,12 @@ export function useCartPopover({
       onToggle(event: React.ToggleEvent<HTMLDialogElement>) {
         if (event.newState === "open") opened(event.currentTarget)
         else closed(event.currentTarget)
+      },
+      onCancel(event: React.SyntheticEvent<HTMLDialogElement>) {
+        // Escape or a tap outside the sheet
+        if (!slidesFirst()) return
+        event.preventDefault()
+        close(event.currentTarget)
       },
       onClose(event: React.SyntheticEvent<HTMLDialogElement>) {
         closed(event.currentTarget)

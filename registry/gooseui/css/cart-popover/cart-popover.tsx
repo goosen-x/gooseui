@@ -88,6 +88,7 @@ export function CartPopover(props: CartPopoverProps) {
           ref={cart.badge}
           aria-hidden="true"
           data-empty={cart.count === 0 || undefined}
+          data-many={cart.count > 99 || undefined}
           className={styles.badge}
         >
           {cart.count > 99 ? "99+" : cart.count}
@@ -195,7 +196,10 @@ export function CartPopover(props: CartPopoverProps) {
                       ) : (
                         <span className={styles.times}>× {item.quantity}</span>
                       )}
-                      <span className={styles.price}>{money.line(item)}</span>
+                      {/* Browsers write some currencies differently than Node */}
+                      <span suppressHydrationWarning className={styles.price}>
+                        {money.line(item)}
+                      </span>
                     </div>
                   </div>
                 </li>
@@ -205,7 +209,9 @@ export function CartPopover(props: CartPopoverProps) {
             <div className={styles.footer}>
               <div className={styles.sum}>
                 <span className={styles.sumLabel}>{text.subtotal}</span>
-                <span className={styles.sumValue}>{money.subtotal}</span>
+                <span suppressHydrationWarning className={styles.sumValue}>
+                  {money.subtotal}
+                </span>
               </div>
               {link({
                 href: checkoutHref,

@@ -168,7 +168,7 @@ export function CartPopoverHeaderDemo({ locale }: { locale: Locale }) {
           className="-me-2 ms-auto"
         />
       </div>
-      <ul className="grid gap-4 p-4 sm:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">
         {IDS.map((id) => {
           const product = t.products[id]
           return (
@@ -182,7 +182,7 @@ export function CartPopoverHeaderDemo({ locale }: { locale: Locale }) {
                 <p className="text-xs leading-4.5 text-muted-foreground">
                   {product.note}
                 </p>
-                <div className="mt-auto flex items-center justify-between gap-2 pt-2 sm:pt-3">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-2 sm:pt-3">
                   <span className="tabular-nums">
                     {price.format(product.price)}
                   </span>
