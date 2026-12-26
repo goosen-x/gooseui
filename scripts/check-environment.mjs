@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import drafts from "../registry.drafts.json" with { type: "json" }
 
 const [base, target] = process.argv.slice(2)
 assert(["preview", "production"].includes(target))
@@ -39,6 +40,13 @@ for (const path of [
 ]) {
   const page = await check(path, preview ? 200 : 404)
   await page.body?.cancel()
+}
+const draft = drafts.items.findLast(({ name, type }) => type === "registry:ui" && !name.endsWith("-css"))
+if (draft) {
+  for (const path of [`/ru/docs/components/${draft.name}`, `/r-drafts/${draft.name}.json`]) {
+    const page = await check(path, preview ? 200 : 404)
+    await page.body?.cancel()
+  }
 }
 await check("/ru/sections-lab", preview ? 200 : 404)
 await check("/ru/clinic-lab", preview ? 200 : 404)

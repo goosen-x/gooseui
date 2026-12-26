@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { cache } from "react"
+import { LABS_ENABLED } from "@/lib/config/features"
 import drafts from "@/registry.drafts.json"
 import registry from "@/registry.json"
 import type { ModuleDraft } from "./html-snippet"
@@ -65,7 +66,7 @@ function readModule(name: string, dir: "r" | "r-drafts") {
  * React + CSS Modules of the page component, only the selected one goes to the client.
  * - Published (<slug>-css in registry.json): public/r, in every environment, so the
  *   production build renders the same tab, preview and CodePen as the drafts had.
- * - Draft (<slug>-css in registry.drafts.json): public/r-drafts, only in pnpm dev.
+ * - Draft (<slug>-css in registry.drafts.json): public/r-drafts, in pnpm dev and on preview.
  * A published module without a CodePen example (Switch) keeps its older form from
  * html-snippets.generated.ts (snippet.module).
  */
@@ -80,7 +81,7 @@ const cssModule = cache((slug: string): ModuleDraft | undefined => {
       )
     return
   }
-  if (process.env.NODE_ENV !== "development" || !draftNames.has(name)) return
+  if (!LABS_ENABLED || !draftNames.has(name)) return
   return readModule(name, "r-drafts")
 })
 

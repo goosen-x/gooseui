@@ -65,6 +65,7 @@ const en = {
     variant: "Look of the button, as in Button",
     size: "Size of the button, as in Button",
     align: "Edge of the button the panel is aligned with",
+    sideOffset: "Gap between the button and the panel, px",
     title: "Title of the form",
     description: "One line under the title",
     fields:
@@ -146,6 +147,7 @@ const content: Dict<typeof en> = {
       variant: "Вид кнопки, как у Button",
       size: "Размер кнопки, как у Button",
       align: "Край кнопки, по которому выровнено окно",
+      sideOffset: "Расстояние от кнопки до окна, px",
       title: "Заголовок формы",
       description: "Одна строка под заголовком",
       fields:
@@ -403,6 +405,12 @@ export default function Example() {
               type: '"start" | "center" | "end"',
               default: '"end"',
               description: t.rows.align,
+            },
+            {
+              name: "sideOffset",
+              type: "number",
+              default: "8",
+              description: t.rows.sideOffset,
             },
             {
               name: "title",

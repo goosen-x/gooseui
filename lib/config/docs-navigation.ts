@@ -203,7 +203,7 @@ export interface NavItem {
   isNew?: boolean
   /** Mark as draft (hidden in production) */
   isDraft?: boolean
-  /** Show this draft on preview too. Its page has to be open there as well */
+  /** List this draft in the menu and the catalog on preview too */
   onPreview?: boolean
   /** Section still in development: the sidebar shows a reminder badge */
   inDevelopment?: boolean
@@ -581,6 +581,7 @@ const rawNavigation: NavSection[] = [
           "объявление",
           "баннер",
         ],
+        onPreview: true,
       },
       {
         slug: "separator",
@@ -1159,6 +1160,7 @@ const rawNavigation: NavSection[] = [
           "магазин",
           "шапка",
         ],
+        onPreview: true,
       },
       {
         slug: "popover",
@@ -2251,6 +2253,7 @@ const rawNavigation: NavSection[] = [
           "header",
           "consent",
         ],
+        onPreview: true,
       },
       {
         slug: "cookie-consent",

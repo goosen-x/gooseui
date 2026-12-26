@@ -1,3 +1,5 @@
+"use client"
+
 import { type ComponentProps, type ReactNode, useId } from "react"
 import { Button } from "../button/button"
 import {
@@ -35,6 +37,8 @@ export type ContactPopoverProps = Omit<ContactPopoverFormProps, "id"> & {
   size?: ComponentProps<typeof Button>["size"]
   /** Edge of the button the popover is aligned with */
   align?: "start" | "center" | "end"
+  /** Gap between the button and the popover in px */
+  sideOffset?: number
   className?: string
 }
 
@@ -43,9 +47,12 @@ export function ContactPopover({
   variant,
   size,
   align = "end",
+  sideOffset = 8,
   className,
   ...form
 }: ContactPopoverProps = {}) {
+  // A client component for the sake of this id: a header may place the same
+  // element twice, and rendered on the server both copies would share one id
   const id = `contact-${useId().replace(/[^\w-]/g, "")}`
   return (
     <Popover id={id}>
@@ -66,7 +73,7 @@ export function ContactPopover({
         </PopoverTrigger>
         <PopoverContent
           align={align}
-          sideOffset={8}
+          sideOffset={sideOffset}
           aria-labelledby={`${id}-title`}
           aria-describedby={`${id}-description`}
           className={styles.panel}

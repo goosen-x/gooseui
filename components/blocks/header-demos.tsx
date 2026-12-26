@@ -182,6 +182,7 @@ const cart = (
 const contact = (size?: "sm") => (
   <ContactPopover
     size={size}
+    sideOffset={20}
     description="We will call you back and help you choose a course."
     consents={[
       {

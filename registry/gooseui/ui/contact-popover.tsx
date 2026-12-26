@@ -1,3 +1,5 @@
+"use client"
+
 import { type ComponentProps, type ReactNode, useId } from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -21,8 +23,8 @@ export type {
 /**
  * A button that opens a short contact form in a popover.
  *
- * Server component. The popover, Escape, a click outside and the position come
- * from the browser (see Popover); the client island checks and sends the form.
+ * The popover, Escape, a click outside and the position come
+ * from the browser (see Popover); the script only checks and sends the form.
  * On narrow screens the same popover turns into a sheet at the bottom that
  * stays above the on-screen keyboard. Without JavaScript the popover opens and
  * the form posts to `endpoint`.
@@ -35,6 +37,8 @@ export type ContactPopoverProps = Omit<ContactPopoverFormProps, "id"> & {
   size?: ComponentProps<typeof Button>["size"]
   /** Edge of the button the popover is aligned with */
   align?: "start" | "center" | "end"
+  /** Gap between the button and the popover in px */
+  sideOffset?: number
   className?: string
 }
 
@@ -99,9 +103,12 @@ export function ContactPopover({
   variant,
   size,
   align = "end",
+  sideOffset = 8,
   className,
   ...form
 }: ContactPopoverProps = {}) {
+  // A client component for the sake of this id: a header may place the same
+  // element twice, and rendered on the server both copies would share one id
   const id = `contact-${useId().replace(/[^\w-]/g, "")}`
   return (
     <Popover id={id}>
@@ -121,7 +128,7 @@ export function ContactPopover({
         <PopoverContent
           data-contact-popover=""
           align={align}
-          sideOffset={8}
+          sideOffset={sideOffset}
           aria-labelledby={`${id}-title`}
           aria-describedby={`${id}-description`}
           className="w-88 rounded-lg p-5 text-start text-base font-normal tracking-normal whitespace-normal normal-case shadow-lg [overflow-wrap:anywhere]"

@@ -110,6 +110,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
+      # Drafts can be installed from preview
+      - run: pnpm registry:build:drafts
+        if: env.GOOSE_DEPLOY_ENV == 'preview'
 
       - name: Build isolated landing pages
         if: env.GOOSE_DEPLOY_ENV == 'preview' || github.event_name == 'pull_request'
