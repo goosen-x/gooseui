@@ -22,6 +22,9 @@ const en = {
   fear: "Fear",
   neutral: "Neutral",
   greed: "Greed",
+  plan: "Plan usage",
+  within: "Within the plan",
+  over: "Over the plan",
 }
 
 const content: Dict<typeof en> = {
@@ -41,6 +44,9 @@ const content: Dict<typeof en> = {
     fear: "Страх",
     neutral: "Спокойно",
     greed: "Жадность",
+    plan: "Использование тарифа",
+    within: "В пределах тарифа",
+    over: "Сверх тарифа",
   },
 }
 
@@ -164,6 +170,25 @@ export function GaugeCompactDemo() {
         label={t.score}
         className="w-28"
       />
+    </div>
+  )
+}
+
+export function GaugeOverDemo() {
+  const t = useT()
+  const plan = {
+    value: 120,
+    label: t.plan,
+    formatValue: (v: number) => `${Math.round(v)}%`,
+    thresholds: [
+      { from: 0, color: "var(--primary)", label: t.within },
+      { from: 100.01, color: "var(--destructive)", label: t.over },
+    ],
+  }
+  return (
+    <div className="flex w-full max-w-sm flex-col items-center gap-8 px-4">
+      <Gauge {...plan} />
+      <Gauge {...plan} variant="bar" />
     </div>
   )
 }

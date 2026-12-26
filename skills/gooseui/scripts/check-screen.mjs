@@ -294,10 +294,14 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
   const controls = all.filter((el) => el.matches("a[href], button, select, summary, input:not([type=hidden]), textarea, [role=button], [role=tab], [role=menuitem], [role=switch], [role=checkbox]") && shown(el) && !el.disabled)
   const byId = (ids) => (ids ?? "").split(" ").map((id) => document.getElementById(id)?.textContent ?? "").join(" ")
   const inside = (el) => [...el.querySelectorAll("img[alt], svg title, [aria-label]")].map((x) => x.alt || x.getAttribute("aria-label") || x.textContent).join(" ")
-  const named = (el) => plain(el.getAttribute("aria-label") || byId(el.getAttribute("aria-labelledby")) || el.textContent || el.title || inside(el))
-  add("control-without-name", "high", controls.filter((el) => el.matches("a, button, [role=button]") && !named(el)))
+  // A switch gets its name from the <label> around it, like an input does.
+  const labels = (el) => [...(el.labels ?? [])].map((label) => label.textContent).join(" ")
+  const named = (el) => plain(el.getAttribute("aria-label") || byId(el.getAttribute("aria-labelledby")) || el.textContent || labels(el) || el.title || inside(el))
+  // Decoration that is hidden from screen readers needs no name.
+  const silent = (el) => el.closest("[aria-hidden=true], [inert]") !== null
+  add("control-without-name", "high", controls.filter((el) => el.matches("a, button, [role=button]") && !silent(el) && !named(el)))
   add("field-without-label", "medium", controls
-    .filter((el) => el.matches("input:not([type=submit]):not([type=button]), select, textarea") && !el.labels?.length && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.title)
+    .filter((el) => el.matches("input:not([type=submit]):not([type=button]), select, textarea") && !el.labels?.length && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.title && !silent(el))
     .map((el) => ({ el, text: el.placeholder || el.name || el.type })))
   const icons = controls.filter((el) => nav(el) && el.origin === location.origin && has(el, "svg, img") && !plain(el.innerText) && box(el).width < 64)
   if (icons.length > 4) add("icons-without-words", "medium", icons.map((el) => ({ el, text: named(el) || "?" })))
@@ -329,16 +333,20 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
   }).map((el) => ({ el, text: plain((el.closest("tr, li, article, section") ?? el.parentElement).textContent) })))
 
   // ── reading ────────────────────────────────────────────────────────────
+  let worst = 21
   add("low-contrast", "medium", [...new Set(texts.map((t) => t.el))].filter((el) => {
     const { fontSize, fontWeight, color } = css(el)
     const under = back(el)
-    if (!under || el.closest("[disabled], [aria-disabled=true], [aria-hidden=true]")) return false
+    if (!under || el.closest("[disabled], [aria-disabled=true], [aria-hidden=true], [inert]")) return false
     let faint = 1
     for (let at = el; at; at = at.parentElement) faint *= parseFloat(css(at).opacity)
     const [r, g, b, a] = rgba(color)
     const size = parseFloat(fontSize)
-    return contrast(over([r, g, b, a * faint], under), under) < (size >= 24 || (size >= 18.66 && fontWeight >= 700) ? 3 : 4.5) - 0.05
-  }))
+    const ratio = contrast(over([r, g, b, a * faint], under), under)
+    const pale = ratio < (size >= 24 || (size >= 18.66 && fontWeight >= 700) ? 3 : 4.5) - 0.05
+    if (pale) worst = Math.min(worst, ratio)
+    return pale
+  }), { worst: Math.round(worst * 10) / 10 })
   const letters = (list) => list.reduce((sum, t) => sum + t.text.length, 0)
   const tiny = texts.filter((t) => parseFloat(css(t.el).fontSize) < 12)
   if (letters(tiny) > letters(texts) * 0.02) add("text-too-small", "low", tiny, { share: Math.round((letters(tiny) / letters(texts)) * 100) })
@@ -573,6 +581,17 @@ const reveal = `(async () => {
   for (const e of all) { for (let y = 0; y < Math.min(e.scrollHeight, 20000); y += 700) { e.scrollTop = y; await new Promise(r => setTimeout(r, 40)) } e.scrollTop = 0 }
   await document.fonts.ready
 })()`
+// Text that is still fading in looks pale. Wait until it stops, two seconds at most.
+const settle = `(async () => {
+  const faint = () => [...document.querySelectorAll("[style*=opacity]")].map(e => e.style.opacity).join()
+  const moving = () => document.getAnimations().some(a => a.playState === "running" && Number.isFinite(a.effect?.getComputedTiming().endTime))
+  for (let n = 0, was; n < 10; n++) {
+    const now = faint()
+    if (now === was && !moving()) return
+    was = now
+    await new Promise(r => setTimeout(r, 200))
+  }
+})()`
 const outline = `(() => {
   const places = globalThis.__gooseuiMarks.map(e => e.getBoundingClientRect())
   places.forEach((b, i) => {
@@ -623,6 +642,7 @@ async function look(browser, url, width, { wait, theme, shots, lang }) {
     if (errorText) throw new Error(errorText)
     await pause(wait)
     await run(reveal)
+    await run(settle)
     const report = await run(`(${auditScreen})()`)
     const own = [...new Set(errors.map((text) => String(text).split("\n")[0].slice(0, 160)))].filter(Boolean)
     if (own.length) report.findings.push({ id: "page-errors", level: "medium", count: own.length, measure: {}, where: own.slice(0, 5).map((text) => ({ section: "", text, selector: "", top: 0 })) })

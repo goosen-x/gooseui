@@ -14,6 +14,7 @@ export type GaugeThreshold = {
 }
 
 export type GaugeProps = Omit<React.ComponentProps<"div">, "children"> & {
+  /** Outside `min`…`max` the arc and the marker stop, the texts show the real number */
   value: number
   min?: number
   max?: number
@@ -78,12 +79,15 @@ export function Gauge({
   const sorted = [
     ...(thresholds?.length ? thresholds : defaultThresholds(min, safeMax)),
   ].sort((a, b) => a.from - b.from)
-  const level = pickLevel(sorted, clamped)
+  // The texts get the real number outside the scale; a float tail is not outside
+  const real =
+    Math.abs(value - clamped) > (safeMax - min) * 1e-13 ? value : clamped
+  const level = pickLevel(sorted, real)
   const ratio = (clamped - min) / (safeMax - min)
   const filled = Math.max(0, Math.min(100, ratio * 100))
   const ariaText = valueText
-    ? valueText(clamped, level?.label)
-    : [formatValue(clamped), level?.label].filter(Boolean).join(", ")
+    ? valueText(real, level?.label)
+    : [formatValue(real), level?.label].filter(Boolean).join(", ")
   const vars = {
     "--gauge-fill": filled,
     "--gauge-duration": `${Math.max(0, duration)}ms`,
@@ -100,7 +104,7 @@ export function Gauge({
   } as const
 
   const valueNode = showValue ? (
-    <span className={styles.value}>{formatValue(clamped)}</span>
+    <span className={styles.value}>{formatValue(real)}</span>
   ) : null
   const levelNode =
     showLevel && level?.label ? (

@@ -10,6 +10,7 @@ const variants = {
   success: styles.success,
   warning: styles.warning,
   info: styles.info,
+  danger: styles.danger,
   neutral: styles.neutral,
   beta: styles.beta,
   draft: styles.draft,

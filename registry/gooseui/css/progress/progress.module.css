@@ -14,6 +14,10 @@
   background: var(--primary);
   transition: transform 0.3s;
 }
+/* A single class, so indicatorClassName wins as it does over .indicator. */
+.over {
+  background: var(--destructive);
+}
 :global([dir="rtl"]) .indicator {
   scale: -1 1;
 }

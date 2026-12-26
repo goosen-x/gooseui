@@ -10,6 +10,7 @@ import {
   ProgressRingContentDemo,
   ProgressRingDemo,
   ProgressRingIndeterminateDemo,
+  ProgressRingOverDemo,
   ProgressRingSizesDemo,
   ProgressRingThresholdsDemo,
 } from "./progress-ring-demo"
@@ -37,6 +38,9 @@ const en = {
   indeterminateTitle: "Indeterminate",
   indeterminateText:
     "When the duration is unknown, the arc spins and aria-valuenow is omitted.",
+  overTitle: "Above the maximum",
+  overText:
+    "The arc stops at a full circle, and the center shows the real percent: 11 of 10 is 110%. A threshold above 100 gives such a value its own color. Screen readers announce 11 / 10.",
   props: "Props",
   propsHeaders: {
     prop: "Prop",
@@ -45,18 +49,23 @@ const en = {
     description: "Description",
   },
   propDescs: {
-    value: "Current value",
+    value:
+      "Current value. Outside 0…max the arc stops, the texts show the real number",
     max: "Maximum value",
     size: "Diameter in px",
     thickness: "Stroke width in px",
     indeterminate: "Spinning arc without a value",
-    thresholds: "Colors by percentage, the highest matching from wins",
+    thresholds:
+      "Colors by percentage, the highest matching from wins. Above 100 it is the color of a value over max",
     color: "Indicator color when no threshold matches",
     showValue: "Show the percentage in the center",
     animateValue: "Roll the digits of the percentage when the value changes",
-    formatValue: "Custom formatter for the center value",
+    formatValue:
+      "Custom formatter for the center value. Gets the real value and max",
     children: "Custom center content",
     label: "Accessible name (aria-label)",
+    valueText:
+      'Value for screen readers in words. Outside 0…max it is "11 / 10" by default',
     rounded: "Round stroke ends",
     trackClassName: "Classes for the track circle",
     indicatorClassName: "Classes for the indicator circle",
@@ -103,6 +112,9 @@ const content: Dict<typeof en> = {
     indeterminateTitle: "Без значения",
     indeterminateText:
       "Когда длительность неизвестна, дуга крутится, а aria-valuenow не выставляется.",
+    overTitle: "Больше максимума",
+    overText:
+      "Дуга останавливается на полном круге, а в центре стоит настоящий процент: 11 из 10 дают 110%. Порог выше 100 задаёт цвет для такого значения. Скринридер читает 11 / 10.",
     props: "Пропсы",
     propsHeaders: {
       prop: "Проп",
@@ -111,18 +123,23 @@ const content: Dict<typeof en> = {
       description: "Описание",
     },
     propDescs: {
-      value: "Текущее значение",
+      value:
+        "Текущее значение. Вне диапазона 0…max дуга останавливается, а тексты показывают настоящее число",
       max: "Максимальное значение",
       size: "Диаметр в px",
       thickness: "Толщина линии в px",
       indeterminate: "Крутящаяся дуга без значения",
-      thresholds: "Цвета по процентам, побеждает наибольший подходящий from",
+      thresholds:
+        "Цвета по процентам, побеждает наибольший подходящий from. Порог выше 100 задаёт цвет при превышении max",
       color: "Цвет индикатора, если ни один порог не подошёл",
       showValue: "Показывать процент в центре",
       animateValue: "Прокатывать цифры процента при смене значения",
-      formatValue: "Своё форматирование значения в центре",
+      formatValue:
+        "Своё форматирование значения в центре. Получает настоящее значение и max",
       children: "Свой контент в центре",
       label: "Доступное имя (aria-label)",
+      valueText:
+        'Значение словами для скринридера. Вне диапазона 0…max по умолчанию подставляется "11 / 10"',
       rounded: "Скруглённые концы линии",
       trackClassName: "Классы для круга-подложки",
       indicatorClassName: "Классы для круга-индикатора",
@@ -196,6 +213,7 @@ export default async function ProgressRingPage({ params }: Props) {
     ],
     ["children", "ReactNode", "-", d.children],
     ["label", "string", '"Progress"', d.label],
+    ["aria-valuetext", "string", "-", d.valueText],
     ["rounded", "boolean", "true", d.rounded],
     ["trackClassName", "string", "-", d.trackClassName],
     ["indicatorClassName", "string", "-", d.indicatorClassName],
@@ -303,6 +321,27 @@ export default function Example() {
                 <ProgressRingIndeterminateDemo />
               </div>
               <CodeBlock className="mt-4">{`<ProgressRing indeterminate size={48} thickness={5} label="Loading" />`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-medium mb-3">{t.overTitle}</h3>
+              <p className="text-sm text-muted-foreground mb-4">{t.overText}</p>
+              <div className="flex justify-center py-8 px-4 bg-muted/30 rounded-lg">
+                <ProgressRingOverDemo />
+              </div>
+              <CodeBlock className="mt-4">{`const limit = [
+  { from: 0, color: "var(--primary)" },
+  { from: 100.01, color: "var(--destructive)" },
+]
+
+<ProgressRing value={11} max={10} thresholds={limit} label="Team seats" />
+<ProgressRing
+  value={11}
+  max={10}
+  thresholds={limit}
+  formatValue={(value, max) => \`\${value}/\${max}\`}
+  label="Team seats"
+/>`}</CodeBlock>
             </div>
           </div>
         </div>

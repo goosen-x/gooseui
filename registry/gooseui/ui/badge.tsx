@@ -16,6 +16,9 @@ const variants = {
   warning:
     "border-[color-mix(in_oklab,var(--warning)_35%,transparent)] bg-[color-mix(in_oklab,var(--warning)_13%,var(--background))] text-warning",
   info: "border-[color-mix(in_oklab,var(--info)_35%,transparent)] bg-[color-mix(in_oklab,var(--info)_13%,var(--background))] text-info",
+  // Quiet counterpart of destructive; the text is darkened in light theme for contrast
+  danger:
+    "border-[color-mix(in_oklab,var(--destructive)_35%,transparent)] bg-[color-mix(in_oklab,var(--destructive)_13%,var(--background))] text-[color-mix(in_oklab,var(--destructive)_85%,black)] dark:text-destructive",
   neutral: "border-border bg-muted text-foreground",
   beta: "border-primary bg-primary/10 text-primary uppercase tracking-wider font-semibold",
   draft:

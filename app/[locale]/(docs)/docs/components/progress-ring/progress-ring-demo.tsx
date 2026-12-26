@@ -19,6 +19,7 @@ const en = {
   tasks: "tasks",
   steps: "Onboarding steps",
   loading: "Loading",
+  seats: "Team seats",
 }
 
 const content: Dict<typeof en> = {
@@ -31,6 +32,7 @@ const content: Dict<typeof en> = {
     tasks: "задач",
     steps: "Шаги онбординга",
     loading: "Загрузка",
+    seats: "Места в команде",
   },
 }
 
@@ -147,6 +149,29 @@ export function ProgressRingIndeterminateDemo() {
         color="var(--muted-foreground)"
         label={t.loading}
       />
+    </div>
+  )
+}
+
+const limit: ProgressRingThreshold[] = [
+  { from: 0, color: "var(--primary)" },
+  { from: 100.01, color: "var(--destructive)" },
+]
+
+export function ProgressRingOverDemo() {
+  const t = content[useLocale() as Locale]
+  const seats = {
+    value: 11,
+    max: 10,
+    size: 88,
+    thickness: 8,
+    thresholds: limit,
+    label: t.seats,
+  }
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-8">
+      <ProgressRing {...seats} />
+      <ProgressRing {...seats} formatValue={(v, max) => `${v}/${max}`} />
     </div>
   )
 }

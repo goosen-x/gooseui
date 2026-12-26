@@ -198,6 +198,7 @@ export const examples = {
     `<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
       <Badge>New</Badge>
       <Badge variant="success" dot>Active</Badge>
+      <Badge variant="danger" dot>Failed</Badge>
       <Badge variant="status" dot="pulse" tone="danger">Live</Badge>
       <Badge variant="outline">Design<BadgeRemove onClick={() => setResult("Tag removed")} /></Badge>
       <Badge asChild variant="secondary"><a href="#changelog">v2.4</a></Badge>
@@ -254,7 +255,7 @@ export const examples = {
     </AspectRatio>`,
   ],
   alert: [
-    "Alert, AlertTitle, AlertDescription",
+    "Alert, AlertTitle, AlertDescription, AlertAction",
     `<div style={{ display: "grid", gap: "0.75rem" }}>
       <Alert icon={<span>i</span>}>
         <AlertTitle>Heads up</AlertTitle>
@@ -263,6 +264,11 @@ export const examples = {
       <Alert variant="destructive">
         <AlertTitle>Payment failed</AlertTitle>
         <AlertDescription><p>Check your card details and try again.</p></AlertDescription>
+      </Alert>
+      <Alert variant="warning" role="note">
+        <AlertTitle>The storage is almost full, backups may stop on Friday</AlertTitle>
+        <AlertDescription>92% of 500 GB is in use.</AlertDescription>
+        <AlertAction><a href="#storage">Free up space</a></AlertAction>
       </Alert>
     </div>`,
   ],
@@ -310,6 +316,7 @@ export const examples = {
     "Progress",
     `<div style={{ display: "grid", gap: "1rem" }}>
       <Progress value={64} aria-label="Upload" />
+      <Progress value={11} max={10} aria-label="Team seats" />
       <Progress aria-label="Loading" />
     </div>`,
   ],
@@ -626,7 +633,8 @@ export const examples = {
     "RelativeTime",
     `<ul style={{ display: "grid", gap: "0.5rem", margin: 0, paddingInlineStart: "1.25rem" }}>
       <li>Deployed <RelativeTime date={Date.now() - 3 * 60_000} /></li>
-      <li>Last backup <RelativeTime date={Date.now() - 3 * 86_400_000} staleAfter={86_400_000} /></li>
+      <li>Last backup <RelativeTime date={Date.now() - 3 * 86_400_000} staleAfter={86_400_000} staleLabel="outdated" /></li>
+      <li>Last restore <RelativeTime date={null} fallback="never" /></li>
       <li>Renews <RelativeTime date={Date.now() + 14 * 86_400_000} /></li>
     </ul>`,
   ],
@@ -1848,6 +1856,7 @@ export const heights = {
 "contact-popover": 32,
 "cart-popover": 32,
 "announcement-bar": 18,
+alert: 22,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,

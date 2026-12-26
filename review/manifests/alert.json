@@ -15,11 +15,13 @@
     }
   ],
   "features": [
-    "has"
+    "has",
+    "container-queries",
+    "color-mix"
   ],
   "breaking": [],
   "how": {
-    "en": "Static markup; the icon column appears via :has() when an icon is present",
-    "ru": "Статичная разметка; колонка под иконку появляется через :has(), если иконка есть"
+    "en": "Static markup; the icon column appears via :has() when an icon is present, the action moves by a container query",
+    "ru": "Статичная разметка; колонка под иконку появляется через :has(), если иконка есть, а кнопку переставляет container query"
   }
 }

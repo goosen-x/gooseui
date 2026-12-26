@@ -3,14 +3,14 @@ import { cn } from "@/lib/utils"
 import { SlidingNumber } from "@/registry/gooseui/ui/sliding-number"
 
 export type ProgressRingThreshold = {
-  /** Percentage (0-100) from which this color applies */
+  /** Percentage from which this color applies, above 100 for values over `max` */
   from: number
   /** Any CSS color, e.g. "var(--destructive)" */
   color: string
 }
 
 export type ProgressRingProps = Omit<ComponentProps<"div">, "children"> & {
-  /** Current value */
+  /** Current value. Outside 0…`max` the arc stops, the texts show the real number */
   value?: number
   /** Maximum value */
   max?: number
@@ -63,6 +63,9 @@ function pickColor(
   return color
 }
 
+// 15 digits drop the tail of 0.1 + 0.2
+const tidy = (n: number) => Number(Number(n).toPrecision(15))
+
 export function ProgressRing({
   value = 0,
   max = 100,
@@ -81,12 +84,18 @@ export function ProgressRing({
   indicatorClassName,
   className,
   style,
+  "aria-valuetext": valueText,
   ...props
 }: ProgressRingProps) {
   const safeMax = max > 0 ? max : 100
   const finite = Number.isFinite(value) ? value : 0
   const clamped = Math.min(Math.max(finite, 0), safeMax)
   const percent = (clamped / safeMax) * 100
+  // A float tail is not a step over the limit: 0.8 is not over 0.1 + 0.7
+  const slack = safeMax * 1e-13
+  const outside = finite - safeMax > slack || finite < -slack
+  const real = outside ? tidy(finite) : clamped
+  const realPercent = (real / safeMax) * 100
 
   // A stroke wider than half the ring would push the radius below zero
   const strokeWidth = Math.min(Math.max(thickness, 0), size / 2)
@@ -95,9 +104,9 @@ export function ProgressRing({
   const offset = indeterminate
     ? circumference * 0.75
     : circumference * (1 - percent / 100)
-  const stroke = pickColor(percent, thresholds, color)
+  const stroke = pickColor(realPercent, thresholds, color)
 
-  const shownPercent = Math.round(percent)
+  const shownPercent = Math.round(realPercent)
   const defaultValue = animateValue ? (
     <span className="inline-flex items-center">
       <SlidingNumber value={shownPercent} className="font-semibold" />%
@@ -109,7 +118,7 @@ export function ProgressRing({
   const center =
     children ??
     (showValue && !indeterminate
-      ? (formatValue?.(clamped, safeMax) ?? defaultValue)
+      ? (formatValue?.(real, safeMax) ?? defaultValue)
       : null)
 
   return (
@@ -119,6 +128,10 @@ export function ProgressRing({
       aria-valuemin={indeterminate ? undefined : 0}
       aria-valuemax={indeterminate ? undefined : safeMax}
       aria-valuenow={indeterminate ? undefined : clamped}
+      aria-valuetext={
+        valueText ??
+        (outside && !indeterminate ? `${real} / ${tidy(safeMax)}` : undefined)
+      }
       aria-busy={indeterminate || undefined}
       className={cn(
         "relative inline-grid shrink-0 place-items-center",
