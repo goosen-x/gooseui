@@ -1,5 +1,4 @@
 import {
-  ArrowRightIcon,
   ArrowUp,
   CircleCheck,
   Expand,
@@ -12,8 +11,8 @@ import {
 import { setRequestLocale } from "next-intl/server"
 import type { ReactNode } from "react"
 import { CARD_PREVIEWS } from "@/components/docs/card-previews"
+import { CatalogCard, CatalogNav } from "@/components/docs/catalog-card"
 import cardStyles from "@/components/docs/catalog-cards.module.css"
-import { DocsLink } from "@/components/docs/docs-link"
 import { DocsPage } from "@/components/docs/docs-page"
 import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { ReviewStatusDot } from "@/components/docs/review-status-dot"
@@ -335,20 +334,14 @@ export default async function ComponentsPage({ params }: Props) {
           <p className="text-lg text-muted-foreground max-w-3xl">
             {t.description}
           </p>
-          <nav aria-label={t.groupsLabel} className="flex flex-wrap gap-2">
-            {groups.map(({ group, items }) => (
-              <a
-                key={group.id}
-                href={`#${groupAnchor(group.id)}`}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border bg-background px-3 py-1 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                {pick(group.title, locale)}
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  {items.length}
-                </span>
-              </a>
-            ))}
-          </nav>
+          <CatalogNav
+            label={t.groupsLabel}
+            groups={groups.map(({ group, items }) => ({
+              id: groupAnchor(group.id),
+              title: pick(group.title, locale),
+              count: items.length,
+            }))}
+          />
         </div>
 
         <div className="space-y-8">
@@ -362,66 +355,38 @@ export default async function ComponentsPage({ params }: Props) {
               </h2>
               <div className={cardStyles.grid}>
                 {groupComponents.map((component) => (
-                  <article key={component.slug} className={cardStyles.card}>
-                    <div className={cardStyles.info}>
-                      <div className="flex min-w-0 items-start justify-between gap-1.5">
-                        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
-                          <h3 className="min-w-0 wrap-anywhere text-sm leading-tight font-semibold">
-                            <DocsLink
-                              href={component.href}
-                              className={cardStyles.link}
-                            >
-                              {component.name}
-                            </DocsLink>
-                          </h3>
-                          {moduleDrafts.has(component.slug) && (
-                            <Badge variant="draft">
-                              CSS Modules · {t.draft}
-                            </Badge>
-                          )}
-                          {component.isDraft ? (
-                            <Badge variant="draft" className="shrink-0">
-                              {t.draft}
-                            </Badge>
-                          ) : component.isNew ? (
-                            <Badge variant="beta" className="shrink-0">
-                              {t.new}
-                            </Badge>
-                          ) : null}
-                        </div>
-                        <ArrowRightIcon
-                          aria-hidden="true"
-                          className={cn(
-                            "size-3.5 shrink-0 text-muted-foreground",
-                            cardStyles.arrow,
-                          )}
-                        />
-                      </div>
-                      {component.description && (
-                        <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                          {pick(component.description, locale)}
-                        </p>
-                      )}
-                    </div>
-                    <div
-                      className={cn("@container", cardStyles.specimen)}
-                      aria-hidden="true"
-                      inert
-                    >
-                      <div className={cardStyles.illustration}>
-                        <div className={cardStyles.preview}>
-                          {component.preview || (
-                            <span className="text-xs text-muted-foreground">
-                              {t.preview}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    <span className={cardStyles.review}>
-                      <ReviewStatusDot status={component.reviewStatus} />
-                    </span>
-                  </article>
+                  <CatalogCard
+                    key={component.slug}
+                    href={component.href}
+                    name={component.name}
+                    description={
+                      component.description &&
+                      pick(component.description, locale)
+                    }
+                    badges={
+                      <>
+                        {moduleDrafts.has(component.slug) && (
+                          <Badge variant="draft">CSS Modules · {t.draft}</Badge>
+                        )}
+                        {component.isDraft ? (
+                          <Badge variant="draft" className="shrink-0">
+                            {t.draft}
+                          </Badge>
+                        ) : component.isNew ? (
+                          <Badge variant="beta" className="shrink-0">
+                            {t.new}
+                          </Badge>
+                        ) : null}
+                      </>
+                    }
+                    corner={<ReviewStatusDot status={component.reviewStatus} />}
+                  >
+                    {component.preview || (
+                      <span className="text-xs text-muted-foreground">
+                        {t.preview}
+                      </span>
+                    )}
+                  </CatalogCard>
                 ))}
               </div>
             </section>
