@@ -337,6 +337,8 @@ async function exercise(page, slug) {
       assert.equal(await bar.isVisible(), false, "a closed bar stays closed")
       // The next theme run loads the page again: start without a stored choice
       await page.evaluate(() => localStorage.removeItem("css-preview-bar"))
+      break
+    }
     case "contact-popover": {
       const panel = page.locator("[data-slot=popover-content]")
       const field = (name) => panel.locator(`[name=${name}]`)

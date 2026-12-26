@@ -251,6 +251,7 @@ const INTERACTIONS = {
     await page.locator(".goose-announcement-bar-demo__reset").click()
     await settle(page, mode)
     assert.equal((await bar.boundingBox()).height, height, "the bar comes back at full height")
+  },
   async "contact-popover"(page, mode) {
     const button = page.locator(".goose-contact-popover > button")
     const panel = page.locator(".goose-contact-popover__panel")
