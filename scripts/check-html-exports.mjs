@@ -274,6 +274,9 @@ const INTERACTIONS = {
     await page.mouse.click(box.x + box.width - 6, box.y + box.height - 6)
     assert.equal(await hash(), "#supplies")
     assert.equal(await isVisible(page, ".goose-attention-list__word"), page.viewportSize().width > 600, "a narrow list keeps only the arrow")
+    // The tone is a part of the link name, and the button of a row takes its clicks
+    assert.equal(await page.getByRole("link", { name: "Urgent: The newsletter did not go out", exact: true }).count(), 1)
+    await rows.nth(2).getByRole("button", { name: "Try again" }).click({ trial: true })
     const more = page.locator("summary")
     assert.equal((await more.innerText()).trim(), "Show 2 more")
     await more.press("Enter")
@@ -283,18 +286,27 @@ const INTERACTIONS = {
   async "stat-card"(page) {
     const cards = page.locator(".goose-stat-card")
     const hash = () => page.evaluate(() => location.hash)
-    const chart = await cards.first().locator(".goose-stat-card__chart").boundingBox()
-    await page.mouse.click(chart.x + chart.width / 2, chart.y + chart.height / 2)
-    assert.equal(await hash(), "", "a click on the chart stays on the page")
-    const box = await cards.first().boundingBox()
-    await page.mouse.click(box.x + box.width / 2, box.y + 60)
-    assert.equal(await hash(), "#orders", "the rest of the card is the link")
+    const chart = cards.first().locator(".goose-stat-card__line")
+    const at = await chart.boundingBox()
+    await chart.evaluate((el) => (el.tabIndex = 0))
+    await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2)
+    assert.equal(await hash(), "", "a chart that takes focus keeps its clicks")
+    await chart.evaluate((el) => el.removeAttribute("tabindex"))
+    await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2)
+    assert.equal(await hash(), "#orders", "a picture is a part of the link")
     // Loading, a number and no data are of one height: nothing jumps
     const heights = await cards.evaluateAll((all) => {
       all[0].parentElement.style.alignItems = "start"
       return [1, 3, 4].map((i) => all[i].getBoundingClientRect().height)
     })
     assert.equal(new Set(heights).size, 1, "heights " + heights)
+    // A long number stays on one line and gets smaller in a narrow card
+    const long = await cards.nth(2).evaluate((el) => {
+      el.style.inlineSize = "9rem"
+      const [number, ...more] = el.querySelector("bdi").getClientRects()
+      return [more.length, number.right - el.getBoundingClientRect().right + 16 < 1]
+    })
+    assert.deepEqual(long, [0, true], "the number breaks or sticks out")
   },
   async sparkline(page) {
     const charts = page.locator(".goose-sparkline")
@@ -309,8 +321,17 @@ const INTERACTIONS = {
       const at = await tip.boundingBox()
       assert(at.x >= box.x - 1 && at.x + at.width <= box.x + box.width + 1, "the number sticks out of the chart")
     }
+    const plot = await charts.first().locator("svg").boundingBox()
+    for (const [shift, words] of [[-2, "820 Mon"], [2, "910 Tue"]]) {
+      await page.mouse.move(plot.x + plot.width / 12 + shift, box.y + 20)
+      assert.equal(await tip.innerText(), words, "the nearest point and not its neighbour")
+    }
     await page.mouse.move(1, 1)
     assert.equal(await tip.isVisible(), false, "the number leaves with the mouse")
+    await page.mouse.move(plot.x, box.y + 20)
+    await charts.first().dispatchEvent("pointercancel")
+    assert.equal(await tip.isVisible(), false, "the number leaves when a finger scrolls the page")
+    await page.mouse.move(1, 1)
     await page.keyboard.press("Tab")
     await page.keyboard.press("Tab")
     const gaps = charts.nth(1).locator(".goose-sparkline__tip")
@@ -319,6 +340,8 @@ const INTERACTIONS = {
       await page.keyboard.press(key)
       assert.equal(await gaps.innerText(), words)
     }
+    await page.keyboard.press("Escape")
+    assert.equal(await gaps.isVisible(), false, "Escape hides the number")
   },
   async "contact-popover"(page, mode) {
     const button = page.locator(".goose-contact-popover > button")

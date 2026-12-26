@@ -27,28 +27,29 @@ const en = {
     "A card for one number: what it is, how much, how it changed and a small chart if you like. The sign and the arrow always show the direction, color only adds whether it is good. Loading, a missing number and zero look different. Server component, no JavaScript.",
   browserSupport: "Browser Support",
   supportMix: "Tints a linked card under the mouse.",
+  supportContainer: "Makes a long number smaller in a narrow card.",
   preview: "Preview",
   installation: "Installation",
   usage: "Usage",
   usageText:
-    "A number in value is written for the locale. Anything else is shown as is, so money, time and units come from your own Intl.NumberFormat.",
+    "A number in value is written for the locale. Anything else is shown as is, so money, time and units come from your own Intl.NumberFormat. A long number stays on one line and gets smaller in a narrow card.",
   examples: "Examples",
   goodTitle: "Which way is good",
   goodText:
     'For orders it is up, for refunds it is down: goodWhen="down". Changes under 10% stay grey, quiet moves this limit. goodWhen="none" never adds color. A ready text shows its direction by the first character.',
   statesTitle: "Loading, no data and zero",
   statesText:
-    "While the number loads, pass hint and chart as usual: the card keeps its height and nothing jumps. A card without a value says so, and hint explains why. Zero is a number like any other. Press the button to see the first card load.",
+    "While the number loads, pass change, description and chart as usual: the card keeps its height and nothing jumps. If the change is not known yet, pass any number, it only holds the place. A card without a value says so, and description explains why. Zero is a number like any other. Press the button to see the first card load.",
   linkTitle: "Card as a link",
   linkText:
-    "With href or asChild the whole card leads to the place the number comes from. The chart keeps its own taps and arrow keys: a click on the line shows a number, a click anywhere else opens the page.",
+    "With href or asChild the whole card leads to the place the number comes from, and nothing else in it can be clicked. Only a chart that takes focus, such as Sparkline, keeps its own taps and arrow keys: a click on the line shows a number, a click anywhere else opens the page.",
   props: "Props",
   pLabel: "What the number is",
   pValue: "The number. Without it the card shows that there is no data",
   pChange: "Percent, or a ready text such as +3 orders",
   pGoodWhen: "Which way is good. none keeps the change grey",
   pQuiet: "Changes under this many percent stay grey",
-  pHint: "What the change is compared with, or why there is no number",
+  pDescription: "What the change is compared with, or why there is no number",
   pChart: "Place for a small chart",
   pHref: "Makes the whole card a link",
   pAsChild: "The child is your own link with the label inside",
@@ -67,28 +68,29 @@ const content: Dict<typeof en> = {
       "Карточка для одного числа: что это, сколько, как изменилось и, если нужно, маленький график. Знак и стрелка всегда показывают направление, а цвет подсказывает, хорошо ли это. Загрузка, пропавшее число и ноль выглядят по-разному. Серверный компонент, без JavaScript.",
     browserSupport: "Поддержка браузеров",
     supportMix: "Подсвечивает карточку-ссылку при наведении.",
+    supportContainer: "Уменьшает длинное число в узкой карточке.",
     preview: "Превью",
     installation: "Установка",
     usage: "Использование",
     usageText:
-      "Число в value форматируется под locale. Всё остальное выводится как есть, поэтому деньги, время и единицы берите из своего Intl.NumberFormat.",
+      "Число в value форматируется под locale. Всё остальное выводится как есть, поэтому деньги, время и единицы берите из своего Intl.NumberFormat. Длинное число остаётся в одной строке и уменьшается в узкой карточке.",
     examples: "Примеры",
     goodTitle: "Что считать хорошим",
     goodText:
       'Заказам хорошо расти, а возвратам падать: goodWhen="down". Изменения меньше 10% остаются серыми, этот порог двигает quiet. С goodWhen="none" цвета нет никогда. Готовая строка показывает направление по первому знаку.',
     statesTitle: "Загрузка, нет данных и ноль",
     statesText:
-      "Пока число загружается, передавайте hint и chart как обычно: карточка сохранит высоту, и ничего не прыгнет. Без value карточка так и скажет, что данных нет, а hint объяснит почему. Ноль выводится как любое число. Нажмите кнопку, чтобы увидеть загрузку первой карточки.",
+      "Пока число загружается, передавайте change, description и chart как обычно: карточка сохранит высоту, и ничего не прыгнет. Если изменение ещё неизвестно, передайте любое число, оно только держит место. Без value карточка так и скажет, что данных нет, а description объяснит почему. Ноль выводится как любое число. Нажмите кнопку, чтобы увидеть загрузку первой карточки.",
     linkTitle: "Карточка-ссылка",
     linkText:
-      "С href или asChild вся карточка ведёт туда, откуда взялось число. У графика свои касания и стрелки на клавиатуре: нажатие на линию показывает число, а нажатие в любом другом месте открывает страницу.",
+      "С href или asChild вся карточка ведёт туда, откуда взялось число, и нажать в ней на что-то ещё нельзя. Свои касания и стрелки остаются только у графика, который принимает фокус, например у Sparkline: нажатие на линию показывает число, а нажатие в любом другом месте открывает страницу.",
     props: "Пропсы",
     pLabel: "Что это за число",
     pValue: "Само число. Без него карточка покажет, что данных нет",
     pChange: "Проценты или готовая строка, например +3 заказа",
     pGoodWhen: "Куда меняться хорошо. С none изменение всегда серое",
     pQuiet: "Изменения меньше этого числа процентов остаются серыми",
-    pHint: "С чем сравниваем или почему числа нет",
+    pDescription: "С чем сравниваем или почему числа нет",
     pChart: "Место для маленького графика",
     pHref: "Превращает всю карточку в ссылку",
     pAsChild: "Внутри лежит ваша ссылка с названием числа",
@@ -134,7 +136,10 @@ export default async function StatCardPage({ params }: Props) {
 
         <BrowserSupport
           title={t.browserSupport}
-          features={[{ featureId: "color-mix", description: t.supportMix }]}
+          features={[
+            { featureId: "color-mix", description: t.supportMix },
+            { featureId: "container-queries", description: t.supportContainer },
+          ]}
         />
 
         <div className="space-y-4">
@@ -167,8 +172,8 @@ const money = new Intl.NumberFormat("en", { style: "currency", currency: "USD" }
 export default function Example() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <StatCard label="Orders this week" value={1284} change={12} hint="vs last week" />
-      <StatCard label="Average order" value={money.format(48.5)} change={-2} hint="vs last week" />
+      <StatCard label="Orders this week" value={1284} change={12} description="vs last week" />
+      <StatCard label="Average order" value={money.format(48.5)} change={-2} description="vs last week" />
     </div>
   )
 }`}
@@ -187,10 +192,10 @@ export default function Example() {
               <div className={stage}>
                 <GoodWhenDemo locale={loc} />
               </div>
-              <CodeBlock className="mt-4">{`<StatCard label="Orders this week" value={1284} change={12} hint="vs last week" />
-<StatCard label="Refunds" value={9} change={50} goodWhen="down" hint="vs last week" />
-<StatCard label="Visits" value={8420} change={-3.4} hint="vs last week" />
-<StatCard label="Seats taken" value="31 of 40" change="+4 seats" hint="since Monday" />`}</CodeBlock>
+              <CodeBlock className="mt-4">{`<StatCard label="Orders this week" value={1284} change={12} description="vs last week" />
+<StatCard label="Refunds" value={9} change={50} goodWhen="down" description="vs last week" />
+<StatCard label="Visits" value={8420} change={-3.4} description="vs last week" />
+<StatCard label="Seats taken" value="31 of 40" change="+4 seats" description="since Monday" />`}</CodeBlock>
             </div>
 
             <div>
@@ -205,11 +210,11 @@ export default function Example() {
   state={data ? "ready" : "loading"}
   label="Orders this week"
   value={data?.orders}
-  change={data?.change}
-  hint="vs last week"
+  change={data ? data.change : 10}
+  description="vs last week"
 />
-<StatCard label="Bank payments" value={null} hint="The report comes at 18:00" />
-<StatCard label="Refunds today" value={0} hint="there were 2 yesterday" />`}</CodeBlock>
+<StatCard label="Bank payments" value={null} description="The report comes at 18:00" />
+<StatCard label="Refunds today" value={0} description="there were 2 yesterday" />`}</CodeBlock>
             </div>
 
             <div>
@@ -222,12 +227,12 @@ export default function Example() {
   label="Orders this week"
   value={1284}
   change={12}
-  hint="vs last week"
+  description="vs last week"
   href="/orders"
   chart={<Sparkline label="Orders this week" points={days} />}
 />
 
-<StatCard value="31 of 40" change="+4 seats" hint="since Monday" asChild>
+<StatCard value="31 of 40" change="+4 seats" description="since Monday" asChild>
   <Link href="/seats">Seats taken</Link>
 </StatCard>`}</CodeBlock>
             </div>
@@ -255,7 +260,11 @@ export default function Example() {
               default: "10",
               description: t.pQuiet,
             },
-            { name: "hint", type: "ReactNode", description: t.pHint },
+            {
+              name: "description",
+              type: "ReactNode",
+              description: t.pDescription,
+            },
             { name: "chart", type: "ReactNode", description: t.pChart },
             { name: "href", type: "string", description: t.pHref },
             {

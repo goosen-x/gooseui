@@ -63,21 +63,26 @@ export const examples = {
   "status-headline": [
     "StatusHeadline",
     `<div style={{ display: "grid", gap: "1.5rem" }}>
-      <StatusHeadline tone="success" title="All is well, you can close this page">
-        The last order came five minutes ago.
-      </StatusHeadline>
+      <StatusHeadline
+        tone="success"
+        title="All is well, you can close this page"
+        description="The last order came five minutes ago."
+      />
       <StatusHeadline
         tone="danger"
         title="Backups of the course videos have not run since Thursday, and the storage will be full in two days"
+        description="Delete old recordings or add space, then the copies will start by themselves."
         action={<a href="#space">Free up space</a>}
-      >
-        Delete old recordings or add space, then the copies will start by themselves.
-      </StatusHeadline>
+      />
       <StatusHeadline tone="warning" title="The certificate of the shop expires on Sunday" />
-      <StatusHeadline tone="info" title="Which price goes on the winter course?" />
-      <StatusHeadline tone="pending" title="Too early to judge the new checkout" as="h3" toneLabel="Not yet">
-        It needs 200 orders, 64 came so far.
-      </StatusHeadline>
+      <StatusHeadline tone="question" title="Which price goes on the winter course?" />
+      <StatusHeadline
+        tone="pending"
+        title="Too early to judge the new checkout"
+        description="It needs 200 orders, 64 came so far."
+        as="h3"
+        toneLabel="Not yet"
+      />
     </div>`,
   ],
   "attention-list": [
@@ -86,26 +91,30 @@ export const examples = {
       <AttentionItem
         tone="danger"
         title="The newsletter did not go out"
-        note="1,200 readers have been waiting since 10:00"
-        action="Newsletter"
+        description="1,200 readers have been waiting since 10:00"
+        linkLabel="Newsletter"
         href="#newsletter"
       />
-      <AttentionItem note="What is left will do for two lessons" action="Supplies" asChild>
+      <AttentionItem description="What is left will do for two lessons" linkLabel="Supplies" asChild>
         <a href="#supplies">The ceramics workshop is running out of clay</a>
       </AttentionItem>
-      <AttentionItem title="Payments are closed for an update until 15:00" note="They will open by themselves" />
       <AttentionItem
-        tone="info"
+        title="The export of orders stopped halfway"
+        description="The connection broke at 14:20"
+        action={<button type="button" style={{ padding: "0.25rem 0.75rem", border: "0.0625rem solid var(--border)", borderRadius: "0.5rem", background: "var(--background)", color: "var(--foreground)", font: "inherit", fontSize: "0.875rem", cursor: "pointer" }}>Try again</button>}
+      />
+      <AttentionItem
+        tone="question"
         title="A student asks to move a lesson to Thursday"
-        note="The answer is needed before Monday"
-        action="Messages"
+        description="The answer is needed before Monday"
+        linkLabel="Messages"
         href="#messages"
       />
       <AttentionItem
-        tone="info"
+        tone="question"
         title="The teacher sent a new lesson plan"
-        note="Look through it before it goes to the students"
-        action="Plans"
+        description="Look through it before it goes to the students"
+        linkLabel="Plans"
         href="#plans"
       />
     </AttentionList>`,
@@ -117,7 +126,7 @@ export const examples = {
         label="Orders this week"
         value={1284}
         change={12}
-        hint="vs last week"
+        description="vs last week"
         href="#orders"
         chart={
           <svg viewBox="0 0 100 20" preserveAspectRatio="none" role="img" aria-label="From 148 to 213 orders a day" style={{ display: "block", inlineSize: "100%", blockSize: "2rem", color: "var(--muted-foreground)", overflow: "visible" }}>
@@ -125,11 +134,11 @@ export const examples = {
           </svg>
         }
       />
-      <StatCard label="Refunds" value={9} change={50} goodWhen="down" hint="vs last week" />
-      <StatCard label="Average order" value="$48" change={-2} hint="vs last week" />
-      <StatCard label="Visits" state="loading" hint="vs last week" />
-      <StatCard label="Bank payments" value={null} hint="The report comes at 18:00" />
-      <StatCard value={0} change="−2" goodWhen="none" hint="since yesterday" asChild>
+      <StatCard label="Refunds" value={9} change={50} goodWhen="down" description="vs last week" />
+      <StatCard label="Revenue this year" value="$1,284,567.00" change={-2} description="vs last year" />
+      <StatCard label="Visits" state="loading" change={10} description="vs last week" />
+      <StatCard label="Bank payments" value={null} description="The report comes at 18:00" />
+      <StatCard value={0} change="−2" goodWhen="none" description="since yesterday" asChild>
         <a href="#refunds">Refunds today</a>
       </StatCard>
     </div>`,
@@ -151,7 +160,7 @@ export const examples = {
         label="Room temperature"
         tone="info"
         fill
-        format={(value) => value + " °C"}
+        formatValue={(value) => value + " °C"}
         points={[
           { label: "Mon", value: 20.4 },
           { label: "Tue", value: null },

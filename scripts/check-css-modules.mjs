@@ -377,6 +377,17 @@ async function exercise(page, slug) {
         [1, "auto"],
         "a row without a link has no arrow and no hand",
       )
+      // The tone is a part of the link name, and the button of a row takes its clicks
+      for (const name of ["Urgent: The newsletter did not go out", "Warning: The ceramics workshop is running out of clay"])
+        assert.equal(await page.getByRole("link", { name, exact: true }).count(), 1, name)
+      await rows.nth(2).getByRole("button", { name: "Try again" }).click({ trial: true })
+      const width = await page.locator("[data-slot=attention-list]").evaluate((el) => {
+        el.parentElement.style.inlineSize = "fit-content"
+        const found = el.offsetWidth
+        el.parentElement.style.inlineSize = ""
+        return found
+      })
+      assert(width > 300, `a parent as wide as its content squeezes the list to ${width}px`)
       assert.equal(await page.getByText("Newsletter", { exact: true }).isVisible(), wide, "a narrow list keeps only the arrow")
       const more = page.locator("summary")
       assert.equal((await more.innerText()).trim(), "Show 2 more")
@@ -390,7 +401,7 @@ async function exercise(page, slug) {
       const text = async (i) => (await cards.nth(i).innerText()).replace(/\s+/g, " ")
       assert.match(await text(0), /1,284 \+12% vs last week/)
       assert.match(await text(1), /9 \+50%/)
-      assert.match(await text(2), /\$48 −2%/, "a real minus")
+      assert.match(await text(2), /\$1,284,567\.00 −2%/, "a real minus")
       assert.match(await text(4), /No data The report comes at 18:00/)
       assert.match(await text(5), /Refunds today 0 −2 since yesterday/, "zero is a number")
       // Good and bad have a colour, a small change and goodWhen="none" are grey
@@ -412,14 +423,30 @@ async function exercise(page, slug) {
       })
       assert.equal(new Set(heights).size, 1, "heights " + heights)
       assert.equal(await cards.nth(3).getAttribute("aria-busy"), "true")
-      // The whole card is the link, the chart above it keeps its own clicks
+      // A long number stays on one line and gets smaller in a narrow card
+      const long = await cards.nth(2).evaluate((el) => {
+        el.style.inlineSize = "9rem"
+        const [number, ...more] = el.querySelector("bdi").getClientRects()
+        const over = number.right - el.getBoundingClientRect().right + 16
+        el.style.inlineSize = ""
+        return [more.length, over < 1]
+      })
+      assert.deepEqual(long, [0, true], "the number breaks or sticks out")
+      // The whole card is the link, only a chart that takes focus keeps its own clicks
       const hash = () => page.evaluate(() => location.hash)
-      const chart = await cards.first().locator("svg[role=img]").boundingBox()
-      await page.mouse.click(chart.x + chart.width / 2, chart.y + chart.height / 2)
+      const chart = cards.first().locator("svg[role=img]")
+      const at = await chart.boundingBox()
+      await chart.evaluate((el) => (el.tabIndex = 0))
+      await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2)
       assert.equal(await hash(), "", "a click on the chart stays on the page")
-      const box = await cards.first().boundingBox()
-      await page.mouse.click(box.x + box.width / 2, box.y + 60)
-      assert.equal(await hash(), "#orders")
+      await page.mouse.click(at.x + at.width / 2, at.y - 4)
+      assert.equal(await hash(), "#orders", "a click beside the chart opens the page")
+      await chart.evaluate((el) => {
+        el.removeAttribute("tabindex")
+        history.replaceState(null, "", location.pathname)
+      })
+      await page.mouse.click(at.x + at.width / 2, at.y + at.height / 2)
+      assert.equal(await hash(), "#orders", "a picture is a part of the link")
       break
     }
     case "sparkline": {
@@ -439,8 +466,17 @@ async function exercise(page, slug) {
         const at = await tip.boundingBox()
         assert(at.x >= box.x - 1 && at.x + at.width <= box.x + box.width + 1, "the number sticks out of the chart")
       }
+      const plot = await charts.first().locator("svg").boundingBox()
+      for (const [shift, words] of [[-2, "820 Mon"], [2, "910 Tue"]]) {
+        await page.mouse.move(plot.x + plot.width / 8 + shift, box.y + 20)
+        assert.equal(await said(), words, "the nearest point and not its neighbour")
+      }
       await page.mouse.move(1, 1)
       assert.equal(await said(), null, "the number leaves with the mouse")
+      await page.mouse.move(plot.x, box.y + 20)
+      await charts.first().dispatchEvent("pointercancel")
+      assert.equal(await said(), null, "the number leaves when a finger scrolls the page")
+      await page.mouse.move(1, 1)
       // The keyboard: the last point first, then the arrows
       await page.keyboard.press("Tab")
       await page.keyboard.press("Tab")
@@ -449,6 +485,10 @@ async function exercise(page, slug) {
         await page.keyboard.press(key)
         assert.equal(await said(), words, key)
       }
+      await page.keyboard.press("Control+Home")
+      assert.equal(await said(), "20.2 °C Sat", "Ctrl and Home belong to the browser")
+      await page.keyboard.press("Escape")
+      assert.equal(await said(), null, "Escape hides the number")
       // The gaps split the line in three, the day between them is a dot
       const parts = await charts.nth(1).locator("path").last().getAttribute("d")
       assert.equal(parts.match(/M/g).length, 3)

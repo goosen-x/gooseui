@@ -14,15 +14,15 @@ const en = {
   seats: "Seats taken",
   seatsValue: "31 of 40",
   seatsChange: "+4 seats",
-  hint: "vs last week",
+  than: "vs last week",
   since: "since Monday",
   loading: {
     orders: "Orders this week",
-    hint: "vs last week",
+    than: "vs last week",
     bank: "Bank payments",
-    bankHint: "The report comes at 18:00",
+    bankText: "The report comes at 18:00",
     refunds: "Refunds today",
-    refundsHint: "there were 2 yesterday",
+    refundsText: "there were 2 yesterday",
     again: "Load again",
   },
 }
@@ -36,15 +36,15 @@ const content: Dict<typeof en> = {
     seats: "Занято мест",
     seatsValue: "31 из 40",
     seatsChange: "+4 места",
-    hint: "к прошлой неделе",
+    than: "к прошлой неделе",
     since: "с понедельника",
     loading: {
       orders: "Заказы за неделю",
-      hint: "к прошлой неделе",
+      than: "к прошлой неделе",
       bank: "Платежи через банк",
-      bankHint: "Отчёт придёт в 18:00",
+      bankText: "Отчёт придёт в 18:00",
       refunds: "Возвраты сегодня",
-      refundsHint: "вчера было 2",
+      refundsText: "вчера было 2",
       again: "Загрузить снова",
     },
   },
@@ -87,7 +87,7 @@ export function StatPreview({ locale }: DemoProps) {
       label={t.orders}
       value={1284}
       change={12}
-      hint={t.hint}
+      description={t.than}
       locale={locale}
       chart={<OrdersChart locale={locale} />}
     />
@@ -102,7 +102,7 @@ export function GoodWhenDemo({ locale }: DemoProps) {
         label={t.orders}
         value={1284}
         change={12}
-        hint={t.hint}
+        description={t.than}
         locale={locale}
       />
       <StatCard
@@ -110,21 +110,21 @@ export function GoodWhenDemo({ locale }: DemoProps) {
         value={9}
         change={50}
         goodWhen="down"
-        hint={t.hint}
+        description={t.than}
         locale={locale}
       />
       <StatCard
         label={t.visits}
         value={8420}
         change={-3.4}
-        hint={t.hint}
+        description={t.than}
         locale={locale}
       />
       <StatCard
         label={t.seats}
         value={t.seatsValue}
         change={t.seatsChange}
-        hint={t.since}
+        description={t.since}
       />
     </div>
   )
@@ -152,7 +152,7 @@ export function LinkDemo({ locale }: DemoProps) {
         label={t.orders}
         value={1284}
         change={12}
-        hint={t.hint}
+        description={t.than}
         href="#examples"
         locale={locale}
         chart={<OrdersChart locale={locale} />}
@@ -160,7 +160,7 @@ export function LinkDemo({ locale }: DemoProps) {
       <StatCard
         value={t.seatsValue}
         change={t.seatsChange}
-        hint={t.since}
+        description={t.since}
         asChild
       >
         <Link href="/docs/components/stat-card#examples">{t.seats}</Link>

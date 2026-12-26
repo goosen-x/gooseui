@@ -2,6 +2,8 @@
    the width of the list and not at the screen. */
 .list {
   container-type: inline-size;
+  /* A container has no width of its own: this holds a parent that asks for one. */
+  contain-intrinsic-inline-size: 20rem;
   box-sizing: border-box;
   inline-size: 100%;
   margin: 0;
@@ -13,6 +15,10 @@
   box-shadow: 0 0.0625rem 0.1875rem oklch(0 0 0 / 10%);
   color: var(--card-foreground);
   list-style: none;
+}
+/* Rows that rendered nothing leave no empty frame. */
+.list:empty {
+  display: none;
 }
 .rest {
   margin: 0;
@@ -38,7 +44,7 @@
 .item[data-tone="warning"] {
   --item-tone: var(--warning);
 }
-.item[data-tone="info"] {
+.item[data-tone="question"] {
   --item-tone: var(--info);
 }
 .icon {
@@ -48,18 +54,32 @@
   margin-block-start: 0.125rem;
   color: var(--item-tone);
 }
-.text {
+/* A button moves under the text when there is no room beside it, an arrow never does. */
+.body {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+  min-inline-size: 0;
+}
+.linked .body {
+  flex-wrap: nowrap;
+}
+.text {
+  flex: 1 1 12rem;
   min-inline-size: 0;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
+.linked .text {
+  flex-basis: 0;
+}
 .title {
-  margin: 0;
   font-weight: 500;
   line-height: 1.5rem;
 }
-.note {
+.description {
   color: var(--muted-foreground);
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -69,7 +89,6 @@
 .link {
   color: inherit;
   text-decoration: none;
-  outline: none;
   cursor: pointer;
 }
 .link::after {
@@ -82,6 +101,14 @@
 .summary:focus-visible {
   box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
 }
+/* High contrast themes remove shadows and paint a transparent outline. */
+.link:focus-visible,
+.summary:focus-visible {
+  outline: 0.125rem solid transparent;
+}
+.summary:focus-visible {
+  outline-offset: -0.125rem;
+}
 .linked {
   transition: background-color 0.15s ease;
 }
@@ -89,7 +116,7 @@
   background: color-mix(in oklab, var(--accent) 50%, transparent);
 }
 
-.action {
+.end {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -99,7 +126,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
-.linked:hover .action {
+.linked:hover .end {
   color: var(--foreground);
 }
 .arrow,
@@ -116,13 +143,16 @@
   scale: -1 1;
 }
 /* In a narrow list the arrow is enough, the word gives its place to the title. */
-.linked .word {
+.word {
   display: none;
 }
 @container (min-width: 28rem) {
-  .linked .word {
+  .word {
     display: inline;
   }
+}
+.action {
+  max-inline-size: 100%;
 }
 
 .summary {
@@ -135,7 +165,6 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   list-style: none;
-  outline: none;
   cursor: pointer;
   transition: color 0.15s ease;
 }

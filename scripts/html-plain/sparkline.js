@@ -3,7 +3,7 @@
 // mouse, under a finger and with the arrow keys. More attributes: data-min-span is the smallest
 // difference that takes the whole height, data-unit follows each number, data-gap names a gap,
 // data-fill tints the area under the line.
-for (const root of document.querySelectorAll(".goose-sparkline[data-points]")) {
+for (const root of document.querySelectorAll(".goose-sparkline[data-points]:not([role])")) {
   const { points, minSpan = 0, unit = "", gap = "No data" } = root.dataset
   const data = JSON.parse(points)
   const values = data.map(([, value]) => value).filter((value) => value !== null)
@@ -19,7 +19,8 @@ function draw(root, data, values, minSpan, unit, gap) {
   const last = data.length - 1
   const stops = data.map(([name, value], i) => ({
     name,
-    text: value === null ? gap : number.format(value) + unit,
+    // Screen readers often skip a hyphen and always read a minus
+    text: value === null ? gap : number.format(value).replace("-", "−") + unit,
     x: last ? (i / last) * 100 : 100,
     // 15% above and below leave room for the line and the dots
     y: value === null ? null : 15 + ((top - value) / span) * 70,
@@ -74,7 +75,8 @@ function draw(root, data, values, minSpan, unit, gap) {
     index = last
   }
   function follow(event) {
-    const box = root.getBoundingClientRect()
+    // The plot and not the chart: a padding would point at the neighbour
+    const box = plot.getBoundingClientRect()
     show(Math.round(((event.clientX - box.left) / box.width) * last))
   }
 
@@ -84,14 +86,17 @@ function draw(root, data, values, minSpan, unit, gap) {
     window.addEventListener("pointerdown", hide, { capture: true, once: true })
     follow(event)
   })
+  // The finger scrolls the page: the chart is not what it was after
+  root.addEventListener("pointercancel", hide)
   // Only for the mouse: after a touch the number stays
   root.addEventListener("mouseleave", hide)
   root.addEventListener("focus", () => root.matches(":focus-visible") && show(last))
   root.addEventListener("blur", hide)
   root.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") return hide()
     const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: last }[event.key]
-    // Alt or Cmd with an arrow belongs to the browser
-    if (next === undefined || event.altKey || event.metaKey) return
+    // With Ctrl, Shift, Alt or Cmd the key belongs to the browser
+    if (next === undefined || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return
     event.preventDefault()
     show(next)
   })

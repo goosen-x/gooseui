@@ -7,11 +7,11 @@ import { StatCard } from "@/registry/gooseui/ui/stat-card"
 type LoadingDemoProps = {
   text: Record<
     | "orders"
-    | "hint"
+    | "than"
     | "bank"
-    | "bankHint"
+    | "bankText"
     | "refunds"
-    | "refundsHint"
+    | "refundsText"
     | "again",
     string
   >
@@ -35,20 +35,20 @@ export function LoadingDemo({ text, locale, labels }: LoadingDemoProps) {
           label={text.orders}
           value={1284}
           change={12}
-          hint={text.hint}
+          description={text.than}
           locale={locale}
           labels={labels}
         />
         <StatCard
           label={text.bank}
           value={null}
-          hint={text.bankHint}
+          description={text.bankText}
           labels={labels}
         />
         <StatCard
           label={text.refunds}
           value={0}
-          hint={text.refundsHint}
+          description={text.refundsText}
           locale={locale}
         />
       </div>

@@ -2,6 +2,8 @@
    a container, so a row looks at the width of the list and not at the screen. */
 .goose-attention-list {
   container-type: inline-size;
+  /* A container has no width of its own: this holds a parent that asks for one. */
+  contain-intrinsic-inline-size: 20rem;
   box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: 44rem;
@@ -38,7 +40,7 @@
 .goose-attention-list__item[data-tone="warning"] {
   --item-tone: var(--warning);
 }
-.goose-attention-list__item[data-tone="info"] {
+.goose-attention-list__item[data-tone="question"] {
   --item-tone: var(--info);
 }
 .goose-attention-list__icon {
@@ -54,12 +56,24 @@
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
+/* The text asks for 12rem beside a button, then the button moves under it. */
+.goose-attention-list__body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
+  min-inline-size: 0;
+}
+.goose-attention-list__body > .goose-attention-list__text {
+  flex-basis: 12rem;
+}
 .goose-attention-list__title {
   margin: 0;
   font-weight: 500;
   line-height: 1.5rem;
 }
-.goose-attention-list__note {
+.goose-attention-list__description {
   margin: 0;
   color: var(--muted-foreground);
   font-size: 0.875rem;
@@ -79,7 +93,6 @@
 .goose-attention-list__link {
   color: inherit;
   text-decoration: none;
-  outline: none;
   cursor: pointer;
 }
 .goose-attention-list__link::after {
@@ -92,6 +105,14 @@
 .goose-attention-list__summary:focus-visible {
   box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
 }
+/* High contrast themes remove shadows and paint a transparent outline. */
+.goose-attention-list__link:focus-visible,
+.goose-attention-list__summary:focus-visible {
+  outline: 0.125rem solid transparent;
+}
+.goose-attention-list__summary:focus-visible {
+  outline-offset: -0.125rem;
+}
 .goose-attention-list__item:has(.goose-attention-list__link) {
   transition: background-color 0.15s ease;
 }
@@ -99,7 +120,7 @@
   background: color-mix(in oklab, var(--accent) 50%, transparent);
 }
 
-.goose-attention-list__action {
+.goose-attention-list__end {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -109,7 +130,7 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
-.goose-attention-list__item:hover .goose-attention-list__action {
+.goose-attention-list__item:hover .goose-attention-list__end {
   color: var(--foreground);
 }
 .goose-attention-list__arrow,
@@ -135,6 +156,31 @@
   }
 }
 
+.goose-attention-list__action {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: 0.3125rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.goose-attention-list__action:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.goose-attention-list__action:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
 .goose-attention-list__summary {
   display: flex;
   align-items: center;
@@ -145,7 +191,6 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   list-style: none;
-  outline: none;
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -165,6 +210,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .goose-attention-list__item:has(.goose-attention-list__link),
+  .goose-attention-list__action,
   .goose-attention-list__arrow,
   .goose-attention-list__chevron,
   .goose-attention-list__summary {

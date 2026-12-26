@@ -30,7 +30,7 @@ const tones = {
     color: "text-destructive",
     icon: "M15.3 2a2 2 0 0 1 1.4.6l4.7 4.7a2 2 0 0 1 .6 1.4v6.6a2 2 0 0 1-.6 1.4l-4.7 4.7a2 2 0 0 1-1.4.6H8.7a2 2 0 0 1-1.4-.6l-4.7-4.7a2 2 0 0 1-.6-1.4V8.7a2 2 0 0 1 .6-1.4l4.7-4.7A2 2 0 0 1 8.7 2zM12 8v4M12 16h.01",
   },
-  info: {
+  question: {
     word: "Question",
     color: "text-info",
     icon: `${CIRCLE}M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01`,
@@ -44,30 +44,35 @@ const tones = {
 
 export type StatusHeadlineTone = keyof typeof tones
 
-export type StatusHeadlineProps = Omit<React.ComponentProps<"div">, "title"> & {
-  /** "info" needs an answer from a person, "pending" cannot tell yet */
+export type StatusHeadlineProps = Omit<
+  React.ComponentProps<"div">,
+  "title" | "children"
+> & {
+  /** "question" needs an answer from a person, "pending" cannot tell yet */
   tone: StatusHeadlineTone
   /** The answer in one phrase */
   title: React.ReactNode
+  /** Why it is so or what to do, under the title */
+  description?: React.ReactNode
   /** Level of the heading */
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
   /** One button or link. It moves under the text when there is no room beside it */
   action?: React.ReactNode
   /** Your icon instead of the icon of the tone */
   icon?: React.ReactNode
-  /** Word for the tone, read aloud before the title */
+  /** Word for the tone, read aloud before the title. An empty string turns it off */
   toneLabel?: string
 }
 
 export function StatusHeadline({
   tone,
   title,
+  description,
   as: Heading = "h2",
   action,
   icon,
   toneLabel = tones[tone].word,
   className,
-  children,
   ...props
 }: StatusHeadlineProps) {
   return (
@@ -101,12 +106,12 @@ export function StatusHeadline({
       <div className="flex min-w-0 flex-1 flex-wrap items-start gap-x-6 gap-y-3">
         <div className="min-w-0 grow basis-80">
           <Heading className="text-2xl font-semibold tracking-tight text-balance wrap-anywhere">
-            <span className="sr-only">{toneLabel}: </span>
+            {toneLabel && <span className="sr-only">{toneLabel}: </span>}
             {title}
           </Heading>
-          {children && (
+          {description && (
             <div className="mt-1 max-w-prose text-pretty text-muted-foreground">
-              {children}
+              {description}
             </div>
           )}
         </div>

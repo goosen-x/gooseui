@@ -31,15 +31,16 @@ const en = {
   supportTranslate: "Keeps the number inside the width of the chart.",
   preview: "Preview",
   previewHint:
-    "Move along the line with the mouse or a finger, or focus it and press the arrow keys.",
+    "Move along the line with the mouse or a finger, or focus it and press the arrow keys. Escape hides the number.",
   installation: "Installation",
   usage: "Usage",
   examples: "Examples",
   tableTitle: "In a table",
-  tableText: "Give the line a width, and it stands in a row beside the number.",
+  tableText:
+    "Give the line a width, and it stands in a row beside the number. The exact value opens above the line, so a scrolling table without a header needs about 1.5rem of space above the first one.",
   gapTitle: "Missing days",
   gapText:
-    "value: null breaks the line. A day between two gaps becomes a dot. format adds the unit.",
+    "value: null breaks the line, and NaN does the same. A day between two gaps becomes a dot. formatValue adds the unit.",
   spanTitle: "Small changes",
   spanText:
     "The line fills the whole height, so a change of 0.01 looks like a jump. minSpan sets the smallest difference worth the whole height. Both lines show the same rating.",
@@ -53,7 +54,8 @@ const en = {
   pLabel: "What the line shows, the first words for screen readers",
   pPoints: "Points from left to right. null is a gap",
   pMinSpan: "The smallest difference that takes the whole height",
-  pFormat: "How a value is written. By default Intl.NumberFormat of the locale",
+  pFormatValue:
+    "How a value is written. By default Intl.NumberFormat of the locale",
   pTone: "Color of the line",
   pFill: "Tints the area under the line",
   pLocale: "Locale for the numbers",
@@ -72,15 +74,16 @@ const content: Dict<typeof en> = {
     supportTranslate: "Держит подпись с числом в пределах графика.",
     preview: "Превью",
     previewHint:
-      "Проведите по линии мышкой или пальцем. С клавиатуры выберите её через Tab и нажимайте стрелки.",
+      "Проведите по линии мышкой или пальцем. С клавиатуры выберите её через Tab и нажимайте стрелки. Escape прячет число.",
     installation: "Установка",
     usage: "Использование",
     examples: "Примеры",
     tableTitle: "В таблице",
-    tableText: "Задайте линии ширину, и она встанет в строку рядом с числом.",
+    tableText:
+      "Задайте линии ширину, и она встанет в строку рядом с числом. Точное значение открывается над линией, поэтому в таблице с прокруткой и без шапки оставьте над первой линией около 1,5rem.",
     gapTitle: "Пропущенные дни",
     gapText:
-      "value: null рвёт линию. День между двумя пропусками становится точкой. Единицы добавляет format.",
+      "value: null рвёт линию, NaN тоже. День между двумя пропусками становится точкой. Единицы добавляет formatValue.",
     spanTitle: "Мелкие изменения",
     spanText:
       "Линия занимает всю высоту, поэтому сдвиг на 0,01 выглядит скачком. minSpan задаёт самую маленькую разницу, ради которой стоит занимать всю высоту. На обеих линиях одна и та же оценка.",
@@ -94,7 +97,8 @@ const content: Dict<typeof en> = {
     pLabel: "Что показывает линия, первые слова для скринридера",
     pPoints: "Точки слева направо. null означает пропуск",
     pMinSpan: "Самая маленькая разница, которая занимает всю высоту",
-    pFormat: "Как записать значение. По умолчанию Intl.NumberFormat для locale",
+    pFormatValue:
+      "Как записать значение. По умолчанию Intl.NumberFormat для locale",
     pTone: "Цвет линии",
     pFill: "Закрашивает место под линией",
     pLocale: "Локаль для чисел",
@@ -214,7 +218,7 @@ export default function Example() {
 
 <Sparkline
   label="Readings of the thermostat"
-  format={celsius.format}
+  formatValue={celsius.format}
   points={[
     { label: "Mon", value: 20.4 },
     { label: "Tue", value: null },
@@ -275,9 +279,9 @@ export default function Example() {
               description: t.pMinSpan,
             },
             {
-              name: "format",
+              name: "formatValue",
               type: "(value: number) => string",
-              description: t.pFormat,
+              description: t.pFormatValue,
             },
             {
               name: "tone",

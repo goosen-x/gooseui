@@ -13,7 +13,7 @@ import {
 export type SparklinePoint = {
   /** Name of the point: a day, an hour, a version */
   label: string
-  /** null is a gap: the line breaks there */
+  /** null is a gap: the line breaks there. A share of zero, NaN or Infinity, is a gap too */
   value: number | null
 }
 
@@ -46,7 +46,7 @@ export type SparklineProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The smallest difference that fills the height. Without it a tremble of 0.01 looks like a jump */
   minSpan?: number
   /** How a number is written. By default Intl.NumberFormat of the locale */
-  format?: (value: number) => string
+  formatValue?: (value: number) => string
   tone?: keyof typeof tones
   /** Tints the area under the line */
   fill?: boolean
@@ -60,7 +60,7 @@ export function Sparkline({
   points,
   minSpan = 0,
   locale = "en",
-  format = new Intl.NumberFormat(locale).format,
+  formatValue,
   tone = "default",
   fill = false,
   labels: labelsProp,
@@ -68,13 +68,16 @@ export function Sparkline({
   ...props
 }: SparklineProps) {
   const labels = { ...defaultLabels, ...labelsProp }
-  const values = points.flatMap(({ value }) => (value == null ? [] : [value]))
-  if (!values.length) {
+  const values = points.map(({ value }) =>
+    Number.isFinite(value) ? value : null,
+  )
+  const numbers = values.filter((value) => value !== null)
+  if (!numbers.length) {
     return (
       <div
         data-slot="sparkline"
         className={cn(
-          "flex h-10 items-center text-sm text-muted-foreground",
+          "flex h-10 w-full items-center text-sm text-muted-foreground",
           className,
         )}
         {...props}
@@ -85,18 +88,22 @@ export function Sparkline({
     )
   }
 
-  const low = Math.min(...values)
-  const high = Math.max(...values)
+  const plain = new Intl.NumberFormat(locale)
+  // Screen readers often skip a hyphen and always read a minus
+  const write =
+    formatValue ?? ((value: number) => plain.format(value).replace("-", "−"))
+  const low = Math.min(...numbers)
+  const high = Math.max(...numbers)
   const span = Math.max(high - low, minSpan) || 1
   const top = (low + high + span) / 2
   const round = (n: number) => Math.round(n * 100) / 100
-  const stops: SparklineStop[] = points.map(({ label, value }, i) => ({
-    label,
-    text: value == null ? labels.empty : format(value),
+  const stops: SparklineStop[] = values.map((value, i) => ({
+    label: points[i].label,
+    text: value === null ? labels.empty : write(value),
     // A single point stands at the end, where the newest one always is
     x: points.length > 1 ? round((i / (points.length - 1)) * 100) : 100,
     // 15% above and below leave room for the line and the dots
-    y: value == null ? null : round(15 + ((top - value) / span) * 70),
+    y: value === null ? null : round(15 + ((top - value) / span) * 70),
   }))
 
   const known = stops.filter((stop) => stop.y !== null)
@@ -114,10 +121,11 @@ export function Sparkline({
     if (starts && ends && stop !== last) dots.push(stop)
   })
 
-  // The newest number matters most: a grey line ends with a dark dot
+  // The newest number matters most: a grey line ends with a dark dot. It is all border,
+  // because print and high contrast themes leave out backgrounds
   const dot = cn(
-    "pointer-events-none absolute size-2 -translate-1/2 rounded-full",
-    tone === "default" ? "bg-foreground" : "bg-current",
+    "pointer-events-none absolute size-2 -translate-1/2 rounded-full border-4",
+    tone === "default" ? "border-foreground" : "border-current",
   )
   return (
     <SparklinePlot
@@ -134,11 +142,11 @@ export function Sparkline({
         plot: "relative h-full",
         dot: cn(dot, "ring-2 ring-card"),
         rail: "pointer-events-none absolute inset-x-0 bottom-full z-10 block",
-        tip: "block w-max max-w-full rounded-md bg-foreground px-2 py-1 text-center text-xs font-medium text-background",
+        tip: "block w-max max-w-full rounded-md bg-foreground px-2 py-1 text-center text-xs font-medium text-background wrap-anywhere",
         name: "font-normal opacity-70",
       }}
       className={cn(
-        "h-10 w-full touch-pan-y rounded-md px-1.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "h-10 w-full touch-pan-y rounded-md px-1.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50",
         tones[tone],
         className,
       )}

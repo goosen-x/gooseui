@@ -10,18 +10,16 @@ export default function CardPreview() {
         as="h3"
         tone="success"
         title="All is well"
+        description="The last order came five minutes ago."
         className={small}
-      >
-        The last order came five minutes ago.
-      </StatusHeadline>
+      />
       <StatusHeadline
         as="h3"
         tone="danger"
         title="The shop is closed"
+        description="The server does not answer."
         className={small}
-      >
-        The server does not answer.
-      </StatusHeadline>
+      />
     </div>
   )
 }

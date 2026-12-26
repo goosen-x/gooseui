@@ -16,7 +16,7 @@
 .goose-status-headline[data-tone="danger"] {
   --headline-tone: var(--destructive);
 }
-.goose-status-headline[data-tone="info"] {
+.goose-status-headline[data-tone="question"] {
   --headline-tone: var(--info);
 }
 .goose-status-headline[data-tone="pending"] {
@@ -53,7 +53,7 @@
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
-.goose-status-headline__note {
+.goose-status-headline__description {
   max-inline-size: 65ch;
   margin: 0.25rem 0 0;
   color: var(--muted-foreground);

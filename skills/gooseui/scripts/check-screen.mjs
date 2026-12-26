@@ -209,8 +209,25 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
       .filter((t) => t.lost.length > 1)
     add("columns-dropped", "medium", dropped.map((t) => ({ el: t.el, text: names(t.lost) })), { hidden: dropped[0]?.lost.length })
   }
+  const page = root === document.scrollingElement ? document.body : root
+  const spare = root.scrollWidth - root.clientWidth
+  // A page that must not move sideways cuts whatever sticks out. A picture may stick out on purpose, a sentence may not.
+  const still = [root, page].some((el) => /hidden|clip/.test(css(el).overflowX))
+  if (still) {
+    const edge = box(root).left + root.clientWidth
+    // Where the text itself ends. A box around it that scrolls or clips ends it earlier.
+    const end = ({ el, node }) => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      let right = Math.max(...[...range.getClientRects()].map((r) => r.right))
+      for (let at = el; right > edge + 8 && at && at !== page; at = at.parentElement) if (css(at).overflowX !== "visible") right = Math.min(right, box(at).right)
+      return right
+    }
+    const words = texts.filter((t) => box(t.el).left < edge - 4 && !moving(t.el) && !t.el.closest("[aria-hidden=true]") && end(t) > edge + 8)
+    if (words.length) cutTexts.push({ el: words[0].el, text: words[0].text, lost: words.length })
+  }
   add("text-cut", "high", cutTexts, { lines: cutTexts.reduce((sum, c) => sum + c.lost, 0) })
-  if (root.scrollWidth > root.clientWidth + 1) add("sideways", "high", [root === document.scrollingElement ? document.body : root], { by: root.scrollWidth - root.clientWidth })
+  if (spare > 1 && !still) add("sideways", "high", [page], { by: spare })
 
   const short = all.filter(
     (el) =>
@@ -259,7 +276,7 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
   const early = (el) => !nav(el) && top(el) < view * 0.95
   const calm = /(?:ничего|никто) не (?:требу|жд)[а-яё]*(?: внимания)?|внимани[ея] не требу[а-яё]*|(?:сбоев|ошибок|просроченных|проблем) нет|(?:нет|без) (?:сбоев|ошибок|просроченных|проблем)|nothing (?:needs|requires|to)|\b(?:no|zero|0|without) (?:errors?|failures?|problems?|issues?)/gi
   const answer = all.filter((el) => el.matches("h1, h2, h3, [role=alert], [role=status], [data-slot=alert]") && shown(el) && early(el)).map((el) => plain(el.textContent).replace(calm, "")).join(". ")
-  const OLD = /устарел|давно не обнов|отста[её]т|отстают|перестал|не обновля|не приход|с тех пор|\b(?:stale|outdated|out of date|behind|stopped|since then|(?:hours?|days?|weeks?) old)\b/i
+  const OLD = /устарел|давно не (?!было)|отста[её]т|отстают|перестал|не обновля|не приход|с тех пор|неизвестно|нет связи|\b(?:stale|outdated|out of date|behind|stopped|since then|not (?:checked|updated|refreshed)|unknown|(?:hours?|days?|weeks?) old)\b/i
   // The line under the title explains it: “checked at 13:09, something new may have come since then”.
   const under = all.filter((el) => el.matches("h1 + p, h2 + p") && shown(el) && early(el)).map((el) => plain(el.textContent))
   const stale = OLD.test([answer, ...under].join(". ")) ? [] : lines.filter((l) => l.text.length < 60 && /устарел|давно не обнов|сбор отстаёт|\bstale\b|\boutdated\b/i.test(l.text))
