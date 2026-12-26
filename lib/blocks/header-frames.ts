@@ -19,5 +19,6 @@ export const HEADER_FRAMES: Record<string, HeaderFrameSize> = {
   "header-16": { compact: [128, 128], expanded: 220 },
   "header-17": { compact: [74, 64], expanded: 420 },
   "header-20": { compact: [156, 72], expanded: 460 },
+  "header-23": { compact: [300, 300], expanded: 460 },
   "header-21": { compact: [81, 59], expanded: 560 },
 }

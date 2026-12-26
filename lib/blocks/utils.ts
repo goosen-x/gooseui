@@ -30,6 +30,7 @@ export function getBlockFilePath(id: string): string {
     "header-16": "headers/header-centered.tsx",
     "header-17": "headers/header-capsule.tsx",
     "header-20": "headers/header-two-tier.tsx",
+    "header-23": "headers/header-reveal.tsx",
     "header-21": "headers/header-newsroom.tsx",
     "hero-01": "hero/hero-classic.tsx",
     "hero-02": "hero/hero-split.tsx",
