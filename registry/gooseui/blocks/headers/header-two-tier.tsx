@@ -18,7 +18,6 @@ import { DemoLogo } from "@/registry/gooseui/blocks/brand/demo-logo"
 import {
   HeaderTwoTierDropdown,
   HeaderTwoTierMenu,
-  HeaderTwoTierPromo,
 } from "@/registry/gooseui/blocks/headers/header-two-tier.client"
 import {
   MegaMenu,
@@ -50,13 +49,6 @@ export interface HeaderTwoTierCatalogCategory {
   href?: string
   icon?: React.ReactNode
   links: HeaderTwoTierLink[]
-}
-
-export interface HeaderTwoTierPromoData {
-  headline: React.ReactNode
-  /** Short badge, e.g. "-15%" */
-  badge?: string
-  cta?: { label: string; href: string }
 }
 
 export interface HeaderTwoTierPartner {
@@ -91,12 +83,6 @@ export interface HeaderTwoTierLabels {
   closeMenu: string
   menuTitle: string
   menuDescription: string
-  promoRegion: string
-  promoClose: string
-  days: string
-  hours: string
-  minutes: string
-  seconds: string
 }
 
 export interface HeaderTwoTierProps {
@@ -121,14 +107,8 @@ export interface HeaderTwoTierProps {
   nav?: HeaderTwoTierNavItem[]
   /** href of the current page, gets `aria-current="page"` */
   activeHref?: string
-  /** Promo bar above the header. `null` hides it */
-  promo?: HeaderTwoTierPromoData | null
-  /** End of the promo. Omitted: a demo deadline two days after the page loads */
-  promoEndsAt?: Date | string | number
-  /** Remember a closed promo bar in localStorage under this key */
-  promoStorageKey?: string
   labels?: Partial<HeaderTwoTierLabels>
-  /** Promo bar, logo mark, "Call us" and accents. Defaults to --primary */
+  /** Logo mark, "Call us" and accents. Defaults to --primary */
   accentColor?: string
   /** Text on the accent. Defaults to --primary-foreground */
   accentForeground?: string
@@ -151,12 +131,6 @@ const DEFAULT_LABELS: HeaderTwoTierLabels = {
   closeMenu: "Close menu",
   menuTitle: "Menu",
   menuDescription: "Search, course catalog and site sections",
-  promoRegion: "Announcement",
-  promoClose: "Close announcement",
-  days: "days",
-  hours: "hours",
-  minutes: "min",
-  seconds: "sec",
 }
 
 const DEFAULT_CATALOG: HeaderTwoTierCatalogCategory[] = [
@@ -246,12 +220,6 @@ const DEFAULT_NAV: HeaderTwoTierNavItem[] = [
   { label: "Help", href: "#help" },
 ]
 
-const DEFAULT_PROMO: HeaderTwoTierPromoData = {
-  headline: "Open day: try a lesson and meet the teachers",
-  badge: "Free",
-  cta: { label: "Save a seat", href: "#open-day" },
-}
-
 const defaultRenderLink = ({ children, ...props }: HeaderTwoTierLinkProps) => (
   <a {...props}>{children}</a>
 )
@@ -291,13 +259,13 @@ function CatalogIcon() {
 /* -------------------------------------------------------------------------- */
 
 /**
- * Two-row header with a catalog: a promo bar with a countdown, a top
+ * Two-row header with a catalog: a top
  * row with the logo, a partner mark, search and contacts, and a second row
  * with a wide course catalog panel and dropdown navigation. Below 1024px it
  * collapses into the logo, an accent "Sign in" and a burger that opens a sheet
  * with search, the catalog and accordion navigation.
  *
- * Server component. Client islands: the promo countdown, the nav dropdowns
+ * Server component. Client islands: the nav dropdowns
  * (GooseUI DropdownMenu) and the mobile sheet. The catalog is GooseUI MegaMenu
  * (`<details>`, opens on hover and click). All links are rendered here, so
  * `renderLink` works everywhere.
@@ -317,9 +285,6 @@ export function HeaderTwoTier({
   catalog = DEFAULT_CATALOG,
   nav = DEFAULT_NAV,
   activeHref,
-  promo = DEFAULT_PROMO,
-  promoEndsAt,
-  promoStorageKey,
   labels: labelsProp,
   accentColor,
   accentForeground,
@@ -336,9 +301,6 @@ export function HeaderTwoTier({
 
   const current = (href?: string) =>
     href !== undefined && href === activeHref ? ("page" as const) : undefined
-
-  const endsAt =
-    promoEndsAt === undefined ? undefined : new Date(promoEndsAt).getTime()
 
   const homeLink = (compact?: boolean) =>
     renderLink({
@@ -601,40 +563,6 @@ export function HeaderTwoTier({
         className,
       )}
     >
-      {promo && (
-        <HeaderTwoTierPromo
-          endsAt={endsAt}
-          storageKey={promoStorageKey}
-          labels={{
-            region: labels.promoRegion,
-            close: labels.promoClose,
-            days: labels.days,
-            hours: labels.hours,
-            minutes: labels.minutes,
-            seconds: labels.seconds,
-          }}
-          headline={promo.headline}
-          badge={
-            promo.badge && (
-              <span className="inline-flex h-10 items-center rounded-full bg-[var(--header-accent-foreground)] px-4 text-xl font-semibold text-[var(--header-accent)]">
-                {promo.badge}
-              </span>
-            )
-          }
-          cta={
-            promo.cta &&
-            renderLink({
-              href: promo.cta.href,
-              className: cn(
-                "inline-flex h-8 shrink-0 cursor-pointer items-center rounded-lg bg-background px-3 text-xs font-medium whitespace-nowrap text-foreground transition-colors hover:bg-background/90 sm:h-10 sm:px-5 sm:text-sm lg:h-11 lg:rounded-xl lg:px-6",
-                focusRing,
-              ),
-              children: promo.cta.label,
-            })
-          }
-        />
-      )}
-
       <div className="mx-auto max-w-[90rem] px-4 lg:px-8">
         {/* Row 1: logo, partner, search, contacts */}
         <div className="flex min-h-[4.5rem] items-center gap-3 py-3 lg:gap-8 lg:py-6">

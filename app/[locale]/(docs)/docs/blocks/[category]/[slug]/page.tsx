@@ -1,11 +1,14 @@
 import { notFound } from "next/navigation"
 import { setRequestLocale } from "next-intl/server"
 import { Block } from "@/components/blocks/block"
+import { BlockFrame } from "@/components/blocks/block-frame"
 import { BlockPreview } from "@/components/blocks/block-preview"
+import { CodeBlock } from "@/components/docs/code-block"
 import { type Dict, pick } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { getBlockById, hasBlockComponent } from "@/lib/blocks"
+import { getBlockExamples } from "@/lib/blocks/examples"
 import { getBlockCode } from "@/lib/blocks/utils.server"
 import { getBlockCategory } from "@/lib/config/blocks-categories"
 import {
@@ -30,6 +33,7 @@ const en = {
   working:
     "We're working on this block. Join the waitlist to get notified when it's ready.",
   waitlist: "Join Waitlist",
+  examples: "Examples",
   more: (name: string) => `More ${name} Blocks`,
 }
 
@@ -45,6 +49,7 @@ const content: Dict<typeof en> = {
     working:
       "Мы работаем над этим блоком. Встаньте в список ожидания, и мы сообщим, когда он будет готов.",
     waitlist: "В список ожидания",
+    examples: "Варианты",
     more: (name) => `Ещё блоки: ${name}`,
   },
 }
@@ -93,6 +98,7 @@ export default async function BlockPage({ params }: BlockPageProps) {
   const liveCode = liveBlock ? await getBlockCode(liveBlock.id) : null
   const installCommand = `npx shadcn@latest add ${getBlockRegistryUrl(slug)}`
   const CategoryIcon = category.icon
+  const examples = liveBlock ? getBlockExamples(liveBlock.id) : []
 
   const related = getBlocksByCategory(categorySlug)
     .filter((b) => b.slug !== slug)
@@ -147,6 +153,34 @@ export default async function BlockPage({ params }: BlockPageProps) {
           installCommand={installCommand}
           sourceCode={block.sourceCode}
         />
+      )}
+
+      {examples.length > 0 && (
+        <section className="space-y-6">
+          <h2
+            id="examples"
+            className="scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
+          >
+            {t.examples}
+          </h2>
+          {examples.map((example) => (
+            <div key={example.id}>
+              <h3 className="mb-3 text-lg font-medium">
+                {pick(example.title, locale)}
+              </h3>
+              <p className="mb-4 text-sm text-muted-foreground">
+                {pick(example.text, locale)}
+              </p>
+              <BlockFrame
+                blockId={example.id}
+                title={`${block.name}: ${pick(example.title, locale)}`}
+                device="desktop"
+                height={example.height}
+              />
+              <CodeBlock className="mt-4">{example.code}</CodeBlock>
+            </div>
+          ))}
+        </section>
       )}
 
       {/* Docs: installation, usage, props */}

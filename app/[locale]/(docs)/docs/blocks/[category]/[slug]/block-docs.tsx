@@ -1461,17 +1461,6 @@ const SECTIONS: Record<
   string,
   { name: string; file: string; props: string; note: Dict<string> }
 > = {
-  "header-announcement": {
-    name: "HeaderAnnouncement",
-    file: "headers/header-announcement",
-    props: `brand="Arkelmo"
-  links={[{ label: "Courses", href: "/courses" }]}
-  announcement={{ text: "New course is open", href: "/courses/new" }}`,
-    note: {
-      en: "Pass announcement={null} to hide the bar. With storageKey a closed bar stays closed on the next visit.",
-      ru: "announcement={null} убирает полосу. С storageKey закрытая полоса не появится при следующем визите.",
-    },
-  },
   "header-docs": {
     name: "HeaderDocs",
     file: "headers/header-docs",
@@ -1491,19 +1480,8 @@ const SECTIONS: Record<
   services={[{ title: "Product design", href: "#design" }]}
   ctaHref="#start"`,
     note: {
-      en: "The bar shrinks on scroll. An empty services list removes the dropdown.",
-      ru: "При прокрутке панель сжимается. С пустым services выпадающего списка не будет.",
-    },
-  },
-  "header-portfolio": {
-    name: "HeaderPortfolio",
-    file: "headers/header-portfolio",
-    props: `brand="Arkelmo"
-  links={[{ label: "Projects", href: "/projects" }]}
-  cvHref="/cv.pdf"`,
-    note: {
-      en: "Pass breadcrumbs on inner pages: the trail appears after the name.",
-      ru: "На внутренних страницах передайте breadcrumbs: путь появится после имени.",
+      en: "The bar shrinks on scroll. With overlay the first section starts under it. Your own buttons go to tools. An empty services list removes the dropdown.",
+      ru: "При прокрутке панель сжимается. С overlay первая секция начинается прямо под ней. Свои кнопки передайте в tools. С пустым services выпадающего списка не будет.",
     },
   },
   "header-centered": {
@@ -1529,38 +1507,15 @@ const SECTIONS: Record<
       ru: "В светлой теме тёмный, в тёмной светлый. До 1280px ссылки уходят в меню.",
     },
   },
-  "header-game": {
-    name: "HeaderGame",
-    file: "headers/header-game",
-    props: `brand="Arkelmo"
-  streak={5}
-  coins={120}`,
-    note: {
-      en: "The coins open a drawer with the balance, ways to earn and history.",
-      ru: "Монеты открывают шторку с балансом, способами заработать и историей.",
-    },
-  },
-  "header-shop": {
-    name: "HeaderShop",
-    file: "headers/header-shop",
-    props: `brand="Arkelmo"
-  links={[{ label: "Catalog", href: "/catalog" }]}
-  phone={{ label: "+1 202 555 0147", href: "tel:+12025550147" }}
-  cartCount={2}`,
-    note: {
-      en: "Pass cartHref={null} to hide the cart.",
-      ru: "cartHref={null} убирает корзину.",
-    },
-  },
   "header-two-tier": {
     name: "HeaderTwoTier",
     file: "headers/header-two-tier",
     props: `brand="Arkelmo"
   searchAction="/search"
-  promoEndsAt="2027-03-01T10:00:00Z"`,
+  catalog={[{ id: "design", label: "Design", links: [{ label: "Typography", href: "/typography" }] }]}`,
     note: {
-      en: "The text of the top bar comes from promo, the countdown from promoEndsAt, the wide panel from catalog. Without promoEndsAt the timer counts down to a demo date.",
-      ru: "Текст верхней полосы берётся из promo, срок отсчёта из promoEndsAt, широкая панель из catalog. Без promoEndsAt таймер идёт до демонстрационной даты.",
+      en: "The wide panel comes from catalog, the links next to it from nav. An empty catalog removes the button.",
+      ru: "Широкая панель берётся из catalog, ссылки рядом из nav. С пустым catalog кнопки не будет.",
     },
   },
   "header-newsroom": {
@@ -1575,19 +1530,6 @@ const SECTIONS: Record<
     note: {
       en: "Sections, formats and search open on top of the page. Articles for the panels come through categories.",
       ru: "Разделы, форматы и поиск открываются поверх страницы. Статьи для панелей передаются в categories.",
-    },
-  },
-  "header-cobrand": {
-    name: "HeaderCobrand",
-    file: "headers/header-cobrand",
-    props: `links={[{ label: "Features", href: "/features" }]}
-  secondaryLinks={[]}
-  mobileLinks={[]}
-  signIn={{ label: "Sign in", href: "/login" }}
-  cta={{ label: "Start", href: "/start" }}`,
-    note: {
-      en: "Put your marks into partnerLogo and productLogo, a thin divider separates them.",
-      ru: "Свои знаки передайте в partnerLogo и productLogo, между ними встанет тонкая черта.",
     },
   },
   "hero-cover": {

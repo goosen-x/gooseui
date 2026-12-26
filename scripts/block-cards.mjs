@@ -17,11 +17,8 @@ const RATIO = 426 / 720
 const SCENES = {
   "header-04": { open: "Components" },
   "header-05": { open: "Explore" },
-  "header-12": { open: "Favorite and recent guides", x: 360 },
   "header-14": { open: "Services", x: 30 },
-  "header-15": { width: 1280, x: 540 },
   "header-17": { width: 1300, open: "Settings", x: 560 },
-  "header-18": { width: 760, open: "Coins" },
   "header-20": { open: "Course catalog" },
   "header-21": { width: 1280, open: "Sections", x: 170 },
   "cta-02": { width: 640 },
@@ -49,7 +46,7 @@ function center(height) {
 // A header or a footer alone is a thin strip, so the rest of the page is sketched in grey.
 function sketch(footer) {
   const root = document.querySelector("header, footer")?.closest(".min-h-screen")
-  if (!root) return
+  if (!root || root.querySelector("[data-demo-page]")) return
   const bar = (w, h, extra = "") =>
     `<div style="width:${w};height:${h}px;border-radius:8px;background:var(--muted);${extra}"></div>`
   const page = document.createElement("div")

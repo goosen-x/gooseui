@@ -696,7 +696,6 @@ export function SiteRenderer({
       id={top.id}
       className={s.site}
       data-theme={document.theme}
-      data-overlay={overlay || undefined}
       lang={locale}
     >
       <HeaderRenderer
