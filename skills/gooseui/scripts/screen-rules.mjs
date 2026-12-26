@@ -25,8 +25,8 @@ export const rules = {
   },
   "text-cut": {
     use: ["fade-scroller", "code-block"],
-    ru: ["Текст уходит за край", "Конец строки не прочитать: его срезало, и ничто не подсказывает, что там есть ещё.", "Дать тексту переноситься. Длинное техническое значение убрать под раскрытие."],
-    en: ["Text runs past the edge", "The end of the line is cut and nothing hints that there is more.", "Let the text wrap. Fold long technical values."],
+    ru: ["Текст уходит за край", "Конец строки не прочитать: его срезало, и ничто не подсказывает, что там есть ещё.", "Дать тексту переноситься, а блоку сужаться вместе с экраном. Длинное техническое значение убрать под раскрытие."],
+    en: ["Text runs past the edge", "The end of the line is cut and nothing hints that there is more.", "Let the text wrap and the block shrink with the screen. Fold long technical values."],
   },
   sideways: {
     use: ["adaptive-grid", "fade-scroller"],

@@ -129,6 +129,7 @@ const shell = (body, lang = "ru") =>
   `<!doctype html><html lang="${lang}"><meta name="viewport" content="width=device-width"><style>body{font:16px/1.5 sans-serif;margin:16px;color:#111;background:#fff}td,th{padding:8px 24px;white-space:nowrap}</style><title>Экран</title>${body}</html>`
 
 const names = ["Сайт", "Клики за неделю", "Позиция в поиске", "Страниц в индексе", "Обновлено"]
+const still = `<style>body{margin:0}main{position:fixed;inset:0;overflow:hidden auto}main::after{content:"";display:block;height:1200px}.grid{display:grid;grid-template-columns:55vw 40vw}</style>`
 const narrow = `<style>small{display:none;white-space:normal}@media(max-width:600px){small{display:block}td:nth-child(n+3),th:nth-child(n+3){display:none}}</style>`
 const pages = {
   "/": shell(`<h1>Сводка</h1><p>Заказов сегодня 14, вчера 12.</p>`),
@@ -158,6 +159,13 @@ const pages = {
     <p>база: данные устарели</p><div style="height:2600px"></div><p style="color:#c00">Копия базы: сбой, 3 дня</p>`),
   // A link at the top leads to the place where the alarm is
   "/led": shell(`<h1>Копии</h1><p><a href="#copies" style="display:inline-block;padding:12px 0">Исправить: 1 копия</a></p><div style="height:2600px"></div><section id="copies"><h2>Копии</h2><p style="color:#c00">Копия базы: сбой, 3 дня</p></section>`),
+  // The page must not move sideways, so a long title pushes the right column past the edge and nobody can reach it
+  "/pushed": shell(`${still}<main><div class="grid"><h1>Пульт</h1><div style="white-space:nowrap">Последним запускалось задание «Новые и изменённые страницы сайта в поиске и в каталоге за последние две недели»</div></div></main>`),
+  // Here only a picture and a box that scrolls on its own stick out, the short title of a wide block is read in full
+  "/bleeds": shell(`${still}<main><div aria-hidden="true" style="width:120vw;height:40px;background:#ddd"></div><h1 style="width:120vw">Пульт</h1>
+    <pre style="overflow:auto">${"radar pulls --all ".repeat(12)}</pre></main>`),
+  // The screen says it cannot know, so the old picture below is no surprise
+  "/unknown": shell(`<h1>Сторож</h1><h2>Неизвестно, открывается ли сайт</h2><p>Дома нет связи с 15:35.</p><p>снимок 15:33 <span>устарело</span></p>`),
   // Calm words are not a warning, so the late order below is still news
   "/calm": shell(`<h1>Заказы</h1><h2>Ничего не требует внимания, сбоев нет</h2><div style="height:2600px"></div><p style="color:#c00">Копия базы: сбой, 3 дня</p>`),
   // On a phone the numbers moved under the name, and the line under the title says how old they are
@@ -181,7 +189,7 @@ test("finds what people stumble over and keeps quiet about good screens", { time
     readdirSync(tmpdir()).filter((name) => /^gooseui-screen-(?!test)/.test(name))
   const before = profiles()
   const at = (path) => `http://127.0.0.1:${server.address().port}${path}`
-  const reports = await checkScreens(["/", "/bad", "/good", "/told", "/led", "/calm", "/moved", "/lost", "/site", "/missing"].map(at), { wait: 50, shots: true, lang: "ru" })
+  const reports = await checkScreens(["/", "/bad", "/good", "/told", "/led", "/pushed", "/bleeds", "/unknown", "/calm", "/moved", "/lost", "/site", "/missing"].map(at), { wait: 50, shots: true, lang: "ru" })
   const ids = (path, width) => reports.find((r) => r.url === at(path) && r.width === width).findings.map((f) => f.id)
 
   for (const width of [390, 1440]) {
@@ -191,6 +199,9 @@ test("finds what people stumble over and keeps quiet about good screens", { time
     assert.deepEqual(ids("/good", width), [], `good ${width}`)
     assert.deepEqual(ids("/told", width), [], `told ${width}`)
     assert.deepEqual(ids("/led", width), [], `led ${width}`)
+    assert.deepEqual(ids("/pushed", width), ["text-cut"], `pushed ${width}`)
+    assert.deepEqual(ids("/bleeds", width), [], `bleeds ${width}`)
+    assert.deepEqual(ids("/unknown", width), [], `unknown ${width}`)
     assert.deepEqual(ids("/calm", width), ["alarm-below"], `calm ${width}`)
     assert.deepEqual(ids("/moved", width), [], `moved ${width}`)
     assert.deepEqual(ids("/lost", width), width === 390 ? ["columns-dropped"] : [], `lost ${width}`)
