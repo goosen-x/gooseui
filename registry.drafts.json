@@ -360,6 +360,260 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "status-headline",
+      "type": "registry:ui",
+      "title": "Status Headline",
+      "description": "The answer of a dashboard in one phrase: a tone with its own icon, a title, an explanation and one button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/ui/status-headline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-headline-css",
+      "type": "registry:ui",
+      "title": "Status Headline (CSS Modules)",
+      "description": "The answer of a dashboard in one phrase: a tone with its own icon, a title, an explanation and one button. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/css/status-headline/status-headline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/status-headline/status-headline.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/status-headline/status-headline.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/status-headline/status-headline.module.css"
+        }
+      ]
+    },
+    {
+      "name": "attention-list",
+      "type": "registry:ui",
+      "title": "Attention List",
+      "description": "What needs attention, one row per case: what happened, what it leads to and a link. The rest of a long list folds without JavaScript.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/ui/attention-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attention-list-css",
+      "type": "registry:ui",
+      "title": "Attention List (CSS Modules)",
+      "description": "What needs attention, one row per case: what happened, what it leads to and a link. The rest of a long list folds without JavaScript. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "cssVars": {
+        "light": {
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/css/attention-list/attention-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/attention-list/attention-list.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/attention-list/attention-list.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/attention-list/attention-list.module.css"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "One number in large type with its change, a small chart and a link. Loading and missing states keep their place.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/ui/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-card-css",
+      "type": "registry:ui",
+      "title": "Stat Card (CSS Modules)",
+      "description": "One number in large type with its change, a small chart and a link. Loading and missing states keep their place. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.45 0.13 150)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/css/stat-card/stat-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stat-card/stat-card.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/stat-card/stat-card.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/stat-card/stat-card.module.css"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "A line without axes for cards and tables. The exact number shows on hover, touch and arrow keys.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/ui/sparkline.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/sparkline.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline-css",
+      "type": "registry:ui",
+      "title": "Sparkline (CSS Modules)",
+      "description": "A line without axes for cards and tables. The exact number shows on hover, touch and arrow keys. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/gooseui/css/sparkline/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sparkline/sparkline.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sparkline/sparkline.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sparkline/sparkline.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/sparkline/sparkline.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/sparkline/sparkline.module.css"
+        }
+      ]
     }
   ]
 }

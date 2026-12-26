@@ -1,0 +1,61 @@
+<div class="goose-stat-card-demo">
+  <!-- The link of the label covers the card, the chart lies above it -->
+  <div class="goose-stat-card">
+    <p class="goose-stat-card__label">
+      <a class="goose-stat-card__link" href="#orders">Orders this week</a>
+      <svg class="goose-stat-card__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </p>
+    <p class="goose-stat-card__value">1,284</p>
+    <p class="goose-stat-card__hint">
+      <span class="goose-stat-card__change" data-mood="good">
+        <svg class="goose-stat-card__arrow" data-step="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><bdi>+12%</bdi></span>
+      vs last week
+    </p>
+    <div class="goose-stat-card__chart">
+      <svg class="goose-stat-card__line" viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="From 148 to 213 orders a day">
+        <path d="M0 18 17 12 33 14 50 8 67 5 83 6 100 2" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- More refunds are bad news: data-mood sets the colour, the arrow and the sign stay -->
+  <div class="goose-stat-card">
+    <p class="goose-stat-card__label">Refunds</p>
+    <p class="goose-stat-card__value">9</p>
+    <p class="goose-stat-card__hint">
+      <span class="goose-stat-card__change" data-mood="bad">
+        <svg class="goose-stat-card__arrow" data-step="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><bdi>+50%</bdi></span>
+      vs last week
+    </p>
+  </div>
+
+  <!-- A small change stays grey -->
+  <div class="goose-stat-card">
+    <p class="goose-stat-card__label">Average order</p>
+    <p class="goose-stat-card__value">$48</p>
+    <p class="goose-stat-card__hint">
+      <span class="goose-stat-card__change">
+        <svg class="goose-stat-card__arrow" data-step="down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><bdi>−2%</bdi></span>
+      vs last week
+    </p>
+  </div>
+
+  <!-- Loading: the bars are as large as the hidden text inside, so nothing jumps later -->
+  <div class="goose-stat-card" aria-busy="true">
+    <p class="goose-stat-card__label">Visits</p>
+    <p class="goose-stat-card__value"><span class="goose-stat-card__spoken">Loading</span><span class="goose-stat-card__bar"><span class="goose-stat-card__unseen">00000</span></span></p>
+    <p class="goose-stat-card__hint"><span class="goose-stat-card__bar"><span class="goose-stat-card__unseen">vs last week</span></span></p>
+  </div>
+
+  <div class="goose-stat-card" data-state="missing">
+    <p class="goose-stat-card__label">Bank payments</p>
+    <p class="goose-stat-card__value"><span class="goose-stat-card__missing">No data</span></p>
+    <p class="goose-stat-card__hint">The report comes at 18:00</p>
+  </div>
+
+  <div class="goose-stat-card">
+    <p class="goose-stat-card__label">Refunds today</p>
+    <p class="goose-stat-card__value">0</p>
+    <p class="goose-stat-card__hint">there were 2 yesterday</p>
+  </div>
+</div>

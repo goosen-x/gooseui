@@ -1,0 +1,172 @@
+/* AttentionList: rows in one frame. The list is a container, so a row looks at
+   the width of the list and not at the screen. */
+.list {
+  container-type: inline-size;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 0.0625rem 0.1875rem oklch(0 0 0 / 10%);
+  color: var(--card-foreground);
+  list-style: none;
+}
+.rest {
+  margin: 0;
+  padding: 0;
+  border-block-start: 0.0625rem solid var(--border);
+  list-style: none;
+}
+.list > li + li,
+.rest > li + li {
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.item[data-tone="danger"] {
+  --item-tone: var(--destructive);
+}
+.item[data-tone="warning"] {
+  --item-tone: var(--warning);
+}
+.item[data-tone="info"] {
+  --item-tone: var(--info);
+}
+.icon {
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.125rem;
+  color: var(--item-tone);
+}
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.title {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+.note {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* The link covers the whole row and draws the focus ring inside it. */
+.link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+}
+.link:focus-visible::after,
+.summary:focus-visible {
+  box-shadow: inset 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.linked {
+  transition: background-color 0.15s ease;
+}
+.linked:hover {
+  background: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  margin-block-start: 0.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.linked:hover .action {
+  color: var(--foreground);
+}
+.arrow,
+.chevron {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  transition: transform 0.15s ease;
+}
+.linked:hover .arrow {
+  transform: translateX(0.125rem);
+}
+.arrow:dir(rtl) {
+  scale: -1 1;
+}
+/* In a narrow list the arrow is enough, the word gives its place to the title. */
+.linked .word {
+  display: none;
+}
+@container (min-width: 28rem) {
+  .linked .word {
+    display: inline;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  list-style: none;
+  outline: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.summary:hover {
+  color: var(--foreground);
+}
+details[open] > .summary > .more,
+details:not([open]) > .summary > .less {
+  display: none;
+}
+details[open] > .summary > .chevron {
+  transform: rotate(180deg);
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linked,
+  .arrow,
+  .chevron,
+  .summary {
+    transition: none;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "status-headline",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/status-headline.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "text-wrap-balance",
+    "text-wrap-pretty"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Static markup; the action wraps under the text by itself, without media queries",
+    "ru": "Статичная разметка; кнопка сама уходит под текст, без медиазапросов"
+  }
+}

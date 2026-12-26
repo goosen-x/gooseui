@@ -1,0 +1,30 @@
+{
+  "slug": "status-headline-css",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/status-headline/status-headline.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/status-headline/status-headline.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/status-headline/status-headline.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/status-headline/status-headline.module.css"
+    }
+  ],
+  "features": [
+    "text-wrap-balance",
+    "text-wrap-pretty"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Status Headline with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Status Headline с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}
