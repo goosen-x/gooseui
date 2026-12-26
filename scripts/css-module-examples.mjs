@@ -15,6 +15,24 @@ export const examples = {
         ]}
       />
     </div>`,
+  "contact-popover": [
+    "ContactPopover",
+    `<ContactPopover
+      align="start"
+      title="Leave a request"
+      description="We will call you back and help you choose a course."
+      consents={[
+        { name: "consent", required: true, label: <>I agree to the <a href="#privacy">privacy policy</a></> },
+      ]}
+      onSubmit={async (data) => {
+        // Replace the pause with your request, or pass endpoint="/api/request".
+        await new Promise((done) => setTimeout(done, 300))
+        if (data.get("name") === "fail") throw new Error("Not sent")
+        setResult("Sent: " + [...data.keys()].join(", "))
+      }}
+    >
+      Contact us
+    </ContactPopover>`,
   ],
   "category-hero": [
     "CategoryHero",
@@ -1828,6 +1846,7 @@ export const examples = {
 export const heights = {
 "announcement-bar": 18,
 "cart-popover": 32,
+"contact-popover": 32,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,

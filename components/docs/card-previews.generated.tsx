@@ -146,6 +146,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  "contact-popover": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/contact-popover/card-preview"
+      ),
+    { ssr: false },
+  ),
   "context-menu": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/context-menu/card-preview"),

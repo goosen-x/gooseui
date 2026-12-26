@@ -30,6 +30,7 @@ const SLUGS = [
   "collapsible",
   "combobox",
   "compare-slider",
+  "contact-popover",
   "context-menu",
   "cookie-consent",
   "copy-button",

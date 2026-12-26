@@ -1,0 +1,44 @@
+{
+  "slug": "contact-popover",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/checkbox",
+    "@gooseui/field",
+    "@gooseui/input",
+    "@gooseui/popover",
+    "@gooseui/spinner",
+    "@gooseui/textarea"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/contact-popover.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/contact-popover.client.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/lib/use-contact-form.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "features": [
+    "popover",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior",
+    "inert",
+    "user-pseudos"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Native popover on Popover and a form with native validation; a client island shows the messages, sends the form and keeps the sheet above the on-screen keyboard",
+    "ru": "Нативный popover из Popover и форма с нативной проверкой; клиентский остров показывает сообщения, отправляет форму и держит панель над экранной клавиатурой"
+  }
+}
