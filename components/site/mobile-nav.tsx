@@ -29,12 +29,14 @@ import {
 const en = {
   openMenu: "Open menu",
   draft: "Draft",
+  isNew: "New",
 }
 const content: Dict<typeof en> = {
   en,
   ru: {
     openMenu: "Открыть меню",
     draft: "Черновик",
+    isNew: "Новое",
   },
 }
 
@@ -145,6 +147,11 @@ export function MobileNav({ pagesEnabled }: { pagesEnabled: boolean }) {
                         {item.isDraft && (
                           <Badge className="h-5 bg-orange-500 px-1.5 text-[10px] text-white">
                             {t.draft}
+                          </Badge>
+                        )}
+                        {item.isNew && (
+                          <Badge variant="beta" size="sm">
+                            {t.isNew}
                           </Badge>
                         )}
                       </Link>
