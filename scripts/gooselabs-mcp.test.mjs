@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs"
 import { createInterface } from "node:readline"
 import test from "node:test"
 import "./gooseui-controls.test.mjs"
+import "./gooseui-screen.test.mjs"
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"))
 
@@ -47,6 +48,7 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
   send({ method: "notifications/initialized" })
   const { tools } = await request("tools/list", {})
   assert.deepEqual(tools.map((tool) => tool.name).sort(), [
+    "check_screen",
     "get_component",
     "get_install_command",
     "get_site_kit",
@@ -144,6 +146,11 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
       ["sidebar", "chart", "data-table"],
     ],
     [
+      "dashboard",
+      "Личный пульт: статусы серверов, лимиты, свежесть данных и предупреждения",
+      ["badge", "progress", "relative-time", "alert", "data-table"],
+    ],
+    [
       "booking",
       "Стоматология с записью в модальном окне, формой, телефоном, до/после, галереей, FAQ и добавлением в календарь",
       [
@@ -178,6 +185,28 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
     if (task === "booking") assert(!names.includes("date-picker"))
     if (brief.startsWith("Restaurant")) assert(!names.includes("data-table"))
   }
+  const advice = await call("check_screen", {
+    findings: ["columns-cut", "raw-error"],
+    language: "ru",
+    packageManager: "pnpm",
+  })
+  assert.deepEqual(
+    advice.findings.map((finding) => finding.id).sort(),
+    ["columns-cut", "raw-error"],
+  )
+  assert.match(advice.findings[0].title, /[а-я]/)
+  assert(advice.findings.every((f) => f.components.every((c) => c.docs)))
+  assert(advice.install.startsWith("pnpm dlx shadcn@latest add @gooseui/"))
+  assert(!advice.source && advice.command.includes("check-screen.mjs"))
+  const checker = await call("check_screen", { includeSource: true })
+  assert(checker.source.includes("export const rules"))
+  assert.equal(checker.install, null)
+  const strange = await request("tools/call", {
+    name: "check_screen",
+    arguments: { findings: ["no-such-finding"] },
+  })
+  assert(strange.isError)
+
   const pinned = await call("get_site_kit", {
     task: "portfolio",
     brief:
@@ -245,6 +274,24 @@ test("GooseUI MCP over stdio", { timeout: 15000 }, async (t) => {
   }
 
   const search = (query) => call("search_components", { query })
+  // Words of a working screen, in the forms people use
+  for (const [word, name] of [
+    ["бейдж", "badge"],
+    ["статусы", "badge"],
+    ["предупреждения", "alert"],
+    ["лимиты", "progress"],
+    ["квота", "gauge"],
+    ["свежесть", "relative-time"],
+    ["показатели", "stat-counter"],
+    ["подсказки", "tooltip"],
+    ["оглавление", "toc-scrollspy"],
+    ["загрузка", "skeleton"],
+    ["dashboard", "data-table"],
+  ]) {
+    const names = (await search(word)).items.map((item) => item.name)
+    assert(names.includes(name), `${word}: ${names}`)
+  }
+  assert.equal((await search("бейдж")).items[0].name, "badge")
   assert.equal((await search("календарь")).items[0].name, "calendar")
   assert.equal((await search("кнопка")).items[0].name, "button")
   assert.equal((await search("@gooseui/button")).items[0].name, "button")

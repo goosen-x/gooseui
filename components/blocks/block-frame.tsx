@@ -9,7 +9,8 @@ const WIDTH: Record<FrameDevice, number> = {
   tablet: 768,
   mobile: 390,
 }
-/** An open menu needs more height than the header in the preview */
+/** Room for the photo under the header and for an open menu */
+const HEIGHT = 560
 const MIN_HEIGHT: Record<FrameDevice, number> = {
   desktop: 0,
   tablet: 480,
@@ -71,12 +72,12 @@ export function BlockFrame({
   blockId,
   title,
   device,
-  height,
+  height = HEIGHT,
 }: {
   blockId: string
   title: string
   device: FrameDevice
-  height: number
+  height?: number
 }) {
   const [ref, available] = useElementWidth()
   const [started, setStarted] = useState(false)

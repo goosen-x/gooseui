@@ -1,5 +1,4 @@
 import type { HeaderFloatingProps } from "@/registry/gooseui/blocks/headers/header-floating"
-import type { HeaderShopProps } from "@/registry/gooseui/blocks/headers/header-shop"
 import type { HeaderTwoTierProps } from "@/registry/gooseui/blocks/headers/header-two-tier"
 import type { HeaderId } from "./catalog"
 import { checkVariant } from "./compatibility"
@@ -97,7 +96,6 @@ export function headerProps(
                 },
               ]
             : [],
-          promo: null,
           labels: {
             ...labels,
             call: phone?.label,
@@ -113,7 +111,6 @@ export function headerProps(
         props: {
           ...common,
           links: nav,
-          ...(id === "header-19" ? { cartCount: 0 } : {}),
           phone: phone ?? null,
           signIn: signIn ?? null,
           cta: cta ? link(cta) : null,
@@ -122,7 +119,7 @@ export function headerProps(
             : null,
 
           labels,
-        } satisfies HeaderShopProps,
+        },
       } as const
   }
 }

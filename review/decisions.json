@@ -1401,8 +1401,8 @@
       "comment": ""
     },
     "header-announcement": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "баннер это отдельный компонент должен быть, а не хедер"
     },
     "header-docs": {
       "status": "accepted",
@@ -1413,8 +1413,8 @@
       "comment": ""
     },
     "header-portfolio": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "удаляй"
     },
     "header-centered": {
       "status": "accepted",
@@ -1425,24 +1425,24 @@
       "comment": ""
     },
     "header-game": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "удаляй"
     },
     "header-shop": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "удаляй"
     },
     "header-two-tier": {
       "status": "accepted",
       "comment": ""
     },
     "header-newsroom": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "похож на мегаменю хедер, если одинаковые, то пропсы"
     },
     "header-cobrand": {
-      "status": "accepted",
-      "comment": ""
+      "status": "delete",
+      "comment": "удаляй"
     }
   },
   "comment": ""

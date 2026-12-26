@@ -57,6 +57,8 @@ export type BookingCalendarProps = Omit<
   maxDate?: string | Date
   /** Day selected on first render */
   defaultDate?: string
+  /** Day marked as today. Pass it when the server and the visitor can be in different time zones */
+  today?: string | Date
   /** Format a time string for display */
   formatTime?: (time: string) => string
   /** Small note under the time heading, e.g. a time zone */
@@ -117,6 +119,7 @@ function BookingCalendar({
   minDate,
   maxDate,
   defaultDate,
+  today: todayProp,
   formatTime = (t) => t,
   note,
   labels: labelsProp,
@@ -127,7 +130,7 @@ function BookingCalendar({
   const min = toDayKey(minDate)
   const max = toDayKey(maxDate)
   const uid = React.useId()
-  const todayKey = toDayKey(new Date()) as string
+  const todayKey = toDayKey(todayProp ?? new Date()) as string
 
   const isOpen = (key: string) =>
     (slots[key]?.length ?? 0) > 0 &&

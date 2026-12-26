@@ -193,6 +193,25 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "cart-popover"(page, mode) {
+    const cart = (part) => page.locator(".goose-cart__" + part)
+    const label = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.className)
+    await cart("trigger").click()
+    await settle(page, mode)
+    assert.equal(await cart("panel").evaluate((el) => el.matches(":modal")), mode.width < 640, "a sheet on a phone, a popover on a wide screen")
+    await page.getByLabel("Increase quantity of Podcast Workbook").click()
+    assert.equal(await cart("badge").innerText(), "5")
+    assert.equal(await cart("sum-value").innerText(), "$372")
+    for (const next of ["Remove Landscape Photography", "Remove Podcast Workbook", "goose-cart__panel"]) {
+      await cart("remove").first().press("Enter")
+      assert.equal(await label(), next, "the focus goes on after Remove")
+    }
+    assert(await cart("empty").isVisible(), "empty state")
+    await page.keyboard.press("Escape")
+    await settle(page, mode)
+    assert.equal(await cart("panel").isVisible(), false, "Escape closes")
+    assert.equal(await label(), "Cart, 0 items", "the focus returns to the button")
+  },
   async "category-hero"(page, mode) {
     const buttons = page.locator(".goose-category-hero button")
     // Both clicks must precede the scoped transition's deferred update.
@@ -219,6 +238,87 @@ const INTERACTIONS = {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     await page.waitForSelector('.goose-category-hero h2:has-text("Emotions")', { timeout: 3000 })
     assert.equal(await next.getAttribute("aria-pressed"), "true")
+  },
+  async "announcement-bar"(page, mode) {
+    const bar = page.locator(".goose-announcement-bar").first()
+    const timer = bar.locator("[role=timer]")
+    assert.match(await timer.locator(".goose-announcement-bar__spoken").textContent(), /^Time left: 2 days 14 hours \d+ minutes?$/)
+    const height = (await bar.boundingBox()).height
+    assert(height <= 80, `the bar takes ${height}px, two lines at most`)
+    await bar.locator(".goose-announcement-bar__close").click()
+    await settle(page, mode)
+    assert.equal(await bar.isVisible(), false, "the close button hides the bar")
+    await page.locator(".goose-announcement-bar-demo__reset").click()
+    await settle(page, mode)
+    assert.equal((await bar.boundingBox()).height, height, "the bar comes back at full height")
+  },
+  async "contact-popover"(page, mode) {
+    const button = page.locator(".goose-contact-popover > button")
+    const panel = page.locator(".goose-contact-popover__panel")
+    const phone = page.locator("#contact-phone")
+    const isOpen = () => panel.evaluate((el) => el.matches(":popover-open"))
+    const focused = () => page.evaluate(() => document.activeElement.id)
+    const size = () => panel.evaluate((el) => [el.offsetWidth, el.offsetHeight])
+    await button.click()
+    await settle(page, mode)
+    assert.equal(await focused(), "contact-name", "focus moves to the first field")
+    const box = await panel.boundingBox()
+    const anchor = await button.boundingBox()
+    if (mode.width < 640) {
+      assert.deepEqual([box.x, box.width, box.y + box.height], [0, mode.width, 800], "a sheet at the bottom of a phone")
+      assert.equal(await phone.evaluate((el) => getComputedStyle(el).fontSize), "16px", "iOS must not zoom in")
+    } else {
+      assert(Math.abs(box.x + box.width - anchor.x - anchor.width) < 1, "right edges match")
+      assert(Math.abs(box.y - anchor.y - anchor.height - 8) < 1, "8px under the button")
+    }
+    // An empty form: messages next to the fields and focus on the first mistake.
+    await page.keyboard.press("Enter")
+    await settle(page, mode)
+    assert.equal(await focused(), "contact-phone", "focus moves to the first mistake")
+    assert.equal(await page.locator("[aria-invalid=true]").count(), 2)
+    assert(await isVisible(page, "#contact-phone-error"), "message is visible")
+    // Closing by accident keeps what was typed and returns the focus.
+    await phone.fill("+1 555 0100")
+    assert.equal(await phone.getAttribute("aria-invalid"), null, "a corrected field is valid at once")
+    await page.keyboard.press("Escape")
+    await settle(page, mode)
+    assert.equal(await isOpen(), false, "Escape closes")
+    assert(await button.evaluate((el) => el === document.activeElement), "focus returns to the button")
+    await button.click()
+    await settle(page, mode)
+    assert.equal(await phone.inputValue(), "+1 555 0100", "typed text survives closing")
+    assert.doesNotMatch(await panel.evaluate((el) => el.innerHTML), /555 0100(?!" required)/, "values stay out of the markup")
+    await page.locator("#contact-consent").check()
+    await settle(page, mode)
+    const before = await size()
+    await phone.press("Enter")
+    await page.waitForSelector(".goose-contact-popover__sent:not([inert])", { timeout: 3000 })
+    await settle(page, mode)
+    assert.deepEqual(await size(), before, "the panel keeps its size")
+    assert.equal(await phone.inputValue(), "", "the form is cleared")
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), "Close")
+    await page.keyboard.press("Enter")
+    await settle(page, mode)
+    assert.equal(await isOpen(), false, "Close closes")
+    await button.click()
+    await settle(page, mode)
+    assert.equal(await focused(), "contact-name", "the next opening shows an empty form")
+    await page.keyboard.press("Escape")
+    if (mode.width < 640) return
+    // Low in the window the panel opens above the button and stays there when messages unfold.
+    await page.locator(".goose-contact-demo").evaluate((el) => (el.style.marginBlockStart = "25rem"))
+    await button.click()
+    await settle(page, mode)
+    const above = async () => {
+      const [top, low] = [await panel.boundingBox(), await button.boundingBox()]
+      return top.y >= 8 && Math.abs(top.y + top.height + 8 - low.y) < 1
+    }
+    assert(await above(), "opens on the side with more room")
+    await page.keyboard.press("Enter")
+    await settle(page, mode)
+    assert.equal(await page.locator("[aria-invalid=true]").count(), 2)
+    assert(await above(), "messages do not throw the panel over")
+    await page.keyboard.press("Escape")
   },
   async "infinite-grid"(page) {
     const grid = page.locator(".goose-infinite-grid")

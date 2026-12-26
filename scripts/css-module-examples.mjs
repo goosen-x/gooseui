@@ -1,11 +1,64 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
+  "contact-popover": [
+    "ContactPopover",
+    `<ContactPopover
+      align="start"
+      title="Leave a request"
+      description="We will call you back and help you choose a course."
+      consents={[
+        { name: "consent", required: true, label: <>I agree to the <a href="#privacy">privacy policy</a></> },
+      ]}
+      onSubmit={async (data) => {
+        // Replace the pause with your request, or pass endpoint="/api/request".
+        await new Promise((done) => setTimeout(done, 300))
+        if (data.get("name") === "fail") throw new Error("Not sent")
+        setResult("Sent: " + [...data.keys()].join(", "))
+      }}
+    >
+      Contact us
+    </ContactPopover>`,
+  ],
+  "cart-popover": [
+    "CartPopover",
+    `<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.5rem 0.5rem 0.5rem 1rem", border: "0.0625rem solid var(--border)", borderRadius: "0.625rem" }}>
+      <strong>Arkelmo</strong>
+      <CartPopover
+        checkoutHref="#checkout"
+        cartHref="#cart"
+        onQuantityChange={(id, quantity) => setResult(id + ": " + quantity)}
+        onRemove={(id) => setResult(id + ": removed")}
+        defaultItems={[
+          { id: "web", title: "Web Development Basics", note: "Online course, 8 weeks", price: 180, quantity: 1, href: "#web", image: "https://gooseui.pro/demo/corner-badge/course.webp" },
+          { id: "podcast", title: "Podcast Workbook", note: "Printed, 96 pages", price: 24.1, quantity: 2, href: "#podcast", image: "https://gooseui.pro/demo/corner-badge/product-headphones.webp" },
+        ]}
+      />
+    </div>`,
+  ],
   "category-hero": [
     "CategoryHero",
     `<CategoryHero items={[
       { id: "read", label: "Read", title: "Books", description: "Novels and stories.", count: 18 },
       { id: "listen", label: "Listen", title: "Audio", description: "Read by authors.", count: 6 },
     ]} />`,
+  ],
+  "announcement-bar": [
+    "AnnouncementBar",
+    `<div style={{ display: "grid", gap: "1rem" }}>
+      <AnnouncementBar
+        badge="−30%"
+        endsAt={Date.now() + 2.6 * 86400000}
+        action={<a href="#courses">See courses</a>}
+        storageKey="css-preview-bar"
+      >
+        Winter sale on all courses
+      </AnnouncementBar>
+      <AnnouncementBar tone="inverted" href="#workshops">Spring workshops are open for booking</AnnouncementBar>
+      <AnnouncementBar tone="muted" badge="New" dismissible>
+        The studio has a new address. <a href="#map">See the map</a>
+      </AnnouncementBar>
+      <AnnouncementBar accentColor="var(--destructive)" sticky>Your own accent color</AnnouncementBar>
+    </div>`,
   ],
   "infinite-grid": [
     "InfiniteGrid",
@@ -720,8 +773,8 @@ export const examples = {
   marquee: [
     "Marquee",
     `<div style={{ display: "grid", gap: "1rem" }}>
-      <Marquee pauseOnHover duration={18} aria-label="Customers">
-        {["Northwind", "Contoso", "Fabrikam", "Tailspin", "Litware", "Adatum"].map((name) => (
+      <Marquee pauseOnHover duration={18} aria-label="Products">
+        {["Studio", "Cloud", "Pay", "Maps", "Care", "Labs"].map((name) => (
           <span key={name} style={{ fontWeight: 600, fontSize: "1.125rem", whiteSpace: "nowrap" }}>{name}</span>
         ))}
       </Marquee>
@@ -1550,7 +1603,7 @@ export const examples = {
     "SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarBadge",
     `<SidebarProvider id="demo-sidebar" style={{ blockSize: "22rem", border: "0.0625rem solid var(--border)", borderRadius: "0.75rem", overflow: "hidden" }}>
       <Sidebar collapsible="icon">
-        <SidebarHeader><strong style={{ paddingInline: "0.5rem", fontSize: "0.875rem" }}>Acme Inc</strong></SidebarHeader>
+        <SidebarHeader><strong style={{ paddingInline: "0.5rem", fontSize: "0.875rem" }}>Arkelmo</strong></SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Workspace</SidebarGroupLabel>
@@ -1753,12 +1806,12 @@ export const examples = {
         { id: "amount", header: "Amount", accessor: (r) => r.amount, numeric: true, sortable: true, cell: (_, v) => "$" + Number(v).toFixed(2) },
       ]}
       data={[
-        { id: "INV-001", client: "Northwind", status: "Paid", due: "2026-03-02", amount: 1250 },
-        { id: "INV-002", client: "Acme", status: "Pending", due: "2026-03-09", amount: 480.5 },
-        { id: "INV-003", client: "Globex", status: "Overdue", due: "2026-02-20", amount: 3120 },
-        { id: "INV-004", client: "Initech", status: "Paid", due: "2026-03-15", amount: 760 },
-        { id: "INV-005", client: "Umbrella", status: "Pending", due: "2026-03-21", amount: 95 },
-        { id: "INV-006", client: "Hooli", status: "Paid", due: "2026-03-28", amount: 2040 },
+        { id: "INV-001", client: "Arkelmo Studio", status: "Paid", due: "2026-03-02", amount: 1250 },
+        { id: "INV-002", client: "Arkelmo Cloud", status: "Pending", due: "2026-03-09", amount: 480.5 },
+        { id: "INV-003", client: "Arkelmo Maps", status: "Overdue", due: "2026-02-20", amount: 3120 },
+        { id: "INV-004", client: "Arkelmo Pay", status: "Paid", due: "2026-03-15", amount: 760 },
+        { id: "INV-005", client: "Arkelmo Care", status: "Pending", due: "2026-03-21", amount: 95 },
+        { id: "INV-006", client: "Arkelmo Labs", status: "Paid", due: "2026-03-28", amount: 2040 },
       ]}
     />`,
   ],
@@ -1792,6 +1845,9 @@ export const examples = {
 
 // Preview frame height in the docs (rem) when the default 17rem is not enough.
 export const heights = {
+"contact-popover": 32,
+"cart-popover": 32,
+"announcement-bar": 18,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,
