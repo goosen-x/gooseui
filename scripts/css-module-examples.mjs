@@ -1,20 +1,5 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
-  "cart-popover": [
-    "CartPopover",
-    `<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.5rem 0.5rem 0.5rem 1rem", border: "0.0625rem solid var(--border)", borderRadius: "0.625rem" }}>
-      <strong>Arkelmo</strong>
-      <CartPopover
-        checkoutHref="#checkout"
-        cartHref="#cart"
-        onQuantityChange={(id, quantity) => setResult(id + ": " + quantity)}
-        onRemove={(id) => setResult(id + ": removed")}
-        defaultItems={[
-          { id: "web", title: "Web Development Basics", note: "Online course, 8 weeks", price: 180, quantity: 1, href: "#web", image: "https://gooseui.pro/demo/corner-badge/course.webp" },
-          { id: "podcast", title: "Podcast Workbook", note: "Printed, 96 pages", price: 24.1, quantity: 2, href: "#podcast", image: "https://gooseui.pro/demo/corner-badge/product-headphones.webp" },
-        ]}
-      />
-    </div>`,
   "contact-popover": [
     "ContactPopover",
     `<ContactPopover
@@ -33,6 +18,22 @@ export const examples = {
     >
       Contact us
     </ContactPopover>`,
+  ],
+  "cart-popover": [
+    "CartPopover",
+    `<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.5rem 0.5rem 0.5rem 1rem", border: "0.0625rem solid var(--border)", borderRadius: "0.625rem" }}>
+      <strong>Arkelmo</strong>
+      <CartPopover
+        checkoutHref="#checkout"
+        cartHref="#cart"
+        onQuantityChange={(id, quantity) => setResult(id + ": " + quantity)}
+        onRemove={(id) => setResult(id + ": removed")}
+        defaultItems={[
+          { id: "web", title: "Web Development Basics", note: "Online course, 8 weeks", price: 180, quantity: 1, href: "#web", image: "https://gooseui.pro/demo/corner-badge/course.webp" },
+          { id: "podcast", title: "Podcast Workbook", note: "Printed, 96 pages", price: 24.1, quantity: 2, href: "#podcast", image: "https://gooseui.pro/demo/corner-badge/product-headphones.webp" },
+        ]}
+      />
+    </div>`,
   ],
   "category-hero": [
     "CategoryHero",
@@ -1844,9 +1845,9 @@ export const examples = {
 
 // Preview frame height in the docs (rem) when the default 17rem is not enough.
 export const heights = {
-"announcement-bar": 18,
-"cart-popover": 32,
 "contact-popover": 32,
+"cart-popover": 32,
+"announcement-bar": 18,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,
