@@ -116,12 +116,14 @@ export function ContactPopoverForm({
             >
               {title}
             </h2>
-            <p
-              id={`${id}-description`}
-              className="text-sm text-pretty text-muted-foreground"
-            >
-              {description}
-            </p>
+            {description && (
+              <p
+                id={`${id}-description`}
+                className="text-sm text-pretty text-muted-foreground"
+              >
+                {description}
+              </p>
+            )}
           </div>
 
           <div className="mt-5 grid gap-4">
@@ -180,8 +182,7 @@ export function ContactPopoverForm({
                     {label}
                     {required && (
                       <span aria-hidden="true" className="text-destructive">
-                        {" "}
-                        *
+                        {"\u00a0*"}
                       </span>
                     )}
                   </label>
@@ -189,11 +190,6 @@ export function ContactPopoverForm({
                 {error(name, "ps-6.5")}
               </div>
             ))}
-          </div>
-
-          {/* Bots fill it in, people and autofill cannot reach it. */}
-          <div inert aria-hidden="true" className="sr-only">
-            <input name={CONTACT_TRAP} tabIndex={-1} autoComplete="off" />
           </div>
 
           <Note
@@ -209,17 +205,22 @@ export function ContactPopoverForm({
               role={failed ? "alert" : "status"}
               className="pt-4 text-pretty"
             >
-              {failed ? t.failed : status === "checked" && t.checked}
+              {failed ? t.failed : !endpoint && !onSubmit && t.checked}
             </p>
           </Note>
           <Button
             type="submit"
             aria-disabled={sending || undefined}
-            className="mt-5 w-full aria-disabled:pointer-events-none aria-disabled:opacity-70 max-sm:h-11"
+            className="mt-5 h-auto min-h-9 w-full whitespace-normal aria-disabled:pointer-events-none aria-disabled:opacity-70 max-sm:min-h-11"
           >
             {sending && <Spinner aria-hidden="true" />}
             {sending ? t.sending : failed ? t.retry : t.submit}
           </Button>
+
+          {/* Bots fill it in, people and autofill cannot reach it. */}
+          <div inert aria-hidden="true" className="sr-only">
+            <input name={CONTACT_TRAP} tabIndex={-1} autoComplete="off" />
+          </div>
         </form>
 
         <div

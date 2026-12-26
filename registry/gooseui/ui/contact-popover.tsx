@@ -7,6 +7,7 @@ import {
 } from "@/registry/gooseui/ui/contact-popover.client"
 import {
   Popover,
+  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
 } from "@/registry/gooseui/ui/popover"
@@ -39,19 +40,19 @@ export type ContactPopoverProps = Omit<ContactPopoverFormProps, "id"> & {
 
 // Not layered: these rules have to win over the placement in Popover, and the
 // sheet also over the inline coordinates it sets without anchor positioning.
+// The panel opens on the side with more room and scrolls when it runs out of
+// it, so a message that unfolds does not throw the panel to the other side. It
+// changes sides only with less than 22rem left, or half of a short window.
 const STYLES = `
 [data-slot=popover-content][data-contact-popover] {
-  max-height: calc(100dvh - 1rem);
+  max-height: max(min(22rem, 50dvh - 2.5rem), 100% - 1rem);
+  position-try-order: most-height;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 [data-slot=popover-content][data-contact-popover][data-align=start] { transform-origin: 0 0; }
 [data-slot=popover-content][data-contact-popover][data-align=center] { transform-origin: 50% 0; }
 [data-slot=popover-content][data-contact-popover][data-align=end] { transform-origin: 100% 0; }
-@position-try --contact-popover-fit { max-height: calc(100% - 1rem); }
-[data-slot=popover-content][data-contact-popover]:is([data-side=top], [data-side=bottom]) {
-  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --contact-popover-fit;
-}
 @media (width < 40rem) {
   [data-slot=popover-content][data-contact-popover][data-side][data-align] {
     position: fixed !important;
@@ -103,14 +104,15 @@ export function ContactPopover({
 }: ContactPopoverProps = {}) {
   const id = `contact-${useId().replace(/[^\w-]/g, "")}`
   return (
-    <div
-      data-slot="contact-popover"
-      className={cn("inline-flex max-w-full", className)}
-    >
-      <style href="gooseui-contact-popover" precedence="default">
-        {STYLES}
-      </style>
-      <Popover id={id}>
+    <Popover id={id}>
+      {/* The wrapper is the anchor: the button itself grows a little on hover. */}
+      <PopoverAnchor
+        data-slot="contact-popover"
+        className={cn("inline-flex max-w-full", className)}
+      >
+        <style href="gooseui-contact-popover" precedence="default">
+          {STYLES}
+        </style>
         <PopoverTrigger asChild>
           <Button type="button" variant={variant} size={size} className="grow">
             {children}
@@ -122,11 +124,11 @@ export function ContactPopover({
           sideOffset={8}
           aria-labelledby={`${id}-title`}
           aria-describedby={`${id}-description`}
-          className="w-88 rounded-lg p-5 text-start text-base font-normal whitespace-normal shadow-lg"
+          className="w-88 rounded-lg p-5 text-start text-base font-normal tracking-normal whitespace-normal normal-case shadow-lg [overflow-wrap:anywhere]"
         >
           <ContactPopoverForm id={id} {...form} />
         </PopoverContent>
-      </Popover>
-    </div>
+      </PopoverAnchor>
+    </Popover>
   )
 }

@@ -1,6 +1,11 @@
 import { type ComponentProps, type ReactNode, useId } from "react"
 import { Button } from "../button/button"
-import { Popover, PopoverContent, PopoverTrigger } from "../popover/popover"
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+  PopoverTrigger,
+} from "../popover/popover"
 import {
   ContactPopoverForm,
   type ContactPopoverFormProps,
@@ -43,11 +48,12 @@ export function ContactPopover({
 }: ContactPopoverProps = {}) {
   const id = `contact-${useId().replace(/[^\w-]/g, "")}`
   return (
-    <div
-      data-slot="contact-popover"
-      className={[styles.root, className].filter(Boolean).join(" ")}
-    >
-      <Popover id={id}>
+    <Popover id={id}>
+      {/* The wrapper is the anchor: the button itself grows a little on hover. */}
+      <PopoverAnchor
+        data-slot="contact-popover"
+        className={[styles.root, className].filter(Boolean).join(" ")}
+      >
         <PopoverTrigger asChild>
           <Button
             type="button"
@@ -67,7 +73,7 @@ export function ContactPopover({
         >
           <ContactPopoverForm id={id} {...form} />
         </PopoverContent>
-      </Popover>
-    </div>
+      </PopoverAnchor>
+    </Popover>
   )
 }

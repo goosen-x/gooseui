@@ -303,6 +303,21 @@ const INTERACTIONS = {
     await settle(page, mode)
     assert.equal(await focused(), "contact-name", "the next opening shows an empty form")
     await page.keyboard.press("Escape")
+    if (mode.width < 640) return
+    // Low in the window the panel opens above the button and stays there when messages unfold.
+    await page.locator(".goose-contact-demo").evaluate((el) => (el.style.marginBlockStart = "25rem"))
+    await button.click()
+    await settle(page, mode)
+    const above = async () => {
+      const [top, low] = [await panel.boundingBox(), await button.boundingBox()]
+      return top.y >= 8 && Math.abs(top.y + top.height + 8 - low.y) < 1
+    }
+    assert(await above(), "opens on the side with more room")
+    await page.keyboard.press("Enter")
+    await settle(page, mode)
+    assert.equal(await page.locator("[aria-invalid=true]").count(), 2)
+    assert(await above(), "messages do not throw the panel over")
+    await page.keyboard.press("Escape")
   },
   async "infinite-grid"(page) {
     const grid = page.locator(".goose-infinite-grid")
