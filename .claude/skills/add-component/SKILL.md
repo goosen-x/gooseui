@@ -67,11 +67,10 @@ Item kinds:
      description: { en: "…", ru: "…" },
      category: "Inputs",                // a group id; "Hooks" for hooks
      icon: Square,                      // lucide-react, import it at the top
-     isNew: true,
      keywords: ["…"],                   // search terms, include synonyms
    }
    ```
-   Order in the array drives prev/next links (`DocsPageNav` generates them; never pass `prevHref`/`nextHref`). Do not set `isDraft` by hand: it is computed from `review/decisions.json` (anything not `accepted` is a draft). If a "coming soon" placeholder exists for the slug, replace it.
+   Order in the array drives prev/next links (`DocsPageNav` generates them; never pass `prevHref`/`nextHref`). Do not set `isDraft` by hand: it is computed from `review/decisions.json` (anything not `accepted` is a draft). If a "coming soon" placeholder exists for the slug, replace it. Do not set `isNew` either: put the slug on top of `LATEST_ITEMS` in the same file, the ten latest published items carry the "New" badge.
 6. **Card preview**: `card-preview.tsx` next to the page (default export, no props, static markup sized for a small card, no hooks, no network). Then run `node scripts/generate-card-previews.mjs` (rewrites `components/docs/card-previews.generated.tsx` and `card-previews.tsx`). Not for hooks.
 7. **Browser support**: see the section below.
 8. **Verify**: run the final checks at the bottom.

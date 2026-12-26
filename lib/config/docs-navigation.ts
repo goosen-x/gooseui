@@ -197,7 +197,7 @@ export interface NavItem {
   category?: NavCategory
   /** Lucide icon for sidebar display */
   icon?: LucideIcon
-  /** Mark as new */
+  /** Computed from LATEST_ITEMS, do not set by hand */
   isNew?: boolean
   /** Mark as draft (hidden in production) */
   isDraft?: boolean
@@ -338,7 +338,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: CircleUserRound,
-        isNew: true,
         keywords: [
           "hover",
           "preview",
@@ -358,7 +357,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: FileInput,
-        isNew: true,
         keywords: ["attachment", "file", "image", "upload", "вложение", "файл"],
       },
       {
@@ -371,7 +369,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: MessageSquare,
-        isNew: true,
         keywords: ["bubble", "chat", "reaction", "message", "чат", "реакции"],
       },
       {
@@ -384,7 +381,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: MessageSquareQuote,
-        isNew: true,
         keywords: ["message", "chat", "author", "avatar", "сообщение", "чат"],
       },
       {
@@ -397,7 +393,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: GitCommitHorizontal,
-        isNew: true,
         keywords: [
           "marker",
           "status",
@@ -417,7 +412,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: ListTree,
-        isNew: true,
         keywords: ["trace", "agent", "tool", "log", "журнал", "агент"],
       },
       {
@@ -430,7 +424,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: ScrollText,
-        isNew: true,
         keywords: [
           "message",
           "scroll",
@@ -450,7 +443,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ListChecks,
-        isNew: true,
         keywords: [
           "questionnaire",
           "survey",
@@ -470,7 +462,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Terminal,
-        isNew: true,
         keywords: ["code", "diff", "terminal", "copy", "код", "копирование"],
       },
       {
@@ -495,7 +486,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: MessageSquare,
-        isNew: true,
         keywords: ["hint", "title", "tooltip", "interestfor", "popover"],
       },
       {
@@ -520,7 +510,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Navigation",
         icon: Languages,
-        isNew: true,
         keywords: ["language", "locale", "i18n", "translate", "switcher"],
       },
       // A
@@ -533,7 +522,6 @@ const rawNavigation: NavSection[] = [
         },
         href: "/docs/components/3d-decorations",
         category: "Media",
-        isNew: true,
         keywords: [
           "3d",
           "shape",
@@ -665,7 +653,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: ChevronsUpDown,
-        isNew: true,
         keywords: [
           "collapsible",
           "accordion",
@@ -686,7 +673,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Utilities",
         icon: SunMoon,
-        isNew: true,
         keywords: [
           "theme",
           "dark mode",
@@ -781,7 +767,6 @@ const rawNavigation: NavSection[] = [
         },
         href: "/docs/components/category-hero",
         category: "Marketing",
-        isNew: true,
         keywords: [
           "3d",
           "shape",
@@ -815,7 +800,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: GalleryHorizontal,
-        isNew: true,
         keywords: ["slider", "gallery", "thumbnails", "images", "swipe"],
       },
       {
@@ -840,7 +824,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CircleDot,
-        isNew: true,
         keywords: ["radio", "choice", "form", "input"],
       },
       // D
@@ -854,7 +837,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Smartphone,
-        isNew: true,
         keywords: [
           "device",
           "phone",
@@ -884,7 +866,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Clock,
-        isNew: true,
         keywords: ["time", "clock", "led", "display"],
       },
       // G
@@ -918,7 +899,6 @@ const rawNavigation: NavSection[] = [
         },
         href: "/docs/components/infinite-grid",
         category: "Media",
-        isNew: true,
         keywords: [
           "canvas",
           "drag",
@@ -954,7 +934,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: Layers,
-        isNew: true,
         keywords: ["modal", "popup", "view transitions", "animation"],
       },
       // P
@@ -968,7 +947,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Marketing",
         icon: Megaphone,
-        isNew: true,
         keywords: ["marketing", "popup", "sale", "campaign", "promotion"],
       },
       // S
@@ -982,7 +960,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Marketing",
         icon: Ticket,
-        isNew: true,
         keywords: [
           "scratch",
           "coupon",
@@ -1016,7 +993,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Search,
-        isNew: true,
         keywords: [
           "search",
           "command",
@@ -1048,7 +1024,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ChevronsRight,
-        isNew: true,
         keywords: [
           "slide",
           "swipe",
@@ -1133,7 +1108,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: SquareMousePointer,
-        isNew: true,
         keywords: [
           "popover",
           "popup",
@@ -1155,7 +1129,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: CircleUserRound,
-        isNew: true,
         keywords: [
           "avatar",
           "profile",
@@ -1176,7 +1149,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: Table2,
-        isNew: true,
         keywords: [
           "table",
           "grid",
@@ -1197,7 +1169,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: Percent,
-        isNew: true,
         keywords: [
           "progress",
           "progressbar",
@@ -1218,7 +1189,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: LoaderCircle,
-        isNew: true,
         keywords: ["spinner", "loader", "loading", "busy", "pending", "status"],
       },
       {
@@ -1231,7 +1201,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: Layers,
-        isNew: true,
         keywords: [
           "loading",
           "loader",
@@ -1258,7 +1227,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: TextCursorInput,
-        isNew: true,
         keywords: [
           "field",
           "form field",
@@ -1282,7 +1250,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ClipboardList,
-        isNew: true,
         keywords: [
           "form",
           "validation",
@@ -1305,7 +1272,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: RectangleEllipsis,
-        isNew: true,
         keywords: [
           "input group",
           "prefix",
@@ -1329,7 +1295,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Group,
-        isNew: true,
         keywords: ["split-button", "split button"],
       },
       {
@@ -1342,7 +1307,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CalendarDays,
-        isNew: true,
         keywords: ["weekly-hours", "weekly hours"],
       },
       {
@@ -1355,7 +1319,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: LayoutGrid,
-        isNew: true,
         keywords: ["dynamic-grid-gallery", "dynamic grid gallery"],
       },
       {
@@ -1368,7 +1331,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Group,
-        isNew: true,
         keywords: [
           "button group",
           "segmented control",
@@ -1388,7 +1350,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Navigation",
         icon: Ellipsis,
-        isNew: true,
         keywords: [
           "pagination",
           "pager",
@@ -1409,7 +1370,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Rows3,
-        isNew: true,
         keywords: [
           "item",
           "list item",
@@ -1430,7 +1390,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: ShieldAlert,
-        isNew: true,
         keywords: [
           "alert dialog",
           "confirm",
@@ -1453,7 +1412,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: PanelBottom,
-        isNew: true,
         keywords: [
           "drawer",
           "bottom sheet",
@@ -1477,7 +1435,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: Inbox,
-        isNew: true,
         keywords: [
           "empty",
           "empty state",
@@ -1499,7 +1456,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Navigation",
         icon: PanelTop,
-        isNew: true,
         keywords: [
           "menubar",
           "menu bar",
@@ -1521,7 +1477,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: PanelLeft,
-        isNew: true,
         keywords: [
           "sidebar",
           "side panel",
@@ -1543,7 +1498,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: GripVertical,
-        isNew: true,
         keywords: [
           "resizable",
           "split pane",
@@ -1565,7 +1519,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: Ratio,
-        isNew: true,
         keywords: [
           "aspect ratio",
           "ratio",
@@ -1586,7 +1539,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: ChartLine,
-        isNew: true,
         keywords: [
           "chart",
           "graph",
@@ -1609,7 +1561,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CalendarDays,
-        isNew: true,
         keywords: ["date", "datepicker", "range", "calendar", "дата", "период"],
       },
       {
@@ -1622,7 +1573,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CalendarDays,
-        isNew: true,
         keywords: [
           "calendar",
           "date",
@@ -1644,7 +1594,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: TriangleAlert,
-        isNew: true,
         keywords: [
           "alert",
           "callout",
@@ -1666,7 +1615,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Users,
-        isNew: true,
         keywords: [
           "avatar",
           "avatar group",
@@ -1688,7 +1636,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ListFilter,
-        isNew: true,
         keywords: [
           "combobox",
           "autocomplete",
@@ -1709,7 +1656,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: MousePointerClick,
-        isNew: true,
         keywords: [
           "context menu",
           "right click",
@@ -1730,7 +1676,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: Grid3x3,
-        isNew: true,
         keywords: [
           "table",
           "data grid",
@@ -1752,7 +1697,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: LayoutDashboard,
-        isNew: true,
         keywords: [
           "masonry",
           "pinterest",
@@ -1773,7 +1717,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: MessageSquare,
-        isNew: true,
         keywords: [
           "prompt",
           "chat",
@@ -1797,7 +1740,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ChevronsUpDown,
-        isNew: true,
         keywords: [
           "select",
           "dropdown",
@@ -1817,7 +1759,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Tags,
-        isNew: true,
         keywords: [
           "tags",
           "chips",
@@ -1853,7 +1794,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ToggleLeft,
-        isNew: true,
         keywords: ["toggle", "switch", "on", "off", "form"],
       },
       {
@@ -1866,7 +1806,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CalendarClock,
-        isNew: true,
         keywords: [
           "booking",
           "calendar",
@@ -1886,7 +1825,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: SplitSquareHorizontal,
-        isNew: true,
         keywords: [
           "before",
           "after",
@@ -1906,7 +1844,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: BadgePercent,
-        isNew: true,
         keywords: ["badge", "corner", "card", "notch", "label"],
       },
       {
@@ -1919,7 +1856,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: ScrollText,
-        isNew: true,
         keywords: [
           "screenshot",
           "scroll",
@@ -1939,7 +1875,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Marketing",
         icon: GalleryHorizontalEnd,
-        isNew: true,
         keywords: [
           "marquee",
           "ticker",
@@ -1959,7 +1894,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CircleDot,
-        isNew: true,
         keywords: [
           "radio",
           "radiogroup",
@@ -1979,7 +1913,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Phone,
-        isNew: true,
         keywords: ["phone", "tel", "mask", "e164", "country", "input"],
       },
       {
@@ -1992,7 +1925,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Calculator,
-        isNew: true,
         keywords: ["quantity", "stepper", "slider", "cart", "units"],
       },
       {
@@ -2005,7 +1937,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: SlidersHorizontal,
-        isNew: true,
         keywords: ["range", "slider", "filter", "price", "min max"],
       },
       {
@@ -2018,7 +1949,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: ChartBarDecreasing,
-        isNew: true,
         keywords: ["rating", "reviews", "distribution", "stars", "average"],
       },
       {
@@ -2031,7 +1961,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Star,
-        isNew: true,
         keywords: ["rating", "stars", "review", "score", "radiogroup"],
       },
       {
@@ -2044,7 +1973,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Signature,
-        isNew: true,
         keywords: ["signature", "canvas", "draw", "sign", "pointer"],
       },
       {
@@ -2057,7 +1985,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: GitCommitHorizontal,
-        isNew: true,
         keywords: ["progress", "steps", "stepper", "progressbar", "form"],
       },
       {
@@ -2070,7 +1997,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: ListChecks,
-        isNew: true,
         keywords: [
           "wizard",
           "steps",
@@ -2090,7 +2016,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Marketing",
         icon: MessageSquareQuote,
-        isNew: true,
         keywords: [
           "testimonials",
           "reviews",
@@ -2109,7 +2034,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: CirclePlay,
-        isNew: true,
         keywords: [
           "video",
           "dialog",
@@ -2129,7 +2053,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: MonitorPlay,
-        isNew: true,
         keywords: [
           "video",
           "hover",
@@ -2154,7 +2077,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: Smartphone,
-        isNew: true,
         keywords: [
           "story",
           "stories",
@@ -2177,7 +2099,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: ListVideo,
-        isNew: true,
         keywords: ["video", "steps", "tutorial", "how-to", "sync", "progress"],
       },
       {
@@ -2190,7 +2111,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: TextSearch,
-        isNew: true,
         keywords: [
           "searchbar",
           "search",
@@ -2211,7 +2131,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Navigation",
         icon: Menu,
-        isNew: true,
         keywords: ["burger", "hamburger", "menu", "toggle", "button"],
       },
       {
@@ -2224,7 +2143,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: Cookie,
-        isNew: true,
         keywords: [
           "cookie",
           "consent",
@@ -2244,7 +2162,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Utilities",
         icon: Copy,
-        isNew: true,
         keywords: ["copy", "clipboard", "button", "check"],
       },
       {
@@ -2257,7 +2174,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: ClipboardList,
-        isNew: true,
         keywords: ["copy", "field", "label", "value", "details", "admin"],
       },
       {
@@ -2270,7 +2186,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: ListCollapse,
-        isNew: true,
         keywords: [
           "accordion",
           "details",
@@ -2290,7 +2205,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: CloudUpload,
-        isNew: true,
         keywords: [
           "upload",
           "file",
@@ -2311,7 +2225,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: TextCursorInput,
-        isNew: true,
         keywords: ["input", "textarea", "label", "floating", "form", "field"],
       },
       {
@@ -2324,7 +2237,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Utilities",
         icon: Terminal,
-        isNew: true,
         keywords: ["install", "npm", "pnpm", "yarn", "bun", "command", "tabs"],
       },
       {
@@ -2337,7 +2249,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: BellRing,
-        isNew: true,
         keywords: [
           "toast",
           "notification",
@@ -2359,7 +2270,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: Bell,
-        isNew: true,
         keywords: ["notifications", "push", "permission", "banner", "bell"],
       },
       {
@@ -2372,7 +2282,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: RectangleEllipsis,
-        isNew: true,
         keywords: ["otp", "code", "pin", "verification", "sms", "2fa"],
       },
       {
@@ -2385,7 +2294,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: PaintRoller,
-        isNew: true,
         keywords: ["loader", "paint", "roller", "loading", "css", "animation"],
       },
       {
@@ -2398,7 +2306,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: CircleDashed,
-        isNew: true,
         keywords: [
           "progress",
           "ring",
@@ -2418,7 +2325,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: History,
-        isNew: true,
         keywords: ["time", "date", "ago", "relative", "intl", "stale"],
       },
       {
@@ -2431,7 +2337,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Overlay",
         icon: CircleHelp,
-        isNew: true,
         keywords: ["tooltip", "hint", "help", "sheet", "drawer", "mobile"],
       },
       {
@@ -2444,7 +2349,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Feedback",
         icon: Grid3x3,
-        isNew: true,
         keywords: ["loader", "spinner", "grid", "dots", "ripple", "loading"],
       },
       {
@@ -2457,7 +2361,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Navigation",
         icon: PanelBottom,
-        isNew: true,
         keywords: [
           "scroll spy",
           "scrollspy",
@@ -2477,7 +2380,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Utilities",
         icon: Share2,
-        isNew: true,
         keywords: [
           "share",
           "social",
@@ -2497,7 +2399,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: GitCommitVertical,
-        isNew: true,
         keywords: ["timeline", "steps", "history", "roadmap", "order tracking"],
       },
       {
@@ -2510,7 +2411,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Navigation",
         icon: ListTree,
-        isNew: true,
         keywords: [
           "toc",
           "table of contents",
@@ -2530,7 +2430,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: CalendarDays,
-        isNew: true,
         keywords: [
           "heatmap",
           "activity",
@@ -2550,7 +2449,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Layout",
         icon: ArrowLeftRight,
-        isNew: true,
         keywords: ["scroll", "overflow", "fade", "mask", "table", "chips"],
       },
       {
@@ -2563,7 +2461,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: ChartGantt,
-        isNew: true,
         keywords: ["gantt", "timeline", "schedule", "plan", "jobs", "day"],
       },
       {
@@ -2576,7 +2473,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: Gauge,
-        isNew: true,
         keywords: ["gauge", "meter", "score", "progress", "arc", "threshold"],
       },
       {
@@ -2589,7 +2485,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: ZoomIn,
-        isNew: true,
         keywords: [
           "image",
           "zoom",
@@ -2610,7 +2505,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: Radar,
-        isNew: true,
         keywords: ["radar", "spider", "chart", "svg", "skills", "comparison"],
       },
       {
@@ -2623,7 +2517,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Inputs",
         icon: Disc3,
-        isNew: true,
         keywords: [
           "dial",
           "rotary",
@@ -2644,7 +2537,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Media",
         icon: VenetianMask,
-        isNew: true,
         keywords: ["silhouette", "reveal", "mask", "quiz", "image", "guess"],
       },
       {
@@ -2657,7 +2549,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Data",
         icon: Hash,
-        isNew: true,
         keywords: ["counter", "stats", "number", "count up", "animate", "intl"],
       },
       {
@@ -2670,7 +2561,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Utilities",
         icon: CalendarPlus,
-        isNew: true,
         keywords: ["calendar", "ics", "google calendar", "outlook", "event"],
       },
     ],
@@ -2691,7 +2581,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Decor",
         icon: Zap,
-        isNew: true,
         keywords: ["border", "beam", "glow", "animation"],
       },
       {
@@ -2729,7 +2618,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Interaction",
         icon: PartyPopper,
-        isNew: true,
         keywords: [
           "confetti",
           "celebration",
@@ -2749,7 +2637,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Interaction",
         icon: MousePointerClick,
-        isNew: true,
         keywords: ["click", "spark", "burst", "canvas", "feedback"],
       },
       {
@@ -2762,7 +2649,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Decor",
         icon: SeparatorHorizontal,
-        isNew: true,
         keywords: ["dashed", "divider", "line", "separator", "css"],
       },
       {
@@ -2775,7 +2661,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Decor",
         icon: Grid3x3,
-        isNew: true,
         keywords: ["dither", "bayer", "pixel", "canvas", "background", "retro"],
       },
       {
@@ -2788,7 +2673,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Text",
         icon: Highlighter,
-        isNew: true,
         keywords: ["highlight", "search", "mark", "query", "diacritics"],
       },
       {
@@ -2801,7 +2685,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Decor",
         icon: Blend,
-        isNew: true,
         keywords: ["gradient", "mesh", "blur", "grain", "noise", "background"],
       },
       {
@@ -2814,7 +2697,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Text",
         icon: Orbit,
-        isNew: true,
         keywords: [
           "circular",
           "text",
@@ -2835,7 +2717,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Text",
         icon: RotateCw,
-        isNew: true,
         keywords: ["rotate", "words", "flip", "headline", "text"],
       },
       {
@@ -2848,7 +2729,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Scroll",
         icon: ScrollText,
-        isNew: true,
         keywords: ["scroll", "words", "reveal", "blur", "text"],
       },
       {
@@ -2861,7 +2741,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Interaction",
         icon: SunMoon,
-        isNew: true,
         keywords: [
           "theme",
           "dark mode",
@@ -2890,7 +2769,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: ClipboardCopy,
-        isNew: true,
         keywords: ["copy", "clipboard", "paste"],
       },
       {
@@ -2903,7 +2781,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: FileInput,
-        isNew: true,
         keywords: ["drag", "drop", "file", "upload", "dnd", "hook"],
       },
       {
@@ -2916,7 +2793,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: Clock,
-        isNew: true,
         keywords: ["time", "now", "clock", "interval", "hydration"],
       },
       {
@@ -2929,7 +2805,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: BellRing,
-        isNew: true,
         keywords: ["notifications", "permission", "push", "dismiss"],
       },
       {
@@ -2942,7 +2817,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: ScanEye,
-        isNew: true,
         keywords: [
           "scroll",
           "spy",
@@ -2963,7 +2837,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: Languages,
-        isNew: true,
         keywords: [
           "keyboard",
           "layout",
@@ -2984,7 +2857,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: MousePointerClick,
-        isNew: true,
         keywords: [
           "defer",
           "third-party",
@@ -3003,7 +2875,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: MoveHorizontal,
-        isNew: true,
         keywords: ["wheel", "horizontal", "scroll", "carousel"],
       },
       {
@@ -3016,7 +2887,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: Keyboard,
-        isNew: true,
         keywords: ["keyboard", "visual viewport", "ios", "mobile", "input"],
       },
       {
@@ -3029,7 +2899,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: Eye,
-        isNew: true,
         keywords: [
           "lazy",
           "intersection observer",
@@ -3048,7 +2917,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: ArrowDownToLine,
-        isNew: true,
         keywords: ["scroll", "sticky", "header", "threshold", "hysteresis"],
       },
       {
@@ -3061,7 +2929,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Hooks",
         icon: Volume2,
-        isNew: true,
         keywords: ["sound", "audio", "web audio", "feedback", "click"],
       },
     ],
@@ -3079,7 +2946,6 @@ const rawNavigation: NavSection[] = [
           ru: "Линейные иконки с анимацией только на CSS",
         },
         icon: Shapes,
-        isNew: true,
         isDraft: true,
         onPreview: true,
         inDevelopment: true,
@@ -3092,6 +2958,38 @@ const rawNavigation: NavSection[] = [
 // A review decision may precede promotion to the installable registry.
 const pendingPromotion = new Set(drafts.items.map((item) => item.name))
 
+function reviewStatus(slug: string): ReviewStatus {
+  const items = decisions.items as Record<string, { status: ReviewStatus }>
+  return items[slug]?.status || ""
+}
+
+const isPublished = (slug: string) =>
+  reviewStatus(slug) === "accepted" && !pendingPromotion.has(slug)
+
+/** How many items carry the "New" badge at the same time */
+const NEW_LIMIT = 10
+
+/**
+ * Latest components, effects and hooks, newest first. Add a new slug on top:
+ * the first NEW_LIMIT published ones get the badge, older ones lose it.
+ * Drafts wait here without taking a place.
+ */
+export const LATEST_ITEMS = [
+  "infinite-grid",
+  "3d-decorations",
+  "category-hero",
+  "date-picker",
+  "code-block",
+  "questionnaire",
+  "message-scroller",
+  "hover-card",
+  "split-button",
+  "slide-to-confirm",
+  "dynamic-grid-gallery",
+]
+
+const newSlugs = new Set(LATEST_ITEMS.filter(isPublished).slice(0, NEW_LIMIT))
+
 /**
  * Main documentation navigation structure (sorted)
  */
@@ -3099,13 +2997,11 @@ export const docsNavigation: NavSection[] = rawNavigation.map((section) => ({
   ...section,
   items: sortNavItems(section.items).map((item) => {
     if (!["components", "effects", "hooks"].includes(section.slug)) return item
-    const status =
-      (decisions.items as Record<string, { status: ReviewStatus }>)[item.slug]
-        ?.status || ""
     return {
       ...item,
-      reviewStatus: status,
-      isDraft: status !== "accepted" || pendingPromotion.has(item.slug),
+      reviewStatus: reviewStatus(item.slug),
+      isDraft: !isPublished(item.slug),
+      isNew: newSlugs.has(item.slug),
     }
   }),
 }))
