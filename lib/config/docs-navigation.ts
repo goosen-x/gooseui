@@ -558,6 +558,29 @@ const rawNavigation: NavSection[] = [
         keywords: ["countdown", "timer", "flip", "animation"],
       },
       {
+        slug: "announcement-bar",
+        title: "Announcement Bar",
+        href: "/docs/components/announcement-bar",
+        description: {
+          en: "A strip above the header for news, sales and service notes",
+          ru: "Полоса над хедером для новостей, скидок и служебных сообщений",
+        },
+        category: "Marketing",
+        icon: PanelTop,
+        keywords: [
+          "announcement",
+          "banner",
+          "top bar",
+          "notice",
+          "countdown",
+          "sale",
+          "promo",
+          "полоса",
+          "объявление",
+          "баннер",
+        ],
+      },
+      {
         slug: "separator",
         title: "Separator",
         href: "/docs/components/separator",
@@ -3101,6 +3124,7 @@ const NEW_LIMIT = 10
  * Drafts wait here without taking a place.
  */
 export const LATEST_ITEMS = [
+  "announcement-bar",
   "infinite-grid",
   "3d-decorations",
   "category-hero",

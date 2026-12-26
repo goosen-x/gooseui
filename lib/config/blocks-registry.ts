@@ -183,16 +183,6 @@ export const BLOCK_ITEMS: BlockItem[] = [
     isComingSoon: true,
   },
   {
-    slug: "announcement-bar",
-    name: "Announcement Bar",
-    description: {
-      en: "Top bar for site-wide announcements",
-      ru: "Верхняя панель для объявлений на всём сайте",
-    },
-    category: "marketing",
-    isComingSoon: true,
-  },
-  {
     slug: "price-tag",
     name: "Price Tag",
     description: {

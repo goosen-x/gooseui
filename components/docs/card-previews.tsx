@@ -9,6 +9,7 @@ const SLUGS = [
   "add-to-calendar",
   "alert",
   "alert-dialog",
+  "announcement-bar",
   "aspect-ratio",
   "attachment",
   "avatar",

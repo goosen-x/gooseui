@@ -36,6 +36,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/alert-dialog/card-preview"),
     { ssr: false },
   ),
+  "announcement-bar": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/announcement-bar/card-preview"
+      ),
+    { ssr: false },
+  ),
   "aspect-ratio": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/aspect-ratio/card-preview"),

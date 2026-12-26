@@ -7,6 +7,24 @@ export const examples = {
       { id: "listen", label: "Listen", title: "Audio", description: "Read by authors.", count: 6 },
     ]} />`,
   ],
+  "announcement-bar": [
+    "AnnouncementBar",
+    `<div style={{ display: "grid", gap: "1rem" }}>
+      <AnnouncementBar
+        badge="−30%"
+        endsAt={Date.now() + 2.6 * 86400000}
+        action={<a href="#courses">See courses</a>}
+        storageKey="css-preview-bar"
+      >
+        Winter sale on all courses
+      </AnnouncementBar>
+      <AnnouncementBar tone="inverted" href="#workshops">Spring workshops are open for booking</AnnouncementBar>
+      <AnnouncementBar tone="muted" badge="New" dismissible>
+        The studio has a new address. <a href="#map">See the map</a>
+      </AnnouncementBar>
+      <AnnouncementBar accentColor="var(--destructive)" sticky>Your own accent color</AnnouncementBar>
+    </div>`,
+  ],
   "infinite-grid": [
     "InfiniteGrid",
     `<InfiniteGrid items={["trefoil", "wave", "links", "star", "knot", "curl", "bloom"].map((name) => ({
@@ -1792,6 +1810,7 @@ export const examples = {
 
 // Preview frame height in the docs (rem) when the default 17rem is not enough.
 export const heights = {
+"announcement-bar": 18,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,

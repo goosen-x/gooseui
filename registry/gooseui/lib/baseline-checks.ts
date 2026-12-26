@@ -67,6 +67,28 @@ const verticalFormControls = (): boolean => {
   return height > width
 }
 
+/**
+ * Animated `grid-template-rows`: halfway through, a row is between its two
+ * sizes, browsers without interpolation keep one of them. Measures a hidden
+ * element, there is no other way to ask about it.
+ */
+const gridAnimation = (): boolean => {
+  const grid = document.createElement("div")
+  grid.setAttribute("aria-hidden", "true")
+  grid.style.cssText =
+    "position:absolute;visibility:hidden;pointer-events:none;display:grid;height:100px"
+  document.body.appendChild(grid)
+  const animation = grid.animate(
+    { gridTemplateRows: ["0px", "100px"] },
+    { duration: 100, fill: "both" },
+  )
+  animation.pause()
+  animation.currentTime = 25
+  const row = Number.parseFloat(getComputedStyle(grid).gridTemplateRows)
+  grid.remove()
+  return row > 0 && row < 100
+}
+
 export const BASELINE_CHECKS = {
   "resize-observer": {
     label: "ResizeObserver",
@@ -130,6 +152,10 @@ export const BASELINE_CHECKS = {
   "gradient-interpolation": {
     label: "gradient color interpolation",
     css: ["background-image", "linear-gradient(in oklch, red, blue)"],
+  },
+  "grid-animation": {
+    label: "animated grid-template-rows",
+    test: gridAnimation,
   },
   "grid-lanes": { label: "grid lanes", css: ["display", "grid-lanes"] },
   details: { label: "<details>", test: () => inWindow("HTMLDetailsElement") },

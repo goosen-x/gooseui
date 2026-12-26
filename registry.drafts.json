@@ -132,6 +132,53 @@
           "target": "components/blocks/brand/demo-logo.tsx"
         }
       ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "Announcement Bar",
+      "description": "A strip above the header for news, sales and notices: badge, countdown, button and a remembered close button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/announcement-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/announcement-bar.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-css",
+      "type": "registry:ui",
+      "title": "Announcement Bar (CSS Modules)",
+      "description": "A strip above the header for news, sales and notices: badge, countdown, button and a remembered close button. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/announcement-bar/announcement-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-bar/announcement-bar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/announcement-bar/announcement-bar.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-bar/announcement-bar.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/announcement-bar/announcement-bar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-bar/announcement-bar.module.css"
+        }
+      ]
     }
   ]
 }
