@@ -129,6 +129,7 @@ const shell = (body, lang = "ru") =>
   `<!doctype html><html lang="${lang}"><meta name="viewport" content="width=device-width"><style>body{font:16px/1.5 sans-serif;margin:16px;color:#111;background:#fff}td,th{padding:8px 24px;white-space:nowrap}</style><title>Экран</title>${body}</html>`
 
 const names = ["Сайт", "Клики за неделю", "Позиция в поиске", "Страниц в индексе", "Обновлено"]
+const narrow = `<style>small{display:none;white-space:normal}@media(max-width:600px){small{display:block}td:nth-child(n+3),th:nth-child(n+3){display:none}}</style>`
 const pages = {
   "/": shell(`<h1>Сводка</h1><p>Заказов сегодня 14, вчера 12.</p>`),
   "/bad": shell(`<nav>${"abcdef".split("").map((x) => `<a href="/${x}" style="display:inline-block;width:32px;height:32px"><svg width="20" height="20"></svg></a>`).join("")}</nav>
@@ -157,6 +158,11 @@ const pages = {
     <p>база: данные устарели</p><div style="height:2600px"></div><p style="color:#c00">Копия базы: сбой, 3 дня</p>`),
   // Calm words are not a warning, so the late order below is still news
   "/calm": shell(`<h1>Заказы</h1><h2>Ничего не требует внимания, сбоев нет</h2><div style="height:2600px"></div><p style="color:#c00">Копия базы: сбой, 3 дня</p>`),
+  // On a phone the numbers moved under the name, and the line under the title says how old they are
+  "/moved": shell(`${narrow}<h1>Сайты</h1><h2>Можно выпускать</h2><p>Последняя проверка была в 13:09. С тех пор могло появиться новое.</p>
+    <p>проверено 13:09 <span>устарело</span></p>${wide([["Север<small>Клики 4 188, место 7.7, страниц 40</small>", "170", "4 188", "7.7", "40"], ["Юг<small>Клики 62, место 11.4, страниц 9</small>", "12", "62", "11.4", "9"]], names)}`),
+  // Here they are simply gone
+  "/lost": shell(`${narrow}<h1>Сайты</h1>${wide([["Север, 40 лет", "170", "4 188", "7.7", "4"], ["Юг", "12", "62", "11.4", "9"]], names)}`),
   "/site": shell(`<h1 style="position:absolute;width:1px;height:1px;overflow:hidden">Мастерская</h1><p>Чиним велосипеды.</p><div style="height:9000px"></div><p style="color:#c00">Скачать прайс</p><footer>© 2026</footer>`),
 }
 
@@ -173,7 +179,7 @@ test("finds what people stumble over and keeps quiet about good screens", { time
     readdirSync(tmpdir()).filter((name) => /^gooseui-screen-(?!test)/.test(name))
   const before = profiles()
   const at = (path) => `http://127.0.0.1:${server.address().port}${path}`
-  const reports = await checkScreens(["/", "/bad", "/good", "/told", "/calm", "/site", "/missing"].map(at), { wait: 50, shots: true, lang: "ru" })
+  const reports = await checkScreens(["/", "/bad", "/good", "/told", "/calm", "/moved", "/lost", "/site", "/missing"].map(at), { wait: 50, shots: true, lang: "ru" })
   const ids = (path, width) => reports.find((r) => r.url === at(path) && r.width === width).findings.map((f) => f.id)
 
   for (const width of [390, 1440]) {
@@ -183,6 +189,8 @@ test("finds what people stumble over and keeps quiet about good screens", { time
     assert.deepEqual(ids("/good", width), [], `good ${width}`)
     assert.deepEqual(ids("/told", width), [], `told ${width}`)
     assert.deepEqual(ids("/calm", width), ["alarm-below"], `calm ${width}`)
+    assert.deepEqual(ids("/moved", width), [], `moved ${width}`)
+    assert.deepEqual(ids("/lost", width), width === 390 ? ["columns-dropped"] : [], `lost ${width}`)
     // A long public page may put a price link at its end
     assert.deepEqual(ids("/site", width), [], `site ${width}`)
   }

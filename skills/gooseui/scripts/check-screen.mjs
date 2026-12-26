@@ -192,8 +192,18 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
   cutTables.sort((a, b) => b.lost - a.lost)
   add("columns-cut", "high", cutTables, { hidden: cutTables[0]?.lost, of: cutTables[0]?.of })
   if (phone) {
+    // A column is not lost when its values moved into the rest of the row, for example under the name.
+    const moved = (table, th) => {
+      const at = [...th.parentElement.children].indexOf(th)
+      const values = [...table.querySelectorAll("tr, [role=row]")]
+        .filter((row) => row !== th.parentElement && row.closest(TABLE) === table && row.children[at] && shown(row))
+        .map((row) => [plain(row.innerText), plain(row.children[at].textContent).match(/\d+(?:[\s.,]\d+)*|\p{L}{3,}/u)?.[0]])
+        .filter(([, value]) => value)
+      const kept = values.filter(([text, value]) => new RegExp(`(?<![\\d.,])${value.replaceAll(".", "\\.")}(?!\\d)`).test(text))
+      return kept.length > 0 && kept.length >= values.length * 0.6
+    }
     const dropped = tables
-      .map((t) => ({ el: t.el, lost: [...t.el.querySelectorAll("th, [role=columnheader]")].filter((cell) => css(cell).display === "none" && plain(cell.textContent)) }))
+      .map((t) => ({ el: t.el, lost: [...t.el.querySelectorAll("th, [role=columnheader]")].filter((cell) => css(cell).display === "none" && plain(cell.textContent) && !moved(t.el, cell)) }))
       .filter((t) => t.lost.length > 1)
     add("columns-dropped", "medium", dropped.map((t) => ({ el: t.el, text: names(t.lost) })), { hidden: dropped[0]?.lost.length })
   }
@@ -247,8 +257,10 @@ export function auditScreen({ now = Date.now(), most = 5 } = {}) {
   const early = (el) => !nav(el) && top(el) < view * 0.95
   const calm = /(?:ничего|никто) не (?:требу|жд)[а-яё]*(?: внимания)?|внимани[ея] не требу[а-яё]*|(?:сбоев|ошибок|просроченных|проблем) нет|(?:нет|без) (?:сбоев|ошибок|просроченных|проблем)|nothing (?:needs|requires|to)|\b(?:no|zero|0|without) (?:errors?|failures?|problems?|issues?)/gi
   const answer = all.filter((el) => el.matches("h1, h2, h3, [role=alert], [role=status], [data-slot=alert]") && shown(el) && early(el)).map((el) => plain(el.textContent).replace(calm, "")).join(". ")
-  const OLD = /устарел|давно не обнов|отста[её]т|отстают|перестал|не обновля|не приход|\b(?:stale|outdated|out of date|behind|stopped|(?:hours?|days?|weeks?) old)\b/i
-  const stale = OLD.test(answer) ? [] : lines.filter((l) => l.text.length < 60 && /устарел|давно не обнов|сбор отстаёт|\bstale\b|\boutdated\b/i.test(l.text))
+  const OLD = /устарел|давно не обнов|отста[её]т|отстают|перестал|не обновля|не приход|с тех пор|\b(?:stale|outdated|out of date|behind|stopped|since then|(?:hours?|days?|weeks?) old)\b/i
+  // The line under the title explains it: “checked at 13:09, something new may have come since then”.
+  const under = all.filter((el) => el.matches("h1 + p, h2 + p") && shown(el) && early(el)).map((el) => plain(el.textContent))
+  const stale = OLD.test([answer, ...under].join(". ")) ? [] : lines.filter((l) => l.text.length < 60 && /устарел|давно не обнов|сбор отстаёт|\bstale\b|\boutdated\b/i.test(l.text))
   add("stale-data", stale.some((l) => top(l.el) < view) ? "high" : "medium", stale)
   const NONE = /^(?:—|–|-|−|n\/a|нет|нет данных|пусто|none|empty|no data|null)?$/i
   const gaps = tables.flatMap((t) =>
