@@ -193,6 +193,25 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "cart-popover"(page, mode) {
+    const cart = (part) => page.locator(".goose-cart__" + part)
+    const label = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.className)
+    await cart("trigger").click()
+    await settle(page, mode)
+    assert.equal(await cart("panel").evaluate((el) => el.matches(":modal")), mode.width < 640, "a sheet on a phone, a popover on a wide screen")
+    await page.getByLabel("Increase quantity of Podcast Workbook").click()
+    assert.equal(await cart("badge").innerText(), "5")
+    assert.equal(await cart("sum-value").innerText(), "$372")
+    for (const next of ["Remove Landscape Photography", "Remove Podcast Workbook", "goose-cart__panel"]) {
+      await cart("remove").first().press("Enter")
+      assert.equal(await label(), next, "the focus goes on after Remove")
+    }
+    assert(await cart("empty").isVisible(), "empty state")
+    await page.keyboard.press("Escape")
+    await settle(page, mode)
+    assert.equal(await cart("panel").isVisible(), false, "Escape closes")
+    assert.equal(await label(), "Cart, 0 items", "the focus returns to the button")
+  },
   async "category-hero"(page, mode) {
     const buttons = page.locator(".goose-category-hero button")
     // Both clicks must precede the scoped transition's deferred update.

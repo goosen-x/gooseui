@@ -102,6 +102,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/carousel/card-preview"),
     { ssr: false },
   ),
+  "cart-popover": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/cart-popover/card-preview"),
+    { ssr: false },
+  ),
   "category-hero": dynamic(
     () =>
       import(
