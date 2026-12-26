@@ -140,7 +140,11 @@ const pages = {
   "/good": shell(`<h1>Заказы</h1><p>Всё в порядке: новых заказов 14, просроченных нет.</p>
     <nav aria-label="Разделы"><a href="/good">Заказы</a> <a href="/">Сводка</a></nav>
     <h2>Сегодня</h2>${wide([["Анна", "26 декабря"], ["Пётр", "вчера, 18:20"]], ["Кто", "Когда"])}
-    <label>Найти <input name="q"></label> <button>Искать</button>`),
+    <label>Найти <input name="q"></label> <button>Искать</button>
+    <label><button role="switch" aria-checked="false" style="width:44px;height:44px"></button> Только мои</label>
+    <div aria-hidden="true"><a href="/good" tabindex="-1" style="display:inline-block;width:44px;height:44px"></a></div>
+    <div inert><button style="width:44px;height:44px"></button><p style="color:#bbb">закрытое окно</p></div>
+    <style>@keyframes show{from{opacity:.2}}</style><p style="animation:show 1s both">Показаны заказы за неделю.</p>`),
   "/site": shell(`<h1 style="position:absolute;width:1px;height:1px;overflow:hidden">Мастерская</h1><p>Чиним велосипеды.</p><div style="height:9000px"></div><p style="color:#c00">Скачать прайс</p><footer>© 2026</footer>`),
 }
 
@@ -171,6 +175,8 @@ test("finds what people stumble over and keeps quiet about good screens", { time
   assert(ids("/bad", 390).includes("columns-cut"))
   assert(!ids("/bad", 1440).includes("columns-cut"))
   assert(ids("/", 1440).includes("home-silent"))
+  const pale = reports.find((r) => r.url === at("/bad")).findings.find((f) => f.id === "low-contrast")
+  assert(pale.measure.worst > 2 && pale.measure.worst < 4.5, `${pale.measure.worst}`)
   const missing = reports.find((r) => r.url === at("/missing"))
   assert.equal(missing.error, "HTTP 404")
   const shot = reports.find((r) => r.url === at("/bad")).shot
