@@ -27,6 +27,10 @@
     "url": "https://codepen.io/gooselabs/pen/WbjqMYZ",
     "sha256": "448801ea4a813dc3a0fb76695d22cf781cb6c23219b685a37777da3f22f0fac8"
   },
+  "announcement-bar": {
+    "url": "https://codepen.io/gooselabs/pen/WbOewdw",
+    "sha256": "0e721cdb4f25e0d9bbc37d8d8d3e5867ac11b0644c3e3f3aadb3c7c619ee390d"
+  },
   "aspect-ratio": {
     "url": "https://codepen.io/gooselabs/pen/OPmeRve",
     "sha256": "94c943f5d048c152bd5f6a6a58af5b9584588bb13b74bb93a98e2514e8b3459c"
@@ -91,6 +95,10 @@
     "url": "https://codepen.io/gooselabs/pen/ogWrEJv",
     "sha256": "ca7f42c15b6943a7aa27cdb0b75c4a31c110d6b53c1b3a1be3e41a95aaf412b0"
   },
+  "cart-popover": {
+    "url": "https://codepen.io/gooselabs/pen/EaXYKoQ",
+    "sha256": "05a3f734a75a6d8497ab65840e13528092d0f03f57b24d362dadfd2cca66e4d4"
+  },
   "category-hero": {
     "url": "https://codepen.io/gooselabs/pen/OPmKRxr",
     "sha256": "56af4df8acf0c45e11ac2472ff6f8641b034c3e298877b90250656d1b3ec39c2"
@@ -122,6 +130,10 @@
   "compare-slider": {
     "url": "https://codepen.io/gooselabs/pen/WbjqMLZ",
     "sha256": "40f6ebf43f01ac0b258d167e8d721d549ac8a6d2022e224123d6970d9d9c3db5"
+  },
+  "contact-popover": {
+    "url": "https://codepen.io/gooselabs/pen/qEjWZpy",
+    "sha256": "0d58ba6cf6e4bec986bc593625d3817d0e36a328514e52925fcee0e901d8e053"
   },
   "context-menu": {
     "url": "https://codepen.io/gooselabs/pen/QwvXQzO",

@@ -581,7 +581,6 @@ const rawNavigation: NavSection[] = [
           "объявление",
           "баннер",
         ],
-        onPreview: true,
       },
       {
         slug: "separator",
@@ -1146,7 +1145,6 @@ const rawNavigation: NavSection[] = [
           "магазин",
           "шапка",
         ],
-        onPreview: true,
       },
       {
         slug: "popover",
@@ -2207,7 +2205,6 @@ const rawNavigation: NavSection[] = [
           "header",
           "consent",
         ],
-        onPreview: true,
       },
       {
         slug: "cookie-consent",
