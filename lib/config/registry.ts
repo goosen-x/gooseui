@@ -178,6 +178,9 @@ const CSS_MODULE_VARIANTS: [slug: string, name: string][] = [
   ["theme-customizer", "Theme Customizer"],
   ["data-table", "Data Table"],
   ["search-panel", "Search Panel"],
+  ["announcement-bar", "Announcement Bar"],
+  ["cart-popover", "Cart Popover"],
+  ["contact-popover", "Contact Popover"],
 ]
 
 /**
@@ -186,6 +189,9 @@ const CSS_MODULE_VARIANTS: [slug: string, name: string][] = [
  */
 export const REGISTRY_ITEMS: RegistryItem[] = [
   // Components
+  { slug: "announcement-bar", name: "Announcement Bar", type: "component" },
+  { slug: "cart-popover", name: "Cart Popover", type: "component" },
+  { slug: "contact-popover", name: "Contact Popover", type: "component" },
   { slug: "3d-decorations", name: "3D Decorations", type: "component" },
   { slug: "category-hero", name: "Category Hero", type: "component" },
   { slug: "attachment", name: "Attachment", type: "component" },
