@@ -1443,6 +1443,30 @@
     "header-cobrand": {
       "status": "delete",
       "comment": "удаляй"
+    },
+    "announcement-bar": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "announcement-bar-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "cart-popover": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "cart-popover-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "contact-popover": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "contact-popover-css": {
+      "status": "accepted",
+      "comment": ""
     }
   },
   "comment": ""
