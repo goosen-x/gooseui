@@ -31,6 +31,7 @@ import {
   templateNames,
 } from "./model"
 import { Preview } from "./preview"
+import { ProjectFiles, useLocalProject } from "./project-files"
 import { SectionList } from "./section-list"
 
 const colors = [
@@ -58,6 +59,7 @@ export function Editor({ ru }: { ru: boolean }) {
     snapshot(template(ru ? "coffee" : "local-business", ru)),
   )
   const { doc, id } = current
+  const project = useLocalProject(ru, setCurrent)
   const [candidate, tryLayout] = useState<string>()
   const [interactive, setMode] = useState(false)
   const [device, setDevice] = useState("1280")
@@ -74,6 +76,7 @@ export function Editor({ ru }: { ru: boolean }) {
     if (media.matches) setDevice("390")
   }, [])
   function show(next: Snapshot) {
+    if (next.doc !== doc) void project.save(next.doc)
     setCurrent(next)
     tryLayout(undefined)
     warn("")
@@ -124,7 +127,7 @@ export function Editor({ ru }: { ru: boolean }) {
         (s) => s.id === selection,
       )
       notify(
-        sectionName(section, ru) +
+        sectionName(next.doc.pages[0].sections[index], ru) +
           " · " +
           (index + 1) +
           " / " +
@@ -151,6 +154,12 @@ export function Editor({ ru }: { ru: boolean }) {
     setMode(!interactive)
     setPanel("canvas")
   }
+  if (project.phase === "loading")
+    return (
+      <p className={s.loading} role="status">
+        {ru ? "Открываем проект…" : "Opening project…"}
+      </p>
+    )
   return (
     <div
       className={s.editor}
@@ -212,6 +221,12 @@ export function Editor({ ru }: { ru: boolean }) {
             <RotateCw aria-hidden />
           </Button>
         </div>
+        <ProjectFiles
+          doc={doc}
+          ru={ru}
+          project={project}
+          replace={replaceProject}
+        />
         <div className={s.actions}>
           <Button
             variant={interactive ? "default" : "outline"}

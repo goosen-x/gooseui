@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import assert from "node:assert/strict"
 import { chromium } from "playwright-core"
 const base = process.argv[2] ?? "http://localhost:3000"
@@ -110,7 +111,118 @@ async function phone(ctx) {
   )
   await p.close()
 }
+const heading = (p) => p.getByLabel("Заголовок", { exact: true })
+const saved = (p) => p.locator('[data-save="saved"]').waitFor()
+async function download(p, label = "Скачать проект") {
+  const done = p.waitForEvent("download")
+  await button(p, label).click()
+  const file = await done
+  if (label === "Скачать проект")
+    assert.equal(file.suggestedFilename(), "gooseui.project.json")
+  return readFileSync(await file.path(), "utf8")
+}
+async function upload(p, text) {
+  const event = p.waitForEvent("filechooser")
+  await button(p, "Открыть проект").click()
+  await (await event).setFiles({
+    name: "gooseui.project.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(text),
+  })
+}
+async function storage(ctx) {
+  const a = await open(ctx)
+  const b = await open(ctx)
+  await heading(a).fill("Первый проект")
+  await saved(a)
+  await heading(b).fill("Второй проект")
+  await b.locator('[data-save="conflict"]').waitFor()
+  await button(b, "Сохранить копию").click()
+  await saved(b)
+  assert(new URL(b.url()).searchParams.get("copy"))
+  for (const [page, title] of [
+    [a, "Первый проект"],
+    [b, "Второй проект"],
+  ]) {
+    await page.reload()
+    await saved(page)
+    assert.equal(await heading(page).inputValue(), title)
+  }
+  const current = await download(a)
+  const fresh = await browser.newContext()
+  const imported = await open(fresh)
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await upload(imported, current)
+    await frame(imported)
+      .getByRole("heading", { name: "Первый проект", exact: true })
+      .waitFor()
+    await saved(imported)
+    assert.equal(await download(imported), current)
+  }
+  await button(imported, "Отменить").click()
+  assert.equal(await heading(imported).inputValue(), "Кофе и вишнёвый пирог")
+  await saved(imported)
+  await fresh.close()
+  for (const invalid of [
+    "{",
+    JSON.stringify({ ...JSON.parse(current), schemaVersion: 45 }),
+  ]) {
+    await upload(a, invalid)
+    assert.equal(await download(a, "Скачать оригинал"), invalid)
+    assert.equal(await download(a), current)
+    await button(a, "Закрыть").click()
+  }
+  for (const [fault, title] of [
+    ["quota", "Без места"],
+    ["abort", "Прерывание"],
+  ]) {
+    await a.evaluate((fault) => {
+      const put = IDBObjectStore.prototype.put
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name !== "projects") return put.apply(this, args)
+        IDBObjectStore.prototype.put = put
+        if (fault === "quota")
+          throw new DOMException("full", "QuotaExceededError")
+        const req = put.apply(this, args)
+        this.transaction.abort()
+        return req
+      }
+    }, fault)
+    await heading(a).fill(title)
+    await a.locator('[data-save="error"]').waitFor()
+    assert.equal(JSON.parse(await download(a)).content.start.title, title)
+    await a.reload()
+    await saved(a)
+    assert.equal(await download(a), current)
+  }
+  await heading(a).fill("Более новая версия")
+  await saved(a)
+  await a.evaluate(async () => {
+    const db = await new Promise((resolve) => {
+      const req = indexedDB.open("gooseui-builder")
+      req.onsuccess = () => resolve(req.result)
+    })
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("projects", "readwrite")
+      tx.oncomplete = resolve
+      tx.onabort = reject
+      const store = tx.objectStore("projects")
+      const req = store.get("ru")
+      req.onsuccess = () =>
+        store.put({ ...req.result, current: { schemaVersion: 30 } }, "ru")
+    })
+    db.close()
+  })
+  await a.reload()
+  await a.locator('[data-save="recovered"]').waitFor()
+  assert.equal(await download(a), current)
+  assert.deepEqual(JSON.parse(await download(a, "Скачать оригинал")), {
+    schemaVersion: 30,
+  })
+  await ctx.close()
+}
 try {
+  await storage(await browser.newContext())
   await phone(
     await browser.newContext({
       viewport: { width: 390, height: 812 },
@@ -122,7 +234,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    "Builder: desktop, keyboard, variants and responsive navigation passed",
+    "Builder: desktop, phone, keyboard, variants, files, storage, recovery and conflicts passed",
   )
 } finally {
   await browser.close()

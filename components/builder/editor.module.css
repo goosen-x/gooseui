@@ -413,3 +413,77 @@
     display: none;
   }
 }
+.loading {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+}
+.files,
+.save {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.save {
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+.save:is([data-save="error"], [data-save="conflict"], [data-save="invalid"])
+  span {
+  color: var(--destructive);
+}
+.files {
+  margin-left: auto;
+}
+.files + .actions {
+  margin-left: 0;
+}
+.header {
+  flex-wrap: wrap;
+}
+.header:has(.save button) .save {
+  order: 4;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.error {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 62rem) {
+  .save {
+    order: 4;
+    flex-basis: 100%;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 43rem) {
+  .files {
+    gap: 0.25rem;
+  }
+  .files span {
+    display: none;
+  }
+  .files button {
+    width: 2rem;
+    padding: 0;
+  }
+  .header:has(.save button) .save span {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 23rem) {
+  .actions button {
+    font-size: 0.78rem;
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+  .actions button svg {
+    display: none;
+  }
+}
