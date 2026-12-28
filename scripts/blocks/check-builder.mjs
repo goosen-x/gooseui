@@ -8,10 +8,14 @@ import { cli } from "../cli/helpers.mjs"
 const base = process.argv[2] ?? "http://localhost:3000"
 const browser = await chromium.launch({ channel: "chrome" })
 const url = new URL("/ru/constructor", base).href
-async function open(ctx) {
+async function open(ctx, historyEntry = false) {
   const page = await ctx.newPage()
   page.setDefaultTimeout(16000)
   page.on("pageerror", (e) => errors.push(e.message))
+  if (historyEntry)
+    await page.goto(new URL("/ru", base).href, {
+      waitUntil: "domcontentloaded",
+    })
   const res = await page.goto(url, {
     waitUntil: "domcontentloaded",
     timeout: 80000,
@@ -137,6 +141,11 @@ async function upload(p, text) {
 async function storage(ctx) {
   const a = await open(ctx)
   const b = await open(ctx)
+  await b.evaluate(() =>
+    Object.defineProperty(globalThis.crypto, "randomUUID", {
+      value: undefined,
+    }),
+  )
   await heading(a).fill("Первый проект")
   await saved(a)
   await heading(b).fill("Второй проект")
@@ -240,6 +249,11 @@ async function exchange() {
   expected.content.prevention.title = title
   await editor.locator("#pick-top").click()
   // The CLI fixture starts with a single link. Add a second and move it above the original.
+  await editor.evaluate(() =>
+    Object.defineProperty(globalThis.crypto, "randomUUID", {
+      value: undefined,
+    }),
+  )
   await button(editor, "Добавить ссылку").click()
   await editor.locator('[data-field="links.1.label"]').fill("Профилактика")
   await editor
@@ -292,7 +306,154 @@ async function exchange() {
     rmSync(dir, { recursive: true, force: true })
   }
 }
+async function previewSafety() {
+  const ctx = await browser.newContext()
+  const p = await open(ctx)
+  const doc = JSON.parse(
+    readFileSync(
+      new URL("../cli/fixtures/clinic.ru.json", import.meta.url),
+      "utf8",
+    ),
+  )
+  doc.content.top.searchAction = "/search-in-preview"
+  // Catch requests locally even when running the regression against a broken build.
+  let sent = false
+  await p.route("**/search-in-preview*", (route) => {
+    sent = true
+    return route.abort()
+  })
+  await upload(p, JSON.stringify(doc))
+  await p.locator("#pick-prevention").waitFor()
+  await button(p, "Просмотр").click()
+  const canvas = frame(p)
+  const input = canvas.locator('input[type="search"]:visible').first()
+  await input.fill("проверка")
+  await input.evaluate((el) =>
+    el.ownerDocument.addEventListener(
+      "submit",
+      (event) => {
+        el.dataset.cancelled = String(event.defaultPrevented)
+      },
+      { once: true },
+    ),
+  )
+  await input.press("Enter")
+  assert.equal(sent, false)
+  assert.equal(await input.getAttribute("data-cancelled"), "true")
+  await canvas.locator("#prevention").waitFor()
+  await ctx.close()
+}
+async function exitPreview() {
+  const ctx = await browser.newContext()
+  const p = await open(ctx)
+  const canvas = frame(p)
+  await canvas.locator("h1").waitFor()
+  await button(p, "Просмотр").click()
+  await canvas.locator('[data-mode="preview"]').waitFor()
+  const openPhoto = canvas.getByRole("button", { name: /Открыть фото/ }).first()
+  await openPhoto.click()
+  await canvas.getByRole("dialog").waitFor()
+  await button(p, "Редактировать").click()
+  await canvas.locator('[data-mode="edit"]').waitFor()
+  await canvas.getByRole("dialog").waitFor({ state: "hidden", timeout: 2500 })
+  await openPhoto.click()
+  await p.locator('[data-section-id="inside"][data-current=true]').waitFor()
+  await ctx.close()
+}
+async function protectChanges() {
+  const ctx = await browser.newContext()
+  const page = await open(ctx, true)
+  await page.evaluate(() => {
+    IDBObjectStore.prototype.put = () => {
+      throw new DOMException("full", "QuotaExceededError")
+    }
+  })
+  await heading(page).fill("Пока не сохранено")
+  await page.locator('[data-save="error"]').waitFor()
+  let warned = 0
+  page.on("dialog", async (dialog) => {
+    assert.equal(dialog.type(), "beforeunload")
+    warned++
+    await dialog.dismiss()
+  })
+  const dialog = page.waitForEvent("dialog", { timeout: 3500 }).catch(() => {})
+  await page
+    .getByRole("link", { name: "На главную GooseUI" })
+    .click({ noWaitAfter: true })
+  await dialog
+  assert.equal(warned, 1)
+  const backDialog = page.waitForEvent("dialog", { timeout: 3500 })
+  await Promise.all([
+    backDialog,
+    page.goBack({ timeout: 5000 }).catch(() => {}),
+  ])
+  assert.equal(warned, 2)
+  assert.equal(await heading(page).inputValue(), "Пока не сохранено")
+  await ctx.close()
+}
+async function inspectorChecks() {
+  const ctx = await browser.newContext()
+  const p = await open(ctx)
+  await p.locator("#pick-top").click()
+  await button(p, "Удалить кнопку из шапки").click({ timeout: 3000 })
+  assert.equal(JSON.parse(await download(p)).content.top.cta, undefined)
+  await button(p, "Отменить").click()
+  assert.equal(
+    JSON.parse(await download(p)).content.top.cta.label,
+    "Где выпить кофе",
+  )
+  await p.locator("#pick-places").click()
+  await p.locator("summary").filter({ hasText: "Адреса · 2" }).click()
+  await p
+    .locator("summary")
+    .filter({ hasText: "Время работы · 2" })
+    .first()
+    .click()
+  const saturday = p
+    .getByRole("checkbox", { name: "Суббота", exact: true })
+    .nth(1)
+  await saturday.press("Space", { timeout: 3000 })
+  assert.deepEqual(
+    JSON.parse(await download(p)).content.places.places[0].hours[1].days,
+    [7],
+  )
+  // Both days belong to the same nested accordion. Their visual states must
+  // follow their own inputs, even when a sibling is checked.
+  const color = async (day) =>
+    day.evaluate(async (input) => {
+      const label = input.closest("label")
+      await Promise.all(
+        label
+          .getAnimations({ subtree: true })
+          .map((a) => a.finished.catch(() => {})),
+      )
+      const mark = label.querySelector("svg path")
+      return mark
+        ? getComputedStyle(mark).stroke
+        : getComputedStyle(label).backgroundColor
+    })
+  const sunday = p
+    .getByRole("checkbox", { name: "Воскресенье", exact: true })
+    .nth(1)
+  assert.notEqual(await color(saturday), await color(sunday))
+  await saturday.press("Space")
+  assert(
+    await p.evaluate(
+      () => document.documentElement.scrollHeight <= innerHeight,
+    ),
+    "Offscreen form controls must stay inside the inspector scroll area",
+  )
+  assert.deepEqual(
+    JSON.parse(await download(p)).content.places.places[0].hours[1].days,
+    [6, 7],
+  )
+  await ctx.close()
+}
 try {
+  await inspectorChecks()
+  await exitPreview()
+  await protectChanges()
+  await previewSafety()
   await exchange()
   await storage(await browser.newContext())
   await phone(

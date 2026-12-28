@@ -67,6 +67,14 @@ export function Canvas() {
     <div
       className={s.siteView}
       data-mode={interactive ? "preview" : "edit"}
+      onSubmitCapture={(event) => {
+        // A header search uses native GET even when delivery is disabled.
+        event.preventDefault()
+        if (!interactive) event.stopPropagation()
+      }}
+      onAuxClickCapture={(event) => {
+        if ((event.target as Element).closest("a")) event.preventDefault()
+      }}
       onClickCapture={(event) => {
         const target = event.target as Element
         if (interactive) {
@@ -83,7 +91,11 @@ export function Canvas() {
         send("builder-select", section?.id ?? top)
       }}
     >
-      <SiteRenderer document={doc} path={doc.pages[0].path} />
+      <SiteRenderer
+        key={interactive ? "preview" : "edit"}
+        document={doc}
+        path={doc.pages[0].path}
+      />
     </div>
   )
 }

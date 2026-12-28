@@ -8,7 +8,7 @@ import { Conflict, loadProject, saveProject } from "@/lib/builder/storage"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Input } from "@/registry/gooseui/ui/input"
 import s from "./editor.module.css"
-import { type Snapshot, snapshot } from "./model"
+import { localId, type Snapshot, snapshot } from "./model"
 
 const messages = {
   loading: ["Открываем проект…", "Opening project…"],
@@ -93,7 +93,7 @@ export function useLocalProject(ru: boolean, init: (data: Snapshot) => void) {
     const slot = writer.current
     if (asCopy) {
       if (slot.busy) return
-      slot.copy = crypto.randomUUID()
+      slot.copy = localId()
       slot.key = (ru ? "ru/" : "en/") + slot.copy
       slot.revision = 0
       slot.blocked = false

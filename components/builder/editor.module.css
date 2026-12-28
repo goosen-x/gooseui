@@ -298,7 +298,7 @@
   padding-top: 0;
 }
 .fields [data-slot="field"] :is(input, textarea),
-.fields label {
+.fields [data-slot="field-label"] {
   color: var(--foreground);
 }
 .fields summary {

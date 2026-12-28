@@ -10,8 +10,12 @@ import { Field, FieldLabel } from "@/registry/gooseui/ui/field"
 import { Input } from "@/registry/gooseui/ui/input"
 import { Select, SelectOption } from "@/registry/gooseui/ui/select"
 import { Textarea } from "@/registry/gooseui/ui/textarea"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/gooseui/ui/toggle-group"
 import s from "./editor.module.css"
-import { core, kind, nextId, sectionName } from "./model"
+import { core, kind, localId, nextId, sectionName } from "./model"
 
 const names: Record<string, string> = {
   title: "Заголовок",
@@ -41,6 +45,13 @@ const names: Record<string, string> = {
   links: "Ссылки",
   phone: "Телефон",
   hours: "Время работы",
+  days: "Дни недели",
+  open: "Открытие",
+  close: "Закрытие",
+  mapHref: "Ссылка на карту",
+  mapEmbed: "Встроенная карта",
+  timeZone: "Часовой пояс",
+  searchAction: "Адрес поиска",
   cta: "Кнопка",
   role: "Должность",
   people: "Команда",
@@ -210,11 +221,65 @@ function Value({
       />
     )
   if (Array.isArray(value)) {
+    if (name === "days" && value.every((day) => typeof day === "number")) {
+      const labels = ru
+        ? [
+            "Понедельник",
+            "Вторник",
+            "Среда",
+            "Четверг",
+            "Пятница",
+            "Суббота",
+            "Воскресенье",
+          ]
+        : [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ]
+      const short = ru
+        ? ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+        : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      return (
+        <fieldset>
+          <legend>{ru ? "Дни недели" : "Days of the week"}</legend>
+          <ToggleGroup
+            type="multiple"
+            size="icon"
+            spacing={1}
+            className="mt-2 flex-wrap"
+            aria-label={label}
+            value={value.map(String)}
+            onValueChange={(selected) => {
+              if (selected.length)
+                update(selected.map(Number).sort((a, b) => a - b))
+            }}
+          >
+            {labels.map((name, i) => (
+              <ToggleGroupItem
+                key={name}
+                value={String(i + 1)}
+                aria-label={name}
+                disabled={
+                  value.includes(i + 1) && !value.some((d) => d !== i + 1)
+                }
+              >
+                {short[i]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </fieldset>
+      )
+    }
     const canLink =
       name === "links" &&
       value.every((item) => typeof item?.label === "string" && item?.target)
     const addLink = () => {
-      const id = "link-" + crypto.randomUUID()
+      const id = "link-" + localId()
       update([
         ...value,
         {
@@ -226,6 +291,7 @@ function Value({
     }
     return (
       <DetailsAccordionItem
+        variant={name === "places" || name === "hours" ? "card" : "line"}
         title={label + " · " + value.length}
         defaultOpen={canLink || name === "items"}
       >
@@ -313,7 +379,7 @@ function Value({
                 size="sm"
                 onClick={() => {
                   const last = structuredClone(value.at(-1))
-                  if (last?.id) last.id = "item-" + crypto.randomUUID()
+                  if (last?.id) last.id = "item-" + localId()
                   update([...value, last])
                 }}
               >
@@ -482,6 +548,20 @@ export function Inspector({
             ? "Этот текст общий для нескольких секций."
             : "This content is shared by several sections."}
         </p>
+      )}
+      {category === "header" && !!(content as ObjectValue).cta && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            const next = { ...(content as ObjectValue) }
+            delete next.cta
+            change({ type: "content", id, content: next }, id)
+          }}
+        >
+          <Trash2 aria-hidden />
+          {ru ? "Удалить кнопку из шапки" : "Remove header button"}
+        </Button>
       )}
       <Value
         ru={ru}

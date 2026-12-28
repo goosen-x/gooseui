@@ -57,6 +57,13 @@ export function kind(section: SiteSection) {
 export function sectionName(section: SiteSection, ru: boolean) {
   return kinds[kind(section)][ru ? 0 : 1]
 }
+// A phone visiting the dev server over LAN HTTP may not have randomUUID.
+export function localId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(18)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("")
+}
+
 export function nextId(doc: SiteDocument, kind: string) {
   const prefix = kind.slice(0, 68)
   let id = prefix

@@ -13,7 +13,6 @@ import {
   Tablet,
 } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import { Link } from "@/i18n/navigation"
 import { type SiteDocument, siteThemes } from "@/lib/builder/document"
 import type { Change } from "@/lib/builder/operations"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -186,8 +185,9 @@ export function Editor({ ru }: { ru: boolean }) {
     >
       <header className={s.header}>
         <div className={s.brand}>
-          <Link
-            href="/"
+          {/* Use document navigation so unsaved changes trigger beforeunload. */}
+          <a
+            href={ru ? "/ru" : "/"}
             aria-label={ru ? "На главную GooseUI" : "GooseUI home"}
           >
             <img
@@ -198,7 +198,7 @@ export function Editor({ ru }: { ru: boolean }) {
               alt=""
             />
             <strong>GooseUI</strong>
-          </Link>
+          </a>
           <span>Builder</span>
         </div>
         <div className={s.tools}>
