@@ -81,3 +81,19 @@ test("the snapshot determines suggestions and links have independent targets", (
   })
   assert(add.alternatives.includes("benefits-01"))
 })
+
+test("editor settings update the project without changing its section graph", () => {
+  const doc = core.createProject("local-business", "en")
+  const res = core.applyChange(doc, {
+    type: "settings",
+    theme: "forest",
+    title: "Orchard",
+  })
+  assert.equal(res.value.theme, "forest")
+  assert.equal(res.value.pages[0].title, "Orchard")
+  assert.deepEqual(res.value.content, doc.content)
+  assert.equal(
+    core.applyChange(doc, { type: "settings", theme: "other" }).ok,
+    false,
+  )
+})

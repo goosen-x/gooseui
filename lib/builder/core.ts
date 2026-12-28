@@ -12,7 +12,7 @@ export interface CatalogSnapshot {
 }
 export type ProjectCore = ReturnType<typeof createCore>
 
-// Repository CLI only. The two-tier header is also supported by the renderer.
+// Local CLI and visual editor. The two-tier header is also supported by the renderer.
 const { id, category, title, version } = getVariant("header-20")!
 export const localCatalog: CatalogSnapshot = {
   variants: [...listVariants(), { id, category, title, version }],
