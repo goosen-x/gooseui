@@ -1,6 +1,10 @@
-import { readFileSync } from "node:fs"
 import assert from "node:assert/strict"
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { chromium } from "playwright-core"
+import { cli } from "../cli/helpers.mjs"
+
 const base = process.argv[2] ?? "http://localhost:3000"
 const browser = await chromium.launch({ channel: "chrome" })
 const url = new URL("/ru/constructor", base).href
@@ -221,7 +225,75 @@ async function storage(ctx) {
   })
   await ctx.close()
 }
+async function exchange() {
+  const fixture = readFileSync(
+    new URL("../cli/fixtures/clinic.ru.json", import.meta.url),
+    "utf8",
+  )
+  const expected = JSON.parse(fixture)
+  const title = "Профилактика для взрослых"
+  const first = await browser.newContext()
+  const editor = await open(first)
+  await upload(editor, fixture)
+  await editor.locator("#pick-prevention").click()
+  await editor.locator('[data-field="title"]').fill(title)
+  expected.content.prevention.title = title
+  await editor.locator("#pick-top").click()
+  // The CLI fixture starts with a single link. Add a second and move it above the original.
+  await button(editor, "Добавить ссылку").click()
+  await editor.locator('[data-field="links.1.label"]').fill("Профилактика")
+  await editor
+    .getByLabel("Переход", { exact: true })
+    .nth(1)
+    .selectOption("prevention")
+  await button(editor, "Выше · Профилактика").press("Enter")
+  await saved(editor)
+  const content = await download(editor)
+  const result = JSON.parse(content)
+  const id = result.content.top.links[0].id
+  assert.match(id, /^link-/)
+  expected.content.top.links.unshift({
+    id,
+    label: "Профилактика",
+    target: { sectionId: "prevention" },
+  })
+  assert.deepEqual(result, expected)
+  await first.close()
+  const dir = mkdtempSync(join(tmpdir(), "goose-builder-"))
+  try {
+    const file = join(dir, "gooseui.project.json")
+    writeFileSync(file, content)
+    cli(0, "check", "--project", file)
+    const changed = cli(
+      0,
+      "replace",
+      "prevention",
+      "benefits-03",
+      "--project",
+      file,
+    )
+    assert.equal(changed.changed, true)
+    expected.pages[0].sections.find((s) => s.id === "prevention").variant =
+      "benefits-03"
+    const fromCli = readFileSync(file, "utf8")
+    assert.deepEqual(JSON.parse(fromCli), expected)
+    const clean = await browser.newContext()
+    const reopened = await open(clean)
+    await upload(reopened, fromCli)
+    await frame(reopened)
+      .locator("#prevention")
+      .getByText(title, { exact: true })
+      .waitFor()
+    await reopened.locator("#pick-prevention").click()
+    assert.equal(await reopened.locator("#layout").inputValue(), "benefits-03")
+    assert.deepEqual(JSON.parse(await download(reopened)), expected)
+    await clean.close()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
 try {
+  await exchange()
   await storage(await browser.newContext())
   await phone(
     await browser.newContext({
@@ -234,7 +306,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    "Builder: desktop, phone, keyboard, variants, files, storage, recovery and conflicts passed",
+    "Builder: desktop, phone, keyboard, variants, files, storage, recovery, conflicts and CLI round trip passed",
   )
 } finally {
   await browser.close()
