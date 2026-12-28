@@ -51,3 +51,30 @@ export function localBusiness(locale: SiteDocument["locale"]): SiteDocument {
     },
   }
 }
+
+/** Optional, editable examples for newly inserted sections. */
+export function businessExample(
+  category: string,
+  locale: SiteDocument["locale"],
+) {
+  const ru = locale === "ru"
+  if (category === "benefits" || category === "steps") {
+    const titles = ru
+      ? ["Консультация", "Профессиональная чистка", "Домашний уход"]
+      : ["Consultation", "Professional cleaning", "Home care"]
+    return {
+      title: ru ? "Профилактика" : "Preventive care",
+      items: titles.map((title, i) => ({ id: "care-" + i, title })),
+    }
+  }
+  if (category === "faq")
+    return {
+      items: [
+        {
+          id: "visit",
+          question: ru ? "Как записаться?" : "How do I book?",
+          answer: ru ? "Позвоните в регистратуру." : "Call the front desk.",
+        },
+      ],
+    }
+}

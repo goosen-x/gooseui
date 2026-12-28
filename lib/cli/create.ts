@@ -1,8 +1,9 @@
 import { mkdir } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import type { ProjectCore } from "../builder/core"
+import { serializeProject } from "../builder/document"
 import { fail } from "./output"
-import { checkEmpty, checkPath, saveProject, serialize } from "./project-file"
+import { checkEmpty, checkPath, saveProject } from "./project-file"
 
 export async function create(
   core: ProjectCore,
@@ -19,7 +20,7 @@ export async function create(
   await checkEmpty(dir)
   if (!dryRun) {
     await mkdir(dir, { recursive: true })
-    await saveProject(file, null, serialize(doc), core.parseProject)
+    await saveProject(file, null, serializeProject(doc), core.parseProject)
   }
   return { changed: !dryRun, data: { files: [file], locale, preset, dryRun } }
 }

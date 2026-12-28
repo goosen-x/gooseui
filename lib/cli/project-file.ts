@@ -18,10 +18,6 @@ export function parseJson(text: string) {
     fail(1, "invalid_json", "project")
   }
 }
-export function serialize(doc: unknown) {
-  return JSON.stringify(doc, null, 2) + "\n"
-}
-
 async function inspect(path: string) {
   try {
     return await lstat(path)

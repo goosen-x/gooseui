@@ -3,14 +3,18 @@ import { parseArgs } from "node:util"
 import { version } from "../../package.json"
 import type { ProjectCore } from "../builder/core"
 import { ProjectError, type SiteIssue } from "../builder/document"
+import { changeProject } from "./change"
 import { create } from "./create"
 import { CliError, fail, type IO, output, type Report } from "./output"
-import { parseJson } from "./project-file"
+import { checkPath, parseJson } from "./project-file"
 
 const help = `GooseUI local project CLI
   create <directory> [--preset local-business] [--locale ru|en] [--dry-run]
   list [--category headers]
   check [--project gooseui.project.json] [--release]
+  add <variant> --id <section> [--before <section>] [--content <file>]
+  replace <section> <variant>
+  Both edits accept --project <file> and --dry-run.
   --help | --version
 Use --json for one machine-readable result. Release checks flag demo content.
 Document checks do not test a running website or form delivery.`
@@ -29,6 +33,9 @@ function args(argv: string[]) {
       category: value,
       project: value,
       release: flag,
+      id: value,
+      before: value,
+      content: value,
       preset: value,
       locale: value,
       "dry-run": flag,
@@ -40,6 +47,8 @@ function args(argv: string[]) {
     help: ["help"],
     version: ["version"],
     list: ["category"],
+    add: ["project", "dry-run", "id", "before", "content"],
+    replace: ["project", "dry-run"],
     create: ["preset", "locale", "dry-run"],
     check: ["project", "release"],
   }
@@ -53,7 +62,13 @@ function args(argv: string[]) {
       fail(2, "invalid_option", token.name)
   }
   if (
-    params.length !== (command === "create" ? 1 : 0) ||
+    params.length !==
+      (command === "replace"
+        ? 2
+        : command === "create" || command === "add"
+          ? 1
+          : 0) ||
+    (command === "add" && !values.id) ||
     params.some((p) => !p.trim()) ||
     ((values.help || values.version) && name)
   )
@@ -96,7 +111,18 @@ async function execute(
       values["dry-run"],
     )
   const file = values.project ?? "gooseui.project.json"
-  const doc = core.parseProject(parseJson(await readFile(file, "utf8")))
+  await checkPath(file)
+  const bytes = await readFile(file, "utf8")
+  const doc = core.parseProject(parseJson(bytes))
+  if (command === "add" || command === "replace")
+    return changeProject(core, doc, file, bytes, {
+      command,
+      id: command === "add" ? values.id! : params[0],
+      variant: params.at(-1)!,
+      before: values.before,
+      content: values.content,
+      dryRun: !!values["dry-run"],
+    })
   const issues = values.release ? releaseIssues(doc) : []
   if (issues.length) throw new CliError(1, issues)
   return {
