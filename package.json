@@ -19,6 +19,8 @@
     "test:component-release": "node --import tsx --test scripts/component-release.test.mjs scripts/slot.test.mjs scripts/dashboard-parts.test.mjs",
     "codepen:verify": "node --import tsx scripts/codepen.mjs",
     "test:blocks": "node --import tsx --test scripts/blocks/*.test.mjs",
+    "gooseui": "node --import tsx scripts/gooseui.ts",
+    "test:cli": "node --import tsx --test scripts/cli/*.test.mjs",
     "test:mcp": "node --test scripts/gooselabs-mcp.test.mjs",
     "validate:nav": "tsx scripts/validate-navigation.ts",
     "prepare": "husky",

@@ -1,0 +1,120 @@
+import { readFile } from "node:fs/promises"
+import { parseArgs } from "node:util"
+import { version } from "../../package.json"
+import type { ProjectCore } from "../builder/core"
+import { ProjectError, type SiteIssue } from "../builder/document"
+import { CliError, fail, type IO, output, type Report } from "./output"
+
+const help = `GooseUI local project CLI
+  list [--category headers]
+  check [--project gooseui.project.json] [--release]
+  --help | --version
+Use --json for one machine-readable result. Release checks flag demo content.
+Document checks do not test a running website or form delivery.`
+
+function args(argv: string[]) {
+  const flag = { type: "boolean" } as const
+  const value = { type: "string" } as const
+  const { values, positionals, tokens } = parseArgs({
+    args: argv,
+    tokens: true,
+    allowPositionals: true,
+    options: {
+      json: flag,
+      help: flag,
+      version: flag,
+      category: value,
+      project: value,
+      release: flag,
+    },
+  })
+  const [name, ...params] = positionals
+  const command = values.help ? "help" : values.version ? "version" : name
+  const options: Record<string, string[]> = {
+    help: ["help"],
+    version: ["version"],
+    list: ["category"],
+    check: ["project", "release"],
+  }
+  if (!Object.hasOwn(options, command)) fail(2, "unknown_command", "command")
+  const allowed = new Set(["json", ...options[command]])
+  for (const token of tokens) {
+    if (
+      token.kind === "option" &&
+      (!allowed.delete(token.name) || token.value?.trim() === "")
+    )
+      fail(2, "invalid_option", token.name)
+  }
+  if (params.length || ((values.help || values.version) && name))
+    fail(2, "invalid_arguments", "command")
+  return { values, command, params }
+}
+export function parseJson(text: string) {
+  try {
+    return JSON.parse(text) as unknown
+  } catch {
+    fail(1, "invalid_json", "project")
+  }
+}
+function releaseIssues(value: unknown, path = ""): SiteIssue[] {
+  if (value && typeof value === "object")
+    return Object.entries(value).flatMap(([key, v]) =>
+      releaseIssues(v, path ? path + "." + key : key),
+    )
+  if (
+    typeof value === "string" &&
+    (/^(demo|demo clinic|демо-клиника|todo|tbd|lorem ipsum)$/i.test(value) ||
+      /\.example(?:$|\/)|example\.(com|org|net)\b|^tel:\+?\d?0{6}/i.test(value))
+  )
+    return [{ code: "placeholder", path }]
+  return []
+}
+async function execute(
+  { values, command }: ReturnType<typeof args>,
+  core: ProjectCore,
+): Promise<Report> {
+  if (command === "help") return { data: { help } }
+  if (command === "version") return { data: { version } }
+  if (command === "list") {
+    const category = values.category === "headers" ? "header" : values.category
+    const variants = core
+      .listVariants()
+      .filter((v) => !category || v.category === category)
+    if (!variants.length) fail(2, "unknown_category", "category")
+    return { data: { variants } }
+  }
+  const file = values.project ?? "gooseui.project.json"
+  const doc = core.parseProject(parseJson(await readFile(file, "utf8")))
+  const issues = values.release ? releaseIssues(doc) : []
+  if (issues.length) throw new CliError(1, issues)
+  return {
+    data: {
+      file,
+      sections: doc.pages[0].sections.length,
+      locale: doc.locale,
+      release: !!values.release,
+    },
+  }
+}
+export async function run(argv: string[], io: IO, core: ProjectCore) {
+  const json = argv.includes("--json")
+  let command = argv[0] ?? "help"
+  try {
+    const options = args(argv)
+    command = options.command
+    return output(io, json, command, await execute(options, core))
+  } catch (error) {
+    if (error instanceof CliError)
+      return output(io, json, command, error, error.status, error.issues)
+    if (error instanceof ProjectError)
+      return output(io, json, command, { data: {} }, 1, error.issues)
+    const code = (error as NodeJS.ErrnoException).code
+    const invalid = code?.startsWith("ERR_PARSE_ARGS")
+    return output(io, json, command, { data: {} }, invalid ? 2 : 3, [
+      {
+        code: invalid ? "invalid_arguments" : (code ?? "io_error"),
+        path: invalid ? "command" : "project",
+      },
+    ])
+  }
+}
