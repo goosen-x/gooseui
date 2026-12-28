@@ -47,6 +47,20 @@ export function output(
           : "") +
         "Run pnpm gooseui --help for usage.\n",
     )
+  } else if (command === "export" && Array.isArray(data.files)) {
+    const preview = data.dryRun ? data.files.join("\n") + "\n" : ""
+    const warnings = Array.isArray(data.warnings)
+      ? data.warnings.map((line) => "- " + line + "\n").join("")
+      : ""
+    io.stdout.write(
+      preview +
+        (data.dryRun ? "Would write " : "Exported ") +
+        data.files.length +
+        " files to " +
+        data.directory +
+        "\n" +
+        warnings,
+    )
   } else if (Array.isArray(data.variants)) {
     io.stdout.write(
       data.variants

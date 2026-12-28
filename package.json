@@ -35,6 +35,7 @@
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
     "clsx": "^2.1.1",
+    "fflate": "^0.8.4",
     "lucide-react": "^0.487.0",
     "motion": "^12.23.26",
     "next": "16.4.6",

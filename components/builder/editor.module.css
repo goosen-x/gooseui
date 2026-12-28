@@ -465,10 +465,10 @@
   .files {
     gap: 0.25rem;
   }
-  .files span {
+  .files > button > span {
     display: none;
   }
-  .files button {
+  .files > button {
     width: 2rem;
     padding: 0;
   }

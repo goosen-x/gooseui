@@ -1,7 +1,9 @@
+import { stat } from "node:fs/promises"
 import { parseArgs } from "node:util"
 import { version } from "../../package.json"
 import type { ProjectCore } from "../builder/core"
 import { ProjectError, type SiteIssue } from "../builder/document"
+import { maxInput } from "../builder/export/manifest"
 import { changeProject } from "./change"
 import { create } from "./create"
 import { CliError, fail, type IO, output, type Report } from "./output"
@@ -11,6 +13,7 @@ const help = `GooseUI local project CLI
   create <directory> [--preset local-business] [--locale ru|en] [--dry-run]
   list [--category headers]
   check [--project gooseui.project.json] [--release]
+  export --out <directory> [--project gooseui.project.json] [--dry-run]
   add <variant> --id <section> [--before <section>] [--content <file>]
   replace <section> <variant>
   Both edits accept --project <file> and --dry-run. Use --if-revision <hash> to apply a preview.
@@ -31,6 +34,7 @@ function args(argv: string[]) {
       version: flag,
       category: value,
       project: value,
+      out: value,
       release: flag,
       id: value,
       before: value,
@@ -51,6 +55,7 @@ function args(argv: string[]) {
     replace: ["if-revision", "project", "dry-run"],
     create: ["preset", "locale", "dry-run"],
     check: ["project", "release"],
+    export: ["project", "out", "dry-run"],
   }
   if (!Object.hasOwn(options, command)) fail(2, "unknown_command", "command")
   const allowed = new Set(["json", ...options[command]])
@@ -69,6 +74,7 @@ function args(argv: string[]) {
           ? 1
           : 0) ||
     (command === "add" && !values.id) ||
+    (command === "export" && !values.out) ||
     params.some((p) => !p.trim()) ||
     ((values.help || values.version) && name)
   )
@@ -115,8 +121,14 @@ async function execute(
     )
   const file = values.project ?? "gooseui.project.json"
   await checkPath(file)
+  if (command === "export" && (await stat(file)).size > maxInput)
+    fail(1, "too_large", "project")
   const bytes = await readText(file)
   const doc = core.parseProject(parseJson(bytes))
+  if (command === "export") {
+    const { exportProject } = await import("./export")
+    return exportProject(doc, file, values.out!, !!values["dry-run"])
+  }
   if (command === "add" || command === "replace")
     return changeProject(core, doc, file, bytes, {
       command,

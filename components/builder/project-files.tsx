@@ -1,11 +1,28 @@
 "use client"
 
-import { Download, FolderOpen } from "lucide-react"
+import {
+  Download,
+  FileArchive,
+  FileJson,
+  FolderOpen,
+  LoaderCircle,
+} from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { type SiteDocument, serializeProject } from "@/lib/builder/document"
+import { exportNotes, exportWarnings } from "@/lib/builder/export/manifest"
 import { readDocument } from "@/lib/builder/migrations"
 import { Conflict, loadProject, saveProject } from "@/lib/builder/storage"
 import { Button } from "@/registry/gooseui/ui/button"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/gooseui/ui/dialog"
 import { Input } from "@/registry/gooseui/ui/input"
 import s from "./editor.module.css"
 import { localId, type Snapshot, snapshot } from "./model"
@@ -215,7 +232,7 @@ export function ProjectFiles({
           <span>{ru ? "Открыть" : "Open"}</span>
         </Button>
         <Button
-          variant="default"
+          variant="outline"
           size="sm"
           title={exportLabel}
           aria-label={exportLabel}
@@ -223,9 +240,10 @@ export function ProjectFiles({
             download(json(serializeProject(doc)), "gooseui.project.json")
           }
         >
-          <Download aria-hidden />
-          <span>{ru ? "Скачать" : "Download"}</span>
+          <FileJson aria-hidden />
+          <span>JSON</span>
         </Button>
+        <NextExport doc={doc} ru={ru} />
       </div>
       {failure && (
         <div role="alert" className={s.error}>
@@ -245,5 +263,157 @@ export function ProjectFiles({
         </div>
       )}
     </>
+  )
+}
+
+function NextExport({ doc, ru }: { doc: SiteDocument; ru: boolean }) {
+  const [open, setOpen] = useState(false)
+  const [pending, busy] = useState(false)
+  const [error, report] = useState("")
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => () => request.current?.abort(), [])
+  const label = ru ? "Экспорт в Next.js" : "Export to Next.js"
+  const warnings = open ? exportWarnings(exportNotes(doc), ru) : []
+  function toggle(next: boolean) {
+    if (!next) {
+      request.current?.abort()
+      request.current = null
+      busy(false)
+    }
+    report("")
+    setOpen(next)
+  }
+  async function run() {
+    if (request.current) return
+    const controller = new AbortController()
+    request.current = controller
+    busy(true)
+    report("")
+    try {
+      const response = await fetch("/api/builder/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(doc),
+        signal: controller.signal,
+      })
+      if (
+        !response.ok ||
+        response.headers.get("content-type") !== "application/zip"
+      ) {
+        const reason = await response.json().catch(() => null)
+        if (controller.signal.aborted) return
+        const messages: Record<string, [string, string]> = {
+          too_large: [
+            "Проект слишком большой. Уменьшите размер файла или число секций.",
+            "The project is too large. Reduce file size or the number of sections.",
+          ],
+          unsafe_path: [
+            "Проверьте пути к изображениям в проекте.",
+            "Check image paths in your project.",
+          ],
+          unsupported_path: [
+            "Для страницы нужен локальный путь, например / или /clinic.",
+            "Use a local page path such as / or /clinic.",
+          ],
+          unused_content: [
+            "Удалите из JSON данные, которые не привязаны к секциям.",
+            "Remove unreferenced content from the project JSON.",
+          ],
+          unavailable_variant: [
+            "В проекте есть недоступный макет.",
+            "The project uses an unavailable layout.",
+          ],
+        }
+        const detail = messages[reason?.code]?.[ru ? 0 : 1]
+        if (detail) {
+          report(detail)
+          return
+        }
+        throw new Error("export_failed")
+      }
+      const blob = await response.blob()
+      if (controller.signal.aborted) return
+      download(blob, "gooseui-next.zip")
+      toggle(false)
+    } catch {
+      if (!controller.signal.aborted)
+        report(
+          ru
+            ? "Не удалось подготовить ZIP. Повторите попытку или скачайте проект в JSON."
+            : "Could not prepare the ZIP. Try again or download the JSON project.",
+        )
+    } finally {
+      if (request.current === controller) {
+        request.current = null
+        busy(false)
+      }
+    }
+  }
+  return (
+    <Dialog open={open} onOpenChange={toggle}>
+      <DialogTrigger asChild>
+        <Button size="sm" title={label} aria-label={label}>
+          <FileArchive aria-hidden />
+          <span>{ru ? "Экспорт" : "Export"}</span>
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
+        <DialogHeader className="text-left">
+          <DialogTitle className="pe-8">{label}</DialogTitle>
+          <DialogDescription>
+            {ru
+              ? "ZIP с исходниками страницы, компонентами React, стилями Tailwind, локальными ресурсами и файлом проекта."
+              : "A ZIP with page source, React components, Tailwind styles, local assets and the project file."}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-2 border-y py-4 text-sm">
+          <p className="font-medium break-words">
+            {doc.pages[0].title ?? doc.pages[0].path}
+          </p>
+          <p className="text-muted-foreground">
+            {ru ? "После распаковки выполните" : "After extracting, run"}{" "}
+            <code className="text-foreground">pnpm install</code>{" "}
+            {ru ? "и" : "and"} <code className="text-foreground">pnpm dev</code>
+            .
+          </p>
+          {warnings.length > 0 && (
+            <ul className="grid list-disc gap-1 ps-4 text-muted-foreground [overflow-wrap:anywhere]">
+              {warnings.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <p className="text-muted-foreground text-sm">
+          {ru
+            ? "Для сборки архива редактор отправит текущий проект на сервер GooseUI. Сервер не сохраняет проект."
+            : "The editor sends this project to the GooseUI server to build the ZIP. The server does not store it."}
+        </p>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">{ru ? "Отмена" : "Cancel"}</Button>
+          </DialogClose>
+          <Button disabled={pending} aria-busy={pending} onClick={run}>
+            {pending ? (
+              <LoaderCircle className="motion-safe:animate-spin" aria-hidden />
+            ) : (
+              <Download aria-hidden />
+            )}
+            {pending
+              ? ru
+                ? "Готовим ZIP…"
+                : "Preparing ZIP…"
+              : ru
+                ? "Скачать ZIP"
+                : "Download ZIP"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }

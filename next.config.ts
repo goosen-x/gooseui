@@ -60,6 +60,20 @@ const nextConfig: NextConfig = {
 
   // Optimize output
   output: "standalone",
+  serverExternalPackages: ["typescript"],
+  // The private export handler reads original TSX, not compiled chunks.
+  // Public assets are already copied by the Dockerfile.
+  outputFileTracingIncludes: PREVIEW ? {
+    "/api/builder/export": [
+      "./LICENSE", "./app/{globals,fonts}.css",
+      "./components/builder/{site-renderer.tsx,site.module.css,composition-view.tsx}",
+      "./components/blocks/{classic-header,header-actions,header-renderer}.tsx",
+      "./components/ui/*.{ts,tsx}",
+      "./lib/{utils.ts,slot.tsx}", "./lib/blocks/**/*.ts",
+      "./lib/builder/{catalog,document,validate}.ts",
+      "./registry/gooseui/{blocks,ui,lib,hooks}/**/*.{ts,tsx,css}",
+    ],
+  } : {},
   // The image has its own copy of public. Pages that read files from it would put a second one into standalone
   outputFileTracingExcludes: { "/**": ["./public/**/*"] },
 

@@ -169,6 +169,7 @@ export function Editor({ ru }: { ru: boolean }) {
         group.current = ""
       }}
       onKeyDown={(e) => {
+        if ((e.target as Element).closest("dialog")) return
         if (e.key === "Escape" && interactive) toggle()
         if (
           (e.ctrlKey || e.metaKey) &&
