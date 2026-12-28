@@ -3,9 +3,12 @@ import { parseArgs } from "node:util"
 import { version } from "../../package.json"
 import type { ProjectCore } from "../builder/core"
 import { ProjectError, type SiteIssue } from "../builder/document"
+import { create } from "./create"
 import { CliError, fail, type IO, output, type Report } from "./output"
+import { parseJson } from "./project-file"
 
 const help = `GooseUI local project CLI
+  create <directory> [--preset local-business] [--locale ru|en] [--dry-run]
   list [--category headers]
   check [--project gooseui.project.json] [--release]
   --help | --version
@@ -26,6 +29,9 @@ function args(argv: string[]) {
       category: value,
       project: value,
       release: flag,
+      preset: value,
+      locale: value,
+      "dry-run": flag,
     },
   })
   const [name, ...params] = positionals
@@ -34,6 +40,7 @@ function args(argv: string[]) {
     help: ["help"],
     version: ["version"],
     list: ["category"],
+    create: ["preset", "locale", "dry-run"],
     check: ["project", "release"],
   }
   if (!Object.hasOwn(options, command)) fail(2, "unknown_command", "command")
@@ -45,16 +52,13 @@ function args(argv: string[]) {
     )
       fail(2, "invalid_option", token.name)
   }
-  if (params.length || ((values.help || values.version) && name))
+  if (
+    params.length !== (command === "create" ? 1 : 0) ||
+    params.some((p) => !p.trim()) ||
+    ((values.help || values.version) && name)
+  )
     fail(2, "invalid_arguments", "command")
   return { values, command, params }
-}
-export function parseJson(text: string) {
-  try {
-    return JSON.parse(text) as unknown
-  } catch {
-    fail(1, "invalid_json", "project")
-  }
 }
 function releaseIssues(value: unknown, path = ""): SiteIssue[] {
   if (value && typeof value === "object")
@@ -70,7 +74,7 @@ function releaseIssues(value: unknown, path = ""): SiteIssue[] {
   return []
 }
 async function execute(
-  { values, command }: ReturnType<typeof args>,
+  { values, command, params }: ReturnType<typeof args>,
   core: ProjectCore,
 ): Promise<Report> {
   if (command === "help") return { data: { help } }
@@ -83,6 +87,14 @@ async function execute(
     if (!variants.length) fail(2, "unknown_category", "category")
     return { data: { variants } }
   }
+  if (command === "create")
+    return create(
+      core,
+      params[0],
+      values.preset,
+      values.locale,
+      values["dry-run"],
+    )
   const file = values.project ?? "gooseui.project.json"
   const doc = core.parseProject(parseJson(await readFile(file, "utf8")))
   const issues = values.release ? releaseIssues(doc) : []
