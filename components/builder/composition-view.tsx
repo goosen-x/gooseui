@@ -6,6 +6,7 @@ import {
   analyzeComposition,
   type CompositionDocument,
   type CompositionItem,
+  type Layout,
 } from "@/lib/blocks/composition"
 import { readCell } from "@/lib/blocks/contracts/composition"
 import { Button } from "@/registry/gooseui/ui/button"
@@ -24,6 +25,7 @@ const words = {
   ru: {
     price: "Цена",
     feature: "Условие",
+    description: "Описание",
     yes: "Да",
     no: "Нет",
     na: "Не применимо",
@@ -35,6 +37,7 @@ const words = {
   en: {
     price: "Price",
     feature: "Feature",
+    description: "Description",
     yes: "Yes",
     no: "No",
     na: "Not applicable",
@@ -49,7 +52,9 @@ const words = {
 export function CompositionView({
   doc,
   locale,
+  layoutNote,
 }: {
+  layoutNote?: (layout: Layout) => React.ReactNode
   doc: CompositionDocument
   locale: "ru" | "en"
 }) {
@@ -155,6 +160,8 @@ export function CompositionView({
       return (
         <div className={s.grouped}>
           {priced && group("price", t.price, (i) => i.price ?? t.unknown)}
+          {items.some((i) => i.description) &&
+            group("description", t.description, (i) => i.description ?? "—")}
           {separate.map((id) => group(id, label(id), (i) => cell(i, id)))}
           {items.some((item) => item.action) && (
             <div className={s.actions}>
@@ -187,6 +194,14 @@ export function CompositionView({
             </TableRow>
           </TableHeader>
           <TableBody>
+            {items.some((i) => i.description) && (
+              <TableRow>
+                <TableHead scope="row">{t.description}</TableHead>
+                {items.map((i) => (
+                  <TableCell key={i.id}>{i.description ?? "—"}</TableCell>
+                ))}
+              </TableRow>
+            )}
             {separate.map((id) => (
               <TableRow key={id}>
                 <TableHead scope="row">{label(id)}</TableHead>
@@ -249,6 +264,7 @@ export function CompositionView({
       data-layout={best.layout}
       data-presentation={best.presentation}
     >
+      {layoutNote?.(best.layout)}
       {view()}
       {shared.length > 0 && (
         <p className={s.shared}>

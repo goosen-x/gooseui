@@ -1,109 +1,65 @@
-import { useLocale } from "next-intl"
-import type { Dict, Localized } from "@/i18n/dict"
-import { pick } from "@/i18n/dict"
-import type { Locale } from "@/i18n/routing"
 import { DetailsAccordion } from "@/registry/gooseui/ui/details-accordion"
+import s from "./home.module.css"
 
-const faqs: { question: Localized; answer: Localized }[] = [
-  {
-    question: {
-      en: "What is GooseUI?",
-      ru: "Что такое GooseUI?",
-    },
-    answer: {
-      en: "GooseUI is an open-source library of React components built on top of shadcn/ui. Components are copied into your project, giving you full control over the code.",
-      ru: "GooseUI — библиотека React-компонентов с открытым кодом на базе shadcn/ui. Компоненты копируются в ваш проект, так что код полностью под вашим контролем.",
-    },
-  },
-  {
-    question: {
-      en: "How do I install components?",
-      ru: "Как установить компоненты?",
-    },
-    answer: {
-      en: "Use shadcn CLI: npx shadcn@latest add @gooseui/button. The component will be added to the components/ui folder of your project.",
-      ru: "Через shadcn CLI: npx shadcn@latest add @gooseui/button. Компонент появится в папке components/ui вашего проекта.",
-    },
-  },
-  {
-    question: {
-      en: "Can I customize styles?",
-      ru: "Можно ли менять стили?",
-    },
-    answer: {
-      en: "Yes, completely. Components use Tailwind CSS and CSS variables. You can change any styles since the code is in your project.",
-      ru: "Да, как угодно. Компоненты построены на Tailwind CSS и CSS-переменных, а код лежит в вашем проекте, так что менять можно любые стили.",
-    },
-  },
-  {
-    question: {
-      en: "What technologies are used?",
-      ru: "Какие технологии используются?",
-    },
-    answer: {
-      en: "React 19, TypeScript and Tailwind CSS v4 on top of native HTML: <details>, <dialog>, popover, :has(), scroll-driven animations and View Transitions. No Radix and no Motion. Colors come from shadcn CSS variables.",
-      ru: "React 19, TypeScript и Tailwind CSS v4 поверх нативного HTML: <details>, <dialog>, popover, :has(), scroll-driven animations и View Transitions. Без Radix и Motion. Цвета из CSS-переменных shadcn.",
-    },
-  },
-  {
-    question: {
-      en: "Is it free?",
-      ru: "Это бесплатно?",
-    },
-    answer: {
-      en: "Yes, GooseUI is completely free and open source. Use it in personal and commercial projects without restrictions.",
-      ru: "Да, GooseUI полностью бесплатный и с открытым исходным кодом. Используйте в личных и коммерческих проектах без ограничений.",
-    },
-  },
-  {
-    question: {
-      en: "Is it compatible with shadcn/ui?",
-      ru: "Совместим ли он с shadcn/ui?",
-    },
-    answer: {
-      en: "Yes, GooseUI is built on the same architecture as shadcn/ui. You can use components from both libraries in one project.",
-      ru: "Да, GooseUI построен на той же архитектуре, что и shadcn/ui. Компоненты обеих библиотек можно использовать в одном проекте.",
-    },
-  },
-]
-
-const en = {
-  description: "Answers to common questions about GooseUI",
-}
-const content: Dict<typeof en> = {
-  en,
-  ru: {
-    description: "Ответы на частые вопросы о GooseUI",
-  },
-}
-
-export function FAQ() {
-  const locale = useLocale()
-  const t = content[locale as Locale]
-  const items = faqs.map((faq, index) => ({
-    id: `faq-${index}`,
-    title: pick(faq.question, locale),
-    content: <p>{pick(faq.answer, locale)}</p>,
-    defaultOpen: index === 0,
-  }))
-
+export function FAQ({ ru }: { ru: boolean }) {
+  const questions = ru
+    ? [
+        [
+          "Как установить компонент в проект на React?",
+          "Откройте компонент в каталоге и выберите Tailwind или CSS Modules. Скопируйте команду установки и выполните её в проекте с настроенным shadcn/ui. Пример импорта есть на той же странице.",
+        ],
+        [
+          "Подойдёт ли GooseUI для сайта без React?",
+          "Да. Если у примера есть вкладка HTML + CSS, скопируйте разметку и стили. Для интерактивных примеров там же есть обычный JavaScript. Сборщик не нужен.",
+        ],
+        [
+          "Чем компонент отличается от блока?",
+          "Компонент решает одну задачу, например выбор даты. Блок объединяет элементы в секцию страницы, например тарифы, меню или ответы на вопросы.",
+        ],
+        [
+          "Можно использовать свой дизайн?",
+          "Да. Цвета и скругления берутся из CSS-переменных темы. Для отдельных изменений можно править файлы компонента в своём проекте.",
+        ],
+        [
+          "Что уже работает в GooseUI Core?",
+          "Прототип проверяет структуру страницы и совместимость блоков, а для тарифов предлагает раскладку по содержанию. Локальный CLI умеет создать и проверить проект, показать каталог, добавить секцию и заменить её макет. Отдельного пакета CLI пока нет.",
+        ],
+      ]
+    : [
+        [
+          "How do I add a component to a React app?",
+          "Choose a component and select Tailwind or CSS Modules. Copy its install command and run it in a project configured for shadcn/ui. The same page shows how to import it.",
+        ],
+        [
+          "Can I use GooseUI without React?",
+          "Yes. Where the HTML + CSS tab is available, copy the markup and styles. Interactive examples also include plain JavaScript when needed. No build step is required.",
+        ],
+        [
+          "How is a block different from a component?",
+          "A component solves a single problem like choosing a date. A block brings elements together into a page section such as pricing, a menu or an FAQ.",
+        ],
+        [
+          "Can I use my own design?",
+          "Yes. Colors and radii come from theme variables. For more specific changes, edit the component files in your own project.",
+        ],
+        [
+          "What can GooseUI Core do today?",
+          "The prototype checks page structure and block compatibility and picks a layout for pricing content. The local CLI can create and check projects, list layouts, add sections and replace layouts. A standalone CLI package is still in development.",
+        ],
+      ]
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">FAQ</h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t.description}
-          </p>
-        </div>
-
+    <section id="faq" className={s.section}>
+      <div className={s.split}>
+        <h2>{ru ? "Частые вопросы" : "Frequently asked questions"}</h2>
         <DetailsAccordion
           variant="framed"
-          numbered
           name="landing-faq"
-          items={items}
-          // The numbers of the component are too pale to read on this background
-          className="mx-auto max-w-4xl [&_details:not([open])>summary_.font-mono]:text-muted-foreground/85"
+          items={questions.map(([title, content], i) => ({
+            id: "home-" + i,
+            title,
+            content,
+            defaultOpen: i === 0,
+          }))}
         />
       </div>
     </section>
