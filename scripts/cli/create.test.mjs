@@ -39,3 +39,13 @@ test("stale writes and failed verification leave the original intact",async t=>{
  assert.equal(readFileSync(file,"utf8"),"new")
  assert.deepEqual(readdirSync(dir),["doc.json"])
 })
+test("an interrupted write cleans up its own temp file",async t=>{
+ const {saveProject}=await import("../../lib/cli/project-file.ts")
+ const dir=temp(t),file=join(dir,"doc.json")
+ writeFileSync(file,"original")
+ // Node streams the iterable in chunks to the newly opened file.
+ const broken=(async function*(){yield "partial";throw new Error("ENOSPC")})()
+ await assert.rejects(saveProject(file,"original",broken,()=>{}),/ENOSPC/)
+ assert.deepEqual(readdirSync(dir),["doc.json"])
+ assert.equal(readFileSync(file,"utf8"),"original")
+})

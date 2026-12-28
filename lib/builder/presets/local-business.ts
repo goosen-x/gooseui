@@ -41,7 +41,7 @@ export function localBusiness(locale: SiteDocument["locale"]): SiteDocument {
       },
       start: {
         title: ru ? "Стоматология для всей семьи" : "Family dentistry",
-        action: { label: services, target },
+        action: { label: services, target: { ...target } },
       },
       services: {
         title: services,

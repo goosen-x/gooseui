@@ -1,7 +1,9 @@
+import { isUtf8 } from "node:buffer"
 import { randomUUID } from "node:crypto"
 import {
   link,
   lstat,
+  open,
   readdir,
   readFile,
   rename,
@@ -11,6 +13,11 @@ import {
 import { dirname, join, parse, resolve, sep } from "node:path"
 import { fail } from "./output"
 
+export async function readText(file: string) {
+  const bytes = await readFile(file)
+  if (!isUtf8(bytes)) fail(1, "invalid_utf8", "project")
+  return bytes.toString("utf8")
+}
 export function parseJson(text: string) {
   try {
     return JSON.parse(text) as unknown
@@ -67,9 +74,15 @@ export async function saveProject(
   await writeFile(lock, "", { flag: "wx", mode: 0o600 })
   try {
     const mode = expected === null ? 0o600 : (await lstat(file)).mode & 0o777
-    await writeFile(temp, next, { flag: "wx", mode })
+    const handle = await open(temp, "wx", mode)
+    let moved = false
     try {
-      const bytes = await readFile(temp, "utf8")
+      try {
+        await handle.writeFile(next)
+      } finally {
+        await handle.close()
+      }
+      const bytes = await readText(temp)
       if (bytes !== next) fail(3, "incomplete_write", "project")
       verify(parseJson(bytes))
       await checkPath(file)
@@ -77,16 +90,14 @@ export async function saveProject(
         await checkEmpty(dirname(file), [lock, temp])
         await link(temp, file)
       } else {
-        if ((await readFile(file, "utf8")) !== expected)
+        if ((await readText(file)) !== expected)
           fail(3, "project_changed", "project")
         await rename(temp, file)
-        return
+        moved = true
       }
-    } catch (error) {
-      await unlink(temp)
-      throw error
+    } finally {
+      if (!moved) await unlink(temp)
     }
-    await unlink(temp)
   } finally {
     await unlink(lock)
   }

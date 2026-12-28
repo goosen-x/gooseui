@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises"
 import { parseArgs } from "node:util"
 import { version } from "../../package.json"
 import type { ProjectCore } from "../builder/core"
@@ -6,7 +5,7 @@ import { ProjectError, type SiteIssue } from "../builder/document"
 import { changeProject } from "./change"
 import { create } from "./create"
 import { CliError, fail, type IO, output, type Report } from "./output"
-import { checkPath, parseJson } from "./project-file"
+import { checkPath, parseJson, readText } from "./project-file"
 
 const help = `GooseUI local project CLI
   create <directory> [--preset local-business] [--locale ru|en] [--dry-run]
@@ -14,7 +13,7 @@ const help = `GooseUI local project CLI
   check [--project gooseui.project.json] [--release]
   add <variant> --id <section> [--before <section>] [--content <file>]
   replace <section> <variant>
-  Both edits accept --project <file> and --dry-run.
+  Both edits accept --project <file> and --dry-run. Use --if-revision <hash> to apply a preview.
   --help | --version
 Use --json for one machine-readable result. Release checks flag demo content.
 Document checks do not test a running website or form delivery.`
@@ -39,6 +38,7 @@ function args(argv: string[]) {
       preset: value,
       locale: value,
       "dry-run": flag,
+      "if-revision": value,
     },
   })
   const [name, ...params] = positionals
@@ -47,8 +47,8 @@ function args(argv: string[]) {
     help: ["help"],
     version: ["version"],
     list: ["category"],
-    add: ["project", "dry-run", "id", "before", "content"],
-    replace: ["project", "dry-run"],
+    add: ["if-revision", "project", "dry-run", "id", "before", "content"],
+    replace: ["if-revision", "project", "dry-run"],
     create: ["preset", "locale", "dry-run"],
     check: ["project", "release"],
   }
@@ -82,6 +82,9 @@ function releaseIssues(value: unknown, path = ""): SiteIssue[] {
     )
   if (
     typeof value === "string" &&
+    !["id", "contentId", "sectionId", "variant"].includes(
+      path.split(".").at(-1) ?? "",
+    ) &&
     (/^(demo|demo clinic|демо-клиника|todo|tbd|lorem ipsum)$/i.test(value) ||
       /\.example(?:$|\/)|example\.(com|org|net)\b|^tel:\+?\d?0{6}/i.test(value))
   )
@@ -112,7 +115,7 @@ async function execute(
     )
   const file = values.project ?? "gooseui.project.json"
   await checkPath(file)
-  const bytes = await readFile(file, "utf8")
+  const bytes = await readText(file)
   const doc = core.parseProject(parseJson(bytes))
   if (command === "add" || command === "replace")
     return changeProject(core, doc, file, bytes, {
@@ -121,6 +124,7 @@ async function execute(
       variant: params.at(-1)!,
       before: values.before,
       content: values.content,
+      revision: values["if-revision"],
       dryRun: !!values["dry-run"],
     })
   const issues = values.release ? releaseIssues(doc) : []
@@ -136,7 +140,7 @@ async function execute(
 }
 export async function run(argv: string[], io: IO, core: ProjectCore) {
   const json = argv.includes("--json")
-  let command = argv[0] ?? "help"
+  let command = argv.find((arg) => !arg.startsWith("-")) ?? "help"
   try {
     const options = args(argv)
     command = options.command

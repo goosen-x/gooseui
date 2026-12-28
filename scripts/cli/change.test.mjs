@@ -68,3 +68,26 @@ test("accept explicit section content from a file",t=>{
  run(0,"add","benefits-01","--id","other","--content",source)
  assert.deepEqual(JSON.parse(read()).content.other,content)
 })
+test("a revision protects the preview including external content", t=>{
+ const {file,dir,run,read}=project(t)
+ const path=join(dir,"section.json")
+ const content=JSON.parse(read()).content.services
+ writeFileSync(path,JSON.stringify(content))
+ const args=["add","benefits-01","--id","other","--content",path]
+ const {revision}=run(0,...args,"--dry-run").data
+ assert.match(revision,/^[a-f0-9]{64}$/)
+ writeFileSync(path,JSON.stringify({...content,title:"edited"}))
+ run(3,...args,"--if-revision",revision)
+ const next=run(0,...args,"--dry-run").data.revision
+ writeFileSync(file,read()+" ")
+ run(3,...args,"--if-revision",next)
+ run(0,...args,"--if-revision",run(0,...args,"--dry-run").data.revision)
+})
+test("reject invalid UTF-8 before parsing or editing", t=>{
+ const {file,read,run}=project(t)
+ const buf=Buffer.from(read())
+ buf[buf.indexOf("Демо")]=255
+ writeFileSync(file,buf)
+ run(1,"replace","top","header-20")
+ assert.deepEqual(readFileSync(file),buf)
+})

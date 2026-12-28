@@ -1,10 +1,10 @@
-import { readFile } from "node:fs/promises"
+import { createHash } from "node:crypto"
 import type { ProjectCore } from "../builder/core"
 import { type SiteDocument, serializeProject } from "../builder/document"
 import type { Change } from "../builder/operations"
 import { businessExample } from "../builder/presets/local-business"
 import { CliError, fail } from "./output"
-import { parseJson, saveProject } from "./project-file"
+import { parseJson, readText, saveProject } from "./project-file"
 
 type Edit = {
   command: "add" | "replace"
@@ -12,6 +12,7 @@ type Edit = {
   variant: string
   before?: string
   content?: string
+  revision?: string
   dryRun: boolean
 }
 
@@ -19,7 +20,7 @@ async function example(core: ProjectCore, doc: SiteDocument, edit: Edit) {
   const variants = core.listVariants()
   const category = variants.find((v) => v.id === edit.variant)?.category
   if (!category) fail(1, "unknown_variant", "variant")
-  if (edit.content) return parseJson(await readFile(edit.content, "utf8"))
+  if (edit.content) return parseJson(await readText(edit.content))
   const sample = businessExample(category, doc.locale)
   if (sample) return sample
   const source = doc.pages[0].sections.find((s) =>
@@ -47,6 +48,11 @@ export async function changeProject(
           before,
           content: await example(core, doc, edit),
         }
+  const revision = createHash("sha256")
+    .update(JSON.stringify([bytes, change]))
+    .digest("hex")
+  if (edit.revision && edit.revision !== revision)
+    fail(3, "project_changed", "project")
   const result = core.applyChange(doc, change)
   if (!result.ok)
     throw new CliError(1, result.issues, { alternatives: result.alternatives })
@@ -69,6 +75,7 @@ export async function changeProject(
     changed: result.changed && !dryRun,
     data: {
       file,
+      revision,
       id,
       from: from?.variant,
       to: variant,

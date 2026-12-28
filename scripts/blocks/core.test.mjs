@@ -24,3 +24,18 @@ test("a failed replacement preserves the input and only suggests allowed variant
  assert.throws(()=>restricted.parseProject(core.applyChange(doc,{type:"replace",id:"top",variant:"header-14"}).value),/unavailable_variant/)
  assert.equal(core.checkVariant("hero-15",doc.content.start)[0].code,"missing_image")
 })
+test("an edit never silently migrates an unsupported document",()=>{
+ const doc=core.createProject("local-business","ru")
+ doc.pages[0].sections[0].version=2
+ const result=core.applyChange(doc,{type:"replace",id:"top",variant:"header-16"})
+ assert.equal(result.ok,false)
+ assert.equal(result.issues[0].code,"unsupported_version")
+})
+test("the snapshot determines suggestions and links have independent targets",()=>{
+ const doc=core.createProject("local-business","ru")
+ assert.notEqual(doc.content.top.links[0].target,doc.content.start.action.target)
+ const result=core.applyChange(doc,{type:"replace",id:"top",variant:"footer-01"})
+ assert(result.alternatives.includes("header-20"))
+ const add=core.applyChange(doc,{type:"add",id:"new",variant:"benefits-04",content:doc.content.services})
+ assert(add.alternatives.includes("benefits-01"))
+})

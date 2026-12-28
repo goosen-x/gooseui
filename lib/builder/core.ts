@@ -70,15 +70,33 @@ export function createCore(snapshot: CatalogSnapshot) {
       return variant.check?.(result.data) ?? []
     },
     applyChange(doc: SiteDocument, change: Change): Result {
+      const inputIssues = validate(doc)
+      if (inputIssues.length)
+        return { ok: false, value: doc, issues: inputIssues }
       const result = applyChange(doc, change)
-      if (!result.ok)
-        return {
-          ...result,
-          alternatives: result.alternatives?.filter((id) => allowed.has(id)),
-        }
-      const issues = available(result.value)
-      if (issues.length) return { ok: false, value: doc, issues }
-      return result
+      const issues = result.ok ? available(result.value) : result.issues
+      if (!issues.length) return result
+      const failure = { ok: false as const, value: doc, issues }
+      if (change.type !== "add" && change.type !== "replace") return failure
+      const current =
+        change.type === "add"
+          ? undefined
+          : doc.pages[0].sections.find((s) => s.id === change.id)?.variant
+      if (change.type === "replace" && !current) return failure
+      const category = getVariant(current ?? change.variant)?.category
+      const alternatives = [...allowed.values()]
+        .filter((v) => {
+          if (
+            v.category !== category ||
+            v.id === current ||
+            v.id === change.variant
+          )
+            return false
+          const trial = applyChange(doc, { ...change, variant: v.id })
+          return trial.ok && !available(trial.value).length
+        })
+        .map((v) => v.id)
+      return { ...failure, alternatives }
     },
   }
 }
