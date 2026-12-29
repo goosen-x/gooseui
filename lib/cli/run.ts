@@ -1,10 +1,11 @@
 import { stat } from "node:fs/promises"
 import { parseArgs } from "node:util"
 import { version } from "../../package.json"
+import type { Company } from "../builder/company"
 import type { ProjectCore } from "../builder/core"
-import { ProjectError, type SiteIssue } from "../builder/document"
+import { ProjectError } from "../builder/document"
 import { maxInput } from "../builder/export/manifest"
-import { changeProject } from "./change"
+import { changeProject, commitChange } from "./change"
 import { create } from "./create"
 import { CliError, fail, type IO, output, type Report } from "./output"
 import { checkPath, parseJson, readText } from "./project-file"
@@ -16,9 +17,11 @@ const help = `GooseUI local project CLI
   export --out <directory> [--project gooseui.project.json] [--dry-run]
   add <variant> --id <section> [--before <section>] [--content <file>]
   replace <section> <variant>
-  Both edits accept --project <file> and --dry-run. Use --if-revision <hash> to apply a preview.
+  auto [--id <section>] [--width 1280]
+  company --content <fields.json>
+  All edits accept --project <file> and --dry-run. Use --if-revision <hash> to apply a preview.
   --help | --version
-Use --json for one machine-readable result. Release checks flag demo content.
+Use --json for one machine-readable result. Release checks flag demo content, missing resources, unresolved links and disconnected forms.
 Document checks do not test a running website or form delivery.`
 
 function args(argv: string[]) {
@@ -36,6 +39,7 @@ function args(argv: string[]) {
       project: value,
       out: value,
       release: flag,
+      width: value,
       id: value,
       before: value,
       content: value,
@@ -51,6 +55,8 @@ function args(argv: string[]) {
     help: ["help"],
     version: ["version"],
     list: ["category"],
+    auto: ["if-revision", "project", "dry-run", "id", "width"],
+    company: ["if-revision", "project", "dry-run", "content"],
     add: ["if-revision", "project", "dry-run", "id", "before", "content"],
     replace: ["if-revision", "project", "dry-run"],
     create: ["preset", "locale", "dry-run"],
@@ -73,6 +79,11 @@ function args(argv: string[]) {
         : command === "create" || command === "add"
           ? 1
           : 0) ||
+    (command === "company" && !values.content) ||
+    (command === "auto" &&
+      values.width !== undefined &&
+      (!Number.isSafeInteger(Number(values.width)) ||
+        Number(values.width) < 1)) ||
     (command === "add" && !values.id) ||
     (command === "export" && !values.out) ||
     params.some((p) => !p.trim()) ||
@@ -80,22 +91,6 @@ function args(argv: string[]) {
   )
     fail(2, "invalid_arguments", "command")
   return { values, command, params }
-}
-function releaseIssues(value: unknown, path = ""): SiteIssue[] {
-  if (value && typeof value === "object")
-    return Object.entries(value).flatMap(([key, v]) =>
-      releaseIssues(v, path ? path + "." + key : key),
-    )
-  if (
-    typeof value === "string" &&
-    !["id", "contentId", "sectionId", "variant"].includes(
-      path.split(".").at(-1) ?? "",
-    ) &&
-    (/^(demo|demo clinic|демо-клиника|todo|tbd|lorem ipsum)$/i.test(value) ||
-      /\.example(?:$|\/)|example\.(com|org|net)\b|^tel:\+?\d?0{6}/i.test(value))
-  )
-    return [{ code: "placeholder", path }]
-  return []
 }
 async function execute(
   { values, command, params }: ReturnType<typeof args>,
@@ -129,6 +124,28 @@ async function execute(
     const { exportProject } = await import("./export")
     return exportProject(doc, file, values.out!, !!values["dry-run"])
   }
+  if (command === "auto" || command === "company") {
+    const change =
+      command === "auto"
+        ? ({
+            type: command,
+            id: values.id,
+            width: Number(values.width ?? 1280),
+          } as const)
+        : ({
+            type: command,
+            values: parseJson(await readText(values.content!)) as Company,
+          } as const)
+    return commitChange(
+      core,
+      doc,
+      file,
+      bytes,
+      change,
+      values["if-revision"],
+      !!values["dry-run"],
+    )
+  }
   if (command === "add" || command === "replace")
     return changeProject(core, doc, file, bytes, {
       command,
@@ -139,7 +156,7 @@ async function execute(
       revision: values["if-revision"],
       dryRun: !!values["dry-run"],
     })
-  const issues = values.release ? releaseIssues(doc) : []
+  const issues = values.release ? core.audit(doc) : []
   if (issues.length) throw new CliError(1, issues)
   return {
     data: {

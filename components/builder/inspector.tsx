@@ -15,7 +15,15 @@ import {
   ToggleGroupItem,
 } from "@/registry/gooseui/ui/toggle-group"
 import s from "./editor.module.css"
-import { core, kind, localId, nextId, sectionName } from "./model"
+import {
+  core,
+  kind,
+  layoutName,
+  localId,
+  nextId,
+  reasonText,
+  sectionName,
+} from "./model"
 
 const names: Record<string, string> = {
   title: "Заголовок",
@@ -84,53 +92,6 @@ const names: Record<string, string> = {
   logo: "Логотип",
   signup: "Подписка",
   buttons: "Кнопки",
-}
-const layouts: Record<string, string> = {
-  Floating: "Плавающая",
-  Centered: "По центру",
-  Simple: "Простой",
-  "Two-Tier": "Два уровня",
-  Split: "В две колонки",
-  Cover: "Обложка",
-  Classic: "Классический",
-  Wide: "На всю ширину",
-  Columns: "Колонки",
-  Bento: "Плитка",
-  Accordion: "Аккордеон",
-  Cards: "Карточки",
-  List: "Список",
-  "Beside the title": "Рядом с заголовком",
-  "In one frame": "В одной рамке",
-  Contacts: "Контакты",
-  "One line": "В одну строку",
-  "Open answers": "Открытые ответы",
-  Steps: "Шаги",
-  Timeline: "Хронология",
-  Panel: "Панель",
-  Bar: "Строка",
-  Table: "Таблица",
-  "Price list": "Прайс-лист",
-  "Cards with photos": "С фото",
-  Grid: "Сетка",
-  "Text and photo": "Текст и фото",
-  "Wide photo": "Широкое фото",
-  "Photo mosaic": "Мозаика",
-  Captions: "С подписями",
-  Strip: "Лента",
-  Rows: "Строки",
-  "Pick and see": "С выбором",
-  "Auto layout": "Автоматический",
-  Numbers: "Цифры",
-  "Beside the text": "Рядом с текстом",
-  "With a photo": "С фото",
-  Portraits: "Портреты",
-  "Request form": "Форма",
-  "Form on a photo": "Форма на фото",
-  "Logo row": "В ряд",
-  "Moving row": "Бегущая строка",
-  Slider: "Слайдер",
-  Signup: "Подписка",
-  Map: "Карта",
 }
 const reserved = new Set([
   "id",
@@ -445,6 +406,38 @@ function Value({
       ))}
     </div>
   )
+  if ("delivery" in data)
+    return (
+      <div className={s.fields}>
+        {children}
+        <TextValue
+          ru={ru}
+          label={ru ? "Обработчик формы (HTTPS)" : "Form endpoint (HTTPS)"}
+          path={path ? path + ".delivery" : "delivery"}
+          long={false}
+          value={
+            data.delivery === "demo"
+              ? ""
+              : String((data.delivery as ObjectValue).endpoint)
+          }
+          update={(endpoint, group) =>
+            update(
+              { ...data, delivery: endpoint ? { endpoint } : "demo" },
+              group,
+            )
+          }
+        />
+        <p className="text-xs text-muted-foreground">
+          {data.delivery === "demo"
+            ? ru
+              ? "Деморежим. Заявки не отправляются."
+              : "Demo mode. No data is sent."
+            : ru
+              ? "После экспорта заявки уйдут по этому адресу. Не указывайте секреты."
+              : "After export, submissions go here. Do not include secrets."}
+        </p>
+      </div>
+    )
   if (!path || /\.\d+$/.test(path)) return children
   return (
     <DetailsAccordionItem title={label} defaultOpen={name === "brand"}>
@@ -458,6 +451,7 @@ type Props = {
   doc: SiteDocument
   section: SiteSection
   change: (change: Change, id: string, group?: string) => boolean
+  suggestion: ReturnType<typeof core.recommend>[number]
   candidate?: string
   tryLayout: (id?: string) => void
 }
@@ -467,6 +461,7 @@ export function Inspector({
   ru,
   change,
   candidate,
+  suggestion,
   tryLayout,
 }: Props) {
   const { id, contentId, variant } = section
@@ -480,7 +475,9 @@ export function Inspector({
   return (
     <div className={s.inspector} key={id}>
       <div className={s.row}>
-        <h2>{sectionName(section, ru)}</h2>
+        <h2 id="inspector-title" tabIndex={-1}>
+          {sectionName(section, ru)}
+        </h2>
         <div className={s.tools}>
           {!["header", "footer", "hero"].includes(category) && (
             <Button
@@ -521,11 +518,28 @@ export function Inspector({
         >
           {options.map((v) => (
             <SelectOption key={v.id} value={v.id}>
-              {ru ? (layouts[v.title] ?? v.title) : v.title}
+              {layoutName(v.id, ru)}
             </SelectOption>
           ))}
         </Select>
       </Field>
+      {!candidate && suggestion.variant !== variant && (
+        <div className="grid gap-1">
+          <p className="text-sm text-muted-foreground">
+            {reasonText[suggestion.reason][ru ? 0 : 1]}
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-auto min-h-8 whitespace-normal"
+            onClick={() => tryLayout(suggestion.variant)}
+          >
+            {ru
+              ? "Примерить «" + layoutName(suggestion.variant, ru) + "»"
+              : "Try " + layoutName(suggestion.variant, ru)}
+          </Button>
+        </div>
+      )}
       {candidate && (
         <div className={s.tools}>
           <Button

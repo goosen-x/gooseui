@@ -25,7 +25,7 @@ import {
 } from "@/registry/gooseui/ui/dialog"
 import { Input } from "@/registry/gooseui/ui/input"
 import s from "./editor.module.css"
-import { localId, type Snapshot, snapshot } from "./model"
+import { core, localId, type Snapshot, snapshot } from "./model"
 
 const messages = {
   loading: ["Открываем проект…", "Opening project…"],
@@ -274,6 +274,12 @@ function NextExport({ doc, ru }: { doc: SiteDocument; ru: boolean }) {
   useEffect(() => () => request.current?.abort(), [])
   const label = ru ? "Экспорт в Next.js" : "Export to Next.js"
   const warnings = open ? exportWarnings(exportNotes(doc), ru) : []
+  if (open && core.audit(doc).length)
+    warnings.unshift(
+      ru
+        ? "Перед публикацией откройте «Проверку сайта» в панели секций. Исходники можно скачать сейчас."
+        : "Review Check site in the Sections panel before publishing. You can download the source now.",
+    )
   function toggle(next: boolean) {
     if (!next) {
       request.current?.abort()

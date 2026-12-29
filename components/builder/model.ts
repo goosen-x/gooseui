@@ -152,3 +152,70 @@ export function snapshot(doc: SiteDocument, id?: string): Snapshot {
 }
 export const categoryLabel = (category: Category, ru: boolean) =>
   kinds[category][ru ? 0 : 1]
+
+export const layouts: Record<string, string> = {
+  Floating: "Плавающая",
+  Centered: "По центру",
+  Simple: "Простой",
+  "Two-Tier": "Два уровня",
+  Split: "В две колонки",
+  Cover: "Обложка",
+  Classic: "Классический",
+  Wide: "На всю ширину",
+  Columns: "Колонки",
+  Bento: "Плитка",
+  Accordion: "Аккордеон",
+  Cards: "Карточки",
+  List: "Список",
+  "Beside the title": "Рядом с заголовком",
+  "In one frame": "В одной рамке",
+  Contacts: "Контакты",
+  "One line": "В одну строку",
+  "Open answers": "Открытые ответы",
+  Steps: "Шаги",
+  Timeline: "Хронология",
+  Panel: "Панель",
+  Bar: "Строка",
+  Table: "Таблица",
+  "Price list": "Прайс-лист",
+  "Cards with photos": "С фото",
+  Grid: "Сетка",
+  "Text and photo": "Текст и фото",
+  "Wide photo": "Широкое фото",
+  "Photo mosaic": "Мозаика",
+  Captions: "С подписями",
+  Strip: "Лента",
+  Rows: "Строки",
+  "Pick and see": "С выбором",
+  "Auto layout": "Автоматический",
+  Numbers: "Цифры",
+  "Beside the text": "Рядом с текстом",
+  "With a photo": "С фото",
+  Portraits: "Портреты",
+  "Request form": "Форма",
+  "Form on a photo": "Форма на фото",
+  "Logo row": "В ряд",
+  "Moving row": "Бегущая строка",
+  Slider: "Слайдер",
+  Signup: "Подписка",
+  Map: "Карта",
+}
+
+export const layoutName = (id: string, ru: boolean) => {
+  const title = variants.get(id)?.title ?? id
+  return ru ? (layouts[title] ?? title) : title
+}
+export const reasonText: Record<string, [string, string]> = {
+  navigation: ["Для длинного меню", "Room for longer menus"],
+  compact: ["Мало текста", "Short content"],
+  long: ["Для длинного текста", "Space for longer copy"],
+  narrow: ["Удобнее на телефоне", "Better fit on a phone"],
+  photo: ["Одна фотография", "Single image"],
+  photos: ["Несколько фотографий", "Multiple images"],
+  captions: ["Видны подписи к фото", "Visible photo captions"],
+  many: ["Много пунктов", "Many items"],
+  compare: ["Удобнее сравнивать", "Easier comparison"],
+  list: ["Компактный список", "Compact list"],
+  form: ["Есть форма", "Includes a form"],
+  compatible: ["Подходит для этих данных", "Fits this content"],
+}

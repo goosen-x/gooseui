@@ -12,9 +12,9 @@ import {
   Smartphone,
   Tablet,
 } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import type { CoreChange } from "@/lib/builder/core"
 import { type SiteDocument, siteThemes } from "@/lib/builder/document"
-import type { Change } from "@/lib/builder/operations"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Field, FieldLabel } from "@/registry/gooseui/ui/field"
 import { Select, SelectOption } from "@/registry/gooseui/ui/select"
@@ -32,6 +32,7 @@ import {
 import { Preview } from "./preview"
 import { ProjectFiles, useLocalProject } from "./project-files"
 import { SectionList } from "./section-list"
+import { SiteTools } from "./site-tools"
 
 const colors = [
   "Стандартная",
@@ -68,6 +69,10 @@ export function Editor({ ru }: { ru: boolean }) {
   const past = useRef<Snapshot[]>([])
   const future = useRef<Snapshot[]>([])
   const group = useRef("")
+  const suggestions = useMemo(
+    () => core.recommend(doc, Number(device)),
+    [doc, device],
+  )
   const sections = doc.pages[0].sections
   const section = sections.find((s) => s.id === id)!
   useEffect(() => {
@@ -103,7 +108,7 @@ export function Editor({ ru }: { ru: boolean }) {
     show(snapshot(doc, id))
     setPanel("fields")
   }
-  function change(action: Change, selection: string, field?: string) {
+  function change(action: CoreChange, selection: string, field?: string) {
     const result = core.applyChange(doc, action)
     if (!result.ok) {
       if (!field)
@@ -294,6 +299,14 @@ export function Editor({ ru }: { ru: boolean }) {
                 ))}
               </Select>
             </Field>
+            <SiteTools
+              doc={doc}
+              ru={ru}
+              width={Number(device)}
+              suggestions={suggestions}
+              select={select}
+              commit={(action) => change(action, id)}
+            />
           </div>
           <SectionList
             doc={doc}
@@ -360,6 +373,7 @@ export function Editor({ ru }: { ru: boolean }) {
             section={section}
             ru={ru}
             change={change}
+            suggestion={suggestions.find((s) => s.id === id)!}
             candidate={candidate}
             tryLayout={tryLayout}
           />

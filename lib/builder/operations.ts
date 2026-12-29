@@ -1,8 +1,10 @@
 import { getVariant, listVariants } from "./catalog"
+import { type Company, editCompany } from "./company"
 import type { SiteDocument, SiteIssue, SiteSection } from "./document"
 import { validateSite } from "./validate"
 
 export type Change =
+  | { type: "company"; values: Company }
   | { type: "settings"; theme?: SiteDocument["theme"]; title?: string }
   | {
       type: "add"
@@ -30,6 +32,7 @@ export type Result =
 function edit(next: SiteDocument, change: Change): SiteIssue | null {
   const { sections } = next.pages[0]
   const at = (id: string) => sections.findIndex((section) => section.id === id)
+  if (change.type === "company") return editCompany(next, change.values)
   if (change.type === "settings") {
     if (change.title !== undefined) next.pages[0].title = change.title
     if (change.theme !== undefined) next.theme = change.theme
