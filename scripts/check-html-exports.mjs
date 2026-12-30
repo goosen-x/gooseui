@@ -193,6 +193,56 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "card-fan"(page) {
+    const deck = page.locator(".goose-card-fan-deck")
+    const cards = deck.locator("button")
+    assert.equal(await cards.count(), 7)
+    await cards.last().press("Enter")
+    assert.equal(await deck.locator("[data-place]").count(), 3)
+    assert.equal(await cards.first().getAttribute("data-place"), "1")
+    await cards.last().press("Escape")
+    assert.equal(await deck.locator("button:enabled").count(), 7)
+    await cards.nth(3).press("Space")
+    await cards.nth(3).press("Enter")
+    assert.equal(await deck.locator("[data-place]").count(), 0)
+  },
+  async "star-field"(page, mode) {
+    const field = page.locator(".goose-star-field")
+    assert.equal(await field.locator("span").count(), 12)
+    assert.equal(await field.getAttribute("aria-hidden"), "true")
+    assert.equal(await field.evaluate((el) => getComputedStyle(el).colorScheme), "dark")
+    const frames = await field.evaluate((el) =>
+      el.getAnimations({ subtree: true }).map((animation) => {
+        const { duration, delay } = animation.effect.getTiming()
+        animation.pause()
+        const points = animation.effect.getKeyframes().map(({ offset }) => {
+          // Seek the second cycle so negative delays never put the clock before zero.
+          animation.currentTime = delay + (1 + offset) * duration
+          const node = animation.effect.target
+          const rect = node.getBoundingClientRect()
+          return {
+            x: rect.x + rect.width / 2,
+            y: rect.y + rect.height / 2,
+            opacity: Number(getComputedStyle(node).opacity),
+          }
+        })
+        return { duration, points }
+      }),
+    )
+    assert.equal(new Set(frames.map((f) => f.duration)).size, mode.motion === "reduce" ? 0 : 12)
+    const peaks = new Set()
+    for (const { points } of frames) {
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1]
+        const b = points[i]
+        if (b.opacity > 0.5) peaks.add([b.x.toFixed(1), b.y.toFixed(1)].join(","))
+        if (Math.hypot(a.x - b.x, a.y - b.y) > 0.1) {
+          assert(a.opacity + b.opacity < 0.0001, "Stars can move only between two invisible frames")
+        }
+      }
+    }
+    assert.equal(peaks.size, mode.motion === "reduce" ? 0 : 96)
+  },
   async "cart-popover"(page, mode) {
     const cart = (part) => page.locator(".goose-cart__" + part)
     const label = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.className)

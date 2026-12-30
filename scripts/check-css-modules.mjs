@@ -139,7 +139,14 @@ async function focusRings(page) {
         tag: el.outerHTML.slice(0, 80),
         visible: el.matches(":focus-visible"),
         range: el.matches("input[type=range]"),
+        // A fan keeps each hit target still and outlines its moving artwork.
+        // Check the actual outline, not the permanent shadow under every card.
         ring:
+          (el.closest('[data-slot="card-fan"]') && [...el.querySelectorAll("span")].some((layer) => {
+            const style = getComputedStyle(layer)
+            return style.outlineStyle === "solid" && Number.parseFloat(style.outlineWidth) >= 2 &&
+              style.outlineColor !== "transparent" && layer.getBoundingClientRect().width > 0
+          })) ||
           ring(own) ||
           wrappers.some((p) => ring(getComputedStyle(p))) ||
           [...el.parentElement.children].some(
@@ -202,6 +209,32 @@ async function exercise(page, slug) {
   const wait = (selector) =>
     page.waitForSelector(selector, { state: "visible" })
   switch (slug) {
+    case "card-fan": {
+      const deck = page.locator('[data-slot="card-fan"]')
+      const cards = deck.locator("button")
+      assert.equal(await cards.count(), 7)
+      await cards.last().press("Enter")
+      assert.equal(await deck.locator("[data-place]").count(), 3)
+      assert.equal(await cards.first().getAttribute("data-place"), "1")
+      await cards.last().press("Escape")
+      assert.equal(await deck.locator("button:enabled").count(), 7)
+      await cards.nth(3).press("Space")
+      await cards.nth(3).press("Enter")
+      assert.equal(await deck.locator("[data-place]").count(), 0)
+      break
+    }
+    case "star-field": {
+      const field = page.locator('[data-slot="star-field"]')
+      assert.equal(await field.getAttribute("aria-hidden"), "true")
+      assert.equal(await field.evaluate((el) => getComputedStyle(el).colorScheme), "dark")
+      assert.equal(await field.locator("span").count(), 12)
+      assert.equal(await field.evaluate((el) => getComputedStyle(el).pointerEvents), "none")
+      assert.equal(await field.evaluate((el) =>
+        el.getAnimations({ subtree: true }).length ===
+        (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 12)
+      ), true)
+      break
+    }
     case "slide-to-confirm":
       await page.locator("button").press("Enter")
       await wait('[data-status="done"]')

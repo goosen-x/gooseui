@@ -4,6 +4,74 @@
   "homepage": "https://gooseui.pro",
   "items": [
     {
+      "name": "card-fan",
+      "type": "registry:ui",
+      "title": "Card Fan",
+      "description": "A seven-card fan with a CSS hover wave, a staggered one- or three-card reveal and reshuffling.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/card-fan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card-fan-css",
+      "type": "registry:ui",
+      "title": "Card Fan (CSS Modules)",
+      "description": "A seven-card fan with a CSS hover wave, a staggered one- or three-card reveal and reshuffling.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/card-fan/card-fan.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card-fan/card-fan.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/card-fan/card-fan.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/card-fan/card-fan.module.css"
+        }
+      ]
+    },
+    {
+      "name": "star-field",
+      "type": "registry:ui",
+      "title": "Star Field",
+      "description": "A CSS sky with soft diffraction spikes and independently timed glints at 96 locations.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/star-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "star-field-css",
+      "type": "registry:ui",
+      "title": "Star Field (CSS Modules)",
+      "description": "A CSS sky with soft diffraction spikes and independently timed glints at 96 locations.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/star-field/star-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/star-field/star-field.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/star-field/star-field.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/star-field/star-field.module.css"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",

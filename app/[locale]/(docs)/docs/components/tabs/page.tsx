@@ -6,8 +6,6 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
-import { pick } from "@/i18n/dict"
-import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   TabsAccountDemo,
   TabsIconsDemo,
@@ -16,21 +14,6 @@ import {
 } from "./tabs-demo"
 
 type Props = { params: Promise<{ locale: string }> }
-const description = {
-  en: "Tabs organize related content into selectable panels. Native radio inputs handle selection and keyboard navigation. The active tab's pill glides to the new tab and takes its width, and the new panel fades in. There is a vertical layout and an underline variant.",
-  ru: "Tabs организуют связанное содержимое в переключаемые панели. Нативные радиокнопки отвечают за выбор и управление с клавиатуры. Подложка активной вкладки плавно переезжает к новой и подстраивается под её ширину, а новая панель мягко проявляется. Есть вертикальный вариант и вариант с подчёркиванием.",
-}
-
-export async function generateMetadata({ params }: Props) {
-  const { locale } = await params
-  return pageMetadata({
-    locale,
-    path: "/docs/components/tabs",
-    title: "Tabs",
-    description: pick(description, locale),
-  })
-}
-
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -48,7 +31,9 @@ export default async function Page({ params }: Props) {
       <div className="space-y-8">
         <DocsPageNav title="Tabs" />
         <p className="text-lg text-muted-foreground">
-          {pick(description, locale)}
+          {ru
+            ? "Tabs организуют связанное содержимое в переключаемые панели. Нативные радиокнопки отвечают за выбор и управление с клавиатуры. Подложка активной вкладки плавно переезжает к новой и подстраивается под её ширину, а новая панель мягко проявляется. Есть вертикальный вариант и вариант с подчёркиванием."
+            : "Tabs organize related content into selectable panels. Native radio inputs handle selection and keyboard navigation. The active tab's pill glides to the new tab and takes its width, and the new panel fades in. There is a vertical layout and an underline variant."}
         </p>
         <BrowserSupport
           title={ru ? "Поддержка браузеров" : "Browser support"}
@@ -127,7 +112,7 @@ export default async function Page({ params }: Props) {
             {ru ? "Вкладки с иконками" : "Tabs with icons"}
           </h3>
           <TabsIconsDemo />
-          <CodeBlock>{`<TabsList aria-label="Views">
+          <CodeBlock>{`<TabsList variant="navigation" aria-label="Views">
   <TabsTrigger value="overview" className="px-3">
     <LayoutDashboard aria-hidden="true" />
     Overview
@@ -200,11 +185,11 @@ export default async function Page({ params }: Props) {
             },
             {
               name: "TabsList variant",
-              type: '"default" | "underline"',
+              type: '"default" | "navigation" | "underline"',
               default: '"default"',
               description: ru
-                ? "default: подложка-пилюля на сером треке. underline: линия под активной вкладкой по общей черте."
-                : "default: a pill on a muted track. underline: a line under the active tab along a shared rule.",
+                ? "Вариант default выделяет вкладку светлой плашкой, navigation использует цвет и размеры меню, underline подчёркивает активную вкладку."
+                : "Use default for a neutral pill, navigation to match a primary menu, or underline for a line below the active tab.",
             },
             {
               name: "TabsList indicatorClassName",

@@ -277,7 +277,7 @@ export function TabsIconsDemo() {
   return (
     <div className={stage}>
       <Tabs defaultValue="overview" className="w-full max-w-md">
-        <TabsList aria-label={t.views}>
+        <TabsList variant="navigation" aria-label={t.views}>
           {items.map(({ value, label, Icon }) => (
             <TabsTrigger key={value} value={value} className="px-3">
               <Icon aria-hidden="true" />

@@ -105,6 +105,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/calendar/card-preview"),
     { ssr: false },
   ),
+  "card-fan": dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/card-fan/card-preview"),
+    { ssr: false },
+  ),
   carousel: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/carousel/card-preview"),
     { ssr: false },
@@ -576,6 +580,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   "split-button": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/split-button/card-preview"),
+    { ssr: false },
+  ),
+  "star-field": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/star-field/card-preview"),
     { ssr: false },
   ),
   "stat-counter": dynamic(

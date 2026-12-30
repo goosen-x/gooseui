@@ -1,5 +1,21 @@
 {
   "items": {
+    "card-fan": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "card-fan-css": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "star-field": {
+      "status": "accepted",
+      "comment": ""
+    },
+    "star-field-css": {
+      "status": "accepted",
+      "comment": ""
+    },
     "searchbar": {
       "status": "accepted",
       "comment": ""
