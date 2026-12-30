@@ -1,5 +1,12 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
+  "card-fan": ["CardFan", `<CardFan />`],
+  "star-field": [
+    "StarField",
+    `<div style={{ position: "relative", isolation: "isolate", minHeight: "18rem", width: "100%", borderRadius: "var(--radius)", border: "0.0625rem solid var(--border)" }}>
+      <StarField />
+    </div>`,
+  ],
   "contact-popover": [
     "ContactPopover",
     `<ContactPopover

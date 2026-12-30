@@ -6,7 +6,7 @@ const cx = (...names: (string | false | undefined)[]) =>
   names.filter(Boolean).join(" ")
 
 type Orientation = "horizontal" | "vertical"
-type Variant = "default" | "underline"
+type Variant = "default" | "navigation" | "underline"
 
 const Context = React.createContext<{
   name: string

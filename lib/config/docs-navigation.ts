@@ -1654,6 +1654,50 @@ const rawNavigation: NavSection[] = [
       },
       // Coming Soon components (alphabetically sorted)
       {
+        slug: "card-fan",
+        title: "Card Fan",
+        href: "/docs/components/card-fan",
+        description: {
+          en: "Lift cards in a wave and reveal one or three at a time.",
+          ru: "Веер карт с волной при наведении и раскрытием одной или трёх карт.",
+        },
+        category: "Display",
+        icon: Layers,
+        keywords: [
+          "deck",
+          "cards",
+          "tarot",
+          "shuffle",
+          "веер",
+          "карты",
+          "таро",
+          "колода",
+        ],
+      },
+      {
+        slug: "star-field",
+        title: "Star Field",
+        href: "/docs/components/star-field",
+        description: {
+          en: "A CSS starry sky with a slow, independent shimmer.",
+          ru: "Звёздное небо на CSS с медленным мерцанием отдельных звёзд.",
+        },
+        category: "Display",
+        icon: Orbit,
+        keywords: [
+          "stars",
+          "sky",
+          "twinkle",
+          "background",
+          "starfield",
+          "звёзды",
+          "звезды",
+          "фон",
+          "небо",
+          "мерцание",
+        ],
+      },
+      {
         slug: "avatar-group",
         title: "Avatar Group",
         href: "/docs/components/avatar-group",
@@ -3048,6 +3092,8 @@ const NEW_LIMIT = 10
  * Drafts wait here without taking a place.
  */
 export const LATEST_ITEMS = [
+  "card-fan",
+  "star-field",
   "announcement-bar",
   "cart-popover",
   "contact-popover",

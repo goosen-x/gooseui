@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 type Orientation = "horizontal" | "vertical"
-type Variant = "default" | "underline"
+type Variant = "default" | "navigation" | "underline"
 
 const Context = React.createContext<{
   name: string
@@ -44,8 +44,36 @@ const css = `
   padding: var(--tabs-pad);
   border-radius: var(--tabs-outer);
 }
-[data-slot="tabs-list"][data-variant="default"] > :is([data-slot="tabs-trigger"],[data-slot="tabs-indicator"]) {
+[data-slot="tabs-list"]:is([data-variant="default"],[data-variant="navigation"]) > :is([data-slot="tabs-trigger"],[data-slot="tabs-indicator"]) {
   border-radius: max(0rem, calc(var(--tabs-outer) - var(--tabs-pad)));
+}
+[data-slot="tabs-list"][data-variant="navigation"] {
+  --tabs-pad: 0.25rem;
+  --tabs-outer: calc(var(--nav-item-radius, 0.75rem) + var(--tabs-pad));
+  padding: var(--tabs-pad);
+  border-radius: var(--tabs-outer);
+  corner-shape: var(--nav-item-shape, squircle);
+  align-items: stretch;
+}
+[data-slot="tabs-list"][data-variant="navigation"] > :is([data-slot="tabs-trigger"],[data-slot="tabs-indicator"]) {
+  corner-shape: inherit;
+}
+[data-slot="tabs-list"][data-variant="navigation"] > [data-slot="tabs-trigger"] {
+  box-sizing: border-box;
+  block-size: auto;
+  min-block-size: var(--nav-item-height, 2.25rem);
+  font-size: var(--nav-item-font-size, 0.875rem);
+  font-weight: var(--nav-item-font-weight, 500);
+  line-height: var(--nav-item-line-height, 1.25rem);
+}
+[data-slot="tabs-list"][data-variant="navigation"] > [data-state="active"] {
+  color: var(--nav-active-foreground, var(--color-primary-foreground, var(--primary-foreground)));
+}
+@supports not (anchor-name: --gooseui-tab) {
+  [data-slot="tabs-list"][data-variant="navigation"] > [data-state="active"] {
+    background-color: var(--nav-active-background, var(--color-primary, var(--primary)));
+    box-shadow: none;
+  }
 }
 [data-slot="tabs-indicator"] {
   display: none;
@@ -147,8 +175,13 @@ function TabsList({
       className={cn(
         "relative inline-flex w-fit text-foreground/70",
         vertical ? "flex-col items-stretch" : "items-center justify-center",
-        variant === "default" &&
-          cn("bg-muted", !vertical && "h-[var(--control-height,2.25rem)]"),
+        variant !== "underline" &&
+          cn(
+            "gap-[var(--tabs-pad)] bg-muted",
+            variant === "default" &&
+              !vertical &&
+              "h-[var(--control-height,2.25rem)]",
+          ),
         variant === "underline" &&
           (vertical
             ? "gap-0.5 self-start border-l"
@@ -161,16 +194,18 @@ function TabsList({
         aria-hidden="true"
         data-slot="tabs-indicator"
         className={cn(
-          variant === "default"
-            ? "bg-background shadow-sm"
-            : "rounded-full bg-foreground",
+          variant === "navigation"
+            ? "bg-[color:var(--nav-active-background,var(--color-primary,var(--primary)))]"
+            : variant === "default"
+              ? "bg-background shadow-sm"
+              : "rounded-full bg-foreground",
           indicatorClassName,
         )}
       />
       <VariantContext.Provider value={variant}>
         {children}
       </VariantContext.Provider>
-      <style href="gooseui-tabs" precedence="default">
+      <style href="gooseui-tabs-v2" precedence="default">
         {css}
       </style>
     </div>
@@ -187,14 +222,15 @@ function TabsTrigger({
 }) {
   const context = useTabs()
   const variant = React.useContext(VariantContext)
-  const kind = `${variant}-${context.orientation}` as const
+  const kind =
+    `${variant === "navigation" ? "default" : variant}-${context.orientation}` as const
   const active = context.value === value
   return (
     <label
       data-state={active ? "active" : "inactive"}
       data-slot="tabs-trigger"
       className={cn(
-        "relative cursor-pointer select-none inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 motion-reduce:transition-none",
+        "relative box-border cursor-pointer select-none inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 motion-reduce:transition-none",
         "data-[state=active]:text-foreground data-[state=inactive]:hover:bg-foreground/10 data-[state=inactive]:hover:text-foreground",
         "has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         triggerStyles[kind],

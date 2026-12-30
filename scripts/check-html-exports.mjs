@@ -193,6 +193,56 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "card-fan"(page) {
+    const deck = page.locator(".goose-card-fan-deck")
+    const cards = deck.locator("button")
+    assert.equal(await cards.count(), 7)
+    await cards.last().press("Enter")
+    assert.equal(await deck.locator("[data-place]").count(), 3)
+    assert.equal(await cards.first().getAttribute("data-place"), "1")
+    await cards.last().press("Escape")
+    assert.equal(await deck.locator("button:enabled").count(), 7)
+    await cards.nth(3).press("Space")
+    await cards.nth(3).press("Enter")
+    assert.equal(await deck.locator("[data-place]").count(), 0)
+  },
+  async "star-field"(page, mode) {
+    const field = page.locator(".goose-star-field")
+    assert.equal(await field.locator("span").count(), 12)
+    assert.equal(await field.getAttribute("aria-hidden"), "true")
+    assert.equal(await field.evaluate((el) => getComputedStyle(el).colorScheme), "dark")
+    const frames = await field.evaluate((el) =>
+      el.getAnimations({ subtree: true }).map((animation) => {
+        const { duration, delay } = animation.effect.getTiming()
+        animation.pause()
+        const points = animation.effect.getKeyframes().map(({ offset }) => {
+          // Seek the second cycle so negative delays never put the clock before zero.
+          animation.currentTime = delay + (1 + offset) * duration
+          const node = animation.effect.target
+          const rect = node.getBoundingClientRect()
+          return {
+            x: rect.x + rect.width / 2,
+            y: rect.y + rect.height / 2,
+            opacity: Number(getComputedStyle(node).opacity),
+          }
+        })
+        return { duration, points }
+      }),
+    )
+    assert.equal(new Set(frames.map((f) => f.duration)).size, mode.motion === "reduce" ? 0 : 12)
+    const peaks = new Set()
+    for (const { points } of frames) {
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1]
+        const b = points[i]
+        if (b.opacity > 0.5) peaks.add([b.x.toFixed(1), b.y.toFixed(1)].join(","))
+        if (Math.hypot(a.x - b.x, a.y - b.y) > 0.1) {
+          assert(a.opacity + b.opacity < 0.0001, "Stars can move only between two invisible frames")
+        }
+      }
+    }
+    assert.equal(peaks.size, mode.motion === "reduce" ? 0 : 96)
+  },
   async "cart-popover"(page, mode) {
     const cart = (part) => page.locator(".goose-cart__" + part)
     const label = () => page.evaluate(() => document.activeElement.getAttribute("aria-label") ?? document.activeElement.className)
@@ -359,10 +409,27 @@ const INTERACTIONS = {
     assert.equal(await items.first().evaluate((el) => el.open), false, "exclusive accordion closes the first item")
   },
   async tabs(page, mode) {
+    // CodePen has no global border-box reset.
+    await page.addStyleTag({ content: ":where(.goose-tabs *) { box-sizing: content-box }" })
+    async function checkInsets() {
+      const insets = await page.locator(".goose-tabs__list").evaluate((list) => {
+        const parent = list.getBoundingClientRect()
+        const [left, right] = [...list.querySelectorAll("label")].map(tab => tab.getBoundingClientRect())
+        const pad = parseFloat(getComputedStyle(list).paddingTop)
+        const marker = getComputedStyle(list, "::before")
+        const gaps = [left.left - parent.left, parent.right - right.right, right.left - left.right,
+          left.top - parent.top, parent.bottom - left.bottom, right.top - parent.top, parent.bottom - right.bottom]
+        if (marker.content !== "none") gaps.push(parseFloat(marker.top), parent.height - parseFloat(marker.top) - parseFloat(marker.height))
+        return { pad, gaps }
+      })
+      assert(insets.pad > 0 && insets.gaps.every(g => Math.abs(g - insets.pad) < 0.1), JSON.stringify(insets))
+    }
+    await checkInsets()
     assert(await isVisible(page, '[data-value="profile"]'))
     assert.equal(await isVisible(page, '[data-value="password"]'), false)
     await page.getByText("Password", { exact: true }).click()
     await settle(page, mode)
+    await checkInsets()
     assert(await isVisible(page, '[data-value="password"]'), "password panel shows")
     assert.equal(await isVisible(page, '[data-value="profile"]'), false, "profile panel hides")
     await page.keyboard.press("ArrowLeft")

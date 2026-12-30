@@ -127,7 +127,7 @@ export default async function Page({ params }: Props) {
             {ru ? "Вкладки с иконками" : "Tabs with icons"}
           </h3>
           <TabsIconsDemo />
-          <CodeBlock>{`<TabsList aria-label="Views">
+          <CodeBlock>{`<TabsList variant="navigation" aria-label="Views">
   <TabsTrigger value="overview" className="px-3">
     <LayoutDashboard aria-hidden="true" />
     Overview
@@ -200,11 +200,11 @@ export default async function Page({ params }: Props) {
             },
             {
               name: "TabsList variant",
-              type: '"default" | "underline"',
+              type: '"default" | "navigation" | "underline"',
               default: '"default"',
               description: ru
-                ? "default: подложка-пилюля на сером треке. underline: линия под активной вкладкой по общей черте."
-                : "default: a pill on a muted track. underline: a line under the active tab along a shared rule.",
+                ? "Вариант default выделяет вкладку светлой плашкой, navigation использует цвет и размеры меню, underline подчёркивает активную вкладку."
+                : "Use default for a neutral pill, navigation to match a primary menu, or underline for a line below the active tab.",
             },
             {
               name: "TabsList indicatorClassName",
