@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/config/navigation"
 import { getGitHubStars } from "@/lib/github"
 
 export async function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
-  const stars = await getGitHubStars("goosen-x", "gooseui")
+  const stars = await getGitHubStars("gooselabs-x", "gooseui")
 
   return (
     <header className="sticky top-0 z-50 w-full overflow-hidden border-b bg-background [-webkit-backdrop-filter:blur(12px)_saturate(1.5)] [backdrop-filter:blur(12px)_saturate(1.5)] supports-[backdrop-filter]:bg-background/90 supports-[-webkit-backdrop-filter]:bg-background/90">
@@ -40,7 +40,7 @@ export async function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
             <SiteSearch />
           </div>
           <GitHubStars
-            owner="goosen-x"
+            owner="gooselabs-x"
             repo="gooseui"
             initialStars={stars}
             className="hidden shrink-0 sm:flex lg:max-xl:min-w-0 lg:max-xl:[&>span:first-of-type]:hidden"

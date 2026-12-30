@@ -6,7 +6,7 @@ case "$GOOSE_DEPLOY_ENV:$TAG" in
   production:[0-9a-f]*) name=gooseui; port=3006; tags='^[0-9a-f]{40}$' ;;
   *) echo "Unexpected deployment target or image tag" >&2; exit 1 ;;
 esac
-test "$IMAGE" = ghcr.io/goosen-x/gooseui
+test "$IMAGE" = ghcr.io/gooselabs-x/gooseui
 printf '%s\n' "${TAG#preview-}" | grep -Eq '^[0-9a-f]{40}$'
 
 # Keep Docker credentials isolated when both branches deploy at once.
