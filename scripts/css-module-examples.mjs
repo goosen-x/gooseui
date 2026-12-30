@@ -1711,7 +1711,7 @@ export const examples = {
   "github-star-dialog": [
     "GitHubStarDialog",
     `<GitHubStarDialog
-      owner="goosen-x"
+      owner="gooselabs-x"
       repo="gooseui"
       initialStars={1248}
       goal={1500}

@@ -12,7 +12,7 @@ export async function SiteHeader({
 }: {
   pagesEnabled?: boolean
 }) {
-  const stars = await getGitHubStars("goosen-x", "gooseui")
+  const stars = await getGitHubStars("gooselabs-x", "gooseui")
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background [-webkit-backdrop-filter:blur(12px)_saturate(1.5)] [backdrop-filter:blur(12px)_saturate(1.5)] supports-[backdrop-filter]:bg-background/90 supports-[-webkit-backdrop-filter]:bg-background/90">
@@ -31,7 +31,7 @@ export async function SiteHeader({
             <SiteSearch />
           </div>
           <GitHubStars
-            owner="goosen-x"
+            owner="gooselabs-x"
             repo="gooseui"
             initialStars={stars}
             className="hidden shrink-0 sm:flex"

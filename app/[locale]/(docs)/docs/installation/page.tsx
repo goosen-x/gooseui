@@ -233,7 +233,7 @@ export default async function InstallationPage({ params }: Props) {
           <p className="leading-7">{t.connect}</p>
           <CodeBlock
             enableHighlight={false}
-          >{`npx skills add goosen-x/gooseui --skill gooseui -a codex
+          >{`npx skills add gooselabs-x/gooseui --skill gooseui -a codex
 codex mcp add gooselabs --url https://gooseui.pro/api/mcp`}</CodeBlock>
         </DocsSection>
 

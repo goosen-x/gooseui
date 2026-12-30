@@ -19,7 +19,7 @@ env:
   SITE_URL: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://preview.gooseui.pro' || 'https://gooseui.pro' }}
   TAG: ${{ github.ref == 'refs/heads/dev' && format('preview-{0}', github.sha) || github.sha }}
   LATEST: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'latest' }}
-  IMAGE: ghcr.io/goosen-x/gooseui
+  IMAGE: ghcr.io/gooselabs-x/gooseui
   NEXT_TELEMETRY_DISABLED: 1
 
 # The checks and the build run side by side, the deploy waits for all of them

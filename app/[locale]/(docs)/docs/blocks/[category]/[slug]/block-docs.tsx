@@ -1510,7 +1510,7 @@ const SECTIONS: Record<
     file: "headers/header-docs",
     props: `brand="Arkelmo"
   links={[{ label: "Components", href: "/docs/components" }]}
-  github={{ owner: "goosen-x", repo: "gooseui" }}`,
+  github={{ owner: "gooselabs-x", repo: "gooseui" }}`,
     note: {
       en: "Search opens with Cmd/Ctrl+K or a slash. Pass your pages in searchItems. The star count is loaded from GitHub, or pass your own number in stars.",
       ru: "Поиск открывается по Cmd/Ctrl+K или косой черте. Свои страницы передайте в searchItems. Число звёзд загружается с GitHub, своё можно передать в stars.",

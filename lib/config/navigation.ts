@@ -9,7 +9,7 @@ export const siteConfig = {
   url: "https://gooseui.pro",
   email: "info@gooseui.pro",
   links: {
-    github: "https://github.com/goosen-x/gooseui",
+    github: "https://github.com/gooselabs-x/gooseui",
     twitter: "https://x.com/AEWRspace",
     telegram: "https://t.me/gooselabs",
   },

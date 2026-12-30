@@ -7,7 +7,7 @@
 Для повторного использования в Codex можно установить скилл и подключить публичный сервер через Streamable HTTP.
 
 ```bash
-npx skills add goosen-x/gooseui --skill gooseui -a codex
+npx skills add gooselabs-x/gooseui --skill gooseui -a codex
 codex mcp add gooselabs --url https://gooseui.pro/api/mcp
 ```
 

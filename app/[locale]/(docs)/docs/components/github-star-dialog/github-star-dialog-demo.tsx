@@ -71,7 +71,7 @@ export function GitHubStarDialogDemo() {
   const t = content[useLocale() as Locale]
   return (
     <GitHubStarDialog
-      owner="goosen-x"
+      owner="gooselabs-x"
       repo="gooseui"
       initialStars={33}
       {...t.dialog}
@@ -84,7 +84,7 @@ export function GitHubStarDialogGoalDemo() {
   const t = content[useLocale() as Locale]
   return (
     <GitHubStarDialog
-      owner="goosen-x"
+      owner="gooselabs-x"
       repo="gooseui"
       initialStars={33}
       goal={50}
@@ -102,7 +102,7 @@ export function GitHubStarDialogLiveDemo() {
   const t = content[useLocale() as Locale]
   return (
     <GitHubStarDialog
-      owner="goosen-x"
+      owner="gooselabs-x"
       repo="gooseui"
       {...t.dialog}
       trigger={

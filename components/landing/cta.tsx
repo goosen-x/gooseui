@@ -61,7 +61,7 @@ export function CTA() {
               </Button>
               <Button squircle size="lg" variant="outline" asChild>
                 <a
-                  href="https://github.com/goosen-x/gooseui"
+                  href="https://github.com/gooselabs-x/gooseui"
                   target="_blank"
                   rel="noreferrer"
                 >
