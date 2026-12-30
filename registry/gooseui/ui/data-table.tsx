@@ -67,6 +67,11 @@ export type DataTableProps<T> = Omit<
 
   /** Sorting applied on the server; headers cycle ascending, descending, none */
   defaultSorting?: DataTableSorting
+  /**
+   * Address of the same list with another sorting. The headers become links,
+   * the rows stay in the order of `data`: use it when the server sorts.
+   */
+  sortHref?: (sorting: DataTableSorting) => string
 
   /** Add a checkbox column */
   selectable?: boolean
@@ -146,8 +151,8 @@ const defaultLabels: DataTableLabels = {
 const css = `
 [data-slot="data-table"] {
   --dt-bg: var(--card);
-  --dt-head-bg: color-mix(in oklch, var(--muted) 40%, var(--card));
-  --dt-line: color-mix(in oklch, var(--border) 60%, transparent);
+  --dt-head-bg: color-mix(in oklab, var(--muted) 40%, var(--card));
+  --dt-line: color-mix(in oklab, var(--border) 60%, transparent);
   --dt-select-w: 2.75rem;
 }
 [data-slot="data-table-table"] { border-collapse: separate; border-spacing: 0; }
@@ -175,15 +180,15 @@ const css = `
 [data-slot="data-table-scroll"]::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 9999px;
-  background: color-mix(in oklch, var(--muted-foreground) 45%, transparent) padding-box;
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent) padding-box;
 }
 [data-slot="data-table-scroll"]::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklch, var(--muted-foreground) 70%, transparent) padding-box;
+  background: color-mix(in oklab, var(--muted-foreground) 70%, transparent) padding-box;
 }
 @supports not selector(::-webkit-scrollbar) {
   [data-slot="data-table-scroll"] {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 45%, transparent) transparent;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
   }
 }
 
@@ -205,27 +210,27 @@ const css = `
 /* Zebra has zero specificity so hover and selection always win. Once the
    controller runs, rows hidden by search or paging are skipped */
 :where([data-striped] [data-slot="data-table-row"]:nth-child(even)) {
-  --dt-row-bg: color-mix(in oklch, var(--muted) 45%, var(--dt-bg));
+  --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
 }
 @supports selector(:nth-child(1 of a)) {
   :where([data-dt-ready] [data-striped] [data-slot="data-table-row"]:nth-child(even)) {
     --dt-row-bg: var(--dt-bg);
   }
   :where([data-dt-ready] [data-striped] [data-slot="data-table-row"]:nth-child(even of [data-slot="data-table-row"]:not([data-filtered-out], [data-page-hidden]))) {
-    --dt-row-bg: color-mix(in oklch, var(--muted) 45%, var(--dt-bg));
+    --dt-row-bg: color-mix(in oklab, var(--muted) 45%, var(--dt-bg));
   }
   [data-dt-ready] [data-slot="data-table-table"] tbody tr:nth-last-child(1 of :not([hidden], [data-filtered-out], [data-page-hidden])) > * {
     box-shadow: none;
   }
 }
 [data-slot="data-table-row"]:hover {
-  --dt-row-bg: color-mix(in oklch, var(--muted) 40%, var(--dt-bg));
+  --dt-row-bg: color-mix(in oklab, var(--muted) 40%, var(--dt-bg));
 }
 [data-slot="data-table-row"]:has(input[data-row-select]:checked) {
   --dt-row-bg: var(--muted);
 }
 [data-slot="data-table-row"]:has(input[data-row-select]:checked):hover {
-  --dt-row-bg: color-mix(in oklch, var(--foreground) 4%, var(--muted));
+  --dt-row-bg: color-mix(in oklab, var(--foreground) 4%, var(--muted));
 }
 
 [data-slot="data-table"]:not(:has(input[data-row-select]:checked)) [data-selection-only] { display: none; }
@@ -301,7 +306,7 @@ const css = `
   left: -10px;
   width: 10px;
   pointer-events: none;
-  background: linear-gradient(to left, color-mix(in oklch, var(--foreground) 9%, transparent), transparent);
+  background: linear-gradient(to left, color-mix(in oklab, var(--foreground) 9%, transparent), transparent);
   opacity: 0;
   transition: opacity 200ms;
 }
@@ -318,7 +323,7 @@ const css = `
     right: -10px;
     width: 10px;
     pointer-events: none;
-    background: linear-gradient(to right, color-mix(in oklch, var(--foreground) 9%, transparent), transparent);
+    background: linear-gradient(to right, color-mix(in oklab, var(--foreground) 9%, transparent), transparent);
     opacity: 0;
     animation: gooseui-dt-pin-shadow linear both;
     animation-timeline: scroll(nearest inline);
@@ -419,6 +424,7 @@ function DataTable<T>({
   caption,
   showCaption = false,
   defaultSorting = null,
+  sortHref,
   selectable = false,
   defaultSelectedIds,
   selectName = "selected",
@@ -479,7 +485,7 @@ function DataTable<T>({
   const sortColumn = defaultSorting
     ? columns.find((c) => c.id === defaultSorting.columnId && c.sortable)
     : undefined
-  if (sortColumn && defaultSorting) {
+  if (sortColumn && defaultSorting && !sortHref) {
     const sign = defaultSorting.direction === "asc" ? 1 : -1
     rows.sort(
       (a, b) =>
@@ -532,7 +538,7 @@ function DataTable<T>({
         {css}
       </style>
       <DataTableController
-        defaultSorting={sortColumn ? defaultSorting : null}
+        defaultSorting={sortColumn && !sortHref ? defaultSorting : null}
         pageSize={paginated ? pageSize : 0}
         rangeTemplate={labels.range}
         rowCount={total}
@@ -623,13 +629,17 @@ function DataTable<T>({
                         ? defaultSorting?.direction
                         : undefined
                     const align = alignOf(column)
+                    const sortClass = cn(
+                      "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                      align === "right" && "flex-row-reverse",
+                    )
                     return (
                       <th
                         key={column.id}
                         scope="col"
                         data-column={column.id}
                         data-sort-type={
-                          column.sortable
+                          column.sortable && !sortHref
                             ? numericSort.has(column.id)
                               ? "number"
                               : "text"
@@ -652,14 +662,26 @@ function DataTable<T>({
                         style={widthStyle(column)}
                         {...pinProps(index)}
                       >
-                        {column.sortable ? (
+                        {column.sortable && sortHref ? (
+                          <a
+                            href={sortHref(
+                              direction === "desc"
+                                ? null
+                                : {
+                                    columnId: column.id,
+                                    direction: direction ? "desc" : "asc",
+                                  },
+                            )}
+                            className={sortClass}
+                          >
+                            {column.header}
+                            <SortIcons />
+                          </a>
+                        ) : column.sortable ? (
                           <button
                             type="button"
                             data-sort-column={column.id}
-                            className={cn(
-                              "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                              align === "right" && "flex-row-reverse",
-                            )}
+                            className={sortClass}
                           >
                             {column.header}
                             <SortIcons />

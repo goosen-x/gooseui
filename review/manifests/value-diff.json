@@ -1,0 +1,23 @@
+{
+  "slug": "value-diff",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/value-diff.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Two states of a record side by side, one row per field, blocks in a narrow container.",
+    "ru": "Два состояния записи рядом, по строке на поле. В узком контейнере колонки встают друг под друга."
+  }
+}

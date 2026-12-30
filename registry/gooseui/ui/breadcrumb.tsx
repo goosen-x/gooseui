@@ -128,7 +128,7 @@ function BreadcrumbLink({ className, ...props }: React.ComponentProps<"a">) {
         "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[var(--bc-radius,0.25rem)] px-[var(--bc-px,0px)] py-[var(--bc-py,0px)] outline-none",
         "bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_var(--bc-underline,1px)] bg-[position:0_calc(100%-1px)] bg-no-repeat",
         "hover:text-foreground hover:bg-[length:100%_var(--bc-underline,1px)] hover:bg-[color:var(--bc-hover-bg,transparent)]",
-        "focus-visible:text-foreground focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2",
+        "focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring focus-visible:outline-offset-2",
         "motion-safe:transition-[color,background-color,background-size] motion-safe:duration-300",
         className,
       )}

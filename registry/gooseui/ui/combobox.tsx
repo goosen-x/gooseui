@@ -226,6 +226,7 @@ function Combobox(props: ComboboxProps) {
   }
   // Filter only by what the user typed, not by the label of the current value
   const [dirty, setDirty] = React.useState(false)
+  const [before, setBefore] = React.useState("")
   const query = multiple || dirty ? text.trim() : ""
 
   const [open, setOpen] = React.useState(false)
@@ -238,11 +239,21 @@ function Combobox(props: ComboboxProps) {
           (filter === true ? defaultFilter : filter)(o, query),
         )
 
+  // Typed text finds its option in any letter case. When the letter case is all
+  // that changes in the old text, a custom value stays exactly as typed
+  const isRecased = (typed: string) =>
+    allowCustomValue &&
+    !multiple &&
+    before.toLowerCase() === typed.toLowerCase()
+  const matches = (o: Option, typed: string) =>
+    isRecased(typed)
+      ? o.label === typed
+      : o.label.toLowerCase() === typed.toLowerCase()
   const showCustom =
     allowCustomValue &&
     query !== "" &&
     !loading &&
-    !options.some((o) => o.label.toLowerCase() === query.toLowerCase()) &&
+    !options.some((o) => matches(o, query)) &&
     !selected.includes(query)
   const rows: { value: string; disabled?: boolean }[] = showCustom
     ? [...visible, { value: CUSTOM }]
@@ -312,9 +323,16 @@ function Combobox(props: ComboboxProps) {
     node.togglePopover(open)
   }, [open])
 
-  // Typing moves the active option to the first match
+  // Typing moves the active option to the same text, else to the first match.
+  // A recased text has none of its own yet, only the row that adds it
   React.useEffect(() => {
-    if (query) setActive(step(-1, 1))
+    if (!query) return
+    const same = rows.findIndex(
+      (r) => !r.disabled && labelOf(r.value) === query,
+    )
+    if (same >= 0 || !isRecased(query))
+      setActive(same >= 0 ? same : step(-1, 1))
+    else setActive(showCustom ? rows.length - 1 : -1)
   }, [query])
 
   React.useEffect(() => {
@@ -359,6 +377,7 @@ function Combobox(props: ComboboxProps) {
           closeList()
         } else if (!multiple && text) {
           event.preventDefault()
+          if (!dirty) setBefore(text)
           setText("")
           setDirty(true)
           commit([])
@@ -384,9 +403,9 @@ function Combobox(props: ComboboxProps) {
     if (!dirty) return
     setDirty(false)
     const trimmed = text.trim()
-    const match = options.find(
-      (o) => o.label.toLowerCase() === trimmed.toLowerCase() && !o.disabled,
-    )
+    const match =
+      options.find((o) => o.label === trimmed && !o.disabled) ??
+      options.find((o) => matches(o, trimmed) && !o.disabled)
     if (trimmed === "") {
       if (selected.length) commit([])
     } else if (match) {
@@ -476,6 +495,7 @@ function Combobox(props: ComboboxProps) {
         value={text}
         onChange={(event) => {
           inputProps?.onChange?.(event)
+          if (!dirty) setBefore(text)
           setText(event.target.value)
           setDirty(true)
           setOpen(true)

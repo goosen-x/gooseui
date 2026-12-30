@@ -250,6 +250,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
     () => import("@/app/[locale]/(docs)/docs/components/field/card-preview"),
     { ssr: false },
   ),
+  "filter-builder": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/filter-builder/card-preview"
+      ),
+    { ssr: false },
+  ),
   "floating-label-input": dynamic(
     () =>
       import(
@@ -469,6 +476,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  repeater: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/repeater/card-preview"),
+    { ssr: false },
+  ),
   resizable: dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/resizable/card-preview"),
@@ -683,6 +694,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   ),
   trace: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/trace/card-preview"),
+    { ssr: false },
+  ),
+  "value-diff": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/value-diff/card-preview"),
     { ssr: false },
   ),
   "video-dialog": dynamic(
