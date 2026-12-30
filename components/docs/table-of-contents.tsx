@@ -39,7 +39,7 @@ export function TableOfContents() {
   // Generate GitHub edit URL
   const getGitHubEditUrl = () => {
     const basePath =
-      "https://github.com/goosen-x/gooseui/edit/main/app/[locale]/(docs)"
+      "https://github.com/gooselabs-x/gooseui/edit/main/app/[locale]/(docs)"
     return `${basePath}${pathname}/page.tsx`
   }
 
