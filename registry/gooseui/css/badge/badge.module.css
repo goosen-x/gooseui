@@ -85,11 +85,22 @@
 .info {
   --badge-hue: var(--info);
 }
+.danger {
+  --badge-hue: var(--destructive);
+}
 .success,
 .warning,
-.info {
+.info,
+.danger {
   border-color: color-mix(in oklab, var(--badge-hue) 35%, transparent);
   background: color-mix(in oklab, var(--badge-hue) 13%, var(--background));
+  color: var(--badge-hue);
+}
+/* --destructive is lighter than the other hues: darkened text keeps 4.5:1 in the light theme. */
+.danger {
+  color: color-mix(in oklab, var(--badge-hue) 85%, black);
+}
+:global(.dark) .danger {
   color: var(--badge-hue);
 }
 .neutral {

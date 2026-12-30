@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/routing"
 
 const en = {
   intro1:
-    "NavigationHeader combines a brand link with plain links and dropdowns. The menu opens one panel at a time.",
+    "NavigationHeader combines a brand link with plain links and dropdowns. All dropdowns share one popover: move the mouse to the next item and it glides there and takes the new size.",
   brand: "Brand label and home link.",
   navLabel: "Accessible name for the main navigation.",
   items:
@@ -19,6 +19,8 @@ const en = {
     "Arrow keys read inherited dir. In RTL, the left arrow moves to the next trigger and the right arrow to the previous one.",
   description3: "Open item value. An empty string closes every panel",
   description4: "Requests the open item in controlled mode",
+  openOnHover:
+    "Opens and switches panels under a mouse. Clicks, taps and the keyboard work either way",
   description5: "Required unique item key",
   description6:
     "Prevents opening and skips the trigger during arrow navigation",
@@ -28,7 +30,8 @@ const en = {
   description10: "Every part accepts its native element attributes",
   notes11: [
     "Tab visits ordinary links and buttons. ←/→ and Home/End move between enabled top-level links and disclosure triggers. ↓/↑ open the panel and focus the first/last link.",
-    "Escape closes the panel and returns focus to its trigger. Outside clicks and focus leaving the navigation also dismiss it.",
+    "Escape closes the panel and returns focus to its trigger. Outside clicks, focus leaving the navigation and the mouse leaving the menu also dismiss it.",
+    "With reduced motion turned on in the system, panels open and switch without animation.",
     "Give nav a descriptive aria-label. Use a unique value for each item. Set active on the current page's link.",
     "Panels open below the whole navigation, including wrapped rows, and stay within its width. An ancestor with overflow:hidden can clip them. Use Mega Menu for large categories and a responsive accordion.",
   ],
@@ -39,7 +42,8 @@ const en = {
     "Render a router link through the same styled anchor without nesting links",
   notes: "Behavior and accessibility",
   browserSupport: "Browser Support",
-  feature0: "Optional opening fade; older browsers show the panel immediately.",
+  feature0:
+    "Turns the arrow without a separate layer, so the labels next to it stay still. Older browsers flip it at once.",
   featureResize:
     "Keeps an open panel aligned when its container resizes. Older browsers update on window resize.",
 }
@@ -47,7 +51,7 @@ const content: Dict<typeof en> = {
   en,
   ru: {
     intro1:
-      "NavigationHeader объединяет название сайта, прямые ссылки и раскрывающиеся разделы. Одновременно открыта одна панель.",
+      "NavigationHeader объединяет название сайта, прямые ссылки и раскрывающиеся разделы. У всех разделов одно окно: переведите курсор на соседний пункт, и оно переедет туда и примет новый размер.",
     brand: "Название сайта и ссылка на главную.",
     navLabel: "Доступное имя основной навигации.",
     items:
@@ -58,6 +62,8 @@ const content: Dict<typeof en> = {
       "Стрелки читают унаследованный dir. В RTL стрелка влево переводит фокус к следующей кнопке, а вправо — к предыдущей.",
     description3: "value открытого пункта. Пустая строка закрывает все панели",
     description4: "Изменение открытого пункта в controlled-режиме",
+    openOnHover:
+      "Открывает и переключает панели при наведении мыши. Клик, касание и клавиатура работают в любом случае",
     description5: "Обязательный уникальный ключ пункта",
     description6:
       "Запрещает открытие и исключает кнопку из навигации стрелками",
@@ -67,7 +73,8 @@ const content: Dict<typeof en> = {
     description10: "Все части принимают свойства своего HTML-элемента",
     notes11: [
       "Tab посещает обычные ссылки и кнопки. ←/→, Home/End перемещают фокус между доступными ссылками верхнего уровня и кнопками раскрытия. ↓/↑ открывают панель и фокусируют первую/последнюю ссылку.",
-      "Escape закрывает панель и возвращает фокус к её кнопке. Клик снаружи и уход фокуса из навигации тоже закрывают панель.",
+      "Escape закрывает панель и возвращает фокус к её кнопке. Клик снаружи, уход фокуса из навигации и уход мыши с меню тоже закрывают панель.",
+      "Если в системе включено уменьшение движения, панели открываются и сменяются без анимации.",
       "Дайте nav понятный aria-label. Используйте уникальный value каждого пункта. Передавайте active ссылке текущей страницы.",
       "Панель открывается под всей навигацией, включая перенесённые строки, и ограничена её шириной. Контейнер с overflow:hidden может её обрезать. Для больших категорий и адаптивного аккордеона используйте Mega Menu.",
     ],
@@ -79,7 +86,7 @@ const content: Dict<typeof en> = {
     notes: "Поведение и доступность",
     browserSupport: "Поддержка браузеров",
     feature0:
-      "Плавное появление панели; в старых браузерах панель появляется сразу.",
+      "Поворачивает стрелку без отдельного слоя, поэтому соседние надписи не дрожат. В старых браузерах стрелка переворачивается сразу.",
     featureResize:
       "Сохраняет положение открытой панели при изменении размера контейнера. В старых браузерах пересчёт происходит при изменении окна.",
   },
@@ -118,6 +125,12 @@ export function NavigationMenuDocs({ locale }: { locale: Locale }) {
       name: "onValueChange",
       type: "(value: string) => void",
       description: t.description4,
+    },
+    {
+      name: "openOnHover",
+      type: "boolean",
+      default: "true",
+      description: t.openOnHover,
     },
     {
       name: "NavigationMenuItem.value",
@@ -174,7 +187,10 @@ export function NavigationMenuDocs({ locale }: { locale: Locale }) {
       <BrowserSupport
         title={t.browserSupport}
         features={[
-          { featureId: "starting-style", description: t.feature0 },
+          {
+            featureId: "registered-custom-properties",
+            description: t.feature0,
+          },
           { featureId: "resize-observer", description: t.featureResize },
         ]}
       />

@@ -53,6 +53,15 @@ const audit = await fetch(new URL("/gooseui-audit.mjs", base), {
 })
 assert.equal(audit.status, 200)
 assert.equal(await audit.text(), kit.audit.source)
+const screen = await fetch(new URL("/gooseui-screen.mjs", base), {
+  signal: AbortSignal.timeout(15000),
+})
+assert.equal(screen.status, 200)
+const checker = await request("tools/call", {
+  name: "check_screen",
+  arguments: { includeSource: true },
+})
+assert.equal(await screen.text(), JSON.parse(checker.content[0].text).source)
 for (const name of [
   "booking-calendar",
   "select",

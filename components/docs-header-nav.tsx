@@ -32,9 +32,14 @@ export function DocsHeaderNav() {
       filteredSegments[1] === "pages" && index === 2
         ? localPages.find((page) => page.slug === segment)
         : undefined
+    // "header-floating" in the "headers" section reads as "Floating"
+    const shown =
+      filteredSegments[1] === "blocks" && index === 3
+        ? segment.replace(`${filteredSegments[2].replace(/s$/, "")}-`, "")
+        : segment
     const name =
       example?.name ??
-      pick(segment === "pages" ? pagesTitle : getSlugTitle(segment), locale)
+      pick(segment === "pages" ? pagesTitle : getSlugTitle(shown), locale)
 
     return { href, name, isLast }
   })

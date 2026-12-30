@@ -17,8 +17,26 @@ export function NavigationMenuDemo({ rtl = false }: { rtl?: boolean } = {}) {
           id: "components",
           label: ru ? "Компоненты" : "Components",
           links: [
-            { href: "/docs/components/button", label: "Button" },
-            { href: "/docs/components/carousel", label: "Carousel" },
+            {
+              href: "/docs/components/button",
+              label: "Button",
+              description: ru ? "Кнопки и состояния" : "Variants and states",
+            },
+            {
+              href: "/docs/components/carousel",
+              label: "Carousel",
+              description: ru ? "Галерея с жестами" : "Gallery with gestures",
+            },
+            {
+              href: "/docs/components/calendar",
+              label: "Calendar",
+              description: ru ? "Дата и диапазон" : "A date or a range",
+            },
+            {
+              href: "/docs/components/data-table",
+              label: "Data Table",
+              description: ru ? "Сортировка и поиск" : "Sorting and search",
+            },
           ],
         },
         {
@@ -28,8 +46,13 @@ export function NavigationMenuDemo({ rtl = false }: { rtl?: boolean } = {}) {
             {
               href: "/docs/components",
               label: ru ? "Все компоненты" : "All components",
+              description: ru ? "Каталог с примерами" : "Catalog with examples",
             },
-            { href: "/docs/hooks", label: ru ? "Хуки" : "Hooks" },
+            {
+              href: "/docs/hooks",
+              label: ru ? "Хуки" : "Hooks",
+              description: ru ? "Готовая логика для React" : "Logic for React",
+            },
           ],
         },
         {

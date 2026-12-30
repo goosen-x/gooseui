@@ -63,6 +63,8 @@ export interface HeaderCapsuleProps {
   /** Signed-in user: an initial replaces the "Sign in" button. */
   user?: { name: string; href?: string }
   signInHref?: string
+  /** More buttons before the account: a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
   homeHref?: string
   /** Switches in the settings popover. Plain checkboxes, read them with a form or on the client. */
   options?: HeaderCapsuleOption[]
@@ -138,6 +140,7 @@ export function HeaderCapsule({
   activeHref = "#courses",
   user,
   signInHref = "#sign-in",
+  tools,
   homeHref = "/",
   options = DEFAULT_OPTIONS,
   labels: labelsProp,
@@ -290,6 +293,7 @@ export function HeaderCapsule({
             </nav>
 
             <div className="ml-auto flex items-center gap-3 justify-self-end">
+              {tools}
               {account}
               {settings}
               <BurgerButton

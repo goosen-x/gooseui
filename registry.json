@@ -2098,11 +2098,28 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Callout with an optional icon, a title and a description, in default and destructive variants.",
+      "description": "Callout with an optional icon, a title, a description and an action, in default, destructive, success, warning and info variants.",
       "dependencies": [
         "class-variance-authority"
       ],
       "registryDependencies": [],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
       "files": [
         {
           "path": "registry/gooseui/ui/alert.tsx",
@@ -3268,9 +3285,21 @@
       "name": "alert-css",
       "type": "registry:ui",
       "title": "Alert (CSS Modules)",
-      "description": "Callout with an optional icon, a title and a description, in default and destructive variants. Styled with CSS Modules.",
+      "description": "Callout with an optional icon, a title, a description and an action, in default, destructive, success, warning and info variants. Styled with CSS Modules.",
       "dependencies": [],
       "registryDependencies": [],
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.45 0.13 150)",
+          "warning": "oklch(0.47 0.11 70)",
+          "info": "oklch(0.48 0.17 258)"
+        },
+        "dark": {
+          "success": "oklch(0.82 0.17 150)",
+          "warning": "oklch(0.86 0.15 85)",
+          "info": "oklch(0.8 0.11 245)"
+        }
+      },
       "files": [
         {
           "path": "registry/gooseui/css/alert/alert.tsx",
@@ -6162,6 +6191,234 @@
       ]
     },
     {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "Announcement Bar",
+      "description": "A strip above the header for news, sales and notices: badge, countdown, button and a remembered close button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/announcement-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/announcement-bar.client.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-css",
+      "type": "registry:ui",
+      "title": "Announcement Bar (CSS Modules)",
+      "description": "A strip above the header for news, sales and notices: badge, countdown, button and a remembered close button. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/announcement-bar/announcement-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-bar/announcement-bar.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/announcement-bar/announcement-bar.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-bar/announcement-bar.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/announcement-bar/announcement-bar.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-bar/announcement-bar.module.css"
+        }
+      ]
+    },
+    {
+      "name": "cart-popover",
+      "type": "registry:ui",
+      "title": "Cart Popover",
+      "description": "Cart button for a header with an item counter. Opens the cart in a popover on a wide screen and in a bottom sheet on a phone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/badge",
+        "@gooseui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/cart-popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/lib/cart-popover.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cart-popover-css",
+      "type": "registry:ui",
+      "title": "Cart Popover (CSS Modules)",
+      "description": "Cart button for a header with an item counter. Opens the cart in a popover on a wide screen and in a bottom sheet on a phone.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/cart-popover/cart-popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cart-popover/cart-popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/cart-popover/cart-popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/cart-popover/cart-popover.module.css"
+        },
+        {
+          "path": "registry/gooseui/lib/cart-popover.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-popover",
+      "type": "registry:ui",
+      "title": "Contact Popover",
+      "description": "A call-to-action button that opens a short contact form in a popover, or in a bottom sheet on phones: fields, consents, sending, thank-you message and retry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/button",
+        "@gooseui/checkbox",
+        "@gooseui/field",
+        "@gooseui/input",
+        "@gooseui/popover",
+        "@gooseui/spinner",
+        "@gooseui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/contact-popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/ui/contact-popover.client.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/gooseui/lib/use-contact-form.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "contact-popover-css",
+      "type": "registry:ui",
+      "title": "Contact Popover (CSS Modules)",
+      "description": "A call-to-action button that opens a short contact form in a popover, or in a bottom sheet on phones: fields, consents, sending, thank-you message and retry. Styled with CSS Modules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@gooseui/slot"
+      ],
+      "files": [
+        {
+          "path": "registry/gooseui/css/contact-popover/contact-popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/contact-popover/contact-popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/contact-popover/contact-popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/contact-popover/contact-popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/contact-popover/contact-popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/contact-popover/contact-popover.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/button/button.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/button/button.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/checkbox/checkbox.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox/checkbox.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/field/field.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/field/field.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/input/input.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/input/input.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/label/label.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/label/label.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.client.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.client.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/popover/popover.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/popover/popover.module.css"
+        },
+        {
+          "path": "registry/gooseui/css/spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/spinner/spinner.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/spinner/spinner.module.css"
+        },
+        {
+          "path": "registry/gooseui/lib/use-contact-form.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hero-cover",
       "type": "registry:block",
       "title": "Hero Cover",
@@ -7158,40 +7415,6 @@
       ]
     },
     {
-      "name": "header-announcement",
-      "type": "registry:block",
-      "title": "Announcement Header",
-      "description": "Dismissible announcement bar above a header with pill navigation, a ⌘K search button, favorites and a theme toggle.",
-      "dependencies": [
-        "lucide-react",
-        "next-themes"
-      ],
-      "registryDependencies": [
-        "@gooseui/dialog",
-        "@gooseui/dropdown-menu",
-        "@gooseui/kbd",
-        "@gooseui/sheet",
-        "@gooseui/theme-toggle"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-announcement.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-announcement.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/headers/header-announcement.client.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-announcement.client.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
       "name": "header-docs",
       "type": "registry:block",
       "title": "Docs Header",
@@ -7229,7 +7452,7 @@
       "name": "header-floating",
       "type": "registry:block",
       "title": "Floating Header",
-      "description": "Floating capsule header with a services dropdown and a call-to-action button with an arrow.",
+      "description": "A capsule that hangs over the page and stays in view: links, a services dropdown and a call to action. In one piece or in two.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7252,38 +7475,6 @@
         {
           "path": "registry/gooseui/ui/navigation-menu.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "header-portfolio",
-      "type": "registry:block",
-      "title": "Portfolio Header",
-      "description": "Personal site header with an underlined active link, a résumé download, a language select and a theme toggle.",
-      "dependencies": [
-        "lucide-react",
-        "next-themes"
-      ],
-      "registryDependencies": [
-        "@gooseui/language-switcher",
-        "@gooseui/theme-toggle",
-        "@gooseui/sheet"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-portfolio.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-portfolio.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/headers/header-portfolio.client.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-portfolio.client.tsx"
         },
         {
           "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
@@ -7356,73 +7547,17 @@
       ]
     },
     {
-      "name": "header-game",
-      "type": "registry:block",
-      "title": "Game Header",
-      "description": "Game header with a streak counter and a coin balance that opens a drawer.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@gooseui/drawer"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-game.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-game.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "header-shop",
-      "type": "registry:block",
-      "title": "Shop Header",
-      "description": "Store header with uppercase navigation, a phone number and a cart with an item count.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@gooseui/sheet",
-        "@gooseui/input",
-        "@gooseui/dropdown-menu"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-shop.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-shop.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/headers/header-shop.client.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-shop.client.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
       "name": "header-two-tier",
       "type": "registry:block",
       "title": "Two-Tier Header",
-      "description": "Two-row header with a promo countdown bar, search, contacts, a catalog button and dropdown navigation.",
+      "description": "Two-row header with search, contacts, a catalog button and dropdown navigation.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "@gooseui/slot",
         "@gooseui/mega-menu",
-        "@gooseui/dropdown-menu",
-        "@gooseui/sheet",
-        "@gooseui/sliding-number"
+        "@gooseui/sheet"
       ],
       "files": [
         {
@@ -7436,60 +7571,8 @@
           "target": "components/blocks/headers/header-two-tier.client.tsx"
         },
         {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "header-newsroom",
-      "type": "registry:block",
-      "title": "Newsroom Header",
-      "description": "Media header: sections panel with article previews, formats and more panels, live search, animated theme toggle and a subscribe form.",
-      "dependencies": [
-        "lucide-react",
-        "next-themes"
-      ],
-      "registryDependencies": [
-        "@gooseui/dialog",
-        "@gooseui/sheet",
-        "@gooseui/popover",
-        "@gooseui/drawer",
-        "@gooseui/checkbox"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-newsroom.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-newsroom.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/brand/demo-logo.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/brand/demo-logo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "header-cobrand",
-      "type": "registry:block",
-      "title": "Co-Branded Header",
-      "description": "Header with two logos side by side, secondary links and a primary call-to-action.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@gooseui/burger-button"
-      ],
-      "files": [
-        {
-          "path": "registry/gooseui/blocks/headers/header-cobrand.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-cobrand.tsx"
-        },
-        {
-          "path": "registry/gooseui/blocks/headers/header-cobrand.client.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/headers/header-cobrand.client.tsx"
+          "path": "registry/gooseui/ui/navigation-menu.tsx",
+          "type": "registry:ui"
         },
         {
           "path": "registry/gooseui/blocks/brand/demo-logo.tsx",

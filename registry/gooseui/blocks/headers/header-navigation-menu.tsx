@@ -33,16 +33,18 @@ const defaultItems: NavigationHeaderItem[] = [
     id: "product",
     label: "Product",
     links: [
-      { href: "/features", label: "Features" },
-      { href: "/pricing", label: "Pricing" },
+      { href: "/planning", label: "Planning", description: "Tasks and dates" },
+      { href: "/reports", label: "Reports", description: "Weekly numbers" },
+      { href: "/team", label: "Team", description: "Roles and access" },
+      { href: "/pricing", label: "Pricing", description: "Plans for any size" },
     ],
   },
   {
     id: "resources",
     label: "Resources",
     links: [
-      { href: "/docs", label: "Documentation" },
-      { href: "/blog", label: "Blog" },
+      { href: "/docs", label: "Documentation", description: "How it works" },
+      { href: "/blog", label: "Blog", description: "News and stories" },
     ],
   },
   { id: "contact", href: "/contact", label: "Contact" },
@@ -89,26 +91,35 @@ export function NavigationHeader({
                 {"links" in item ? (
                   <>
                     <NavigationMenuTrigger>{item.label}</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      {item.links.map((link) => (
-                        <NavigationMenuLink key={link.href} asChild>
-                          {renderLink({
-                            href: link.href,
-                            children: (
-                              <>
-                                <span className="block font-medium">
-                                  {link.label}
-                                </span>
-                                {link.description && (
-                                  <span className="block text-xs text-muted-foreground">
-                                    {link.description}
+                    <NavigationMenuContent
+                      className={cn(item.links.length > 3 && "w-[32rem]")}
+                    >
+                      <div
+                        className={cn(
+                          "grid gap-1",
+                          item.links.length > 3 && "sm:grid-cols-2",
+                        )}
+                      >
+                        {item.links.map((link) => (
+                          <NavigationMenuLink key={link.href} asChild>
+                            {renderLink({
+                              href: link.href,
+                              children: (
+                                <>
+                                  <span className="block font-medium">
+                                    {link.label}
                                   </span>
-                                )}
-                              </>
-                            ),
-                          })}
-                        </NavigationMenuLink>
-                      ))}
+                                  {link.description && (
+                                    <span className="block text-xs text-muted-foreground">
+                                      {link.description}
+                                    </span>
+                                  )}
+                                </>
+                              ),
+                            })}
+                          </NavigationMenuLink>
+                        ))}
+                      </div>
                     </NavigationMenuContent>
                   </>
                 ) : (

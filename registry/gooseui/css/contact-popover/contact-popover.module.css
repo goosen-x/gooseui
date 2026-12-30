@@ -1,0 +1,370 @@
+/* Contact Popover: a button and a short form in a popover next to it. Popover places
+   the panel; below 40rem the same panel is a sheet at the bottom of the screen. */
+.root {
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+.trigger {
+  flex-grow: 1;
+}
+/* The panel opens on the side with more room and scrolls when it runs out of it, so a
+   message that unfolds does not throw the panel to the other side. It changes sides
+   only with less than 22rem left, or half of a short window. */
+.panel[popover] {
+  position-try-order: most-block-size;
+  inline-size: 22rem;
+  max-block-size: max(min(22rem, 50dvh - 2.5rem), 100% - 1rem);
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, black 14%, transparent);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.panel[data-align="start"] {
+  transform-origin: 0 0;
+}
+.panel[data-align="center"] {
+  transform-origin: 50% 0;
+}
+.panel[data-align="end"] {
+  transform-origin: 100% 0;
+}
+
+/* The form and the thank-you message share one cell, so the panel keeps its size. */
+.body {
+  display: grid;
+}
+.form,
+.sent {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+.form[inert],
+.sent[inert] {
+  opacity: 0;
+}
+.header {
+  display: grid;
+  gap: 0.375rem;
+  padding-inline-end: 2rem;
+}
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.text {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-wrap: pretty;
+}
+.fields {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.25rem;
+}
+
+/* 1rem keeps iOS from zooming in; a precise pointer gets the denser size. */
+.fields .control,
+.textarea {
+  font-size: 1rem;
+}
+.textarea {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  line-height: 1.5;
+  box-shadow: 0 0.0625rem 0.125rem color-mix(in oklab, black 5%, transparent);
+  outline: none;
+  resize: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+:global(.dark) .textarea {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+}
+.textarea::placeholder {
+  color: var(--muted-foreground);
+}
+.textarea:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.1875rem color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+/* The halo of an invalid field belongs to its focus. */
+.fields :is(.control, .textarea):is(:user-invalid, [aria-invalid="true"]):not(:focus-visible) {
+  box-shadow: none;
+}
+.textarea[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 0.1875rem
+    color-mix(in oklab, var(--destructive) 30%, transparent);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+.row .checkbox {
+  --checkbox-unchecked: color-mix(
+    in oklab,
+    var(--muted-foreground) 55%,
+    transparent
+  );
+  margin-block-start: 0.125rem;
+}
+.row .checkbox:has([aria-invalid="true"]) {
+  --checkbox-unchecked: var(--destructive);
+}
+.label {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+.label a {
+  border-radius: 0.125rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.label a:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.125rem;
+}
+.star {
+  color: var(--destructive);
+}
+.consent .note {
+  padding-inline-start: 1.625rem;
+}
+
+/* A message unfolds under its control, so the rest of the form moves smoothly. */
+.note {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+}
+.note[data-tone="error"] {
+  color: var(--destructive);
+}
+.note[data-shown] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.note[data-shown][data-pending] {
+  opacity: 0.5;
+}
+.fold {
+  min-block-size: 0;
+  overflow: hidden;
+}
+.error,
+.message {
+  margin: 0;
+  text-wrap: pretty;
+}
+.error {
+  padding-block-start: 0.375rem;
+}
+.message {
+  padding-block-start: 1rem;
+}
+.form .submit {
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 2.25rem;
+  margin-block-start: 1.25rem;
+  padding-block: 0.4375rem;
+  white-space: normal;
+}
+.form .submit[aria-disabled="true"] {
+  opacity: 0.7;
+}
+.trap {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sent {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.sent .text {
+  max-inline-size: 30ch;
+  margin-block-start: 0.25rem;
+}
+.sentTitle {
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+.badge svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.tick {
+  stroke-dasharray: 1.1;
+  stroke-dashoffset: 0;
+}
+.sent[inert] .tick {
+  stroke-dashoffset: 1.1;
+}
+.sent .done {
+  margin-block-start: 1.25rem;
+}
+.panel .close {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 0.75rem;
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--muted-foreground);
+}
+
+@media (width >= 40rem) and (pointer: fine) {
+  .fields .control,
+  .textarea {
+    font-size: 0.875rem;
+  }
+}
+
+/* The sheet. !important beats the inline coordinates that Popover sets in browsers
+   without anchor positioning. --contact-keyboard and --contact-visible come from the
+   visual viewport, so the on-screen keyboard never covers the form. */
+@media (width < 40rem) {
+  .panel[popover][data-side][data-align] {
+    position: fixed !important;
+    inset: auto 0 var(--contact-keyboard, 0) !important;
+    margin: 0 !important;
+    position-area: none;
+    position-try-fallbacks: none;
+    position-visibility: always;
+    justify-self: stretch;
+    inline-size: 100%;
+    max-inline-size: none;
+    max-block-size: calc(var(--contact-visible, 100dvh) - 1.5rem);
+    padding-block-end: max(1.25rem, env(safe-area-inset-bottom));
+    border-width: 0.0625rem 0 0;
+    border-radius: 1rem 1rem 0 0;
+    opacity: 1;
+    scale: 1;
+    translate: none;
+  }
+  .panel::backdrop {
+    background: color-mix(in oklab, black 50%, transparent);
+  }
+  .fields .control,
+  .sent .done {
+    block-size: 2.75rem;
+  }
+  .form .submit {
+    min-block-size: 2.75rem;
+  }
+  .sent .done {
+    padding-inline: 1.5rem;
+  }
+  .panel .close {
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.5rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+}
+@media (width < 40rem) and (pointer: coarse) {
+  :global(html):has(.panel:popover-open) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .form,
+  .sent {
+    transition: opacity 0.2s;
+  }
+  .note {
+    transition:
+      grid-template-rows 0.2s ease-out,
+      opacity 0.2s ease-out,
+      visibility 0.2s;
+  }
+  .tick {
+    transition: stroke-dashoffset 0.3s ease-out 0.15s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (width < 40rem) {
+  .panel[popover][data-side][data-align] {
+    translate: 0 100%;
+    transition:
+      translate 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+      inset-block-end 0.2s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .panel[popover][data-side][data-align]:popover-open {
+    translate: 0 0;
+  }
+  .panel::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .panel:popover-open::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .panel[popover][data-side][data-align]:popover-open {
+      translate: 0 100%;
+    }
+    .panel:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .textarea {
+    transition: none;
+  }
+}

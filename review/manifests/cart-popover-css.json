@@ -1,0 +1,43 @@
+{
+  "slug": "cart-popover-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/css/cart-popover/cart-popover.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/cart-popover/cart-popover.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/cart-popover/cart-popover.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/cart-popover/cart-popover.module.css"
+    },
+    {
+      "path": "registry/gooseui/lib/cart-popover.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "features": [
+    "popover",
+    "dialog",
+    "dialog-closedby",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior",
+    "has",
+    "masks",
+    "color-mix",
+    "scroll-driven-animations",
+    "registered-custom-properties"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Install Cart Popover with scoped CSS Modules. No Tailwind setup is required.",
+    "ru": "Cart Popover с локальными стилями CSS Modules. Работает без Tailwind."
+  }
+}

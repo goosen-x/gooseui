@@ -19,12 +19,12 @@
     }
   ],
   "features": [
-    "starting-style",
+    "registered-custom-properties",
     "resize-observer"
   ],
   "breaking": [],
   "how": {
-    "en": "A site header with a configurable brand and links, one visible panel and direction-aware keyboard traversal.",
-    "ru": "Шапка сайта с настраиваемым названием, ссылками и одной открытой панелью. Стрелки учитывают направление текста."
+    "en": "A site header with a configurable brand and links. All dropdowns share one popover that glides between the items, under a mouse, a click or the arrow keys.",
+    "ru": "Шапка сайта с настраиваемым названием и ссылками. У всех разделов одно окно, которое переезжает между пунктами при наведении, клике и от стрелок."
   }
 }

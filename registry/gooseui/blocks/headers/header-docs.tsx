@@ -51,6 +51,8 @@ export interface HeaderDocsLabels extends HeaderDocsActionsLabels {
 export interface HeaderDocsProps {
   /** Replace the example controls, including the mobile menu. */
   actions?: React.ReactNode
+  /** More buttons before the example controls: a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
   homeHref?: string
   /** Name next to the logo mark. */
   brand?: string
@@ -255,6 +257,7 @@ const focusRing =
  */
 export function HeaderDocs({
   actions,
+  tools,
   homeHref = "/",
   brand = "Arkelmo",
   logo,
@@ -382,6 +385,7 @@ export function HeaderDocs({
           >
             {barLinks}
           </nav>
+          {tools}
           {actions ?? (
             <HeaderDocsActions
               labels={labels}

@@ -1,0 +1,40 @@
+{
+  "slug": "cart-popover",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [
+    "@gooseui/badge",
+    "@gooseui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/cart-popover.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/lib/cart-popover.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "features": [
+    "popover",
+    "dialog",
+    "dialog-closedby",
+    "anchor-positioning",
+    "starting-style",
+    "transition-behavior",
+    "has",
+    "masks",
+    "color-mix",
+    "scroll-driven-animations",
+    "registered-custom-properties"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "One <dialog popover>: anchored popover on a wide screen, showModal() sheet on a phone; JS keeps the cart, focus and height",
+    "ru": "Один <dialog popover>: на широком экране popover у кнопки, на телефоне панель через showModal(); JS ведёт корзину, фокус и высоту"
+  }
+}

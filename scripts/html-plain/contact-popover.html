@@ -1,0 +1,65 @@
+<header class="goose-contact-demo">
+  <a class="goose-contact-demo__brand" href="#">Arkelmo</a>
+  <nav class="goose-contact-demo__nav" aria-label="Main">
+    <a class="goose-contact-demo__link" href="#">Courses</a>
+    <a class="goose-contact-demo__link" href="#">Workshops</a>
+  </nav>
+
+  <div class="goose-contact-popover">
+    <button class="goose-contact-popover__button" type="button" popovertarget="contact-panel" aria-haspopup="dialog">Book a workshop</button>
+
+    <div class="goose-contact-popover__panel" id="contact-panel" popover role="dialog" aria-labelledby="contact-title" aria-describedby="contact-text">
+      <div class="goose-contact-popover__body">
+        <!-- Add action="/your-address": the form posts there, with the script and without it. -->
+        <form class="goose-contact-popover__form" method="post" enctype="multipart/form-data">
+          <div class="goose-contact-popover__header">
+            <h2 class="goose-contact-popover__title" id="contact-title">Leave a request</h2>
+            <p class="goose-contact-popover__text" id="contact-text">We will call you back and help you choose a workshop.</p>
+          </div>
+
+          <div class="goose-contact-popover__fields">
+            <div class="goose-contact-popover__field">
+              <label class="goose-contact-popover__label" for="contact-name">Name</label>
+              <input class="goose-contact-popover__input" id="contact-name" name="name" autocomplete="name" autofocus>
+            </div>
+            <div class="goose-contact-popover__field">
+              <label class="goose-contact-popover__label" for="contact-phone">Phone</label>
+              <input class="goose-contact-popover__input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 0100" required pattern="(\D*\d){7,}\D*" data-missing="Fill in this field" data-wrong="Check the phone number" aria-describedby="contact-phone-error">
+              <div class="goose-contact-popover__note"><p class="goose-contact-popover__error" id="contact-phone-error"></p></div>
+            </div>
+            <div class="goose-contact-popover__field">
+              <div class="goose-contact-popover__consent">
+                <input class="goose-contact-popover__checkbox" id="contact-consent" name="consent" type="checkbox" required data-missing="Tick the box to continue" aria-describedby="contact-consent-error">
+                <label class="goose-contact-popover__consent-label" for="contact-consent">I agree to the processing of my data under the <a class="goose-contact-popover__link" href="#">privacy policy</a></label>
+              </div>
+              <div class="goose-contact-popover__note goose-contact-popover__note--consent"><p class="goose-contact-popover__error" id="contact-consent-error"></p></div>
+            </div>
+          </div>
+
+          <!-- Bots fill it in, people and autofill cannot reach it. A filled one means spam. -->
+          <div class="goose-contact-popover__trap" inert aria-hidden="true">
+            <input name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="goose-contact-popover__note" data-failed>
+            <p class="goose-contact-popover__error goose-contact-popover__error--form" role="alert" data-text="The request was not sent. Check the connection and try again."></p>
+          </div>
+          <button class="goose-contact-popover__button goose-contact-popover__button--submit" type="submit" data-sending="Sending" data-retry="Try again">Send</button>
+        </form>
+
+        <div class="goose-contact-popover__sent" inert>
+          <span class="goose-contact-popover__badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="goose-contact-popover__tick" pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          <p class="goose-contact-popover__sent-title">Thank you</p>
+          <p class="goose-contact-popover__text" id="contact-sent">We have your request and will get back to you soon.</p>
+          <button class="goose-contact-popover__button goose-contact-popover__button--outline" type="button" popovertarget="contact-panel" popovertargetaction="hide" aria-describedby="contact-sent">Close</button>
+        </div>
+      </div>
+
+      <button class="goose-contact-popover__close" type="button" popovertarget="contact-panel" popovertargetaction="hide" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

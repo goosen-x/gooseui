@@ -31,6 +31,22 @@ const movedToBlocks = (
   ]
 }
 
+// Removed on 2026-12-26: a bar, a cart or a form is a component of its own, not one more header
+const removedHeaders = ["announcement", "portfolio", "game", "shop", "cobrand"].flatMap((slug) =>
+  ["", "/ru"].map((prefix) => ({
+    source: `${prefix}/docs/blocks/headers/header-${slug}`,
+    destination: `${prefix}/docs/blocks/headers`,
+    permanent: true,
+  })),
+)
+
+// The newsroom header was the mega menu with another panel, now it is `panel="full"`
+const newsroomHeader = ["", "/ru"].map((prefix) => ({
+  source: `${prefix}/docs/blocks/headers/header-newsroom`,
+  destination: `${prefix}/docs/blocks/headers/header-mega-menu`,
+  permanent: true,
+}))
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   // DISABLED: cacheComponents causes CPU usage on static routes in Next.js 16
@@ -44,6 +60,20 @@ const nextConfig: NextConfig = {
 
   // Optimize output
   output: "standalone",
+  serverExternalPackages: ["typescript"],
+  // The private export handler reads original TSX, not compiled chunks.
+  // Public assets are already copied by the Dockerfile.
+  outputFileTracingIncludes: PREVIEW ? {
+    "/api/builder/export": [
+      "./LICENSE", "./app/{globals,fonts}.css",
+      "./components/builder/{site-renderer.tsx,site.module.css,composition-view.tsx}",
+      "./components/blocks/{classic-header,header-actions,header-renderer}.tsx",
+      "./components/ui/*.{ts,tsx}",
+      "./lib/{utils.ts,slot.tsx}", "./lib/blocks/**/*.ts",
+      "./lib/builder/{catalog,document,validate}.ts",
+      "./registry/gooseui/{blocks,ui,lib,hooks}/**/*.{ts,tsx,css}",
+    ],
+  } : {},
   // The image has its own copy of public. Pages that read files from it would put a second one into standalone
   outputFileTracingExcludes: { "/**": ["./public/**/*"] },
 
@@ -285,6 +315,8 @@ const nextConfig: NextConfig = {
         destination: "/ru/docs/components/toast",
         permanent: true,
       },
+      ...removedHeaders,
+      ...newsroomHeader,
       ...movedToBlocks("mega-menu", "header-mega-menu"),
       ...movedToBlocks("navigation-menu", "navigation-menu", "headers", "components", true),
       ...movedToBlocks("morphing-header", "header-morphing"),

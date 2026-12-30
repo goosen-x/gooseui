@@ -5,6 +5,7 @@
  * 1. All navigation items have corresponding pages
  * 2. No duplicate slugs or hrefs
  * 3. All hrefs are valid paths
+ * 4. LATEST_ITEMS (the "New" badge) names existing items once
  *
  * Run with: pnpm tsx scripts/validate-navigation.ts
  */
@@ -14,6 +15,7 @@ import * as path from "path"
 import {
   docsNavigation,
   getAllNavItems,
+  LATEST_ITEMS,
   type NavGroup,
   navTitle,
 } from "../lib/config/docs-navigation"
@@ -44,6 +46,7 @@ interface ValidationError {
     | "duplicate_href"
     | "invalid_href"
     | "unknown_category"
+    | "unknown_latest"
   message: string
   item?: string
 }
@@ -185,6 +188,20 @@ function validateSectionStructure() {
   }
 }
 
+// 6. Validate the list behind the "New" badge
+function checkLatestItems() {
+  const slugs = new Set(getAllNavItems().map((item) => item.slug))
+  LATEST_ITEMS.forEach((slug, index) => {
+    const repeated = LATEST_ITEMS.indexOf(slug) !== index
+    if (slugs.has(slug) && !repeated) return
+    errors.push({
+      type: "unknown_latest",
+      message: `LATEST_ITEMS: "${slug}" ${repeated ? "is listed twice" : "is not in the navigation"}`,
+      item: slug,
+    })
+  })
+}
+
 // Run all validations
 console.log("Validating navigation configuration...\n")
 
@@ -193,6 +210,7 @@ checkDuplicateHrefs()
 checkPagesExist()
 checkValidHrefs()
 validateSectionStructure()
+checkLatestItems()
 
 // Output results
 if (errors.length === 0) {

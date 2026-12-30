@@ -26,11 +26,11 @@ export async function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
         </Link>
 
         {/* Breadcrumbs - visible only on large screens (≥1440px) */}
-        <div className="hidden min-[1440px]:block">
+        <div className="hidden min-w-0 pr-6 min-[1440px]:block">
           <DocsHeaderNav />
         </div>
 
-        <div className="flex flex-1 items-center justify-end space-x-4">
+        <div className="flex flex-1 items-center justify-end space-x-4 min-[1440px]:shrink-0 min-[1440px]:basis-auto">
           {/* Keep the repository link compact alongside the sidebar. */}
           <HeaderNav
             pagesEnabled={pagesEnabled}

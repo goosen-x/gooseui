@@ -248,7 +248,6 @@ export function Block({
               blockId={block.id}
               title={`${block.name}: ${t.preview}`}
               device={DEVICE[size]}
-              height={block.iframeHeight || 400}
             />
           ) : (
             <div

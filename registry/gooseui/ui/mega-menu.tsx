@@ -48,30 +48,47 @@ export type MegaMenuProps = Omit<ComponentProps<"div">, "children"> & {
   renderLink?: (link: MegaMenuLink, props: MegaMenuLinkRenderProps) => ReactNode
 }
 
+// The links of one category. --mm-wait is the aim delay, it counts only while the mouse is over the list
+const hiddenSub =
+  "visibility:hidden;opacity:0;translate:.75rem 0;transition:opacity 120ms ease var(--mm-wait,0ms),translate 0s linear calc(var(--mm-wait,0ms) + 120ms),visibility 0s linear calc(var(--mm-wait,0ms) + 120ms)"
+const shownSub =
+  "visibility:inherit;opacity:1;translate:none;transition:opacity 200ms ease calc(var(--mm-wait,0ms) + 40ms),translate 260ms var(--mm-ease) var(--mm-wait,0ms),visibility 0s linear var(--mm-wait,0ms)"
+
 // Open state lives in <details>: click, Enter and tap work without JS.
 // On mouse devices the panel also shows on :hover, delays come from transition-delay.
+// --mm-delay starts the fade. --mm-flip switches visibility: before the fade on opening, after it on closing.
+// Arrows turn through a registered angle: a rotating element gets its own layer and the browser redraws the text next to it.
 const css = `
-.gm{--mm-delay:var(--mm-close)}
+@property --mm-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.gm{--mm-delay:var(--mm-close);--mm-flip:calc(var(--mm-close) + 160ms);--mm-ease:cubic-bezier(.2,.8,.2,1)}
+.gm-chev,.gm-chev-main{rotate:var(--mm-turn);transition:--mm-turn 200ms}
 .gm>details>summary{list-style:none}
 .gm>details>summary::-webkit-details-marker{display:none}
-.gm-panel{position:absolute;top:100%;left:0;z-index:50;padding-top:.5rem;visibility:hidden;opacity:0;translate:0 -4px;
-transition:opacity 150ms ease var(--mm-delay),translate 150ms ease var(--mm-delay),visibility 0s linear calc(var(--mm-delay) + 150ms)}
+.gm-panel{position:absolute;top:100%;left:0;z-index:50;padding-top:.5rem;visibility:hidden;opacity:0;translate:0 -.5rem;clip-path:inset(0 -3rem 60% -3rem);
+transition:opacity 160ms ease var(--mm-delay),translate 260ms var(--mm-ease) var(--mm-delay),clip-path 260ms var(--mm-ease) var(--mm-delay),visibility 0s linear var(--mm-flip)}
 .gm[data-align=end]>.gm-panel{left:auto;right:0}
-.gm:has(>details[open])>.gm-panel{--mm-delay:0ms;visibility:visible;opacity:1;translate:none;transition-delay:0ms}
-.gm:has(>details[open]) .gm-chev-main{rotate:180deg}
+.gm:has(>details[open])>.gm-panel{--mm-delay:0ms;--mm-flip:0ms;visibility:visible;opacity:1;translate:none;clip-path:inset(0 -3rem -3rem -3rem)}
+.gm:has(>details[open]) .gm-chev-main{--mm-turn:180deg}
 .gm-cols{position:relative;display:grid;grid-template-columns:12rem 1fr;min-height:15rem}
-.gm-sub{position:absolute;inset:0 0 0 12rem;overflow-y:auto;visibility:hidden;opacity:0;
-transition:opacity 120ms ease var(--mm-aim),visibility 0s linear var(--mm-aim)}
-.gm-cat:has(:checked)>.gm-sub{visibility:inherit;opacity:1}
+.gm-sub{position:absolute;inset:0 0 0 12rem;overflow-y:auto;${hiddenSub}}
+.gm-cats:hover{--mm-wait:var(--mm-aim)}
+.gm-cat:has(:checked)>.gm-sub{${shownSub}}
 .gm-cat:has(:checked)>.gm-row{background:var(--accent);color:var(--accent-foreground)}
 .gm-row:has(:focus-visible){box-shadow:0 0 0 2px var(--ring)}
-.gm-acc details[open]>summary .gm-chev{rotate:180deg}
+.gm-acc details[open]>summary .gm-chev{--mm-turn:180deg}
 .gm-acc summary{list-style:none}
 .gm-acc summary::-webkit-details-marker{display:none}
+.gm-acc details::details-content{opacity:0;transition:opacity 200ms ease,content-visibility 200ms allow-discrete}
+.gm-acc details[open]::details-content{opacity:1}
+@supports (interpolate-size:allow-keywords){
+.gm-acc{interpolate-size:allow-keywords}
+.gm-acc details::details-content{height:0;overflow:clip;transition:height 240ms var(--mm-ease),opacity 200ms ease,content-visibility 240ms allow-discrete}
+.gm-acc details[open]::details-content{height:auto}
+}
 @media (hover:hover) and (pointer:fine){
-.gm-cats:has(>.gm-cat:hover)>.gm-cat:not(:hover)>.gm-sub{visibility:hidden;opacity:0}
+.gm-cats:has(>.gm-cat:hover)>.gm-cat:not(:hover)>.gm-sub{${hiddenSub}}
 .gm-cats:has(>.gm-cat:hover)>.gm-cat:not(:hover)>.gm-row{background:none;color:inherit}
-.gm-cat:hover>.gm-sub{visibility:inherit;opacity:1;z-index:1}
+.gm-cat:hover>.gm-sub{${shownSub};z-index:1}
 .gm-cat:hover>.gm-row{background:var(--accent);color:var(--accent-foreground)}
 }
 @supports (anchor-name:--a){
@@ -80,13 +97,14 @@ transition:opacity 120ms ease var(--mm-aim),visibility 0s linear var(--mm-aim)}
 @position-try --gm-fit{top:anchor(bottom);left:1rem;right:auto}
 .gm[data-align=end]>.gm-panel{left:auto;right:anchor(right)}
 }
-@media (prefers-reduced-motion:reduce){.gm-panel,.gm-sub,.gm-chev,.gm-chev-main{translate:none;transition-duration:0s}}
+@media (prefers-reduced-motion:reduce){.gm .gm-panel,.gm .gm-cat>.gm-sub,.gm .gm-chev,.gm .gm-chev-main,.gm .gm-acc details::details-content{translate:none;transition-duration:0s!important}}
 `
 
 // Rules that depend on the layout: hover opening only makes sense with columns
 const columnsRules = (s: string) =>
   `${s} .gm-acc{display:none}
-@media (hover:hover) and (pointer:fine){${s}:hover>.gm-panel{--mm-delay:var(--mm-open);visibility:visible;opacity:1;translate:none}}`
+@media (hover:hover) and (pointer:fine){${s}:hover .gm-chev-main{--mm-turn:180deg;transition-delay:var(--mm-open)}
+${s}:hover>.gm-panel{--mm-delay:var(--mm-open);--mm-flip:var(--mm-open);visibility:visible;opacity:1;translate:none;clip-path:inset(0 -3rem -3rem -3rem)}}`
 const accordionRules = (s: string) => `${s} .gm-cols{display:none}`
 
 const staticCss = `${css}
@@ -246,7 +264,7 @@ export function MegaMenu({
           )}
         >
           {trigger ?? labels?.trigger ?? "Menu"}
-          <ChevronDown className="gm-chev-main size-4 text-muted-foreground transition-[rotate] duration-200" />
+          <ChevronDown className="gm-chev-main size-4 text-muted-foreground" />
         </summary>
       </details>
 
@@ -304,7 +322,7 @@ export function MegaMenu({
                 <summary className={rowClass}>
                   {icon(category)}
                   <span className="flex-1">{category.label}</span>
-                  <ChevronDown className="gm-chev size-4 text-muted-foreground transition-[rotate] duration-200" />
+                  <ChevronDown className="gm-chev size-4 text-muted-foreground" />
                 </summary>
                 <div className="py-1 pl-4">
                   {renderLinks(category, false)}

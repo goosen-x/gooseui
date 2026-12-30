@@ -2,7 +2,10 @@
 
 import { useEffect } from "react"
 
-/** Closes the menu's <details> on Escape, outside click, focus leaving and link click. */
+/**
+ * Closes the menu's <details> on Escape, outside click, focus leaving and link click.
+ * Keeps the hovered category selected, so the links do not change while the menu closes.
+ */
 export function MegaMenuDismiss({ rootId }: { rootId: string }) {
   useEffect(() => {
     const root = document.getElementById(rootId)
@@ -27,14 +30,30 @@ export function MegaMenuDismiss({ rootId }: { rootId: string }) {
     const onFocusOut = (e: FocusEvent) => {
       if (e.relatedTarget && !inside(e.relatedTarget)) close(false)
     }
+    let aim: ReturnType<typeof setTimeout>
+    const onOver = (e: PointerEvent) => {
+      clearTimeout(aim)
+      if (e.pointerType !== "mouse" || !(e.target instanceof Element)) return
+      const radio = e.target
+        .closest(".gm-cat")
+        ?.querySelector<HTMLInputElement>("input[type=radio]")
+      if (!radio || radio.checked) return
+      const delay = getComputedStyle(root).getPropertyValue("--mm-aim")
+      aim = setTimeout(() => {
+        radio.checked = true
+      }, Number.parseFloat(delay) || 0)
+    }
     document.addEventListener("keydown", onKey)
     document.addEventListener("pointerdown", onDown)
     root.addEventListener("click", onClick)
+    root.addEventListener("pointerover", onOver)
     root.addEventListener("focusout", onFocusOut)
     return () => {
+      clearTimeout(aim)
       document.removeEventListener("keydown", onKey)
       document.removeEventListener("pointerdown", onDown)
       root.removeEventListener("click", onClick)
+      root.removeEventListener("pointerover", onOver)
       root.removeEventListener("focusout", onFocusOut)
     }
   }, [rootId])

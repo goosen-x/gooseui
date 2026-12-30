@@ -44,10 +44,11 @@ The catalogs and the sidebar group items by `category`:
   description: { en: "…", ru: "…" },
   category: "Inputs",
   icon: Square,
-  isNew: true,
   keywords: ["…"],
 }
 ```
+
+The "New" badge is not set on the item. Put the slug on top of `LATEST_ITEMS` in the same file: the ten latest published items carry the badge, older ones lose it by themselves.
 
 ### Registry rules
 

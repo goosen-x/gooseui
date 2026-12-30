@@ -24,9 +24,11 @@ export default function proxy(request: NextRequest) {
   }
   if (process.env.NODE_ENV === "production") {
     const match = request.nextUrl.pathname.match(/^\/(?:ru\/|en\/)?docs\/(?:components|effects|hooks)\/([^/]+)\/?$/)
-    if (match && (
+    const draft = drafts.items.some((item) => item.name === match?.[1])
+    // The owner looks at drafts on preview before they go to production
+    if (match && !(PREVIEW && draft) && (
       (decisions.items as Record<string, { status: string }>)[match[1]]?.status !== "accepted" ||
-      drafts.items.some((item) => item.name === match[1])
+      draft
     )) {
       return unpublished(request)
     }

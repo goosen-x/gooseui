@@ -40,6 +40,8 @@ export interface HeaderCenteredLabels {
 export interface HeaderCenteredProps {
   /** Replace the example controls, including the mobile menu. */
   actions?: React.ReactNode
+  /** More buttons before the example controls: a cart, a contact form, a theme switch. */
+  tools?: React.ReactNode
   homeHref?: string
   /** Wordmark next to the logo. */
   brand?: string
@@ -116,6 +118,7 @@ const STYLES = `
  */
 export function HeaderCentered({
   actions,
+  tools,
   homeHref = "/",
   brand = "Arkelmo",
   logo,
@@ -261,7 +264,8 @@ export function HeaderCentered({
           })}
         </nav>
 
-        <div className="justify-self-end">
+        <div className="flex shrink-0 items-center gap-2 justify-self-end">
+          {tools}
           {actions ?? (
             <HeaderCenteredControls
               labels={{

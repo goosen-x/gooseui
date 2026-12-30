@@ -1,11 +1,16 @@
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
+import { createRequire } from "node:module"
 import test from "node:test"
 import { analyzeComposition } from "../../lib/blocks/composition/index.ts"
 import { listVariants } from "../../lib/builder/catalog.ts"
-import { ProjectError, serializeProject } from "../../lib/builder/document.ts"
 import { applyChange } from "../../lib/builder/operations.ts"
-import { parseProject, validateSite } from "../../lib/builder/validate.ts"
+
+// On Node 20/22 tsx can load two copies of ProjectError across ESM and CJS.
+// Keep the parser and its error constructor in one module cache for instanceof.
+const require = createRequire(import.meta.url)
+const { ProjectError, serializeProject } = require("../../lib/builder/document.ts")
+const { parseProject, validateSite } = require("../../lib/builder/validate.ts")
 
 const file = readFileSync(
   new URL("../../examples/presets/houses.gooseui.json", import.meta.url),

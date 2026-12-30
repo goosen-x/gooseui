@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "locale": "ru",
+  "theme": "ocean",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Демо-клиника",
+      "sections": [
+        {
+          "id": "top",
+          "variant": "header-20",
+          "version": 1,
+          "contentId": "top"
+        },
+        {
+          "id": "start",
+          "variant": "hero-02",
+          "version": 1,
+          "contentId": "start"
+        },
+        {
+          "id": "services",
+          "variant": "benefits-01",
+          "version": 1,
+          "contentId": "services"
+        },
+        {
+          "id": "prevention",
+          "variant": "benefits-02",
+          "version": 1,
+          "contentId": "prevention"
+        },
+        {
+          "id": "bottom",
+          "variant": "footer-01",
+          "version": 1,
+          "contentId": "bottom"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "top": {
+      "brand": {
+        "name": "Демо-клиника",
+        "href": "/"
+      },
+      "links": [
+        {
+          "id": "care",
+          "label": "Услуги",
+          "target": {
+            "sectionId": "services"
+          }
+        }
+      ]
+    },
+    "start": {
+      "title": "Стоматология для всей семьи",
+      "action": {
+        "label": "Услуги",
+        "target": {
+          "sectionId": "services"
+        }
+      }
+    },
+    "services": {
+      "title": "Услуги",
+      "items": [
+        {
+          "id": "service-0",
+          "title": "Осмотр"
+        },
+        {
+          "id": "service-1",
+          "title": "Профилактика"
+        },
+        {
+          "id": "service-2",
+          "title": "Лечение"
+        }
+      ]
+    },
+    "bottom": {
+      "note": "Демо-клиника"
+    },
+    "prevention": {
+      "title": "Профилактика",
+      "items": [
+        {
+          "id": "care-0",
+          "title": "Консультация"
+        },
+        {
+          "id": "care-1",
+          "title": "Профессиональная чистка"
+        },
+        {
+          "id": "care-2",
+          "title": "Домашний уход"
+        }
+      ]
+    }
+  }
+}

@@ -29,7 +29,8 @@ const en = {
   examples: "Examples",
   props: "Props",
   states: "States",
-  statesText: "Soft background, same-hue text and a thin border.",
+  statesText:
+    "Soft background, same-hue text and a thin border. Use danger for a bad state among others, such as a failed row in a table, and keep destructive for the one label that must be seen first.",
   icons: "With an icon",
   iconsText:
     "An svg child gets the right size and spacing. Put it on either side.",
@@ -64,7 +65,7 @@ const en = {
   notifications: "Notifications",
   readDocs: "Read the docs",
   variantProp:
-    "Visual style: default, secondary, outline, destructive, success, warning, info, neutral, beta, draft, experimental.",
+    "Visual style: default, secondary, outline, destructive, success, warning, info, danger, neutral, beta, draft, experimental.",
   sizeProp: "Size of the badge.",
   dotProp: "Status dot before the text. pulse adds a pulsing ring.",
   asChildProp:
@@ -85,7 +86,8 @@ const content: Dict<typeof en> = {
     examples: "Примеры",
     props: "Пропсы",
     states: "Состояния",
-    statesText: "Мягкий фон, текст того же оттенка и тонкая рамка.",
+    statesText:
+      "Мягкий фон, текст того же оттенка и тонкая рамка. danger берите для плохого состояния среди других, например в строке таблицы, а destructive оставьте для одной метки, которую нужно увидеть первой.",
     icons: "С иконкой",
     iconsText:
       "Дочерний svg получает нужный размер и отступ. Можно ставить с любой стороны.",
@@ -120,7 +122,7 @@ const content: Dict<typeof en> = {
     notifications: "Уведомления",
     readDocs: "Читать документацию",
     variantProp:
-      "Стиль: default, secondary, outline, destructive, success, warning, info, neutral, beta, draft, experimental.",
+      "Стиль: default, secondary, outline, destructive, success, warning, info, danger, neutral, beta, draft, experimental.",
     sizeProp: "Размер бейджа.",
     dotProp:
       "Точка статуса перед текстом. pulse добавляет пульсирующее кольцо.",
@@ -166,12 +168,13 @@ export default async function Page({ params }: Props) {
     "success",
     "warning",
     "info",
+    "danger",
     "neutral",
   ] as const
   const rows = [
     ["#1042", t.paid, "success"],
     ["#1043", t.waiting, "warning"],
-    ["#1044", t.cancelled, "destructive"],
+    ["#1044", t.cancelled, "danger"],
   ] as const
   return (
     <DocsPage toc={toc}>
@@ -224,6 +227,7 @@ export default async function Page({ params }: Props) {
 <Badge variant="success">success</Badge>
 <Badge variant="warning">warning</Badge>
 <Badge variant="info">info</Badge>
+<Badge variant="danger">danger</Badge>
 <Badge variant="neutral">neutral</Badge>`}</CodeBlock>
             </div>
 
@@ -431,7 +435,7 @@ import { BadgeCount } from "@/components/ui/badge"
     <table>
       <tr><td>#1042</td><td><Badge variant="success" dot>Paid</Badge></td></tr>
       <tr><td>#1043</td><td><Badge variant="warning" dot>Pending</Badge></td></tr>
-      <tr><td>#1044</td><td><Badge variant="destructive" dot>Cancelled</Badge></td></tr>
+      <tr><td>#1044</td><td><Badge variant="danger" dot>Cancelled</Badge></td></tr>
     </table>
   </CardContent>
 </Card>`}</CodeBlock>

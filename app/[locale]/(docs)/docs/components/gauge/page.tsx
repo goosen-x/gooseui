@@ -11,6 +11,7 @@ import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   GaugeBarDemo,
   GaugeCompactDemo,
+  GaugeOverDemo,
   GaugePreviewDemo,
   GaugeThresholdsDemo,
 } from "./gauge-demo"
@@ -42,6 +43,9 @@ const en = {
   compactTitle: "Compact",
   compactText:
     "The number scales with the gauge width, so small gauges fit in tables and cards.",
+  overTitle: "Value outside the scale",
+  overText:
+    "The arc and the marker stop at the edge, while the number, the level and aria-valuetext show the real value. A threshold above max gives such a value its own color and caption.",
   features: "Features",
   featureList: [
     ["Two views", "half-circle arc or linear scale with a marker"],
@@ -57,7 +61,8 @@ const en = {
     ],
   ],
   p: {
-    value: "Current value, clamped to min and max",
+    value:
+      "Current value. Outside min and max the arc and the marker stop, the texts show the real number",
     min: "Scale minimum",
     max: "Scale maximum",
     variant: "Arc or linear scale",
@@ -67,8 +72,9 @@ const en = {
     showValue: "Show the number",
     showLevel: "Show the level caption",
     showRange: "Show min and max under the scale",
-    formatValue: "Formats the number on screen",
-    valueText: "Builds aria-valuetext. By default the number and the level",
+    formatValue: "Formats the number on screen. Gets the real value",
+    valueText:
+      "Builds aria-valuetext from the real value. By default the number and the level",
     duration: "Transition duration of the arc and the marker in ms",
     thickness: "Arc stroke or bar height in px",
     className: "Additional CSS classes",
@@ -102,6 +108,9 @@ const content: Dict<typeof en> = {
     compactTitle: "Компактный вид",
     compactText:
       "Число масштабируется по ширине датчика, поэтому маленькие датчики помещаются в таблицы и карточки.",
+    overTitle: "Значение за пределами шкалы",
+    overText:
+      "Дуга и маркер останавливаются на краю, а число, уровень и aria-valuetext показывают настоящее значение. Порог выше max даёт такому значению свой цвет и подпись.",
     features: "Возможности",
     featureList: [
       ["Два вида", "полукруглая дуга или линейная шкала с маркером"],
@@ -117,7 +126,8 @@ const content: Dict<typeof en> = {
       ],
     ],
     p: {
-      value: "Текущее значение, обрезается по min и max",
+      value:
+        "Текущее значение. За пределами min и max дуга и маркер останавливаются, а тексты показывают настоящее число",
       min: "Минимум шкалы",
       max: "Максимум шкалы",
       variant: "Дуга или линейная шкала",
@@ -127,8 +137,9 @@ const content: Dict<typeof en> = {
       showValue: "Показывать число",
       showLevel: "Показывать подпись уровня",
       showRange: "Показывать min и max под шкалой",
-      formatValue: "Форматирует число на экране",
-      valueText: "Собирает aria-valuetext. По умолчанию число и уровень",
+      formatValue: "Форматирует число на экране. Получает настоящее значение",
+      valueText:
+        "Собирает aria-valuetext из настоящего значения. По умолчанию число и уровень",
       duration: "Длительность перехода дуги и маркера, мс",
       thickness: "Толщина дуги или высота полосы, px",
       className: "Дополнительные CSS-классы",
@@ -278,6 +289,23 @@ export default function Example() {
                 <GaugeCompactDemo />
               </div>
               <CodeBlock className="mt-4">{`<Gauge value={64} thickness={10} showLevel={false} className="w-28" />`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-medium mb-3">{t.overTitle}</h3>
+              <p className="text-sm text-muted-foreground mb-4">{t.overText}</p>
+              <div className="flex justify-center py-8 bg-muted/30 rounded-lg">
+                <GaugeOverDemo />
+              </div>
+              <CodeBlock className="mt-4">{`<Gauge
+  value={120}
+  label="Plan usage"
+  formatValue={(v) => \`\${Math.round(v)}%\`}
+  thresholds={[
+    { from: 0, color: "var(--primary)", label: "Within the plan" },
+    { from: 100.01, color: "var(--destructive)", label: "Over the plan" },
+  ]}
+/>`}</CodeBlock>
             </div>
           </div>
         </div>

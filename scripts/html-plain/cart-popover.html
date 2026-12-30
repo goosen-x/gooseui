@@ -1,0 +1,97 @@
+<header class="goose-cart-demo">
+  <a class="goose-cart-demo__brand" href="#">
+    <svg class="goose-cart-demo__logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.25 0v11.25H0A11.25 11.25 0 0 1 11.25 0z"/><path d="M12.75 0A11.25 11.25 0 0 1 24 11.25H12.75z" opacity=".55"/><path d="M0 12.75h11.25V24H0z" opacity=".55"/><path d="M12.75 12.75H24V24a11.25 11.25 0 0 1-11.25-11.25z"/></svg>
+    Arkelmo
+  </a>
+  <nav class="goose-cart-demo__nav" aria-label="Main">
+    <a class="goose-cart-demo__link" href="#courses">Courses</a>
+    <a class="goose-cart-demo__link" href="#workshops">Workshops</a>
+  </nav>
+
+  <div class="goose-cart" data-currency="USD" data-locale="en-US">
+    <button class="goose-cart__trigger" type="button" popovertarget="goose-cart-panel" aria-label="Cart, 4 items" aria-haspopup="dialog" aria-controls="goose-cart-panel">
+      <svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0M20 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <span class="goose-cart__badge" aria-hidden="true">4</span>
+    </button>
+
+    <dialog class="goose-cart__panel" id="goose-cart-panel" popover="auto" closedby="any" tabindex="-1" aria-labelledby="goose-cart-title">
+      <div class="goose-cart__header">
+        <div class="goose-cart__heading">
+          <h2 class="goose-cart__title" id="goose-cart-title">Cart</h2>
+          <span class="goose-cart__count">4 items</span>
+        </div>
+        <button class="goose-cart__square goose-cart__close" type="button" data-action="close" aria-label="Close cart"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <ul class="goose-cart__lines">
+        <li class="goose-cart__line" data-id="web" data-title="Web Development Basics" data-price="180" data-quantity="1">
+          <span class="goose-cart__picture"><img src="https://gooseui.pro/demo/corner-badge/course.webp" alt="" loading="lazy" decoding="async"></span>
+          <div class="goose-cart__info">
+            <div class="goose-cart__name">
+              <span class="goose-cart__item-title"><a class="goose-cart__link" href="#web">Web Development Basics</a></span>
+              <button class="goose-cart__square goose-cart__remove" type="button" data-action="remove" aria-label="Remove Web Development Basics"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button>
+            </div>
+            <div class="goose-cart__note">Online course, 8 weeks</div>
+            <div class="goose-cart__bottom">
+              <div class="goose-cart__stepper">
+                <button class="goose-cart__square" type="button" data-action="decrease" aria-label="Decrease quantity of Web Development Basics" aria-disabled="true"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <span class="goose-cart__quantity">1</span>
+                <button class="goose-cart__square" type="button" data-action="increase" aria-label="Increase quantity of Web Development Basics"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <span class="goose-cart__price">$180</span>
+            </div>
+          </div>
+        </li>
+        <li class="goose-cart__line" data-id="photo" data-title="Landscape Photography" data-price="120" data-quantity="1">
+          <span class="goose-cart__picture"><img src="https://gooseui.pro/demo/dynamic-grid-gallery/ocean.jpg" alt="" loading="lazy" decoding="async"></span>
+          <div class="goose-cart__info">
+            <div class="goose-cart__name">
+              <span class="goose-cart__item-title"><a class="goose-cart__link" href="#photo">Landscape Photography</a></span>
+              <button class="goose-cart__square goose-cart__remove" type="button" data-action="remove" aria-label="Remove Landscape Photography"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button>
+            </div>
+            <div class="goose-cart__note">Weekend workshop, 2 days</div>
+            <div class="goose-cart__bottom">
+              <div class="goose-cart__stepper">
+                <button class="goose-cart__square" type="button" data-action="decrease" aria-label="Decrease quantity of Landscape Photography" aria-disabled="true"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <span class="goose-cart__quantity">1</span>
+                <button class="goose-cart__square" type="button" data-action="increase" aria-label="Increase quantity of Landscape Photography"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <span class="goose-cart__price">$120</span>
+            </div>
+          </div>
+        </li>
+        <li class="goose-cart__line" data-id="podcast" data-title="Podcast Workbook" data-price="24" data-quantity="2">
+          <span class="goose-cart__picture"><img src="https://gooseui.pro/demo/corner-badge/product-headphones.webp" alt="" loading="lazy" decoding="async"></span>
+          <div class="goose-cart__info">
+            <div class="goose-cart__name">
+              <span class="goose-cart__item-title"><a class="goose-cart__link" href="#podcast">Podcast Workbook</a></span>
+              <button class="goose-cart__square goose-cart__remove" type="button" data-action="remove" aria-label="Remove Podcast Workbook"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button>
+            </div>
+            <div class="goose-cart__note">Printed, 96 pages</div>
+            <div class="goose-cart__bottom">
+              <div class="goose-cart__stepper">
+                <button class="goose-cart__square" type="button" data-action="decrease" aria-label="Decrease quantity of Podcast Workbook"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <span class="goose-cart__quantity">2</span>
+                <button class="goose-cart__square" type="button" data-action="increase" aria-label="Increase quantity of Podcast Workbook"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <span class="goose-cart__price">$48</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <div class="goose-cart__footer">
+        <div class="goose-cart__sum">
+          <span class="goose-cart__sum-label">Subtotal</span>
+          <span class="goose-cart__sum-value">$348</span>
+        </div>
+        <a class="goose-cart__button goose-cart__button--primary" href="#checkout">Checkout</a>
+        <a class="goose-cart__button goose-cart__button--ghost" href="#cart">View full cart</a>
+      </div>
+      <div class="goose-cart__empty" hidden>
+        <span class="goose-cart__empty-icon"><svg class="goose-cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0M20 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+        <p class="goose-cart__empty-title">Your cart is empty</p>
+        <p class="goose-cart__empty-text">Items you add will appear here.</p>
+      </div>
+      <span class="goose-cart__status" role="status"></span>
+    </dialog>
+  </div>
+</header>

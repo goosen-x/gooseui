@@ -218,9 +218,6 @@
   letter-spacing: -0.025em;
   word-spacing: 0.06em;
 }
-.site[data-overlay] > header {
-  margin-block-end: -6rem;
-}
 .section {
   margin-inline: var(--gutter);
   padding-block: clamp(3rem, 7vw, 6rem);

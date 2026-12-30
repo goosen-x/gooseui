@@ -3,7 +3,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { BurgerButton } from "@/registry/gooseui/ui/burger-button"
-import { NavigationMenu } from "@/registry/gooseui/ui/navigation-menu"
 
 // Keep the full bar at the top and leave room for every control when compact.
 export function HeaderFloatingRoot(props: React.ComponentProps<"header">) {
@@ -20,37 +19,6 @@ export function HeaderFloatingRoot(props: React.ComponentProps<"header">) {
     return () => window.removeEventListener("scroll", update)
   }, [])
   return <header {...props} ref={ref} />
-}
-
-/**
- * Desktop navigation of HeaderFloating: a NavigationMenu that also closes its
- * panel when a link inside it is clicked. Links come from the server as plain
- * children, so no `asChild` crosses the server/client boundary.
- */
-export function HeaderFloatingNav({
-  children,
-  ...props
-}: Omit<
-  React.ComponentProps<typeof NavigationMenu>,
-  "value" | "defaultValue" | "onValueChange"
->) {
-  const [value, setValue] = React.useState("")
-  return (
-    <NavigationMenu
-      {...props}
-      value={value}
-      onValueChange={setValue}
-      onClick={(event) => {
-        if (
-          event.target instanceof Element &&
-          event.target.closest("[data-slot=navigation-menu-content] a[href]")
-        )
-          setValue("")
-      }}
-    >
-      {children}
-    </NavigationMenu>
-  )
 }
 
 export interface HeaderFloatingMenuProps {

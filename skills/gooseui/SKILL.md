@@ -1,11 +1,40 @@
 ---
 name: gooseui
-description: Build, update and verify React sites using GooseUI registry controls throughout. Use for new sites, landing pages, stores, booking flows, portfolios and dashboards when the user requests GooseUI, @gooseui or gooselabs, or the project already uses this registry.
+description: Build, update and verify React sites using GooseUI registry controls throughout. Use for new sites, landing pages, stores, booking flows, portfolios and dashboards when the user requests GooseUI, @gooseui or gooselabs, or the project already uses this registry. Use for GooseUI Builder projects, Core layout selection, site checks and Next.js export.
 ---
 
 # Build a site with GooseUI
 
 Turn the brief into a working page or flow in the current project. Follow the user's language, assets and constraints. For a short brief, infer the audience, primary action and a fitting visual direction. Make reversible design decisions and continue through implementation and testing. Ask only when a missing fact prevents a useful result or the next action requires permission.
+
+## Choose the project workflow
+
+- For a small fix, keep the current stack and change only the requested area. For a component or one section, inspect the installed source and the public registry first. With shadcn MCP, check the project's registries, search `@gooseui` by behavior and type, view the item and get the add command. Review the CLI dry run for file conflicts. A registry slug such as `@gooseui/hero-cover` and a Builder variant such as `hero-15` belong to different catalogs. Resolve each in its own catalog.
+- For a new one-page GooseUI site, an existing Builder document or its Next.js export, use the local Core workflow below when available. Respect manual edits in exported apps. For a multi-page app or an existing codebase without a Builder document, use the registry workflow and keep the project structure.
+- Discover the connected MCP tools before using them. `get_site_kit` suggests controls from a sanitized brief. Create the project locally. Keep project files, contacts, submissions, credentials and private URLs local. Use only published assets for public work. Preview availability does not grant release rights.
+
+## Work with GooseUI Core
+
+Use a trusted GooseUI checkout with the `gooseui` package script and installed dependencies. Check its `scripts/cli/README.md` for runtime requirements. Set `GOOSEUI_ROOT` to its absolute physical path. Use absolute paths for the target project, input files and output. Check the installed commands with `pnpm --dir "$GOOSEUI_ROOT" --silent gooseui --help --json`. If unavailable, use the registry for ordinary UI work. For a required Builder handoff, locate the compatible checkout or request its location. Use only documented commands and schemas.
+
+Set `P` to the existing document, or set `DIR` to a fresh project directory for creation. Reserve a separate new directory `OUT` for the standalone app. Define this helper in the working shell.
+
+```sh
+run_gooseui_project() { pnpm --dir "$GOOSEUI_ROOT" --silent gooseui "$@"; }
+```
+
+**Start from facts.** Identify the visitor, primary action and its real destination. For a new one-page draft only, use `run_gooseui_project create "$DIR" --preset local-business --locale ru --json` (or `en`) and `P="$DIR/gooseui.project.json"` before checking it. Alternatively, copy an appropriate demo JSON from `examples/presets` to a new local file. Only `local-business` is registered for `create`. Do not invent prices, reviews or working integrations.
+
+```sh
+run_gooseui_project check --project "$P" --json
+run_gooseui_project list --category hero --json
+```
+
+1. **Edit safely.** Inspect the document and its version. Preserve IDs, shared content references and link targets. Use `run_gooseui_project company --content "$FIELDS"` with a local JSON patch containing confirmed name, phone, email or address. Check separate branch contacts. Use `add` for new sections and `replace` for a specific layout. For copy changes outside the CLI, edit a working copy by content ID, validate it and check the original has not changed before saving.
+2. **Choose layouts after filling content.** Compare `run_gooseui_project auto --project "$P" --width 390 --dry-run --json` with the same preview at 1280. Inspect the reason and proposed changes, respect deliberate layout choices and scope to `--id` for a single section. One adaptive layout is saved per section. For `company`, `add`, `replace` and `auto`, include `--project "$P" --dry-run --json`. Apply intended edits with the same arguments, replacing `--dry-run` with `--if-revision "$REV"` from that preview's `data.revision`. On conflict, re-read and recompute. Use `issues[].path` and compatible alternatives to correct failures without discarding content.
+3. **Verify and hand off.** For a complete page or release review, run `run_gooseui_project check --project "$P" --release --json`. Resolve findings or label the result as a draft with specific missing inputs. For requested source, preview `run_gooseui_project export --project "$P" --out "$OUT" --dry-run --json`, review assets and integrations, then omit `--dry-run`. Run `pnpm install` and `pnpm build` in the export directory. Verify the primary action, links, header and responsive layout, and reopen the saved JSON in a matching Builder when available. Return the editable document and requested source. A static check cannot prove form delivery. Do not submit real leads or publish without authorization.
+
+For hand-written UI and controls added around a generated site, follow the registry and verification steps below. Keep generated section markup intact unless the task calls for customization.
 
 ## Use GooseUI for every control
 
@@ -62,6 +91,15 @@ Use a repeatable local check. Copy scripts/check-controls.mjs from this skill in
 1. Run `node check-controls.mjs --theme app/globals.css --exclude components/ui --inventory app components`. The output is local and may contain private strings. Review every row, including ordinary links, generic actions, composed controls and third-party wrappers. Check the source of each import. Search again for each behavior added since planning. Resolve every duplicate before proceeding.
 2. Save the reviewed JSON array as gooseui-controls.json. Run `node check-controls.mjs --theme app/globals.css --exclude components/ui --review gooseui-controls.json app components` in the project build or existing CI checks. Never regenerate the baseline automatically during build. When a check fails, inspect the diff, search for the new action and update only the verified entries. Keep unrelated checks intact.
 3. Verify the rendered states. The checker can miss dynamic handlers, changes inside referenced functions, custom CSS and runtime-only controls. Compare those manually. If a checker cannot run, perform the same inventory and theme review manually and disclose the gap. Test closing each modal with normal motion as well as reduced motion. Keep content and dimensions stable until the exit completes. Test Escape, close, submit, rapid reopen and focus restoration.
+
+### Check the finished screens
+
+The control audit reads source files. It does not see a cut table, an error printed as it came from the log, old data that looks fresh or a state told by colour alone. Run the screen check for that. Copy scripts/check-screen.mjs and scripts/screen-rules.mjs from this skill, request the check_screen tool with includeSource=true, or fetch https://gooseui.pro/gooseui-screen.mjs. Inspect it before running. It opens the pages in an installed Chrome with an empty profile, clicks nothing and sends nothing.
+
+1. Start the project and run `node check-screen.mjs http://localhost:3000/ http://localhost:3000/orders --lang en --json screens.json --html screens.html` with every screen, the first screen first. Use --lang ru for a Russian speaking owner. For pages behind a login start Chrome with --remote-debugging-port=9222 and add --connect http://127.0.0.1:9222.
+2. Fix the important findings, then the noticeable ones. Each finding names the component that solves it. Pass the finding ids to check_screen for the documentation links and one install command. Judge every finding against the purpose of the screen and leave out the ones that do not apply.
+3. Open screens.html, look at each screenshot and answer the questions at its end. They cover what a program cannot see: whether the first view answers why the person came, whether texts contradict each other, whether strangers understand the words.
+4. Run the check again and compare. Tell the owner in plain words what was wrong, what is fixed and what is left. Do not list finding ids.
 
 Always trace imported controls and custom wrappers to verified GooseUI sources, including composite interactions the checker cannot identify. Check the rendered result against the interaction list. Fix unresolved substitutions before declaring completion. Disclose any approved exceptions.
 

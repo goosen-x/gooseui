@@ -49,6 +49,7 @@ const en = {
   allPages: "All pages",
   categories: "Categories",
   draft: "Draft",
+  isNew: "New",
   soon: "Soon",
 }
 const content: Dict<typeof en> = {
@@ -60,6 +61,7 @@ const content: Dict<typeof en> = {
     allPages: "Все страницы",
     categories: "Категории",
     draft: "Черновик",
+    isNew: "Новое",
     soon: "Скоро",
   },
 }
@@ -188,10 +190,19 @@ function ComponentsNav({ pathname }: { pathname: string }) {
             <span className="min-w-0 flex-1 truncate">
               {navTitle(item, locale)}
             </span>
-            {isDev && item.inDevelopment && (
-              <span className="shrink-0 rounded-sm bg-warning/15 px-1.5 py-0.5 text-[10px] font-medium text-warning">
+            {item.inDevelopment && (
+              <span className="shrink-0 rounded-sm bg-warning/15 px-1 py-0.5 text-[10px] font-medium text-warning">
                 {locale === "ru" ? "в разработке" : "in dev"}
               </span>
+            )}
+            {item.isNew && (
+              <Badge
+                variant="beta"
+                size="sm"
+                className="-ml-1 shrink-0 px-1 text-[10px] normal-case tracking-normal"
+              >
+                {content[locale as Locale].isNew}
+              </Badge>
             )}
             {isDev && <ReviewStatusDot status={item.reviewStatus} />}
           </DocsLink>

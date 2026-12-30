@@ -1,0 +1,30 @@
+<div class="goose-sparkline-demo">
+  <!-- The phrase inside is read aloud. It is also what people see without JavaScript -->
+  <div class="goose-sparkline-demo__card">
+    <p class="goose-sparkline-demo__name">Visits</p>
+    <div class="goose-sparkline" data-points='[["Mon", 820], ["Tue", 910], ["Wed", 870], ["Thu", 990], ["Fri", 1040], ["Sat", 760], ["Sun", 1190]]'>
+      Visits: first 820 (Mon), last 1,190 (Sun)
+    </div>
+  </div>
+
+  <!-- null is a gap: the line breaks there -->
+  <div class="goose-sparkline-demo__card">
+    <p class="goose-sparkline-demo__name">Room temperature</p>
+    <div class="goose-sparkline" data-tone="info" data-unit=" °C" data-gap="No data" data-points='[["Mon", 20.4], ["Tue", null], ["Wed", 21], ["Thu", null], ["Fri", 20.6], ["Sat", 20.2], ["Sun", 20.9]]'>
+      Room temperature: first 20.4 °C (Mon), last 20.9 °C (Sun)
+    </div>
+  </div>
+
+  <!-- data-min-span: a change of 0.01 does not look like a jump -->
+  <div class="goose-sparkline-demo__card">
+    <p class="goose-sparkline-demo__name">Rating</p>
+    <div class="goose-sparkline" data-tone="success" data-fill data-min-span="0.1" data-points='[["Mon", 4.81], ["Tue", 4.82], ["Wed", 4.82], ["Thu", 4.84], ["Fri", 4.83], ["Sat", 4.85], ["Sun", 4.86]]'>
+      Rating: first 4.81 (Mon), last 4.86 (Sun)
+    </div>
+  </div>
+
+  <div class="goose-sparkline-demo__card">
+    <p class="goose-sparkline-demo__name">Refunds</p>
+    <div class="goose-sparkline">No data</div>
+  </div>
+</div>

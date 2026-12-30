@@ -7,18 +7,21 @@ import {
   getDisplayBlocks,
   hasBlockComponent,
 } from "@/lib/blocks"
+import { findBlockExample, getBlockExamples } from "@/lib/blocks/examples"
 
 interface PreviewPageProps {
   params: Promise<{ blockId: string }>
 }
 
 export async function generateStaticParams() {
-  return getDisplayBlocks().map((block) => ({ blockId: block.id }))
+  return getDisplayBlocks().flatMap((block) =>
+    [block, ...getBlockExamples(block.id)].map(({ id }) => ({ blockId: id })),
+  )
 }
 
 export async function generateMetadata({ params }: PreviewPageProps) {
   const { blockId } = await params
-  const block = getBlockById(blockId)
+  const block = getBlockById(findBlockExample(blockId)?.blockId ?? blockId)
 
   if (!block) {
     return { title: "Block Not Found" }
@@ -33,13 +36,15 @@ export async function generateMetadata({ params }: PreviewPageProps) {
 
 export default async function PreviewPage({ params }: PreviewPageProps) {
   const { blockId } = await params
-  const block = getDisplayBlocks().find((item) => item.id === blockId)
+  const found = findBlockExample(blockId)
+  const id = found?.blockId ?? blockId
+  const block = getDisplayBlocks().find((item) => item.id === id)
 
-  if (!block || !hasBlockComponent(blockId)) {
+  if (!block || !hasBlockComponent(id)) {
     notFound()
   }
 
-  const BlockComponent = getBlockComponent(blockId)
+  const BlockComponent = found?.example.Component ?? getBlockComponent(id)
 
   if (!BlockComponent) {
     notFound()

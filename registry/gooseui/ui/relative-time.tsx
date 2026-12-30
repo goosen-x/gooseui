@@ -35,7 +35,8 @@ export type RelativeTimeProps = Omit<
   React.ComponentProps<"time">,
   "dateTime" | "children"
 > & {
-  date: Date | string | number
+  /** The moment to describe. A missing or invalid date shows `fallback` */
+  date: Date | string | number | null | undefined
   /** BCP 47 locale for Intl, e.g. "en" or "de". */
   locale?: string
   /** After this many ms in the past the value is marked as stale. */
@@ -47,6 +48,10 @@ export type RelativeTimeProps = Omit<
   /** Format of the absolute time in the tooltip. */
   titleFormat?: Intl.DateTimeFormatOptions
   staleClassName?: string
+  /** Word after a stale time, e.g. "outdated", so that colour is not the only sign. */
+  staleLabel?: React.ReactNode
+  /** Shown instead of a missing or invalid date, e.g. "never". */
+  fallback?: React.ReactNode
 }
 
 const DEFAULT_TITLE_FORMAT: Intl.DateTimeFormatOptions = {
@@ -63,16 +68,26 @@ export function RelativeTime({
   formatStyle = "long",
   titleFormat = DEFAULT_TITLE_FORMAT,
   staleClassName = "text-destructive",
+  staleLabel,
+  fallback,
   className,
   title,
   ...props
 }: RelativeTimeProps) {
   const now = useNow(updateInterval)
-  const value = date instanceof Date ? date : new Date(date)
+  // new Date(null) is 1970, not a missing date
+  const value = date instanceof Date ? date : new Date(date ?? Number.NaN)
   const valid = !Number.isNaN(value.getTime())
 
   if (!valid) {
-    return <time className={className} {...props} />
+    // Without a date <time> may hold nothing but a date string
+    return fallback == null ? (
+      <time className={className} {...props} />
+    ) : (
+      <span className={className} {...props}>
+        {fallback}
+      </span>
+    )
   }
 
   const iso = value.toISOString()
@@ -105,6 +120,12 @@ export function RelativeTime({
       {...props}
     >
       {formatRelativeTime(value, now, formatter)}
+      {stale && staleLabel ? (
+        <>
+          {" "}
+          <span aria-hidden="true">·</span> {staleLabel}
+        </>
+      ) : null}
     </time>
   )
 }

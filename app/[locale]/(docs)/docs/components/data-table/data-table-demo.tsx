@@ -92,7 +92,8 @@ export function DataTableSelectionDemo({
     year: "numeric",
     timeZone: "UTC",
   })
-  const thisYear = new Date().getUTCFullYear()
+  // From the newest row, not from the clock: the page is prerendered
+  const thisYear = invoices[0].issued.getUTCFullYear()
   const day = (d: Date) =>
     d.getUTCFullYear() === thisYear
       ? dayOnly.format(d)

@@ -35,12 +35,185 @@ export const examples = {
       onValueChange={(value) => setResult(value.map((group) => group.map((item) => item.field + " " + item.op + " " + (item.value ?? "")).join(" and ")).join(" or "))}
     />`,
   ],
+  "contact-popover": [
+    "ContactPopover",
+    `<ContactPopover
+      align="start"
+      title="Leave a request"
+      description="We will call you back and help you choose a course."
+      consents={[
+        { name: "consent", required: true, label: <>I agree to the <a href="#privacy">privacy policy</a></> },
+      ]}
+      onSubmit={async (data) => {
+        // Replace the pause with your request, or pass endpoint="/api/request".
+        await new Promise((done) => setTimeout(done, 300))
+        if (data.get("name") === "fail") throw new Error("Not sent")
+        setResult("Sent: " + [...data.keys()].join(", "))
+      }}
+    >
+      Contact us
+    </ContactPopover>`,
+  ],
+  "cart-popover": [
+    "CartPopover",
+    `<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.5rem 0.5rem 0.5rem 1rem", border: "0.0625rem solid var(--border)", borderRadius: "0.625rem" }}>
+      <strong>Arkelmo</strong>
+      <CartPopover
+        checkoutHref="#checkout"
+        cartHref="#cart"
+        onQuantityChange={(id, quantity) => setResult(id + ": " + quantity)}
+        onRemove={(id) => setResult(id + ": removed")}
+        defaultItems={[
+          { id: "web", title: "Web Development Basics", note: "Online course, 8 weeks", price: 180, quantity: 1, href: "#web", image: "https://gooseui.pro/demo/corner-badge/course.webp" },
+          { id: "podcast", title: "Podcast Workbook", note: "Printed, 96 pages", price: 24.1, quantity: 2, href: "#podcast", image: "https://gooseui.pro/demo/corner-badge/product-headphones.webp" },
+        ]}
+      />
+    </div>`,
+  ],
   "category-hero": [
     "CategoryHero",
     `<CategoryHero items={[
       { id: "read", label: "Read", title: "Books", description: "Novels and stories.", count: 18 },
       { id: "listen", label: "Listen", title: "Audio", description: "Read by authors.", count: 6 },
     ]} />`,
+  ],
+  "announcement-bar": [
+    "AnnouncementBar",
+    `<div style={{ display: "grid", gap: "1rem" }}>
+      <AnnouncementBar
+        badge="−30%"
+        endsAt={Date.now() + 2.6 * 86400000}
+        action={<a href="#courses">See courses</a>}
+        storageKey="css-preview-bar"
+      >
+        Winter sale on all courses
+      </AnnouncementBar>
+      <AnnouncementBar tone="inverted" href="#workshops">Spring workshops are open for booking</AnnouncementBar>
+      <AnnouncementBar tone="muted" badge="New" dismissible>
+        The studio has a new address. <a href="#map">See the map</a>
+      </AnnouncementBar>
+      <AnnouncementBar accentColor="var(--destructive)" sticky>Your own accent color</AnnouncementBar>
+    </div>`,
+  ],
+  "status-headline": [
+    "StatusHeadline",
+    `<div style={{ display: "grid", gap: "1.5rem" }}>
+      <StatusHeadline
+        tone="success"
+        title="All is well, you can close this page"
+        description="The last order came five minutes ago."
+      />
+      <StatusHeadline
+        tone="danger"
+        title="Backups of the course videos have not run since Thursday, and the storage will be full in two days"
+        description="Delete old recordings or add space, then the copies will start by themselves."
+        action={<a href="#space">Free up space</a>}
+      />
+      <StatusHeadline tone="warning" title="The certificate of the shop expires on Sunday" />
+      <StatusHeadline tone="question" title="Which price goes on the winter course?" />
+      <StatusHeadline
+        tone="pending"
+        title="Too early to judge the new checkout"
+        description="It needs 200 orders, 64 came so far."
+        as="h3"
+        toneLabel="Not yet"
+      />
+    </div>`,
+  ],
+  "attention-list": [
+    "AttentionList, AttentionItem",
+    `<AttentionList limit={3}>
+      <AttentionItem
+        tone="danger"
+        title="The newsletter did not go out"
+        description="1,200 readers have been waiting since 10:00"
+        linkLabel="Newsletter"
+        href="#newsletter"
+      />
+      <AttentionItem description="What is left will do for two lessons" linkLabel="Supplies" asChild>
+        <a href="#supplies">The ceramics workshop is running out of clay</a>
+      </AttentionItem>
+      <AttentionItem
+        title="The export of orders stopped halfway"
+        description="The connection broke at 14:20"
+        action={<button type="button" style={{ padding: "0.25rem 0.75rem", border: "0.0625rem solid var(--border)", borderRadius: "0.5rem", background: "var(--background)", color: "var(--foreground)", font: "inherit", fontSize: "0.875rem", cursor: "pointer" }}>Try again</button>}
+      />
+      <AttentionItem
+        tone="question"
+        title="A student asks to move a lesson to Thursday"
+        description="The answer is needed before Monday"
+        linkLabel="Messages"
+        href="#messages"
+      />
+      <AttentionItem
+        tone="question"
+        title="The teacher sent a new lesson plan"
+        description="Look through it before it goes to the students"
+        linkLabel="Plans"
+        href="#plans"
+      />
+    </AttentionList>`,
+  ],
+  "stat-card": [
+    "StatCard",
+    `<div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))" }}>
+      <StatCard
+        label="Orders this week"
+        value={1284}
+        change={12}
+        description="vs last week"
+        href="#orders"
+        chart={
+          <svg viewBox="0 0 100 20" preserveAspectRatio="none" role="img" aria-label="From 148 to 213 orders a day" style={{ display: "block", inlineSize: "100%", blockSize: "2rem", color: "var(--muted-foreground)", overflow: "visible" }}>
+            <path d="M0 18 17 12 33 14 50 8 67 5 83 6 100 2" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+        }
+      />
+      <StatCard label="Refunds" value={9} change={50} goodWhen="down" description="vs last week" />
+      <StatCard label="Revenue this year" value="$1,284,567.00" change={-2} description="vs last year" />
+      <StatCard label="Visits" state="loading" change={10} description="vs last week" />
+      <StatCard label="Bank payments" value={null} description="The report comes at 18:00" />
+      <StatCard value={0} change="−2" goodWhen="none" description="since yesterday" asChild>
+        <a href="#refunds">Refunds today</a>
+      </StatCard>
+    </div>`,
+  ],
+  sparkline: [
+    "Sparkline",
+    `<div style={{ display: "grid", gap: "2rem", maxInlineSize: "20rem", paddingBlockStart: "1.5rem" }}>
+      <Sparkline
+        label="Visits"
+        points={[
+          { label: "Mon", value: 820 },
+          { label: "Tue", value: 910 },
+          { label: "Wed", value: 870 },
+          { label: "Thu", value: 990 },
+          { label: "Fri", value: 1040 },
+        ]}
+      />
+      <Sparkline
+        label="Room temperature"
+        tone="info"
+        fill
+        formatValue={(value) => value + " °C"}
+        points={[
+          { label: "Mon", value: 20.4 },
+          { label: "Tue", value: null },
+          { label: "Wed", value: 21 },
+          { label: "Thu", value: null },
+          { label: "Fri", value: 20.6 },
+          { label: "Sat", value: 20.2 },
+        ]}
+      />
+      <Sparkline
+        label="Rating"
+        tone="success"
+        minSpan={0.5}
+        points={[{ label: "Mon", value: 4.82 }, { label: "Tue", value: 4.83 }, { label: "Wed", value: 4.81 }]}
+      />
+      <Sparkline label="Refunds" tone="danger" points={[{ label: "Mon", value: 2 }]} />
+      <Sparkline label="Orders" points={[]} />
+    </div>`,
   ],
   "infinite-grid": [
     "InfiniteGrid",
@@ -180,6 +353,7 @@ export const examples = {
     `<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
       <Badge>New</Badge>
       <Badge variant="success" dot>Active</Badge>
+      <Badge variant="danger" dot>Failed</Badge>
       <Badge variant="status" dot="pulse" tone="danger">Live</Badge>
       <Badge variant="outline">Design<BadgeRemove onClick={() => setResult("Tag removed")} /></Badge>
       <Badge asChild variant="secondary"><a href="#changelog">v2.4</a></Badge>
@@ -236,7 +410,7 @@ export const examples = {
     </AspectRatio>`,
   ],
   alert: [
-    "Alert, AlertTitle, AlertDescription",
+    "Alert, AlertTitle, AlertDescription, AlertAction",
     `<div style={{ display: "grid", gap: "0.75rem" }}>
       <Alert icon={<span>i</span>}>
         <AlertTitle>Heads up</AlertTitle>
@@ -245,6 +419,11 @@ export const examples = {
       <Alert variant="destructive">
         <AlertTitle>Payment failed</AlertTitle>
         <AlertDescription><p>Check your card details and try again.</p></AlertDescription>
+      </Alert>
+      <Alert variant="warning" role="note">
+        <AlertTitle>The storage is almost full, backups may stop on Friday</AlertTitle>
+        <AlertDescription>92% of 500 GB is in use.</AlertDescription>
+        <AlertAction><a href="#storage">Free up space</a></AlertAction>
       </Alert>
     </div>`,
   ],
@@ -292,6 +471,7 @@ export const examples = {
     "Progress",
     `<div style={{ display: "grid", gap: "1rem" }}>
       <Progress value={64} aria-label="Upload" />
+      <Progress value={11} max={10} aria-label="Team seats" />
       <Progress aria-label="Loading" />
     </div>`,
   ],
@@ -608,7 +788,8 @@ export const examples = {
     "RelativeTime",
     `<ul style={{ display: "grid", gap: "0.5rem", margin: 0, paddingInlineStart: "1.25rem" }}>
       <li>Deployed <RelativeTime date={Date.now() - 3 * 60_000} /></li>
-      <li>Last backup <RelativeTime date={Date.now() - 3 * 86_400_000} staleAfter={86_400_000} /></li>
+      <li>Last backup <RelativeTime date={Date.now() - 3 * 86_400_000} staleAfter={86_400_000} staleLabel="outdated" /></li>
+      <li>Last restore <RelativeTime date={null} fallback="never" /></li>
       <li>Renews <RelativeTime date={Date.now() + 14 * 86_400_000} /></li>
     </ul>`,
   ],
@@ -755,8 +936,8 @@ export const examples = {
   marquee: [
     "Marquee",
     `<div style={{ display: "grid", gap: "1rem" }}>
-      <Marquee pauseOnHover duration={18} aria-label="Customers">
-        {["Northwind", "Contoso", "Fabrikam", "Tailspin", "Litware", "Adatum"].map((name) => (
+      <Marquee pauseOnHover duration={18} aria-label="Products">
+        {["Studio", "Cloud", "Pay", "Maps", "Care", "Labs"].map((name) => (
           <span key={name} style={{ fontWeight: 600, fontSize: "1.125rem", whiteSpace: "nowrap" }}>{name}</span>
         ))}
       </Marquee>
@@ -1585,7 +1766,7 @@ export const examples = {
     "SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarSeparator, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarBadge",
     `<SidebarProvider id="demo-sidebar" style={{ blockSize: "22rem", border: "0.0625rem solid var(--border)", borderRadius: "0.75rem", overflow: "hidden" }}>
       <Sidebar collapsible="icon">
-        <SidebarHeader><strong style={{ paddingInline: "0.5rem", fontSize: "0.875rem" }}>Acme Inc</strong></SidebarHeader>
+        <SidebarHeader><strong style={{ paddingInline: "0.5rem", fontSize: "0.875rem" }}>Arkelmo</strong></SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Workspace</SidebarGroupLabel>
@@ -1788,12 +1969,12 @@ export const examples = {
         { id: "amount", header: "Amount", accessor: (r) => r.amount, numeric: true, sortable: true, cell: (_, v) => "$" + Number(v).toFixed(2) },
       ]}
       data={[
-        { id: "INV-001", client: "Northwind", status: "Paid", due: "2026-03-02", amount: 1250 },
-        { id: "INV-002", client: "Acme", status: "Pending", due: "2026-03-09", amount: 480.5 },
-        { id: "INV-003", client: "Globex", status: "Overdue", due: "2026-02-20", amount: 3120 },
-        { id: "INV-004", client: "Initech", status: "Paid", due: "2026-03-15", amount: 760 },
-        { id: "INV-005", client: "Umbrella", status: "Pending", due: "2026-03-21", amount: 95 },
-        { id: "INV-006", client: "Hooli", status: "Paid", due: "2026-03-28", amount: 2040 },
+        { id: "INV-001", client: "Arkelmo Studio", status: "Paid", due: "2026-03-02", amount: 1250 },
+        { id: "INV-002", client: "Arkelmo Cloud", status: "Pending", due: "2026-03-09", amount: 480.5 },
+        { id: "INV-003", client: "Arkelmo Maps", status: "Overdue", due: "2026-02-20", amount: 3120 },
+        { id: "INV-004", client: "Arkelmo Pay", status: "Paid", due: "2026-03-15", amount: 760 },
+        { id: "INV-005", client: "Arkelmo Care", status: "Pending", due: "2026-03-21", amount: 95 },
+        { id: "INV-006", client: "Arkelmo Labs", status: "Paid", due: "2026-03-28", amount: 2040 },
       ]}
     />`,
   ],
@@ -1830,6 +2011,14 @@ export const heights = {
   "filter-builder": 24,
   "value-diff": 24,
   repeater: 22,
+"contact-popover": 32,
+"cart-popover": 32,
+"announcement-bar": 18,
+"status-headline": 30,
+"attention-list": 24,
+"stat-card": 26,
+sparkline: 26,
+alert: 22,
 "search-panel": 30,
 "data-table": 30,
 "theme-customizer": 34,

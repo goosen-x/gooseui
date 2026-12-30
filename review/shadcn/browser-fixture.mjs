@@ -56,7 +56,7 @@ export async function withFixture(contents, check, options = {}) {
     await writeFile(join(directory, "fixture.js"), result.outputFiles[0].text)
     await writeFile(join(directory, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${await css()}${options.css ?? ""}</style></head><body><main id="root"></main><script src="./fixture.js"></script></body></html>`)
     browser = await chromium.launch({ headless: true })
-    const page = await browser.newPage({ viewport: { width: options.width ?? 1000, height: options.height ?? 800 }, reducedMotion: "reduce", timezoneId: options.timezoneId ?? "UTC" })
+    const page = await browser.newPage({ viewport: { width: options.width ?? 1000, height: options.height ?? 800 }, reducedMotion: options.motion ? "no-preference" : "reduce", timezoneId: options.timezoneId ?? "UTC" })
     page.setDefaultTimeout(5000)
     const errors = []
     page.on("pageerror", error => errors.push(error.message))
