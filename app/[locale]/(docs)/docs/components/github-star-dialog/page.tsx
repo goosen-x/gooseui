@@ -229,7 +229,7 @@ import { GitHubStarDialog } from "@/components/ui/github-star-dialog"
 export default function Page() {
   return (
     <GitHubStarDialog
-      owner="goosen-x"
+      owner="gooselabs-x"
       repo="gooseui"
       trigger={<Button>Support us</Button>}
     />
@@ -247,7 +247,7 @@ export default function Page() {
                 <GitHubStarDialogGoalDemo />
               </div>
               <CodeBlock>{`<GitHubStarDialog
-  owner="goosen-x"
+  owner="gooselabs-x"
   repo="gooseui"
   goal={50}
   goalText={(remaining, goal) => remaining > 0 ? \`\${remaining} to \${goal}\` : "Goal reached!"}
@@ -260,7 +260,7 @@ export default function Page() {
                 {t.translationText}
               </p>
               <CodeBlock>{`<GitHubStarDialog
-  owner="goosen-x"
+  owner="gooselabs-x"
   repo="gooseui"
   locale="de-DE"
   title={(next, formatted) => \`Werde Nummer \${formatted}\`}
@@ -277,7 +277,7 @@ export default function Page() {
               <h3 className="text-lg font-medium">{t.autoOpen}</h3>
               <p className="text-sm text-muted-foreground">{t.autoOpenText}</p>
               <CodeBlock>{`<GitHubStarDialog
-  owner="goosen-x"
+  owner="gooselabs-x"
   repo="gooseui"
   defaultOpen
   delay={20000}
@@ -294,12 +294,12 @@ export default function Page() {
                 <GitHubStarDialogLiveDemo />
               </div>
               <CodeBlock>{`// Server component
-const res = await fetch("https://api.github.com/repos/goosen-x/gooseui", {
+const res = await fetch("https://api.github.com/repos/gooselabs-x/gooseui", {
   next: { revalidate: 3600 },
 })
 const { stargazers_count } = await res.json()
 
-<GitHubStarDialog owner="goosen-x" repo="gooseui" initialStars={stargazers_count} />`}</CodeBlock>
+<GitHubStarDialog owner="gooselabs-x" repo="gooseui" initialStars={stargazers_count} />`}</CodeBlock>
             </div>
 
             <div className="space-y-3">
@@ -307,7 +307,7 @@ const { stargazers_count } = await res.json()
               <CodeBlock>{`const [open, setOpen] = React.useState(false)
 
 <GitHubStarDialog
-  owner="goosen-x"
+  owner="gooselabs-x"
   repo="gooseui"
   open={open}
   onOpenChange={setOpen}

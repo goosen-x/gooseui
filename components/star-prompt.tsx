@@ -98,7 +98,7 @@ export function StarPrompt() {
   if (!mounted) return null
   return (
     <GitHubStarDialog
-      owner="goosen-x"
+      owner="gooselabs-x"
       repo="gooseui"
       open={open}
       onOpenChange={setOpen}
