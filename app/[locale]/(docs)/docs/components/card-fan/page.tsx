@@ -7,6 +7,7 @@ import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { CardFan } from "@/registry/gooseui/ui/card-fan"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -90,7 +91,12 @@ const numbers = Array.from({ length: 7 }, (_, i) => ({
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/card-fan",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 const heading =

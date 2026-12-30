@@ -6,6 +6,7 @@ import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
 import type { Dict } from "@/i18n/dict"
 import type { Locale } from "@/i18n/routing"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import { StarField } from "@/registry/gooseui/ui/star-field"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -17,6 +18,7 @@ const en = {
   preview: "Preview",
   installation: "Installation",
   usage: "Usage",
+  examples: "Examples",
   props: "Props",
   support: "Browser support",
   colors:
@@ -44,6 +46,7 @@ const content: Dict<typeof en> = {
     preview: "Превью",
     installation: "Установка",
     usage: "Использование",
+    examples: "Примеры",
     props: "Параметры",
     support: "Поддержка браузеров",
     colors:
@@ -77,7 +80,12 @@ export function Sky() {
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   const t = content[locale as Locale]
-  return { title: t.title, description: t.description }
+  return pageMetadata({
+    locale,
+    path: "/docs/components/star-field",
+    title: t.title,
+    description: t.description,
+  })
 }
 
 const heading =
@@ -92,6 +100,7 @@ export default async function StarFieldPage({ params }: Props) {
     { id: "preview", title: t.preview, level: 2 },
     { id: "installation", title: t.installation, level: 2 },
     { id: "usage", title: t.usage, level: 2 },
+    { id: "examples", title: t.examples, level: 2 },
     { id: "props", title: t.props, level: 2 },
   ]
 
@@ -129,6 +138,17 @@ export default async function StarFieldPage({ params }: Props) {
           </h2>
           <p>{t.placement}</p>
           <UsageCode slug="star-field" react={example} />
+        </div>
+        <div className="space-y-4">
+          <h2 id="examples" className={heading}>
+            {t.examples}
+          </h2>
+          <div className="relative isolate grid min-h-40 place-items-center rounded-xl [--star-sky:#10182b] [--star-accent:#ffe2ae]">
+            <StarField />
+            <p className="relative text-xl font-medium text-white">
+              {locale === "ru" ? "Ночное небо" : "Night sky"}
+            </p>
+          </div>
         </div>
         <DocsPropsTable
           props={[

@@ -1663,7 +1663,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Layers,
-        isNew: true,
         keywords: [
           "deck",
           "cards",
@@ -1685,7 +1684,6 @@ const rawNavigation: NavSection[] = [
         },
         category: "Display",
         icon: Orbit,
-        isNew: true,
         keywords: [
           "stars",
           "sky",
@@ -3094,6 +3092,8 @@ const NEW_LIMIT = 10
  * Drafts wait here without taking a place.
  */
 export const LATEST_ITEMS = [
+  "card-fan",
+  "star-field",
   "announcement-bar",
   "cart-popover",
   "contact-popover",

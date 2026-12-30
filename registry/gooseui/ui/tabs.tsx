@@ -69,9 +69,6 @@ const css = `
 [data-slot="tabs-list"][data-variant="navigation"] > [data-state="active"] {
   color: var(--nav-active-foreground, var(--color-primary-foreground, var(--primary-foreground)));
 }
-[data-slot="tabs-list"][data-variant="navigation"] > [data-slot="tabs-indicator"] {
-  background-color: var(--nav-active-background, var(--color-primary, var(--primary)));
-}
 @supports not (anchor-name: --gooseui-tab) {
   [data-slot="tabs-list"][data-variant="navigation"] > [data-state="active"] {
     background-color: var(--nav-active-background, var(--color-primary, var(--primary)));
@@ -198,7 +195,7 @@ function TabsList({
         data-slot="tabs-indicator"
         className={cn(
           variant === "navigation"
-            ? "bg-primary"
+            ? "bg-[color:var(--nav-active-background,var(--color-primary,var(--primary)))]"
             : variant === "default"
               ? "bg-background shadow-sm"
               : "rounded-full bg-foreground",
@@ -233,7 +230,7 @@ function TabsTrigger({
       data-state={active ? "active" : "inactive"}
       data-slot="tabs-trigger"
       className={cn(
-        "relative cursor-pointer select-none inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 motion-reduce:transition-none",
+        "relative box-border cursor-pointer select-none inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-200 motion-reduce:transition-none",
         "data-[state=active]:text-foreground data-[state=inactive]:hover:bg-foreground/10 data-[state=inactive]:hover:text-foreground",
         "has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         triggerStyles[kind],

@@ -6,6 +6,8 @@ import { DocsPageNav } from "@/components/docs/docs-page-nav"
 import { DocsPropsTable } from "@/components/docs/docs-props-table"
 import { DocsSection } from "@/components/docs/docs-section"
 import { CodeInstall, UsageCode } from "@/components/docs/usage-code"
+import { pick } from "@/i18n/dict"
+import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   TabsAccountDemo,
   TabsIconsDemo,
@@ -14,6 +16,21 @@ import {
 } from "./tabs-demo"
 
 type Props = { params: Promise<{ locale: string }> }
+const description = {
+  en: "Tabs organize related content into selectable panels. Native radio inputs handle selection and keyboard navigation. The active tab's pill glides to the new tab and takes its width, and the new panel fades in. There is a vertical layout and an underline variant.",
+  ru: "Tabs организуют связанное содержимое в переключаемые панели. Нативные радиокнопки отвечают за выбор и управление с клавиатуры. Подложка активной вкладки плавно переезжает к новой и подстраивается под её ширину, а новая панель мягко проявляется. Есть вертикальный вариант и вариант с подчёркиванием.",
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  return pageMetadata({
+    locale,
+    path: "/docs/components/tabs",
+    title: "Tabs",
+    description: pick(description, locale),
+  })
+}
+
 export default async function Page({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -31,9 +48,7 @@ export default async function Page({ params }: Props) {
       <div className="space-y-8">
         <DocsPageNav title="Tabs" />
         <p className="text-lg text-muted-foreground">
-          {ru
-            ? "Tabs организуют связанное содержимое в переключаемые панели. Нативные радиокнопки отвечают за выбор и управление с клавиатуры. Подложка активной вкладки плавно переезжает к новой и подстраивается под её ширину, а новая панель мягко проявляется. Есть вертикальный вариант и вариант с подчёркиванием."
-            : "Tabs organize related content into selectable panels. Native radio inputs handle selection and keyboard navigation. The active tab's pill glides to the new tab and takes its width, and the new panel fades in. There is a vertical layout and an underline variant."}
+          {pick(description, locale)}
         </p>
         <BrowserSupport
           title={ru ? "Поддержка браузеров" : "Browser support"}

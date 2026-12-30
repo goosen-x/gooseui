@@ -409,10 +409,27 @@ const INTERACTIONS = {
     assert.equal(await items.first().evaluate((el) => el.open), false, "exclusive accordion closes the first item")
   },
   async tabs(page, mode) {
+    // CodePen has no global border-box reset.
+    await page.addStyleTag({ content: ":where(.goose-tabs *) { box-sizing: content-box }" })
+    async function checkInsets() {
+      const insets = await page.locator(".goose-tabs__list").evaluate((list) => {
+        const parent = list.getBoundingClientRect()
+        const [left, right] = [...list.querySelectorAll("label")].map(tab => tab.getBoundingClientRect())
+        const pad = parseFloat(getComputedStyle(list).paddingTop)
+        const marker = getComputedStyle(list, "::before")
+        const gaps = [left.left - parent.left, parent.right - right.right, right.left - left.right,
+          left.top - parent.top, parent.bottom - left.bottom, right.top - parent.top, parent.bottom - right.bottom]
+        if (marker.content !== "none") gaps.push(parseFloat(marker.top), parent.height - parseFloat(marker.top) - parseFloat(marker.height))
+        return { pad, gaps }
+      })
+      assert(insets.pad > 0 && insets.gaps.every(g => Math.abs(g - insets.pad) < 0.1), JSON.stringify(insets))
+    }
+    await checkInsets()
     assert(await isVisible(page, '[data-value="profile"]'))
     assert.equal(await isVisible(page, '[data-value="password"]'), false)
     await page.getByText("Password", { exact: true }).click()
     await settle(page, mode)
+    await checkInsets()
     assert(await isVisible(page, '[data-value="password"]'), "password panel shows")
     assert.equal(await isVisible(page, '[data-value="profile"]'), false, "profile panel hides")
     await page.keyboard.press("ArrowLeft")

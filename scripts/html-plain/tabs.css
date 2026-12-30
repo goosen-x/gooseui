@@ -8,6 +8,7 @@
 }
 
 .goose-tabs__list {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -22,6 +23,7 @@
 }
 
 .goose-tabs__tab {
+  box-sizing: border-box;
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -73,7 +75,6 @@
 }
 
 .goose-tabs__list[data-variant="navigation"] .goose-tabs__tab {
-  box-sizing: border-box;
   block-size: auto;
   min-block-size: var(--nav-item-height, 2.25rem);
   border-radius: var(--inner);
