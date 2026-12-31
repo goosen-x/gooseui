@@ -35,6 +35,13 @@ export const examples = {
       onValueChange={(value) => setResult(value.map((group) => group.map((item) => item.field + " " + item.op + " " + (item.value ?? "")).join(" and ")).join(" or "))}
     />`,
   ],
+  "card-fan": ["CardFan", `<CardFan />`],
+  "star-field": [
+    "StarField",
+    `<div style={{ position: "relative", isolation: "isolate", minHeight: "18rem", width: "100%", borderRadius: "var(--radius)", border: "0.0625rem solid var(--border)" }}>
+      <StarField />
+    </div>`,
+  ],
   "contact-popover": [
     "ContactPopover",
     `<ContactPopover

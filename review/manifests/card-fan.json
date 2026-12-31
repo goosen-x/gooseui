@@ -1,0 +1,25 @@
+{
+  "slug": "card-fan",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/card-fan.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "has",
+    "color-mix",
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "CSS moves the artwork above fixed hit areas and flips the selected cards in sequence. JavaScript tracks the draw and shuffles the cards.",
+    "ru": "CSS приподнимает карты над неподвижными областями наведения и по очереди переворачивает выбранные карты. JavaScript запоминает выбор и тасует колоду."
+  }
+}

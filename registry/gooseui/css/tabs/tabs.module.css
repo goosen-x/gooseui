@@ -11,6 +11,7 @@
 }
 
 .list {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -26,6 +27,7 @@
   --tabs-outer: var(--radius, 0.625rem);
   --tabs-pad: 0.1875rem;
   --tabs-inner: max(0rem, calc(var(--tabs-outer) - var(--tabs-pad)));
+  gap: var(--tabs-pad);
   padding: var(--tabs-pad);
   border-radius: var(--tabs-outer);
   background: var(--muted);
@@ -47,6 +49,7 @@
 }
 
 .trigger {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   flex: 1;
@@ -102,6 +105,33 @@
   block-size: 2.25rem;
   border-start-start-radius: 0;
   border-end-start-radius: 0;
+}
+.list[data-variant="navigation"] {
+  --tabs-pad: 0.25rem;
+  --tabs-inner: var(--nav-item-radius, 0.75rem);
+  gap: var(--tabs-pad);
+  padding: var(--tabs-pad);
+  border-radius: calc(var(--tabs-inner) + var(--tabs-pad));
+  corner-shape: var(--nav-item-shape, squircle);
+  align-items: stretch;
+  background: var(--muted);
+}
+.list[data-variant="navigation"] > .trigger {
+  block-size: auto;
+  min-block-size: var(--nav-item-height, 2.25rem);
+  corner-shape: inherit;
+  font-size: var(--nav-item-font-size, 0.875rem);
+  font-weight: var(--nav-item-font-weight, 500);
+  line-height: var(--nav-item-line-height, 1.25rem);
+}
+.list[data-variant="navigation"] > .trigger[data-state="active"] {
+  color: var(--nav-active-foreground, var(--primary-foreground));
+  background: var(--nav-active-background, var(--primary));
+}
+.list[data-variant="navigation"] > .indicator {
+  border-radius: var(--tabs-inner);
+  corner-shape: inherit;
+  background: var(--nav-active-background, var(--primary));
 }
 /* Fallback marks of the active tab, switched off when the indicator can glide. */
 .list[data-variant="default"] > .trigger[data-state="active"] {

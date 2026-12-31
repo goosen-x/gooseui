@@ -1,0 +1,25 @@
+{
+  "slug": "star-field",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/star-field.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "color-mix",
+    "masks",
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Twelve small lights use opacity and transforms. Each changes position only while invisible. Reduced motion keeps the stars still.",
+    "ru": "У двенадцати бликов меняются прозрачность и масштаб. Каждый блик меняет место после полного затухания. При уменьшении движения фон статичен."
+  }
+}

@@ -91,6 +91,10 @@
     "url": "https://codepen.io/gooselabs/pen/JoNQpeq",
     "sha256": "c830ea0c13319d88635c1ec555d666862eef743846222aee5984afa95698780a"
   },
+  "card-fan": {
+    "url": "https://codepen.io/gooselabs/pen/azwoaGZ",
+    "sha256": "a73625f108ae3a925ce0216672eb442aa65109e9edfa6837fdcb43f2f5f5a851"
+  },
   "carousel": {
     "url": "https://codepen.io/gooselabs/pen/ogWrEJv",
     "sha256": "ca7f42c15b6943a7aa27cdb0b75c4a31c110d6b53c1b3a1be3e41a95aaf412b0"
@@ -503,6 +507,10 @@
     "url": "https://codepen.io/gooselabs/pen/LEyKQwY",
     "sha256": "2f685d56fb28a083f0affd151efc77689f6e38e353bf80cdba586f813507feda"
   },
+  "star-field": {
+    "url": "https://codepen.io/gooselabs/pen/xbrKajE",
+    "sha256": "265781157422ef3f85244e224216d02019f4d90699fe1fa04aa90824fe22def3"
+  },
   "stat-counter": {
     "url": "https://codepen.io/gooselabs/pen/ogWrEKg",
     "sha256": "19ab294a93860e12915482dd7008c5e4c1139022eff473d0a4f6a7bd7786f4f8"
@@ -529,7 +537,7 @@
   },
   "tabs": {
     "url": "https://codepen.io/gooselabs/pen/NPjZyQw",
-    "sha256": "27d311af4275f6f803c0f684eb5f04864eec7593700797920602ce6cf1799ce9"
+    "sha256": "d7aaa05ebdd69d4f829befd1a1c36bd8678116fac5febae7896eb397a4e3eca7"
   },
   "tag-input": {
     "url": "https://codepen.io/gooselabs/pen/KwmjQOR",
