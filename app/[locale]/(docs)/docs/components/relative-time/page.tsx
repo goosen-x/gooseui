@@ -9,9 +9,11 @@ import type { Locale } from "@/i18n/routing"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import {
   RelativeTimeDemo,
+  RelativeTimeFallbackDemo,
   RelativeTimeLocalesDemo,
   RelativeTimeShortDemo,
   RelativeTimeStaleDemo,
+  RelativeTimeStaleLabelDemo,
 } from "./relative-time-demo"
 
 type Props = { params: Promise<{ locale: string }> }
@@ -35,6 +37,12 @@ const en = {
   staleTitle: "Stale data",
   staleText:
     "With staleAfter the value gets the staleClassName and a data-stale attribute once it is older than the threshold.",
+  staleLabelTitle: "A word for stale data",
+  staleLabelText:
+    "Not everyone notices a color. staleLabel adds a word after a stale time, and a fresh one stays as it is.",
+  fallbackTitle: "No date",
+  fallbackText:
+    "date accepts null and undefined, so a value from the server goes in as it is. fallback is shown instead of a missing or invalid date. Without it the place stays empty.",
   styleTitle: "Short format",
   styleText: "formatStyle shortens units for tight spaces like tables.",
   props: "Props",
@@ -44,7 +52,7 @@ const en = {
     default: "Default",
     description: "Description",
   },
-  propDate: "The moment to describe",
+  propDate: "The moment to describe. A missing or invalid date shows fallback",
   propLocale: "Locale for Intl.RelativeTimeFormat and the tooltip",
   propStaleAfter: "Age in ms after which the value is marked stale",
   propUpdateInterval: "How often the text refreshes, in ms",
@@ -52,6 +60,8 @@ const en = {
   propFormatStyle: "Length of the unit names",
   propTitleFormat: "Intl.DateTimeFormat options for the tooltip",
   propStaleClassName: "Classes added when the value is stale",
+  propStaleLabel: "Word after a stale time, so that color is not the only sign",
+  propFallback: "Shown instead of a missing or invalid date",
   propClassName: "Additional CSS classes",
   features: "Features",
   f1: "Semantic markup",
@@ -86,6 +96,12 @@ const content: Dict<typeof en> = {
     staleTitle: "Устаревшие данные",
     staleText:
       "Со staleAfter значение получает staleClassName и атрибут data-stale, как только становится старше порога.",
+    staleLabelTitle: "Слово для устаревших данных",
+    staleLabelText:
+      "Цвет замечают не все. staleLabel добавляет слово после устаревшего времени, а свежее остаётся как было.",
+    fallbackTitle: "Если даты нет",
+    fallbackText:
+      "date принимает null и undefined, поэтому значение с сервера можно передать как есть. Вместо пустой или неверной даты показывается fallback. Без него место остаётся пустым.",
     styleTitle: "Короткий формат",
     styleText: "formatStyle сокращает единицы для тесных мест вроде таблиц.",
     props: "Пропсы",
@@ -95,7 +111,8 @@ const content: Dict<typeof en> = {
       default: "По умолчанию",
       description: "Описание",
     },
-    propDate: "Момент, который нужно описать",
+    propDate:
+      "Момент, который нужно описать. Если даты нет или она неверная, показывается fallback",
     propLocale: "Локаль для Intl.RelativeTimeFormat и подсказки",
     propStaleAfter:
       "Возраст в мс, после которого значение считается устаревшим",
@@ -104,6 +121,9 @@ const content: Dict<typeof en> = {
     propFormatStyle: "Длина названий единиц",
     propTitleFormat: "Опции Intl.DateTimeFormat для подсказки",
     propStaleClassName: "Классы, которые добавляются к устаревшему значению",
+    propStaleLabel:
+      "Слово после устаревшего времени, чтобы о нём говорил не только цвет",
+    propFallback: "Показывается вместо пустой или неверной даты",
     propClassName: "Дополнительные CSS-классы",
     features: "Возможности",
     f1: "Семантичная разметка",
@@ -146,7 +166,7 @@ export default async function RelativeTimePage({ params }: Props) {
   ]
 
   const rows: [string, string, string, string][] = [
-    ["date", "Date | string | number", "-", t.propDate],
+    ["date", "Date | string | number | null | undefined", "-", t.propDate],
     ["locale", "string", '"en"', t.propLocale],
     ["staleAfter", "number", "-", t.propStaleAfter],
     ["updateInterval", "number", "15000", t.propUpdateInterval],
@@ -159,6 +179,8 @@ export default async function RelativeTimePage({ params }: Props) {
       t.propTitleFormat,
     ],
     ["staleClassName", "string", '"text-destructive"', t.propStaleClassName],
+    ["staleLabel", "ReactNode", "-", t.propStaleLabel],
+    ["fallback", "ReactNode", "-", t.propFallback],
     ["className", "string", "-", t.propClassName],
   ]
 
@@ -245,6 +267,32 @@ export function LastUpdated({ at }: { at: string }) {
   updateInterval={5000}
   staleClassName="text-destructive font-semibold"
 />`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-medium mb-3">{t.staleLabelTitle}</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                {t.staleLabelText}
+              </p>
+              <div className="flex justify-center py-8 bg-muted/30 rounded-lg px-4">
+                <RelativeTimeStaleLabelDemo />
+              </div>
+              <CodeBlock className="mt-4">{`<RelativeTime
+  date={backupAt}
+  staleAfter={86_400_000}
+  staleLabel="outdated"
+/> // 3 days ago · outdated`}</CodeBlock>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-medium mb-3">{t.fallbackTitle}</h3>
+              <p className="text-sm text-muted-foreground mb-4">
+                {t.fallbackText}
+              </p>
+              <div className="flex justify-center py-8 bg-muted/30 rounded-lg px-4">
+                <RelativeTimeFallbackDemo />
+              </div>
+              <CodeBlock className="mt-4">{`<RelativeTime date={lastBackup} fallback="never" /> // lastBackup is null`}</CodeBlock>
             </div>
 
             <div>

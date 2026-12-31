@@ -1,0 +1,51 @@
+{
+  "slug": "repeater-css",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/slot"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/css/repeater/repeater.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/repeater/repeater.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/repeater/repeater.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/repeater/repeater.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/button/button.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/button/button.module.css"
+    },
+    {
+      "path": "registry/gooseui/css/collapsible/collapsible.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/collapsible.tsx"
+    },
+    {
+      "path": "registry/gooseui/css/collapsible/collapsible.module.css",
+      "type": "registry:ui",
+      "target": "components/ui/collapsible/collapsible.module.css"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "List of equal groups of fields: rows are added, removed, folded and put in order with buttons.",
+    "ru": "Список одинаковых групп полей: строки добавляются, удаляются, сворачиваются и меняются местами кнопками."
+  }
+}

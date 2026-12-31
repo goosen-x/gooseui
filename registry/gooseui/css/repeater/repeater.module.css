@@ -1,0 +1,127 @@
+/* Repeater: rows of fields. The order is changed with buttons, so nothing here depends on a pointer. */
+.root,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.root {
+  min-inline-size: 0;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  min-inline-size: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.invalid {
+  border-color: var(--destructive);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+.trigger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: start;
+  cursor: pointer;
+}
+.trigger:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.chevron {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--muted-foreground);
+}
+.trigger[aria-expanded="true"] .chevron {
+  rotate: 90deg;
+}
+.trigger:dir(rtl) .chevron {
+  scale: -1 1;
+}
+.trigger[aria-expanded="true"]:dir(rtl) .chevron {
+  rotate: -90deg;
+}
+.number,
+.summary {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.summary {
+  flex-shrink: 0;
+}
+.title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.error {
+  color: var(--destructive);
+}
+.actions {
+  display: flex;
+  flex-shrink: 0;
+}
+.action {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.remove:hover {
+  color: var(--destructive);
+}
+.content {
+  padding: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+.empty {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.add {
+  align-self: flex-start;
+}
+.status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: rotate 0.15s;
+  }
+}
+@media (min-width: 40rem) {
+  .content {
+    padding: 1rem;
+  }
+}

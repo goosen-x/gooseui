@@ -1,307 +1,237 @@
 "use client"
 
-import { ArrowUp, CircleCheck, Expand, X } from "lucide-react"
-import { useLocale } from "next-intl"
-import type { Dict } from "@/i18n/dict"
+import { ArrowRight } from "lucide-react"
+import { useState } from "react"
 import { Link } from "@/i18n/navigation"
-import type { Locale } from "@/i18n/routing"
-import { Badge } from "@/registry/gooseui/ui/badge"
-import { BaselineStatus } from "@/registry/gooseui/ui/baseline-status"
+import { BookingCalendar } from "@/registry/gooseui/ui/booking-calendar"
 import { Button } from "@/registry/gooseui/ui/button"
-import { DigitalClock } from "@/registry/gooseui/ui/digital-clock"
+import { DataTable } from "@/registry/gooseui/ui/data-table"
+import { Field, FieldLabel } from "@/registry/gooseui/ui/field"
+import { Form } from "@/registry/gooseui/ui/form"
+import { Input } from "@/registry/gooseui/ui/input"
+import { Label } from "@/registry/gooseui/ui/label"
+import { Switch } from "@/registry/gooseui/ui/switch"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/registry/gooseui/ui/tabs"
+import s from "./home.module.css"
 
-const en = {
-  title: "Component Library",
-  description: "Premium UI components and effects for modern React apps",
-  swissAlps: "Swiss Alps",
-  clickToExpand: "Click to expand",
-  toastTitle: "Toast Notifications",
-  success: "Success",
-  changesSaved: "Changes saved successfully",
-  info: "Info",
-  updateAvailable: "New update available",
-  backToTop: "Back to top",
-  scrollToTop: "Scroll to top",
-  viewAll: "View All Components",
-}
-const content: Dict<typeof en> = {
-  en,
-  ru: {
-    title: "Библиотека компонентов",
-    description:
-      "Премиум UI-компоненты и эффекты для современных React-приложений",
-    swissAlps: "Швейцарские Альпы",
-    clickToExpand: "Нажмите, чтобы раскрыть",
-    toastTitle: "Toast-уведомления",
-    success: "Успех",
-    changesSaved: "Изменения сохранены",
-    info: "Инфо",
-    updateAvailable: "Доступно обновление",
-    backToTop: "Наверх",
-    scrollToTop: "Наверх",
-    viewAll: "Все компоненты",
-  },
+const slots = {
+  "2027-02-03": ["10:00", "11:30", "15:00"],
+  "2027-02-05": ["12:00", "14:00"],
+  "2027-02-09": ["10:00", "12:30", "14:00", "16:30"],
+  "2027-02-11": ["14:00", "15:30", "18:00"],
+  "2027-02-12": ["10:00", "17:30"],
+  "2027-02-17": ["09:30", "15:00", "16:00"],
+  "2027-02-24": ["11:00", "15:30"],
+  "2027-03-04": ["13:00", "16:00"],
 }
 
-export function ComponentPreview() {
-  const t = content[useLocale() as Locale]
+function Booking({ ru }: { ru: boolean }) {
+  const [result, show] = useState("")
   return (
-    <section className="py-20 px-6 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            {t.title}
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t.description}
-          </p>
+    <div onChange={() => show("")}>
+      <BookingCalendar
+        locale={ru ? "ru-RU" : "en-GB"}
+        weekStartsOn={1}
+        slots={slots}
+        today="2027-02-01"
+        defaultDate="2027-02-09"
+        labels={
+          ru
+            ? {
+                previousMonth: "Предыдущий месяц",
+                nextMonth: "Следующий месяц",
+                timeHeading: "Свободное время",
+                selectDay: "Выберите выделенную дату",
+                noTimes: "Свободного времени нет",
+                unavailable: "нет свободного времени",
+                book: "Выбрать время",
+                booking: "Выбираем…",
+                error: "Выберите другое время",
+              }
+            : { book: "Select time" }
+        }
+        onBook={(date, time) =>
+          show(
+            new Intl.DateTimeFormat(ru ? "ru" : "en-GB", {
+              day: "numeric",
+              month: "long",
+              timeZone: "UTC",
+            }).format(new Date(date)) +
+              ", " +
+              time,
+          )
+        }
+      />
+      <p role="status" className={s.note}>
+        {result
+          ? (ru ? "Вы выбрали " : "You selected ") + result
+          : ru
+            ? "Демо. Запись никуда не отправляется."
+            : "Demo only. No appointment will be made."}
+      </p>
+    </div>
+  )
+}
+
+function Schedule({ ru }: { ru: boolean }) {
+  const data = [
+    ["Leia", "10:00", 2],
+    ["Leo", "11:30", 3],
+    ["Mia", "12:00", 1],
+    ["Maks", "14:30", 4],
+    ["Elena", "16:00", 2],
+  ].map(([name, time, count]) => ({ name: String(name), time, count }))
+  return (
+    <DataTable
+      data={data}
+      getRowId={(r) => r.name}
+      searchable
+      caption={ru ? "Бронирования" : "Bookings"}
+      labels={
+        ru
+          ? {
+              table: "Бронирования",
+              search: "Найти по имени",
+              searchPlaceholder: "Найти по имени",
+              scrollLeft: "Прокрутить влево",
+              scrollRight: "Прокрутить вправо",
+            }
+          : { searchPlaceholder: "Search by name" }
+      }
+      noMatchState={ru ? "Совпадений нет" : "No matches"}
+      columns={[
+        {
+          id: "name",
+          header: ru ? "Имя" : "Name",
+          accessor: (r) => r.name,
+          sortable: true,
+        },
+        {
+          id: "time",
+          header: ru ? "Время" : "Time",
+          accessor: (r) => r.time,
+          sortable: true,
+        },
+        {
+          id: "count",
+          header: ru ? "Мест" : "Seats",
+          accessor: (r) => r.count,
+          sortable: true,
+          numeric: true,
+        },
+      ]}
+    />
+  )
+}
+
+function Reminder({ ru }: { ru: boolean }) {
+  const [result, set] = useState("")
+  return (
+    <Form
+      className={s.form}
+      onChange={() => set("")}
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        const address = String(data.get("email"))
+        set(
+          data.has("reminder")
+            ? (ru ? "Напоминание включено для " : "Reminders on for ") + address
+            : (ru ? "Напоминание отключено для " : "Reminders off for ") +
+                address,
+        )
+      }}
+    >
+      <h3>{ru ? "Напоминание о занятии" : "Class reminder"}</h3>
+      <Field>
+        <FieldLabel htmlFor="demo-email">
+          {ru ? "Электронная почта" : "Email address"}
+        </FieldLabel>
+        <Input
+          id="demo-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="off"
+          placeholder="you@example.com"
+        />
+      </Field>
+      <Label className={s.toggle}>
+        <Switch name="reminder" defaultChecked />
+        {ru ? "Напомнить за час до начала" : "Remind me one hour before class"}
+      </Label>
+      <Button type="submit">{ru ? "Проверить форму" : "Test form"}</Button>
+      <p role="status" className={s.note}>
+        {result ||
+          (ru
+            ? "Демо. Адрес остаётся в браузере."
+            : "Demo only. Your email stays in the browser.")}
+      </p>
+    </Form>
+  )
+}
+
+export function ComponentPreview({ ru }: { ru: boolean }) {
+  const [demo, set] = useState("booking-calendar")
+  const examples = [
+    [
+      "booking-calendar",
+      ru ? "Запись" : "Booking",
+      ru
+        ? "Выберите день и свободное время для занятия. Календарь покажет только доступные варианты."
+        : "Choose a day and time for a class. The calendar only offers available slots.",
+    ],
+    [
+      "data-table",
+      ru ? "Таблица" : "Table",
+      ru
+        ? "Найдите гостя по имени или нажмите на заголовок столбца, чтобы отсортировать записи."
+        : "Look up a guest by name or sort bookings by clicking a column header.",
+    ],
+    [
+      "form",
+      ru ? "Форма" : "Form",
+      ru
+        ? "Введите адрес, настройте напоминание и проверьте, как форма реагирует на опечатку в почте."
+        : "Enter an address, set a reminder and see how the form handles an invalid email.",
+    ],
+  ]
+  return (
+    <section id="components" className={s.section}>
+      <Tabs value={demo} onValueChange={set} className={s.split}>
+        <div className={s.heading}>
+          <p className={s.kicker}>{ru ? "Компоненты" : "Components"}</p>
+          <h2>{ru ? "Попробуйте до установки" : "Try before you install"}</h2>
+          <TabsList aria-label={ru ? "Пример компонента" : "Component demo"}>
+            {examples.map(([slug, label]) => (
+              <TabsTrigger key={slug} value={slug}>
+                {label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <p>{examples.find(([slug]) => demo === slug)?.[2]}</p>
+          <Link href={"/docs/components/" + demo} className={s.link}>
+            {ru ? "Код и документация" : "Code and docs"}
+            <ArrowRight aria-hidden />
+          </Link>
         </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* Digital Clock - Hero component */}
-          <div
-            className="relative overflow-hidden border bg-card p-6 md:col-span-2"
-            style={
-              {
-                cornerShape: "squircle",
-                borderRadius: "1.5rem",
-              } as React.CSSProperties
-            }
-          >
-            <div className="flex items-center gap-2 mb-6">
-              <h3 className="font-semibold">Digital Clock</h3>
-            </div>
-            <div className="flex justify-center py-4 bg-muted/50 rounded-lg">
-              <div className="scale-[0.6] sm:scale-75 md:scale-100 origin-center">
-                <DigitalClock showSeconds />
-              </div>
-            </div>
-          </div>
-
-          {/* Morphing Dialog Preview */}
-          <div
-            className="relative overflow-hidden border bg-card p-6"
-            style={
-              {
-                cornerShape: "squircle",
-                borderRadius: "1.5rem",
-              } as React.CSSProperties
-            }
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <h3 className="font-semibold">Morphing Dialog</h3>
-            </div>
-            <div className="relative w-full max-w-[220px] mx-auto overflow-hidden rounded-xl border bg-card shadow-sm cursor-pointer hover:scale-105 transition-transform">
-              <div className="h-24 w-full bg-gradient-to-br from-blue-400 to-purple-500" />
-              <div className="p-3">
-                <p className="text-sm font-medium">{t.swissAlps}</p>
-                <p className="text-xs text-muted-foreground">
-                  {t.clickToExpand}
-                </p>
-              </div>
-              <Expand className="absolute top-2 right-2 size-4 text-white/70" />
-            </div>
-          </div>
-
-          {/* Toast Preview */}
-          <div
-            className="relative overflow-hidden border bg-card p-6"
-            style={
-              {
-                cornerShape: "squircle",
-                borderRadius: "1.5rem",
-              } as React.CSSProperties
-            }
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <h3 className="font-semibold">{t.toastTitle}</h3>
-            </div>
-            <div className="space-y-3">
-              <div className="relative flex items-start gap-3 overflow-hidden rounded-lg border border-l-4 border-l-green-500 bg-popover p-3 shadow-lg">
-                <CircleCheck className="mt-0.5 size-4 shrink-0 text-green-500" />
-                <div className="flex-1 space-y-0.5">
-                  <p className="text-sm font-medium">{t.success}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {t.changesSaved}
-                  </p>
-                </div>
-                <X className="size-4 shrink-0 opacity-50 cursor-pointer" />
-              </div>
-              <div className="relative flex items-start gap-3 overflow-hidden rounded-lg border border-l-4 border-l-blue-500 bg-popover p-3 shadow-lg">
-                <div className="mt-0.5 size-4 shrink-0 rounded-full bg-blue-500 flex items-center justify-center">
-                  <span className="text-[10px] text-white font-bold">i</span>
-                </div>
-                <div className="flex-1 space-y-0.5">
-                  <p className="text-sm font-medium">{t.info}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {t.updateAvailable}
-                  </p>
-                </div>
-                <X className="size-4 shrink-0 opacity-50 cursor-pointer" />
-              </div>
-            </div>
-          </div>
-
-          {/* Badge Preview */}
-          <div
-            className="relative overflow-hidden border bg-card p-6"
-            style={
-              {
-                cornerShape: "squircle",
-                borderRadius: "1.5rem",
-              } as React.CSSProperties
-            }
-          >
-            <h3 className="font-semibold mb-4">Badge</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Default</Badge>
-              <Badge variant="secondary">Secondary</Badge>
-              <Badge variant="destructive">Destructive</Badge>
-              <Badge variant="outline">Outline</Badge>
-              <Badge variant="beta">Beta</Badge>
-            </div>
-          </div>
-
-          {/* Baseline Status Preview */}
-          <div
-            className="relative overflow-hidden border bg-card p-6"
-            style={
-              {
-                cornerShape: "squircle",
-                borderRadius: "1.5rem",
-              } as React.CSSProperties
-            }
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <h3 className="font-semibold">Baseline Status</h3>
-            </div>
-            <div className="space-y-3">
-              <BaselineStatus status="widely" year={2023} />
-              <BaselineStatus status="newly" year={2024} />
-              <BaselineStatus status="limited" />
-            </div>
-          </div>
-
-          {/* Scroll To Top Preview */}
-          <div
-            className="relative overflow-hidden border bg-card p-6 md:col-span-2"
-            style={
-              {
-                cornerShape: "squircle",
-                borderRadius: "1.5rem",
-              } as React.CSSProperties
-            }
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <h3 className="font-semibold">Scroll To Top</h3>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 py-4">
-              {/* Default */}
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex size-12 items-center justify-center rounded-full bg-primary shadow-lg cursor-pointer hover:scale-110 transition-transform">
-                  <ArrowUp className="size-5 text-primary-foreground" />
-                </div>
-                <span className="text-xs text-muted-foreground">Default</span>
-              </div>
-              {/* Pill */}
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-lg cursor-pointer hover:bg-primary/90 transition-colors">
-                  <ArrowUp className="size-4" />
-                  <span>{t.backToTop}</span>
-                </div>
-                <span className="text-xs text-muted-foreground">Pill</span>
-              </div>
-              {/* Progress */}
-              <div className="flex flex-col items-center gap-2">
-                <div className="relative flex size-12 items-center justify-center rounded-full bg-background shadow-lg cursor-pointer hover:scale-110 transition-transform">
-                  <svg
-                    className="absolute inset-0 -rotate-90"
-                    width="48"
-                    height="48"
-                    viewBox="0 0 48 48"
-                  >
-                    <circle
-                      cx="24"
-                      cy="24"
-                      r="21"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      className="text-muted"
-                    />
-                    <circle
-                      cx="24"
-                      cy="24"
-                      r="21"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeDasharray="132"
-                      strokeDashoffset="44"
-                      className="text-primary"
-                    />
-                  </svg>
-                  <ArrowUp className="size-5 relative z-10" />
-                </div>
-                <span className="text-xs text-muted-foreground">Progress</span>
-              </div>
-              {/* Text */}
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground cursor-pointer transition-colors">
-                  <span className="text-sm font-medium">{t.scrollToTop}</span>
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="overflow-visible"
-                  >
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      className="opacity-20"
-                    />
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeDasharray="63"
-                      strokeDashoffset="21"
-                      style={{
-                        transform: "rotate(-90deg)",
-                        transformOrigin: "center",
-                      }}
-                    />
-                    <path
-                      d="M12 16V8M8 12l4-4 4 4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    />
-                  </svg>
-                </div>
-                <span className="text-xs text-muted-foreground">Text</span>
-              </div>
-            </div>
-          </div>
+        <div className={s.playground}>
+          <TabsContent value="booking-calendar">
+            <Booking ru={ru} />
+          </TabsContent>
+          <TabsContent value="data-table">
+            <Schedule ru={ru} />
+          </TabsContent>
+          <TabsContent value="form">
+            <Reminder ru={ru} />
+          </TabsContent>
         </div>
-
-        <div className="mt-12 text-center">
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/docs/components">{t.viewAll}</Link>
-          </Button>
-        </div>
-      </div>
+      </Tabs>
     </section>
   )
 }

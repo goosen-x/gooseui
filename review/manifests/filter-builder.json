@@ -1,0 +1,28 @@
+{
+  "slug": "filter-builder",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@gooseui/button",
+    "@gooseui/combobox",
+    "@gooseui/input",
+    "@gooseui/select"
+  ],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/filter-builder.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [],
+  "breaking": [],
+  "how": {
+    "en": "Conditions of a list: field, operator and value, joined by and / or.",
+    "ru": "Условия для списка: поле, условие и значение, связанные через «и» и «или»."
+  }
+}

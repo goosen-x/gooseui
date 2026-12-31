@@ -265,6 +265,8 @@ export function SiteRenderer({
     endpoint: delivery === "demo" ? undefined : delivery.endpoint,
     labels: ru ? russian.signup : undefined,
   })
+  // The exporter narrows the literal layout branches below to the variants
+  // used by a project. Every block, including the basic layout, is explicit.
   function hero(section: SiteSection, data: HeroContent) {
     const { action, facts, images = [], secondary } = data
     if (section.variant === "hero-17")
@@ -344,22 +346,25 @@ export function SiteRenderer({
           }
         />
       )
-    return (
-      <HeroSplit
-        content={{
-          location: data.eyebrow ?? "",
-          title: data.title,
-          accent: "",
-          description: data.description ?? "",
-          photos: images,
-          photosLabel: "Выбор фото",
-          facts:
-            facts?.map(({ icon, text }) => ({ icon: icons[icon], text })) ?? [],
-          action: action?.label ?? "",
-          actionHref: action && linkHref(action.target),
-        }}
-      />
-    )
+    if (section.variant === "hero-02")
+      return (
+        <HeroSplit
+          content={{
+            location: data.eyebrow ?? "",
+            title: data.title,
+            accent: "",
+            description: data.description ?? "",
+            photos: images,
+            photosLabel: "Выбор фото",
+            facts:
+              facts?.map(({ icon, text }) => ({ icon: icons[icon], text })) ??
+              [],
+            action: action?.label ?? "",
+            actionHref: action && linkHref(action.target),
+          }}
+        />
+      )
+    return null
   }
   function footer(section: SiteSection, data: FooterContent) {
     if (!header) return null
@@ -422,16 +427,18 @@ export function SiteRenderer({
           ]}
         />
       )
-    return (
-      <FooterSimple
-        {...shared}
-        socials={[]}
-        description={data.description}
-        links={links}
-        contacts={contacts}
-        navLabel={ru ? "Разделы сайта" : "Site sections"}
-      />
-    )
+    if (section.variant === "footer-01")
+      return (
+        <FooterSimple
+          {...shared}
+          socials={[]}
+          description={data.description}
+          links={links}
+          contacts={contacts}
+          navLabel={ru ? "Разделы сайта" : "Site sections"}
+        />
+      )
+    return null
   }
 
   function render(section: SiteSection) {
@@ -449,23 +456,22 @@ export function SiteRenderer({
       }
       case "faq": {
         const data = read(section, "faq")
-        if (section.variant !== "faq-01") {
-          const Faq = { "faq-03": FaqColumns, "faq-04": FaqCards }[
-            section.variant
-          ]
-          const props = {
-            ...data,
-            title: data.title ?? "",
-            action: data.action && toLink(data.action),
-          }
-          return Faq ? <Faq {...props} /> : <FaqSplit {...props} />
+        const props = {
+          ...data,
+          title: data.title ?? "",
+          action: data.action && toLink(data.action),
         }
-        return (
-          <>
-            {data.title && <h2>{data.title}</h2>}
-            <FAQAccordion items={data.items} className="mx-0 max-w-none" />
-          </>
-        )
+        if (section.variant === "faq-02") return <FaqSplit {...props} />
+        if (section.variant === "faq-03") return <FaqColumns {...props} />
+        if (section.variant === "faq-04") return <FaqCards {...props} />
+        if (section.variant === "faq-01")
+          return (
+            <>
+              {data.title && <h2>{data.title}</h2>}
+              <FAQAccordion items={data.items} className="mx-0 max-w-none" />
+            </>
+          )
+        return null
       }
       case "prices":
         if (section.variant === "prices-02")
@@ -478,12 +484,14 @@ export function SiteRenderer({
               priceLabel={ru ? "Цена" : undefined}
             />
           )
-        return (
-          <PriceList
-            {...read(section, "prices")}
-            tabsLabel={ru ? russian.prices : undefined}
-          />
-        )
+        if (section.variant === "prices-01")
+          return (
+            <PriceList
+              {...read(section, "prices")}
+              tabsLabel={ru ? russian.prices : undefined}
+            />
+          )
+        return null
       case "plans": {
         const { items, ...data } = read(section, "plans")
         const list = items.map(({ action, ...plan }) => ({
@@ -494,7 +502,9 @@ export function SiteRenderer({
           return <PlanPicker {...data} items={list} />
         if (section.variant === "plans-03")
           return <PlanRows {...data} items={list} />
-        return <Plans {...data} items={list} />
+        if (section.variant === "plans-01")
+          return <Plans {...data} items={list} />
+        return null
       }
       case "benefits": {
         const { items, image, ...data } = read(section, "benefits")
@@ -510,7 +520,9 @@ export function SiteRenderer({
           return <FeaturePhoto {...data} image={image} items={list} />
         if (section.variant === "benefits-05")
           return <FeatureTable {...data} items={list} />
-        return <FeatureList {...data} items={list} />
+        if (section.variant === "benefits-01")
+          return <FeatureList {...data} items={list} />
+        return null
       }
       case "steps": {
         const data = read(section, "steps")
@@ -519,7 +531,9 @@ export function SiteRenderer({
           return <StepCards {...data} action={action} />
         if (section.variant === "steps-03")
           return <StepTimeline {...data} action={action} />
-        return <Steps {...data} action={action} />
+        if (section.variant === "steps-01")
+          return <Steps {...data} action={action} />
+        return null
       }
       case "numbers": {
         const data = read(section, "numbers")
@@ -528,7 +542,8 @@ export function SiteRenderer({
           return (
             <NumbersBeside {...data} description={data.description ?? ""} />
           )
-        return <KeyNumbers {...data} />
+        if (section.variant === "numbers-01") return <KeyNumbers {...data} />
+        return null
       }
       case "logos": {
         const data = read(section, "logos")
@@ -543,7 +558,9 @@ export function SiteRenderer({
               pauseLabel={ru ? "Остановить строку" : undefined}
             />
           )
-        return <LogoRow {...data} title={title} />
+        if (section.variant === "logos-01")
+          return <LogoRow {...data} title={title} />
+        return null
       }
       case "team": {
         const { people, ...data } = read(section, "team")
@@ -555,7 +572,9 @@ export function SiteRenderer({
           return <TeamList {...data} people={list} />
         if (section.variant === "team-03")
           return <TeamPortraits {...data} people={list} />
-        return <TeamGrid {...data} people={list} />
+        if (section.variant === "team-01")
+          return <TeamGrid {...data} people={list} />
+        return null
       }
       case "locations":
         if (section.variant === "locations-02")
@@ -578,12 +597,14 @@ export function SiteRenderer({
             />
           )
         }
-        return (
-          <Locations
-            {...read(section, "locations")}
-            labels={ru ? russian.hours : undefined}
-          />
-        )
+        if (section.variant === "locations-01")
+          return (
+            <Locations
+              {...read(section, "locations")}
+              labels={ru ? russian.hours : undefined}
+            />
+          )
+        return null
       case "story": {
         const { reverse, ...data } = read(section, "story")
         const props = {
@@ -595,7 +616,9 @@ export function SiteRenderer({
         if (section.variant === "story-02") return <StoryWide {...props} />
         if (section.variant === "story-03")
           return <StoryPanel {...props} reverse={reverse} />
-        return <Story {...props} reverse={reverse} />
+        if (section.variant === "story-01")
+          return <Story {...props} reverse={reverse} />
+        return null
       }
       case "gallery": {
         const data = read(section, "gallery")
@@ -607,7 +630,8 @@ export function SiteRenderer({
         if (section.variant === "gallery-02")
           return <GalleryCaptions {...props} />
         if (section.variant === "gallery-03") return <GalleryStrip {...props} />
-        return <PhotoGallery {...props} />
+        if (section.variant === "gallery-01") return <PhotoGallery {...props} />
+        return null
       }
       case "cta": {
         const { signup, action, secondary, image, ...data } = read(
@@ -630,7 +654,9 @@ export function SiteRenderer({
           secondary: secondary && toLink(secondary),
         }
         if (section.variant === "cta-02") return <CtaBar {...props} />
-        return <CallToAction {...props} image={image} />
+        if (section.variant === "cta-01")
+          return <CallToAction {...props} image={image} />
+        return null
       }
       case "reviews": {
         const props = {
@@ -646,7 +672,8 @@ export function SiteRenderer({
           )
         if (section.variant === "reviews-03")
           return <ReviewColumns {...props} />
-        return <ReviewsGrid {...props} />
+        if (section.variant === "reviews-01") return <ReviewsGrid {...props} />
+        return null
       }
       case "contact": {
         const data = read(section, "contact")
@@ -685,9 +712,11 @@ export function SiteRenderer({
         }
         if (section.variant === "contact-03")
           return <ContactPhoto {...props} image={image} />
-        return <ContactForm {...props} />
+        if (section.variant === "contact-01") return <ContactForm {...props} />
+        return null
       }
     }
+    return null
   }
   const bottom = sections.find((section) => category(section) === "footer")
   return (

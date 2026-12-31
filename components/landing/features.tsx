@@ -1,173 +1,80 @@
-"use client"
+import { ArrowRight, CodeXml, Keyboard, Layers } from "lucide-react"
+import { AgentPrompt } from "@/components/docs/agent-prompt"
+import { Link } from "@/i18n/navigation"
+import { FeatureList } from "@/registry/gooseui/blocks/features/feature-list"
+import s from "./home.module.css"
 
-import { useLocale } from "next-intl"
-import { Binary as BinaryAnimated } from "@/components/animate-ui/icons/binary"
-import { Blocks as BlocksAnimated } from "@/components/animate-ui/icons/blocks"
-import { BrushCleaning as BrushAnimated } from "@/components/animate-ui/icons/brush-cleaning"
-import { Gauge as GaugeAnimated } from "@/components/animate-ui/icons/gauge"
-import { AnimateIcon } from "@/components/animate-ui/icons/icon"
-import { PartyPopper as PartyPopperAnimated } from "@/components/animate-ui/icons/party-popper"
-import { Terminal as TerminalAnimated } from "@/components/animate-ui/icons/terminal"
-import type { Dict, Localized } from "@/i18n/dict"
-import { pick } from "@/i18n/dict"
-import type { Locale } from "@/i18n/routing"
-
-const features = [
-  {
-    icon: PartyPopperAnimated,
-    title: {
-      en: "Animations & Effects",
-      ru: "Анимации и эффекты",
-    } as Localized,
-    description: {
-      en: "Border Beam, text effects and other animations for attractive interfaces",
-      ru: "Border Beam, текстовые эффекты и другие анимации для выразительных интерфейсов",
-    } as Localized,
-    animated: true,
-  },
-  {
-    icon: GaugeAnimated,
-    title: {
-      en: "Instant Installation",
-      ru: "Мгновенная установка",
-    } as Localized,
-    description: {
-      en: "One CLI command — and the component is in your project. No package dependencies",
-      ru: "Одна команда CLI — и компонент в вашем проекте. Без лишних зависимостей",
-    } as Localized,
-    animated: true,
-  },
-  {
-    icon: BinaryAnimated,
-    title: { en: "Full Control", ru: "Полный контроль" } as Localized,
-    description: {
-      en: "Code is copied to your project. Modify anything without restrictions",
-      ru: "Код копируется в ваш проект. Меняйте что угодно без ограничений",
-    } as Localized,
-    animated: true,
-  },
-  {
-    icon: BrushAnimated,
-    title: { en: "Flexible Styling", ru: "Гибкая стилизация" } as Localized,
-    description: {
-      en: "Tailwind CSS and CSS variables for easy customization to match your brand",
-      ru: "Tailwind CSS и CSS-переменные — легко подогнать под ваш бренд",
-    } as Localized,
-    animated: true,
-  },
-  {
-    icon: BlocksAnimated,
-    title: { en: "Ready-made Blocks", ru: "Готовые блоки" } as Localized,
-    description: {
-      en: "Sections for landing pages, forms and cards. Assemble pages like building blocks",
-      ru: "Секции для лендингов, формы и карточки. Собирайте страницы как из кубиков",
-    } as Localized,
-    animated: true,
-  },
-  {
-    icon: TerminalAnimated,
-    title: { en: "shadcn CLI", ru: "shadcn CLI" } as Localized,
-    description: {
-      en: "Full compatibility with shadcn CLI. Use familiar commands",
-      ru: "Полная совместимость с shadcn CLI. Привычные команды",
-    } as Localized,
-    animated: true,
-  },
-]
-
-const en = {
-  title: "Everything for Modern Development",
-  description: "Components that save time and help you build quality products",
-}
-const content: Dict<typeof en> = {
-  en,
-  ru: {
-    title: "Всё для современной разработки",
-    description:
-      "Компоненты, которые экономят время и помогают делать качественные продукты",
-  },
-}
-
-export function Features() {
-  const locale = useLocale()
-  const t = content[locale as Locale]
+export function Agents({ ru }: { ru: boolean }) {
+  const prompt = ru
+    ? "Изучи https://gooseui.pro/gooseui.md и собери блок записи на занятие с Booking Calendar из GooseUI. Покажи свободные даты, время и подтверждение выбора. Используй демоданные. Проверь выбор с клавиатуры и на телефоне."
+    : "Read https://gooseui.pro/gooseui.md and build a class booking section with GooseUI Booking Calendar. Show available dates, times and a confirmation. Use demo data. Verify keyboard and mobile interaction."
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            {t.title}
+    <section className={s.section} id="agents">
+      <div className={s.split}>
+        <div className={s.heading}>
+          <p className={s.kicker}>Skill + MCP</p>
+          <h2>
+            {ru ? "Дайте задачу ИИ-агенту" : "Give your coding agent a task"}
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t.description}
+          <p>
+            {ru
+              ? "Скопируйте задание в чат с агентом. Навык GooseUI объясняет, как собрать страницу и проверить её. Через MCP агент может найти компонент в каталоге и получить исходный код."
+              : "Paste a brief into your agent’s chat. The GooseUI skill explains how to build and test a page. With MCP, the agent can search the catalog and read component source code."}
           </p>
+          <Link className={s.link} href="/docs/installation#build-site">
+            {ru ? "Подключить Skill и MCP" : "Set up the skill and MCP"}
+            <ArrowRight aria-hidden />
+          </Link>
         </div>
-
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => {
-            const Icon = feature.icon
-            const isAnimated = "animated" in feature && feature.animated
-
-            const cardContent = (
-              <div className="flex gap-4 sm:block">
-                <div className="shrink-0 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 sm:mb-4">
-                  {isAnimated ? (
-                    <Icon size={24} className="text-primary" />
-                  ) : (
-                    <Icon className="h-6 w-6 text-primary" />
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-base sm:text-xl font-semibold mb-1 sm:mb-2">
-                    {pick(feature.title, locale)}
-                  </h3>
-                  <p className="text-sm sm:text-base text-muted-foreground">
-                    {pick(feature.description, locale)}
-                  </p>
-                </div>
-              </div>
-            )
-
-            if (isAnimated) {
-              return (
-                <AnimateIcon
-                  key={feature.title.en}
-                  animateOnHover
-                  animateOnTap
-                  asChild
-                >
-                  <div
-                    className="relative group border bg-card p-6 hover:shadow-lg transition-shadow cursor-pointer"
-                    style={
-                      {
-                        cornerShape: "squircle",
-                        borderRadius: "1.5rem",
-                      } as React.CSSProperties
-                    }
-                  >
-                    {cardContent}
-                  </div>
-                </AnimateIcon>
-              )
-            }
-
-            return (
-              <div
-                key={feature.title.en}
-                className="relative group border bg-card p-6 hover:shadow-lg transition-shadow"
-                style={
-                  {
-                    cornerShape: "squircle",
-                    borderRadius: "1.5rem",
-                  } as React.CSSProperties
-                }
-              >
-                {cardContent}
-              </div>
-            )
-          })}
+        <div className={s.prompt}>
+          <AgentPrompt prompt={prompt} />
+          <Link href="/docs/components/booking-calendar" className={s.link}>
+            {ru ? "Посмотреть пример записи" : "See the booking example"}
+            <ArrowRight aria-hidden />
+          </Link>
         </div>
       </div>
+    </section>
+  )
+}
+
+export function Features({ ru }: { ru: boolean }) {
+  const items = [
+    {
+      id: "source",
+      icon: CodeXml,
+      title: ru ? "Исходники в проекте" : "Source in your project",
+      description: ru
+        ? "shadcn CLI добавляет файлы компонента в ваш репозиторий. Меняйте разметку, стили и поведение вместе с остальным кодом."
+        : "The shadcn CLI adds component files to your repository. Edit markup, styles and behavior alongside your own code.",
+    },
+    {
+      id: "native",
+      icon: Layers,
+      title: ru ? "Меньше JavaScript" : "Less JavaScript",
+      description: ru
+        ? "Например, вопросы ниже раскрывает сам браузер через HTML-элемент details. Для этого не нужно загружать отдельный скрипт."
+        : "The FAQ below uses the native HTML details element. Your browser opens and closes answers without a separate script.",
+    },
+    {
+      id: "keyboard",
+      icon: Keyboard,
+      title: ru ? "Управление с клавиатуры" : "Keyboard controls",
+      description: ru
+        ? "Попробуйте перейти к слайдеру клавишей Tab и сдвинуть разделитель стрелками. Так же можно переключать вкладки в примерах."
+        : "Tab to the comparison slider and use the arrow keys to move the divider. You can switch between demo tabs the same way.",
+    },
+  ]
+  return (
+    <section className={s.section}>
+      <div className={s.sectionTop}>
+        <h2>{ru ? "Почему GooseUI" : "Why GooseUI"}</h2>
+        <Link className={s.link} href="/docs/installation#browser-support">
+          {ru ? "Поддержка браузеров" : "Browser support"}
+          <ArrowRight aria-hidden />
+        </Link>
+      </div>
+      <FeatureList title={null} items={items} />
     </section>
   )
 }

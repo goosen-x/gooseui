@@ -1,0 +1,145 @@
+/* GooseUI Value Diff: a table with a field per row and its two values side by side. In a
+   narrow container (container query) every row becomes a block with captions over the values.
+   The kind of a change is written in words, colour only repeats it. No JS. */
+.goose-value-diff {
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.goose-value-diff__table {
+  display: block;
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.goose-value-diff__title {
+  display: block;
+  padding: 0 0.75rem 0.75rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.goose-value-diff__head {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.goose-value-diff__column {
+  padding: 0.5rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: start;
+}
+
+.goose-value-diff__body {
+  display: block;
+}
+
+.goose-value-diff__row {
+  display: block;
+  padding-block: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-value-diff__label {
+  display: block;
+  padding: 0 0.75rem 0.5rem;
+  font-weight: 500;
+  text-align: start;
+  vertical-align: top;
+}
+
+.goose-value-diff__kind {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.goose-value-diff__cell {
+  display: block;
+  min-inline-size: 0;
+  padding: 0.25rem 0.75rem;
+  vertical-align: top;
+}
+
+.goose-value-diff__caption {
+  display: block;
+  margin-block-end: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.goose-value-diff__value {
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 0.125rem solid transparent;
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--muted) 50%, transparent);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.goose-value-diff__value--old {
+  border-color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+}
+
+.goose-value-diff__value--new {
+  border-color: var(--success);
+  background: color-mix(in oklab, var(--success) 10%, transparent);
+}
+
+.goose-value-diff__nothing {
+  color: var(--muted-foreground);
+}
+
+@container (min-width: 42rem) {
+  .goose-value-diff__table {
+    display: table;
+    table-layout: fixed;
+  }
+
+  .goose-value-diff__title {
+    display: table-caption;
+  }
+
+  .goose-value-diff__head {
+    position: static;
+    display: table-header-group;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .goose-value-diff__column:first-child {
+    inline-size: 20%;
+  }
+
+  .goose-value-diff__body {
+    display: table-row-group;
+  }
+
+  .goose-value-diff__row {
+    display: table-row;
+  }
+
+  .goose-value-diff__label,
+  .goose-value-diff__cell {
+    display: table-cell;
+    padding: 0.75rem;
+  }
+
+  .goose-value-diff__caption {
+    display: none;
+  }
+}

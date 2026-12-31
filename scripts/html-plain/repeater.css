@@ -1,0 +1,214 @@
+/* GooseUI Repeater: rows of fields on <details>, so folding works without JS. Order is
+   changed with buttons, which is the same with a mouse, a keyboard and a finger. */
+.goose-repeater {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: min(100%, 32rem);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.goose-repeater__heading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goose-repeater__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-repeater__row {
+  position: relative;
+  min-inline-size: 0;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.goose-repeater__details {
+  interpolate-size: allow-keywords;
+}
+
+.goose-repeater__details::details-content {
+  block-size: 0;
+  overflow: clip;
+}
+
+.goose-repeater__details[open]::details-content {
+  block-size: auto;
+}
+
+/* The buttons lie over the end of the row head, not inside <summary> */
+.goose-repeater__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.25rem;
+  margin-inline: 0.25rem 6.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.goose-repeater__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.goose-repeater__trigger:hover,
+.goose-repeater__action:hover:enabled,
+.goose-repeater__add:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.goose-repeater__trigger:focus-visible,
+.goose-repeater__action:focus-visible,
+.goose-repeater__add:focus-visible,
+.goose-repeater__input:focus-visible {
+  outline: 0.125rem solid var(--ring);
+  outline-offset: 0.0625rem;
+}
+
+.goose-repeater__chevron,
+.goose-repeater__icon {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.goose-repeater__chevron {
+  color: var(--muted-foreground);
+}
+
+.goose-repeater__details[open] .goose-repeater__chevron {
+  rotate: 90deg;
+}
+
+.goose-repeater__number {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.goose-repeater__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goose-repeater__actions {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.25rem;
+  display: flex;
+}
+
+.goose-repeater__action {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.goose-repeater__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goose-repeater__action--remove:hover:enabled {
+  color: var(--destructive);
+}
+
+.goose-repeater__content {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-block-start: 0.0625rem solid var(--border);
+}
+
+.goose-repeater__field {
+  display: grid;
+  gap: 0.375rem;
+  font-weight: 500;
+}
+
+.goose-repeater__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.goose-repeater__empty {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.goose-repeater__add {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.goose-repeater__add[hidden],
+.goose-repeater__empty[hidden] {
+  display: none;
+}
+
+.goose-repeater__status {
+  position: absolute;
+  inline-size: 0.0625rem;
+  block-size: 0.0625rem;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goose-repeater__details::details-content {
+    transition:
+      block-size 0.2s ease,
+      content-visibility 0.2s allow-discrete;
+  }
+
+  .goose-repeater__chevron {
+    transition: rotate 0.15s;
+  }
+}

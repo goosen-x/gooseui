@@ -1,0 +1,27 @@
+{
+  "slug": "sparkline",
+  "verdict": "css-first",
+  "client": true,
+  "jsBefore": null,
+  "jsAfter": null,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/sparkline.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/gooseui/ui/sparkline.client.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "individual-transforms"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "The server draws the SVG line; JS only shows the number of the chosen point",
+    "ru": "Линию SVG рисует сервер; JS только показывает число выбранной точки"
+  }
+}

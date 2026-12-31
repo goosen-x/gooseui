@@ -53,6 +53,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/attachment/card-preview"),
     { ssr: false },
   ),
+  "attention-list": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/attention-list/card-preview"
+      ),
+    { ssr: false },
+  ),
   avatar: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/avatar/card-preview"),
     { ssr: false },
@@ -245,6 +252,13 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   ),
   field: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/field/card-preview"),
+    { ssr: false },
+  ),
+  "filter-builder": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/filter-builder/card-preview"
+      ),
     { ssr: false },
   ),
   "floating-label-input": dynamic(
@@ -466,6 +480,10 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  repeater: dynamic(
+    () => import("@/app/[locale]/(docs)/docs/components/repeater/card-preview"),
+    { ssr: false },
+  ),
   resizable: dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/resizable/card-preview"),
@@ -573,6 +591,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  sparkline: dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/sparkline/card-preview"),
+    { ssr: false },
+  ),
   spinner: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/spinner/card-preview"),
     { ssr: false },
@@ -587,9 +610,21 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       import("@/app/[locale]/(docs)/docs/components/star-field/card-preview"),
     { ssr: false },
   ),
+  "stat-card": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/stat-card/card-preview"),
+    { ssr: false },
+  ),
   "stat-counter": dynamic(
     () =>
       import("@/app/[locale]/(docs)/docs/components/stat-counter/card-preview"),
+    { ssr: false },
+  ),
+  "status-headline": dynamic(
+    () =>
+      import(
+        "@/app/[locale]/(docs)/docs/components/status-headline/card-preview"
+      ),
     { ssr: false },
   ),
   "step-progress": dynamic(
@@ -668,6 +703,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
   ),
   trace: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/trace/card-preview"),
+    { ssr: false },
+  ),
+  "value-diff": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/value-diff/card-preview"),
     { ssr: false },
   ),
   "video-dialog": dynamic(
