@@ -61,7 +61,7 @@
     "class-variance-authority": "^0.7.1",
     "glob": "^15.0.0",
     "husky": "^9.1.7",
-    "libphonenumber-js": "^1.13.17",
+    "libphonenumber-js": "^1.13.19",
     "playwright-core": "^1.65.2",
     "shadcn": "^4.23.1",
     "tailwindcss": "^4.3.5",
