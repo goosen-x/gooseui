@@ -6,6 +6,8 @@ import type { Locale } from "@/i18n/routing"
 import { customToast } from "@/lib/toast"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Checkbox } from "@/registry/gooseui/ui/checkbox"
+import { Field, FieldError } from "@/registry/gooseui/ui/field"
+import { Form } from "@/registry/gooseui/ui/form"
 
 const en = {
   acceptTermsAndConditions: "Accept terms and conditions",
@@ -17,6 +19,7 @@ const en = {
   largeSize: "Large size",
   news: "Send me the newsletter",
   terms: "I accept the terms",
+  termsError: "Accept the terms to continue",
   submit: "Submit",
   sent: "Form value",
 }
@@ -33,6 +36,7 @@ const content: Dict<typeof en> = {
     largeSize: "Размер lg",
     news: "Присылать рассылку",
     terms: "Принимаю условия",
+    termsError: "Примите условия, чтобы продолжить",
     submit: "Отправить",
     sent: "Значение формы",
   },
@@ -86,7 +90,7 @@ export function CheckboxFormDemo() {
   const t = content[useLocale() as Locale]
 
   return (
-    <form
+    <Form
       className="flex flex-col items-start gap-4"
       onSubmit={(event) => {
         event.preventDefault()
@@ -99,10 +103,19 @@ export function CheckboxFormDemo() {
       }}
     >
       <Checkbox name="news" value="yes" label={t.news} defaultChecked />
-      <Checkbox name="terms" value="yes" label={t.terms} required />
+      <Field>
+        <Checkbox
+          name="terms"
+          value="yes"
+          label={t.terms}
+          required
+          aria-describedby="terms-error"
+        />
+        <FieldError id="terms-error">{t.termsError}</FieldError>
+      </Field>
       <Button type="submit" className="h-9 px-4">
         {t.submit}
       </Button>
-    </form>
+    </Form>
   )
 }

@@ -645,6 +645,12 @@ const INTERACTIONS = {
   },
   async form(page, mode) {
     assert.equal(await isVisible(page, ".goose-field__error"), false, "no error before input")
+    assert(await page.locator("form").evaluate((form) => form.noValidate))
+    await page.locator("button[type=submit]").click()
+    assert(await isVisible(page, ".goose-field__error"), "inline required error")
+    assert(await page.locator("#email").evaluate((el) => el === document.activeElement))
+    await page.locator("#email").fill("a@b.co")
+    assert.equal(await isVisible(page, ".goose-field__error"), false, "no error after correction")
     await page.locator("#email").fill("nope")
     await page.locator("#email").blur()
     await settle(page, mode)

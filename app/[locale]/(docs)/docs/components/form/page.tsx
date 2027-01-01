@@ -16,12 +16,13 @@ const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
 
 const en = {
   title: "Form",
-  description: "Form on native browser validation, no form library",
+  description:
+    "Form with inline field errors and focus on the first invalid control",
   intro:
-    'A form element with spacing, built with Field. Validation is native: required, minLength, pattern, type="email". The browser stops the submit, focuses the first bad field and Field shows the error. No react-hook-form, no state. Server component; handle the submit with action or with onSubmit from a client component.',
+    "Form checks the fields before calling onSubmit or action. Put a FieldError inside each Field to show your own message. The first invalid control receives focus. Browser popups are disabled.",
   browserSupport: "Browser Support",
   supportUserInvalid:
-    "Errors appear only after the user touched a field, not on page load. Without it the errors stay hidden; the submit is still blocked by the browser",
+    "Browsers with :user-invalid can also highlight fields on blur. Form shows errors on submit even without this selector.",
   preview: "Preview",
   installation: "Installation",
   usage: "Usage",
@@ -34,20 +35,22 @@ const en = {
   handleHint: "3 to 16 characters: a-z, 0-9, underscore.",
   handleError: "Use 3 to 16 characters: a-z, 0-9, underscore",
   terms: "I accept the terms",
+  termsError: "Accept the terms to continue",
   submit: "Send",
   reset: "Reset",
   sent: "Form sent",
   actionTitle: "Server action",
   actionText:
-    "Pass action; the form is a plain server component and works without JavaScript.",
+    "Pass a server action and validate the submitted values on the server as well.",
   rulesTitle: "Constraint attributes",
   rulesText:
-    "Rules live in HTML attributes of the control. The browser checks them before submit.",
+    "Use HTML constraints or supply validate to check individual controls. Return true for a valid value, false for an error or undefined to use the HTML constraints.",
   props: "Props",
   pOnSubmit:
-    "Runs after native validation passed; call preventDefault to handle it in the browser",
+    "Runs after the fields pass validation. Call preventDefault to handle submission locally.",
   pAction: "Server action or URL the form is sent to",
-  pNoValidate: "Turns the browser validation off (not recommended)",
+  pNoValidate:
+    "Skip Form checks and handle validation in onSubmit. Browser popups stay disabled.",
   pClassName: "Additional CSS classes",
 }
 
@@ -55,12 +58,13 @@ const content: Dict<typeof en> = {
   en,
   ru: {
     title: "Form",
-    description: "Форма на нативной валидации браузера, без библиотек форм",
+    description:
+      "Форма с ошибками под полями и фокусом на первом неверно заполненном поле",
     intro:
-      'Элемент form с отступами, собирается из Field. Валидация нативная: required, minLength, pattern, type="email". Браузер останавливает отправку, фокусирует первое неверное поле, а Field показывает ошибку. Без react-hook-form и без состояния. Серверный компонент; отправку обрабатывайте через action или через onSubmit из клиентского компонента.',
+      "Form проверяет поля перед вызовом onSubmit или action. Внутри каждого Field укажите сообщение в FieldError. Фокус перейдёт к первому полю с ошибкой. Всплывающие подсказки браузера отключены.",
     browserSupport: "Поддержка браузеров",
     supportUserInvalid:
-      "Ошибки появляются только после того, как пользователь тронул поле, а не при загрузке страницы. Без него ошибки остаются скрытыми; отправку браузер всё равно блокирует",
+      "Браузеры с поддержкой :user-invalid могут подсветить ошибку при потере фокуса. При отправке Form показывает ошибки и без этого селектора.",
     preview: "Превью",
     installation: "Установка",
     usage: "Использование",
@@ -73,20 +77,22 @@ const content: Dict<typeof en> = {
     handleHint: "От 3 до 16 символов: a-z, 0-9, нижнее подчёркивание.",
     handleError: "Нужно от 3 до 16 символов: a-z, 0-9, нижнее подчёркивание",
     terms: "Принимаю условия",
+    termsError: "Примите условия, чтобы продолжить",
     submit: "Отправить",
     reset: "Сбросить",
     sent: "Форма отправлена",
     actionTitle: "Серверный action",
     actionText:
-      "Передайте action; форма остаётся серверным компонентом и работает без JavaScript.",
+      "Передайте серверный обработчик action. На сервере также проверьте полученные данные.",
     rulesTitle: "Атрибуты ограничений",
     rulesText:
-      "Правила лежат в HTML-атрибутах поля. Браузер проверяет их перед отправкой.",
+      "Задайте ограничения в HTML или передайте функцию validate. Верните true для верного значения, false для ошибки или undefined для проверки по HTML-атрибутам.",
     props: "Пропсы",
     pOnSubmit:
-      "Срабатывает после успешной нативной валидации; вызовите preventDefault, чтобы обработать в браузере",
+      "Выполняется после успешной проверки. Для обработки на клиенте вызовите preventDefault.",
     pAction: "Серверный action или URL, куда уходит форма",
-    pNoValidate: "Отключает валидацию браузера (не рекомендуется)",
+    pNoValidate:
+      "Передаёт проверку полей в onSubmit. Всплывающие подсказки браузера остаются отключёнными.",
     pClassName: "Дополнительные CSS-классы",
   },
 }
@@ -145,6 +151,7 @@ export default async function FormPage({ params }: Props) {
                 handleHint: t.handleHint,
                 handleError: t.handleError,
                 terms: t.terms,
+                termsError: t.termsError,
                 submit: t.submit,
                 reset: t.reset,
                 sent: t.sent,
@@ -248,6 +255,11 @@ export default function Example() {
               name: "action",
               type: "string | ((formData: FormData) => void)",
               description: t.pAction,
+            },
+            {
+              name: "validate",
+              type: "(control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => boolean | undefined",
+              description: t.rulesText,
             },
             {
               name: "noValidate",

@@ -22,6 +22,7 @@ export type FormDemoTexts = {
   handleHint: string
   handleError: string
   terms: string
+  termsError: string
   submit: string
   reset: string
   sent: string
@@ -29,7 +30,6 @@ export type FormDemoTexts = {
 
 export function FormDemo({ t }: { t: FormDemoTexts }) {
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    // Native validation has already passed when this runs
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     customToast.success(t.sent, { description: String(data.get("email")) })
@@ -61,9 +61,17 @@ export function FormDemo({ t }: { t: FormDemoTexts }) {
         </FieldDescription>
         <FieldError>{t.handleError}</FieldError>
       </Field>
-      <Field orientation="horizontal">
-        <Checkbox id="form-terms" name="terms" required />
-        <FieldLabel htmlFor="form-terms">{t.terms}</FieldLabel>
+      <Field>
+        <div className="flex items-center gap-3">
+          <Checkbox
+            id="form-terms"
+            name="terms"
+            required
+            aria-describedby="form-terms-error"
+          />
+          <FieldLabel htmlFor="form-terms">{t.terms}</FieldLabel>
+        </div>
+        <FieldError id="form-terms-error">{t.termsError}</FieldError>
       </Field>
       <FormActions>
         <Button type="submit">{t.submit}</Button>
