@@ -47,7 +47,6 @@ export function buildExport(
   const { files, packages } = sources(variants)
   const bundle = coreBundle()
   files.push(
-    ...bundle.files,
     registryConfig("app/globals.css"),
     ...templates(packages, doc.locale === "ru", bundle),
     {

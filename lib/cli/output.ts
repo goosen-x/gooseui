@@ -47,6 +47,8 @@ export function output(
           : "") +
         "Run pnpm gooseui --help for usage.\n",
     )
+  } else if (command === "versions") {
+    io.stdout.write(String(data.summary) + "\n")
   } else if (
     ["init", "update", "doctor", "check"].includes(command) &&
     data.directory
@@ -58,11 +60,11 @@ export function output(
         ? "Would write"
         : "Updated"
     io.stdout.write(
-      `${command} · @gooseui/core ${data.version} · ${data.directory}\n` +
+      `${command} · @goose-labs/core ${data.previous && data.previous !== data.version ? data.previous + " → " : ""}${data.version} · ${data.directory}\n` +
         `${what}${files.length ? " " + files.length + " files\n" + files.join("\n") : ""}\n` +
         (data.dryRun ? "Revision: " + data.revision + "\n" : "") +
         (changed && !data.install
-          ? "Run pnpm install, then pnpm check:ui.\n"
+          ? "Run " + data.manager + " install, then gooseui check.\n"
           : ""),
     )
   } else if (

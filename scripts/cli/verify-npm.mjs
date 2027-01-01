@@ -3,10 +3,11 @@ import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
-const { version } = JSON.parse(readFileSync("packages/core/package.json", "utf8"))
 for (const name of ["core", "gooseui"]) {
+  if(process.argv[2] && process.argv[2]!==name)continue
+  const {version}=JSON.parse(readFileSync(name==="core"?"packages/core/package.json":"scripts/cli/version.json","utf8"))
   const pkg = "@goose-labs/" + name
-  const path = join(".local-pages/npm", "goose-labs-" + name + "-" + version + ".tgz")
+  const path = join(process.env.RELEASE_DIR || ".local-pages/npm", "goose-labs-" + name + "-" + version + ".tgz")
   const expected = "sha512-" + createHash("sha512").update(readFileSync(path)).digest("base64")
   const metadata = JSON.parse(execFileSync("npm", [
     "view", pkg + "@latest", "version", "dist.integrity", "--json", "--prefer-online",

@@ -9,7 +9,7 @@ Turn the brief into a working page or flow in the current project. Follow the us
 
 ## Site defaults
 
-For Next.js App Router sites, check `gooseui --help` for `init` and `doctor` first. Use `gooseui create <directory> --app --install` for a new standalone Builder site. For an existing site adopting Core, review `gooseui init --dry-run --json` before applying `gooseui init --install --if-revision <revision>`. On projects with package.json `gooseui.core`, run `gooseui doctor` and `gooseui check` after UI changes. Without the CLI use the local `pnpm check:ui`. Keep brand overrides in the application and shared rules in GooseUI packages/core. Use `gooseui update --dry-run` before a requested upgrade. For Builder document validation use explicit `--project`.
+For Next.js App Router sites, check `gooseui --help` for `init` and `doctor` first. Use `gooseui create <directory> --app --install` for a new standalone Builder site. For an existing site adopting Core, review `gooseui init --dry-run --json` before applying `gooseui init --install --if-revision <revision>`. On projects with an exact `@goose-labs/core` dependency, run `gooseui doctor` and `gooseui check` after UI changes. Without the CLI use the local `pnpm check:ui`. Keep brand overrides in the application and shared rules in GooseUI packages/core. Use `gooseui versions` and `gooseui update --dry-run` before a requested upgrade. Commit the lockfile with the manifest. Migrate legacy `gooseui.core` projects with the current CLI. For Builder document validation use explicit `--project`.
 
 ## Choose the project workflow
 

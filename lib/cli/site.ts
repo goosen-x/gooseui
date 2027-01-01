@@ -1,7 +1,14 @@
 import { spawnSync } from "node:child_process"
 import { randomUUID } from "node:crypto"
 import { existsSync } from "node:fs"
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises"
+import {
+  mkdir,
+  readdir,
+  rename,
+  rmdir,
+  unlink,
+  writeFile,
+} from "node:fs/promises"
 import { createRequire } from "node:module"
 import { dirname, join, resolve } from "node:path"
 import {
@@ -11,15 +18,25 @@ import {
   digest,
   projectDefaults,
   registryConfig,
-  source,
-  vendor,
 } from "../builder/export/site-core"
 import { CliError, fail } from "./output"
 import { checkPath, parseJson, readText } from "./project-file"
+import {
+  breaking,
+  compare,
+  exact,
+  installed,
+  legacyName,
+  legacyPath,
+  locked,
+  lockfiles,
+} from "./versions"
 
 export type SiteOptions = {
   "dry-run"?: boolean
   "if-revision"?: string
+  to?: string
+  breaking?: boolean
   install?: boolean
   json?: boolean
 }
@@ -28,10 +45,10 @@ type Manifest = {
   scripts?: Record<string, string>
   dependencies?: Record<string, string>
   devDependencies?: Record<string, string>
-  gooseui?: { core?: string; integrity?: string }
+  gooseui?: { core?: string; integrity?: string; schema?: number }
 }
 
-type FileChange = { path: string; before: string | null; after: string }
+type FileChange = { path: string; before: string | null; after: string | null }
 
 async function read(dir: string, name: string) {
   const file = join(dir, name)
@@ -41,17 +58,25 @@ async function read(dir: string, name: string) {
 
 // Stage replacements next to their targets. Compare all inputs again under
 // the lock and roll back completed writes if a later rename fails.
-async function commit(dir: string, changes: FileChange[]) {
+async function commit(
+  dir: string,
+  changes: FileChange[],
+  locks: Record<string, string>,
+  apply?: () => void,
+) {
   const lock = join(dir, ".gooseui-init.lock")
   await writeFile(lock, "", { flag: "wx" })
   const applied: FileChange[] = []
   try {
+    if (JSON.stringify(locks) !== JSON.stringify(await lockfiles(dir)))
+      fail(3, "project_changed", "lockfile")
     for (const change of changes) {
       const { path, before, after } = change
       if ((await read(dir, path)) !== before) fail(3, "project_changed", path)
       const dest = join(dir, path)
       await mkdir(dirname(dest), { recursive: true })
-      if (before === null) {
+      if (after === null) await unlink(dest)
+      else if (before === null) {
         await writeFile(dest, after, { flag: "wx" })
       } else {
         const tmp = dest + "." + randomUUID() + ".tmp"
@@ -64,6 +89,20 @@ async function commit(dir: string, changes: FileChange[]) {
         }
       }
       applied.push(change)
+    }
+    if (apply) {
+      try {
+        apply()
+      } catch (error) {
+        for (const name of ["pnpm-lock.yaml", "package-lock.json"]) {
+          const current = await read(dir, name)
+          if (locks[name] !== undefined && current !== locks[name])
+            await writeFile(join(dir, name), locks[name])
+          if (locks[name] === undefined && current !== null)
+            await unlink(join(dir, name))
+        }
+        throw error
+      }
     }
   } catch (error) {
     for (const { path, before, after } of applied.reverse()) {
@@ -122,6 +161,56 @@ export async function addComponent(
   }
 }
 
+// Only remove the eight files owned by the legacy package, after checking
+// the complete original byte sequence. Local changes require manual review.
+async function migrate(dir: string, pkg: Manifest, changes: FileChange[]) {
+  const names = [
+    "package.json",
+    "LICENSE",
+    "README.md",
+    "base.css",
+    "playwright.cjs",
+    "playwright.d.cts",
+    "playwright.config.cjs",
+    "defaults.pw.cjs",
+  ]
+  const contents: string[] = []
+  for (const name of names) {
+    const path = legacyPath + "/" + name
+    const before = await read(dir, path)
+    if (before === null) fail(1, "modified_core_files", path)
+    contents.push(before)
+    changes.push({ path, before, after: null })
+  }
+  if (
+    (await readdir(join(dir, legacyPath))).length !== names.length ||
+    !pkg.gooseui?.integrity ||
+    digest(contents) !== pkg.gooseui.integrity
+  )
+    fail(1, "modified_core_files", legacyPath)
+  for (const path of [
+    "Dockerfile",
+    "e2e/pages.spec.ts",
+    "scripts/core-tests.mjs",
+  ]) {
+    const before = await read(dir, path)
+    if (!before) continue
+    const after =
+      path === "Dockerfile"
+        ? before.replace(
+            /^COPY vendor\/gooseui-core \.\/vendor\/gooseui-core\r?\n/gm,
+            "",
+          )
+        : before
+            .replaceAll(
+              "@gooseui/core/playwright",
+              "@goose-labs/core/playwright",
+            )
+            .replaceAll("vendor/gooseui-core", "node_modules/@goose-labs/core")
+    if (after !== before) changes.push({ path, before, after })
+  }
+}
+
 export async function site(
   command: string,
   directory: string,
@@ -133,22 +222,40 @@ export async function site(
   const pkg = parseJson(raw) as Manifest
   if (!pkg?.dependencies?.next && !pkg?.devDependencies?.next)
     fail(1, "expected_next_project", "package.json")
-  const bundle = coreBundle()
-  const defaults = projectDefaults(bundle)
+  const locks = await lockfiles(dir)
   const manager =
-    existsSync(join(dir, "package-lock.json")) &&
-    !existsSync(join(dir, "pnpm-lock.yaml"))
+    locks["package-lock.json"] !== undefined &&
+    locks["pnpm-lock.yaml"] === undefined
       ? "npm"
       : "pnpm"
+  const legacy = pkg.dependencies?.[legacyName]
+  const dep = pkg.dependencies?.[coreName]
+  const previous = dep ?? pkg.gooseui?.core
+  const inspect = command === "doctor" || command === "check"
+  if (pkg.gooseui?.schema !== undefined && pkg.gooseui.schema !== 1)
+    fail(1, "unsupported_schema", "package.json")
+  if (
+    pkg.devDependencies?.[coreName] ||
+    pkg.devDependencies?.[legacyName] ||
+    (legacy && (dep || legacy !== "file:" + legacyPath))
+  )
+    fail(1, "existing_core_dependency", "package.json")
+  if (legacy && command !== "update") fail(1, "run_update", legacyPath)
+  if (!previous && command !== "init") fail(1, "run_init_first", "package.json")
+  const version =
+    options.to ?? (dep && command !== "update" ? dep : coreBundle().version)
+  if (!exact.test(version) || (previous && !exact.test(previous)))
+    fail(1, "expected_exact_version", "package.json")
+  if (previous && compare(previous, version) > 0)
+    fail(1, "newer_core_installed", "package.json")
+  if (previous && breaking(previous, version) && !options.breaking)
+    fail(1, "breaking_update_requires_flag", "--breaking")
+  const defaults = projectDefaults({ version })
   if (manager === "npm")
     defaults.scripts["check:ui"] = defaults.scripts["check:ui"].replace(
       "pnpm build",
       "npm run build",
     )
-  const managed = pkg.gooseui?.core
-  const dep = pkg.dependencies?.[coreName] ?? pkg.devDependencies?.[coreName]
-  if (dep && dep !== source) fail(1, "existing_core_dependency", "package.json")
-  if (!managed && command !== "init") fail(1, "run_init_first", "package.json")
   const config = await read(dir, "components.json")
   const configured =
     config &&
@@ -173,23 +280,23 @@ export async function site(
   const style = await read(dir, css)
   if (style === null) fail(1, "missing_global_css", css)
   const changes: FileChange[] = []
-  const current: string[] = []
-  for (const { path, content } of bundle.files) {
-    const before = await read(dir, path)
-    if (!managed && before !== null) fail(1, "file_exists", path)
-    if (before !== null) current.push(before)
-    if (before !== content) changes.push({ path, before, after: content })
-  }
-  if (managed) {
-    if (digest(current) !== pkg.gooseui?.integrity)
-      fail(1, "modified_core_files", vendor)
-    if (managed.localeCompare(bundle.version, "en", { numeric: true }) > 0)
-      fail(1, "newer_core_installed", vendor)
-    if (managed === bundle.version && changes.length)
-      fail(1, "core_version_conflict", vendor)
-    if (managed !== bundle.version && command === "init")
-      fail(1, "run_update", vendor)
-  }
+  if (legacy) {
+    await migrate(dir, pkg, changes)
+    const before = locks["package-lock.json"]
+    if (before) {
+      const lock = JSON.parse(before)
+      if (lock.packages?.[legacyPath]?.name === legacyName) {
+        delete lock.packages[legacyPath]
+        const indent = before.match(/\n([ \t]+)"/)?.[1] ?? "  "
+        changes.push({
+          path: "package-lock.json",
+          before,
+          after: JSON.stringify(lock, null, indent) + "\n",
+        })
+      }
+    }
+  } else if ((await read(dir, legacyPath + "/base.css")) !== null)
+    fail(1, "file_exists", legacyPath)
   if (config === null) {
     changes.push({
       path: "components.json",
@@ -225,26 +332,44 @@ export async function site(
       })
     }
   }
-  if (!/^\s*@import\s+["']@gooseui\/core\/base\.css["']\s*;/m.test(style)) {
-    const tailwind = /^\s*@import\s+["']tailwindcss["'][^;]*;/m.exec(style)
+  let after = style.replaceAll(
+    "@gooseui/core/base.css",
+    "@goose-labs/core/base.css",
+  )
+  if (!/^\s*@import\s+["']@goose-labs\/core\/base\.css["']\s*;/m.test(after)) {
+    const tailwind = /^\s*@import\s+["']tailwindcss["'][^;]*;/m.exec(after)
     const insert = tailwind
       ? tailwind.index + tailwind[0].length
-      : (style.match(/^@charset\s+[^;]+;/i)?.[0].length ?? 0)
-    const after =
-      style.slice(0, insert) +
+      : (after.match(/^@charset\s+[^;]+;/i)?.[0].length ?? 0)
+    after =
+      after.slice(0, insert) +
       (insert ? "\n" : "") +
       cssImport +
       (insert ? "" : "\n") +
-      style.slice(insert)
-    changes.push({ path: css, before: style, after })
+      after.slice(insert)
   }
+  if (after !== style) changes.push({ path: css, before: style, after })
+  const dependencies: Record<string, string> = {
+    ...pkg.dependencies,
+    ...defaults.dependencies,
+  }
+  const gooseui = { ...pkg.gooseui, ...defaults.gooseui }
+  if (legacy) {
+    delete dependencies[legacyName]
+    delete gooseui.core
+    delete gooseui.integrity
+  }
+  const script = pkg.scripts?.["check:ui"] || defaults.scripts["check:ui"]
   const next = {
     ...pkg,
     scripts: {
       ...pkg.scripts,
-      ...(pkg.scripts?.["check:ui"] ? {} : defaults.scripts),
+      "check:ui": script.replaceAll(
+        "vendor/gooseui-core/playwright.config.cjs",
+        "node_modules/@goose-labs/core/playwright.config.cjs",
+      ),
     },
-    dependencies: { ...pkg.dependencies, ...defaults.dependencies },
+    dependencies,
     devDependencies: {
       ...pkg.devDependencies,
       ...(pkg.dependencies?.["@playwright/test"] ||
@@ -252,7 +377,7 @@ export async function site(
         ? {}
         : defaults.devDependencies),
     },
-    gooseui: { ...pkg.gooseui, ...defaults.gooseui },
+    gooseui,
   }
   if (JSON.stringify(pkg) !== JSON.stringify(next)) {
     const indent = raw.match(/\n([ \t]+)"/)?.[1] ?? "  "
@@ -262,24 +387,39 @@ export async function site(
       after: JSON.stringify(next, null, indent) + "\n",
     })
   }
-  const revision = digest([raw, style, config ?? "", JSON.stringify(changes)])
+  const revision = digest([
+    raw,
+    style,
+    config ?? "",
+    JSON.stringify(locks),
+    JSON.stringify(changes),
+  ])
   const data = {
     directory: dir,
-    version: bundle.version,
-    previous: managed,
+    version,
+    previous,
+    manager,
+    migration: !!legacy,
     revision,
     files: changes.map((c) => c.path),
   }
-  if (command === "doctor" || command === "check") {
+  if (inspect) {
     const issues = changes.map((c) => ({ code: "needs_update", path: c.path }))
-    for (const file of bundle.files) {
-      const path = file.path.replace(vendor, "node_modules/" + coreName)
-      const bytes = await readFile(join(dir, path), "utf8").catch(() => null)
-      if (bytes !== file.content) {
-        issues.push({ code: "install_dependencies", path })
-        break
-      }
-    }
+    if ((await installed(dir)) !== version)
+      issues.push({ code: "install_dependencies", path: coreName })
+    if (!Object.keys(locks).length)
+      issues.push({ code: "missing_lockfile", path: "package.json" })
+    for (const [name, text] of Object.entries(locks))
+      if (locked(name, text) !== version)
+        issues.push({ code: "lock_mismatch", path: name })
+    for (const file of [
+      "base.css",
+      "playwright.cjs",
+      "playwright.config.cjs",
+      "defaults.pw.cjs",
+    ])
+      if (!existsSync(join(dir, "node_modules", coreName, file)))
+        issues.push({ code: "missing_core_file", path: file })
     if (!existsSync(join(dir, "node_modules/@playwright/test/package.json")))
       issues.push({ code: "missing_playwright", path: "@playwright/test" })
     if (issues.length) throw new CliError(1, issues, data)
@@ -290,8 +430,35 @@ export async function site(
   if (options["if-revision"] && options["if-revision"] !== revision)
     fail(3, "project_changed", "revision")
   const dryRun = !!options["dry-run"]
-  if (!dryRun && changes.length) await commit(dir, changes)
-  if (!dryRun && options.install) install(dir, options.json, manager)
+  if (!dryRun && (changes.length || options.install)) {
+    await commit(
+      dir,
+      changes,
+      locks,
+      options.install
+        ? () => {
+            if (manager === "pnpm" && locks["package-lock.json"] !== undefined)
+              runTool(
+                dir,
+                "npm",
+                [
+                  "install",
+                  "--package-lock-only",
+                  "--ignore-scripts",
+                  "--no-audit",
+                  "--no-fund",
+                ],
+                options.json,
+              )
+            install(dir, options.json, manager)
+          }
+        : undefined,
+    )
+    if (legacy) {
+      await rmdir(join(dir, legacyPath)).catch(() => {})
+      await rmdir(join(dir, "vendor")).catch(() => {})
+    }
+  }
   return {
     changed: !dryRun && !!changes.length,
     data: { ...data, dryRun, install: !!options.install && !dryRun },

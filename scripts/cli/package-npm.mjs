@@ -1,31 +1,17 @@
 import { execFileSync } from "node:child_process"
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { mkdirSync, readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 
-// Preserve the embedded Core manifest and its checksums in existing projects.
-const out = resolve(".local-pages/npm")
-mkdirSync(out, { recursive: true })
-for (const [source, name] of [[".local-pages/cli", "gooseui"], ["packages/core", "core"]]) {
-  const stage = mkdtempSync(join(out, "stage-"))
-  try {
-    cpSync(source, stage, { recursive: true })
-    const manifest = join(stage, "package.json")
-    const pkg = JSON.parse(readFileSync(manifest, "utf8"))
-    pkg.name = "@goose-labs/" + name
-    writeFileSync(manifest, JSON.stringify(pkg, null, 2) + "\n")
-    if (name === "core") {
-      const readme = join(stage, "README.md")
-      const text = readFileSync(readme, "utf8").replaceAll("@gooseui/core", pkg.name)
-      writeFileSync(readme, text.replace("\n\n", "\n\n`npm install @goose-labs/core`\n\n").replace(
-        /Папка vendor .*?\n/,
-        "В проектах, созданных через GooseUI CLI, уже есть локальная копия Core под именем `@gooseui/core`. Используйте `gooseui update --dry-run` для проверки обновлений.\n",
-      ))
-    }
+export function pack(out) {
+  mkdirSync(out, { recursive: true })
+  return ["packages/core", ".local-pages/cli"].map((cwd, index) => {
+    const { name, version } = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8"))
+    if (name !== (index ? "@goose-labs/gooseui" : "@goose-labs/core")) throw Error("Unexpected package")
     const filename = execFileSync("npm", ["pack", "--silent", "--ignore-scripts", "--pack-destination", out], {
-      cwd: stage, encoding: "utf8",
+      cwd, encoding: "utf8",
     }).trim()
-    console.log(join(out, filename))
-  } finally {
-    rmSync(stage, { recursive: true, force: true })
-  }
+    if (filename !== name.slice(1).replace("/", "-") + "-" + version + ".tgz") throw Error("Unexpected archive")
+    return filename
+  })
 }
+if (import.meta.main) console.log(pack(resolve(".local-pages/npm")).join("\n"))

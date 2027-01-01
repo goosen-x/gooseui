@@ -1,0 +1,39 @@
+name: GooseUI site checks
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install locked dependencies and Chromium
+        run: |
+          if test -f pnpm-lock.yaml; then
+            corepack enable
+            corepack prepare pnpm@9.9.0 --activate
+            pnpm install --frozen-lockfile
+            if test -f prisma/schema.prisma; then pnpm exec prisma generate; fi
+            pnpm exec playwright install --with-deps chromium
+          else
+            npm ci --no-fund --no-audit
+            npm exec --no -- playwright install --with-deps chromium
+          fi
+      - name: Check the exact Core pin
+        run: |
+          node -e "const n='@goose-labs/core'; require('node:assert/strict').equal(require('./package.json').dependencies[n],require(n+'/package.json').version)"
+          echo "GooseUI Core $(node -p "require('@goose-labs/core/package.json').version")" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build and verify phone and desktop
+        run: |
+          if test -f pnpm-lock.yaml; then pnpm run check:ui; else npm run check:ui; fi

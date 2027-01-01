@@ -46,8 +46,8 @@ export default async function Page({ params }: Props) {
         <DocsSection id="connect" title={toc[0].title}>
           <p className="leading-7">
             {ru
-              ? "В корне сайта с pnpm или npm сначала посмотрите список изменений. CLI добавит локальную копию пакета, импорт CSS, реестр компонентов и тесты."
-              : "Preview changes at the root of your pnpm or npm site. The CLI adds a local package, a CSS import, the component registry and tests."}
+              ? "В корне сайта с pnpm или npm сначала посмотрите список изменений. CLI добавит точную версию Core из npm, импорт CSS, реестр компонентов и тесты."
+              : "Preview changes at the root of your pnpm or npm site. The CLI adds an exact npm dependency on Core, a CSS import, the component registry and tests."}
           </p>
           <CodeBlock language="bash">
             {"gooseui init --dry-run\ngooseui init --install\ngooseui doctor"}
@@ -60,18 +60,18 @@ export default async function Page({ params }: Props) {
               : "Core disables overscroll and adds pointer cursors and keyboard focus outlines. Import after Tailwind. Set --ring to customize the outline."}
           </p>
           <CodeBlock language="css">
-            {'@import "@gooseui/core/base.css";'}
+            {'@import "@goose-labs/core/base.css";'}
           </CodeBlock>
         </DocsSection>
         <DocsSection id="update" title={toc[2].title}>
           <p className="leading-7">
             {ru
-              ? "Храните vendor/gooseui-core в Git вместе с package.json и файлом блокировки. В Docker копируйте папку до установки зависимостей. Установите новую версию CLI и проверьте план. Обновление остановится, если файлы пакета меняли вручную."
-              : "Commit vendor/gooseui-core with your manifest and lockfile. Copy it before installing dependencies in Docker. Install the new CLI and preview its changes. Hand edits to managed files stop the upgrade."}
+              ? "Храните package.json и файл блокировки в одном коммите. Сверьте версии с npm и проверьте план обновления. Команда update также переносит проекты со старой локальной копии Core."
+              : "Commit package.json and the lockfile together. Compare versions with npm and preview the upgrade. The update command also migrates projects with a vendored copy of Core."}
           </p>
           <CodeBlock language="bash">
             {
-              "gooseui update --dry-run\ngooseui update --install\ngooseui check"
+              "gooseui versions\ngooseui update --dry-run\ngooseui update --install\ngooseui check"
             }
           </CodeBlock>
         </DocsSection>

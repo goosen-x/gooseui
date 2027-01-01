@@ -1,7 +1,7 @@
 import { stat } from "node:fs/promises"
 import { resolve } from "node:path"
 import { parseArgs } from "node:util"
-import { version } from "../../packages/core/package.json"
+import { version } from "../../scripts/cli/version.json"
 import type { Company } from "../builder/company"
 import type { ProjectCore } from "../builder/core"
 import { ProjectError } from "../builder/document"
@@ -14,7 +14,8 @@ import { checkPath, parseJson, readText } from "./project-file"
 const help = `GooseUI local project CLI
   create <directory> --app [--install] [--dry-run]  Next.js site with Core
   init [directory] [--install] [--dry-run]           Connect an existing Next.js site
-  update [directory] [--install] [--dry-run]         Update the local Core package
+  update [directory] [--install] [--dry-run]         Migrate or upgrade the pinned npm dependency
+  versions [directory] [--all] [--offline]         Compare declared, locked, installed and latest versions
   doctor [directory]                               Check the installation
   check --site <directory>                          Run the site UI tests
   add <component> [--site <directory>] [--dry-run]  Install from @gooseui
@@ -26,6 +27,8 @@ const help = `GooseUI local project CLI
   replace <section> <variant>
   auto [--id <section>] [--width 1280]
   company --content <fields.json>
+  update defaults to the Core tested with this CLI. --to x.y.z selects an exact version.
+  Use --breaking to allow a new major or pre-1.0 minor.
   Use --dry-run for previews. init, update and document edits support --if-revision <hash>.
   --help | --version
 Use --json for one machine-readable result. Release checks flag demo content, missing resources, unresolved links and disconnected forms.
@@ -40,6 +43,10 @@ function args(argv: string[]) {
     allowPositionals: true,
     options: {
       json: flag,
+      all: flag,
+      offline: flag,
+      to: value,
+      breaking: flag,
       site: value,
       app: flag,
       install: flag,
@@ -63,7 +70,8 @@ function args(argv: string[]) {
   const command = values.help ? "help" : values.version ? "version" : name
   const options: Record<string, string[]> = {
     init: ["dry-run", "if-revision", "install"],
-    update: ["dry-run", "if-revision", "install"],
+    update: ["dry-run", "if-revision", "install", "to", "breaking"],
+    versions: ["all", "offline"],
     doctor: [],
     help: ["help"],
     version: ["version"],
@@ -94,7 +102,7 @@ function args(argv: string[]) {
       fail(2, "invalid_option", token.name)
   }
   if (
-    (["init", "doctor", "update"].includes(command)
+    (["init", "doctor", "update", "versions"].includes(command)
       ? params.length > 1
       : params.length !==
         (command === "replace"
@@ -127,6 +135,11 @@ async function execute(
   core: ProjectCore,
 ): Promise<Report> {
   if (command === "help") return { data: { help } }
+  if (command === "versions")
+    return (await import("./versions")).versions(
+      resolve(params[0] ?? "."),
+      values,
+    )
   if (command === "version") return { data: { version } }
   if (
     command === "check" &&
@@ -139,8 +152,7 @@ async function execute(
     const { existsSync } = await import("node:fs")
     if (
       existsSync(file) &&
-      (parseJson(await readText(file)) as { gooseui?: { core?: string } })
-        ?.gooseui?.core
+      (parseJson(await readText(file)) as { gooseui?: unknown })?.gooseui
     )
       values.site = "."
   }

@@ -46,24 +46,15 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:cli
       - run: pnpm release:cli
-      - run: node scripts/cli/package-npm.mjs
-      - name: Smoke test the distributed CLI outside the checkout
+      - name: Verify the npm packages together outside the checkout
         run: |
-          tarball="$(realpath .local-pages/release/gooseui-[0-9]*.tgz)"
-          cd "$(mktemp -d)"
-          npm install --ignore-scripts --no-fund --no-audit "$tarball"
-          node_modules/.bin/gooseui create demo
-          test -f demo/app/page.tsx
-          test -f demo/vendor/gooseui-core/base.css
-      - name: Verify the npm packages together
-        run: |
-          tarballs=( "$PWD"/.local-pages/npm/goose-labs-*.tgz )
+          tarballs=( "$PWD"/.local-pages/release/goose-labs-*.tgz )
           cd "$(mktemp -d)"
           npm install --ignore-scripts --no-fund --no-audit "${tarballs[@]}"
           node_modules/.bin/gooseui create demo
-          cmp node_modules/@goose-labs/core/base.css demo/vendor/gooseui-core/base.css
-          cmp node_modules/@goose-labs/core/playwright.cjs demo/vendor/gooseui-core/playwright.cjs
-          node -e "require.resolve('@goose-labs/core/base.css'); require.resolve('@goose-labs/core/playwright')"
+          test -f demo/app/page.tsx
+          test ! -e demo/vendor/gooseui-core
+          node -e "const name='@goose-labs/core'; require.resolve(name+'/base.css'); require.resolve(name+'/playwright'); require('node:assert/strict').equal(require('./demo/package.json').dependencies[name],require(name+'/package.json').version)"
       - run: node --import tsx --test scripts/blocks/export.test.mjs
       - run: pnpm lint
       - run: pnpm check:browser

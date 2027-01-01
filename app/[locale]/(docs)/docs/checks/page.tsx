@@ -50,8 +50,8 @@ export default async function Page({ params }: Props) {
         <DocsSection id="routes" title={toc[0].title}>
           <p className="leading-7">
             {ru
-              ? "По умолчанию тест открывает главную. В секции gooseui файла package.json добавьте нужные пути в pages. Сохраните поля core и integrity."
-              : "The default test opens the homepage. Add pages to the existing gooseui object in package.json. Preserve core and integrity."}
+              ? "По умолчанию тест открывает главную. В секции gooseui файла package.json добавьте нужные пути в pages. Сохраните поле schema."
+              : "The default test opens the homepage. Add pages to the existing gooseui object in package.json. Keep the schema field."}
           </p>
           <CodeBlock language="json">
             {
@@ -77,7 +77,7 @@ export default async function Page({ params }: Props) {
           </p>
           <CodeBlock language="ts">
             {
-              'import { checkDialog } from "@gooseui/core/playwright"\n\nawait checkDialog(page, page.getByRole("button", { name: "Menu" }))'
+              'import { checkDialog } from "@goose-labs/core/playwright"\n\nawait checkDialog(page, page.getByRole("button", { name: "Menu" }))'
             }
           </CodeBlock>
         </DocsSection>

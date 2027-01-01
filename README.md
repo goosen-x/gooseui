@@ -32,10 +32,10 @@ State lives in native HTML (`<details>`, `<dialog>`, `popover`, radio inputs wit
 
 **135 components, 13 effects and 12 hooks.** Docs in English and Russian.
 
-[CLI, Core and the Next.js starter](scripts/cli/README.md) · [Download starter ZIP](https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.2.1/gooseui-starter-0.2.1.zip)
+[CLI, Core and the Next.js starter](scripts/cli/README.md) · [Download starter ZIP](https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.3.0/gooseui-starter-0.3.0.zip)
 
 ```sh
-npm install --global @goose-labs/gooseui
+npm install --global https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.3.0/goose-labs-gooseui-0.3.0.tgz
 gooseui create my-site --app --install
 ```
 
