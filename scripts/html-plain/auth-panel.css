@@ -1,0 +1,54 @@
+.goose-auth {
+  container-type: inline-size;
+  inline-size: 100%;
+  max-inline-size: 58rem;
+  margin-inline: auto;
+  border: 0.0625rem solid var(--border);
+  border-radius: 1.5rem;
+  color: var(--card-foreground);
+  background: var(--card);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.goose-auth__layout,
+.goose-auth__body,
+.goose-auth__form,
+.goose-auth__form label {
+  display: grid;
+  min-inline-size: 0;
+}
+.goose-auth__body {
+  gap: 1rem;
+  padding: 1.25rem;
+  align-content: center;
+}
+.goose-auth__body h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.goose-auth__body p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
+.goose-auth__body p:empty { display: none; }
+.goose-auth__form { gap: 1.25rem; }
+.goose-auth__form label { gap: 0.5rem; font-size: 0.875rem; }
+.goose-auth__form input,
+.goose-auth__form button {
+  min-inline-size: 0;
+  padding: 0.75rem;
+  border: 0.0625rem solid var(--input);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: var(--background);
+}
+.goose-auth__form button,
+.goose-auth__art { background: var(--primary); color: var(--primary-foreground); }
+.goose-auth__form button { border-color: transparent; cursor: pointer; background: color-mix(in oklab, var(--primary) 78%, black); }
+.dark .goose-auth__form button { background: var(--primary); }
+.goose-auth__form :focus-visible { outline: 0.125rem solid var(--ring); outline-offset: 0.125rem; }
+.goose-auth__art { display: none; place-items: center; }
+.goose-auth__art svg { inline-size: 8rem; }
+@container (min-width: 24rem) {
+  .goose-auth__body { padding: 2rem; }
+}
+@container (min-width: 46rem) {
+  .goose-auth__layout { grid-template-columns: 0.88fr 1.12fr; }
+  .goose-auth__art { display: grid; }
+}

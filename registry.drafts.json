@@ -852,6 +852,40 @@
           "target": "components/ui/sparkline/sparkline.module.css"
         }
       ]
+    },
+    {
+      "name": "auth-panel",
+      "type": "registry:ui",
+      "title": "Auth Panel",
+      "description": "Responsive sign-in, registration and recovery panel with an optional illustration and an embedded dialog layout.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/ui/auth-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-panel-css",
+      "type": "registry:ui",
+      "title": "Auth Panel CSS Modules",
+      "description": "Responsive sign-in, registration and recovery panel with an optional illustration and an embedded dialog layout.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/gooseui/css/auth-panel/auth-panel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/auth-panel/auth-panel.tsx"
+        },
+        {
+          "path": "registry/gooseui/css/auth-panel/auth-panel.module.css",
+          "type": "registry:ui",
+          "target": "components/ui/auth-panel/auth-panel.module.css"
+        }
+      ]
     }
   ]
 }

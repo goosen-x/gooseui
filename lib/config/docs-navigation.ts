@@ -868,6 +868,26 @@ const rawNavigation: NavSection[] = [
         icon: Shapes,
       },
       {
+        slug: "auth-panel",
+        title: "Auth Panel",
+        href: "/docs/components/auth-panel",
+        description: {
+          en: "Sign in, register or recover an account on a page or in a dialog",
+          ru: "Вход, регистрация и восстановление доступа на странице или в диалоге",
+        },
+        category: "Layout",
+        icon: CircleUserRound,
+        keywords: [
+          "login",
+          "sign up",
+          "registration",
+          "auth",
+          "вход",
+          "регистрация",
+          "пароль",
+        ],
+      },
+      {
         slug: "card",
         title: "Card",
         href: "/docs/components/card",

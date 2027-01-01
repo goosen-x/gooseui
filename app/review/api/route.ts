@@ -3,17 +3,20 @@ import { readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { NextResponse } from "next/server"
 import { docsNavigation } from "@/lib/config/docs-navigation"
+import { draftBuild } from "@/lib/review-build"
 import draftRegistry from "@/registry.drafts.json"
 import registry from "@/registry.json"
 
-const registryItems = [
-  ...registry.items,
-  ...draftRegistry.items.filter((item) => item.type === "registry:block"),
-]
+const registryItems = [...registry.items, ...draftRegistry.items]
 
-export async function GET() {
+export async function GET(request: Request) {
   if (process.env.NODE_ENV !== "development")
     return new NextResponse(null, { status: 404 })
+  const slug = new URL(request.url).searchParams.get("slug")
+  const selected = registryItems.filter((item) => !slug || item.name === slug)
+  const variants = draftRegistry.items.filter(
+    (item) => slug && (item.name === slug || item.name === `${slug}-css`),
+  )
   const read = async (file: string, fallback: unknown) => {
     try {
       return JSON.parse(
@@ -23,26 +26,35 @@ export async function GET() {
       return fallback
     }
   }
-  const [decisions, results] = await Promise.all([
+  const [decisions, results, builds] = await Promise.all([
     read("decisions.json", { items: {}, comment: "" }),
     read("results.json", {}),
+    Promise.all(variants.map(draftBuild)),
   ])
   const manifests = Object.fromEntries(
     await Promise.all(
-      registryItems.map(async (item) => [
+      selected.map(async (item) => [
         item.name,
         await read(`manifests/${item.name}.json`, {}),
       ]),
     ),
   )
   return NextResponse.json(
-    { decisions, results, manifests },
+    {
+      decisions,
+      results: slug ? { [slug]: results?.[slug] } : results,
+      manifests,
+      builds,
+    },
     { headers: { "Cache-Control": "no-store" } },
   )
 }
 
 const slugs = new Set([
-  ...registryItems.map((item) => item.name),
+  ...registry.items.map((item) => item.name),
+  ...draftRegistry.items
+    .filter((item) => item.type === "registry:block")
+    .map((item) => item.name),
   ...docsNavigation
     .filter((section) =>
       ["components", "effects", "hooks"].includes(section.slug),

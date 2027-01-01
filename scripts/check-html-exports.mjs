@@ -195,6 +195,12 @@ async function focusProblems(page) {
 
 /** Per-component behaviour: what a visitor of the pen does. */
 const INTERACTIONS = {
+  async "auth-panel"(page) {
+    const field = page.locator(".goose-auth input")
+    await field.fill("demo@example.com")
+    await field.press("Enter")
+    assert.equal(await page.locator(".goose-auth [role=status]").textContent(), "Email format verified locally.")
+  },
   async "card-fan"(page) {
     const deck = page.locator(".goose-card-fan-deck")
     const cards = deck.locator("button")

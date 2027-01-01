@@ -1,5 +1,20 @@
 // One example feeds Usage, the isolated CSS preview and the CodePen editor.
 export const examples = {
+  "auth-panel": [
+    "AuthPanel",
+    `<AuthPanel title="Sign in or register" description="Local demo. No email will be sent.">
+      <form style={{ display: "grid", gap: "1rem" }} onSubmit={(event) => {
+        event.preventDefault()
+        setResult("Email format verified locally.")
+      }} onInput={() => setResult("")}>
+        <label style={{ display: "grid", gap: "0.5rem" }}>Email
+          <Input type="email" placeholder="name@example.com" autoComplete="email" required />
+        </label>
+        <Button type="submit">Continue</Button>
+      </form>
+    </AuthPanel>`,
+    "Button@button/button Input@input/input",
+  ],
   "value-diff": [
     "ValueDiff",
     `<ValueDiff

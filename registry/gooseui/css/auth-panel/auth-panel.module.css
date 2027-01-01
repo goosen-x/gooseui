@@ -1,0 +1,60 @@
+.panel {
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.frame {
+  box-sizing: border-box;
+  max-inline-size: 29rem;
+  overflow: hidden;
+  border: 0.0625rem solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 0.0625rem 0.1875rem color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+.frame.illustrated { max-inline-size: 58rem; }
+.layout, .intro, .content { display: grid; }
+.visual {
+  display: none;
+  min-inline-size: 0;
+  place-items: center;
+  overflow: hidden;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.content {
+  min-inline-size: 0;
+  align-content: center;
+  gap: 1.25rem;
+}
+.frame .content { padding: 1.25rem; }
+.intro { gap: 0.5rem; }
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.description, .footer {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+.footer { text-align: center; }
+@container (min-width: 24rem) {
+  .frame .content { padding: 2rem; }
+}
+@container (min-width: 26rem) {
+  .title { font-size: 1.875rem; }
+}
+@container (min-width: 46rem) {
+  .illustrated .layout { grid-template-columns: 0.88fr 1.12fr; }
+  .visual { display: grid; }
+}
+@container (min-width: 50rem) {
+  .frame .content { padding: 2.5rem; }
+}

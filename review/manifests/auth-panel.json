@@ -1,0 +1,23 @@
+{
+  "slug": "auth-panel",
+  "verdict": "css-only",
+  "client": false,
+  "jsBefore": null,
+  "jsAfter": 0,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/gooseui/ui/auth-panel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "features": [
+    "container-queries"
+  ],
+  "breaking": [],
+  "how": {
+    "en": "Container queries adapt the panel to its parent. The app supplies the form and authentication.",
+    "ru": "Запросы к контейнеру меняют компоновку блока. Форму и проверку данных подключает приложение."
+  }
+}

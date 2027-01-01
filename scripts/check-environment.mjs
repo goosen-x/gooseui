@@ -19,6 +19,15 @@ async function check(path, expected) {
 
 await check("/api/local-pages/shop", 404)
 await check("/review/api", 404)
+const review = await check("/r-drafts/review.json", preview ? 200 : 404)
+if (preview) {
+  const snapshot = await review.json()
+  assert.deepEqual(Object.keys(snapshot).sort(), ["builds", "manifests"])
+  assert.deepEqual(snapshot.builds.map(({ name }) => name), drafts.items.map(({ name }) => name))
+  for (const manifest of Object.values(snapshot.manifests)) {
+    assert(Object.keys(manifest).every((key) => ["verdict", "jsAfter"].includes(key)))
+  }
+}
 for (const path of [
   "/docs/blocks",
   "/ru/docs/blocks",

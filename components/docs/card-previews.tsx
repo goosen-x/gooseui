@@ -13,6 +13,7 @@ const SLUGS = [
   "aspect-ratio",
   "attachment",
   "attention-list",
+  "auth-panel",
   "avatar",
   "avatar-group",
   "badge",

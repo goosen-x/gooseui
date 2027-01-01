@@ -901,6 +901,11 @@ async function exercise(page, slug) {
         ) > 0,
       )
       break
+    case "auth-panel":
+      await page.locator("[data-slot=auth-panel] input").fill("demo@example.com")
+      await page.keyboard.press("Enter")
+      await wait("[role=status]:has-text('Email format verified locally.')")
+      break
     case "otp-input":
       await page.locator("[data-slot=input-otp-input]").focus()
       await page.keyboard.type("123456")

@@ -60,6 +60,11 @@ export const PREVIEW_COMPONENTS: Record<string, ComponentType> = {
       ),
     { ssr: false },
   ),
+  "auth-panel": dynamic(
+    () =>
+      import("@/app/[locale]/(docs)/docs/components/auth-panel/card-preview"),
+    { ssr: false },
+  ),
   avatar: dynamic(
     () => import("@/app/[locale]/(docs)/docs/components/avatar/card-preview"),
     { ssr: false },
