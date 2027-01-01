@@ -2,12 +2,14 @@
 
 Для новых и действующих сайтов используйте одну команду `gooseui`. Реестр поставляет компоненты, пакет `@gooseui/core` содержит общие стили и браузерные проверки. Builder и CLI используют общий экспорт в Next.js. Тема, макеты, адреса страниц и сценарии остаются в приложении.
 
+Для отдельной установки без CLI используйте `npm install @goose-labs/core` и импортируйте `@goose-labs/core/base.css`. Проекты CLI уже используют локальный пакет `@gooseui/core` из папки vendor.
+
 ## Быстрый старт
 
-Для старта нужны Node.js 22.21+ и pnpm 9. Установите [готовый CLI](https://github.com/gooselabs-x/gooseui/releases/tag/cli-v0.2.1) или скачайте архив стартового приложения из того же релиза.
+Для старта нужны Node.js 22.21+ и pnpm 9. Установите [CLI из npm](https://www.npmjs.com/package/@goose-labs/gooseui) или скачайте [стартер с GitHub](https://github.com/gooselabs-x/gooseui/releases/tag/cli-v0.2.1).
 
 ```sh
-npm install --global https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.2.1/gooseui-0.2.1.tgz
+npm install --global @goose-labs/gooseui
 gooseui --help
 ```
 
@@ -155,4 +157,8 @@ pnpm --silent gooseui check --project "$P" --release --json
 
 ## Выпуск
 
-`pnpm release:cli` собирает архив CLI, пакет Core, ZIP приложения и контрольные суммы в .local-pages/release. Версия берётся из packages/core/package.json. Для проверки выполните `shasum -a 256 -c SHA256SUMS` в каталоге релиза. В GitHub Releases прикладывайте только эти четыре файла. Для публикации в npm используйте проверенные архивы с `npm publish ./имя.tgz --access public` из авторизованного аккаунта. Публикация Core требует доступа к пространству @gooseui.
+`pnpm release:cli` собирает архив CLI, пакет Core, ZIP приложения и контрольные суммы в .local-pages/release. Версия берётся из packages/core/package.json. Для проверки выполните `shasum -a 256 -c SHA256SUMS` в каталоге релиза. В GitHub Releases прикладывайте только эти четыре файла.
+
+Для npm выполните `pnpm package:npm`. В каталоге `.local-pages/npm` появятся архивы `@goose-labs/gooseui` и `@goose-labs/core`. Проверьте каждый архив с помощью `npm publish ./имя.tgz --access public --dry-run` и опубликуйте его без флага `--dry-run` из аккаунта с правами на публикацию в @goose-labs.
+
+После публикации запустите `pnpm verify:npm` с теми же архивами. Команда проверит версию `latest` и контрольную сумму каждого пакета в публичном реестре. Если npm пока возвращает `0.0.0-stage`, проверьте `npm stage list` в npm 11.15+ и повторите проверку позже. Перед обновлением инструкции по установке создайте проект через `npx @goose-labs/gooseui create demo` в пустом каталоге.

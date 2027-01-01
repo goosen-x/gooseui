@@ -35,7 +35,7 @@ State lives in native HTML (`<details>`, `<dialog>`, `popover`, radio inputs wit
 [CLI, Core and the Next.js starter](scripts/cli/README.md) · [Download starter ZIP](https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.2.1/gooseui-starter-0.2.1.zip)
 
 ```sh
-npm install --global https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.2.1/gooseui-0.2.1.tgz
+npm install --global @goose-labs/gooseui
 gooseui create my-site --app --install
 ```
 

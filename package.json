@@ -32,6 +32,8 @@
     "html:check": "tsx scripts/generate-html-snippets.tsx --check",
     "test:css-modules:drafts": "node scripts/check-css-modules.mjs --drafts",
     "release:cli": "pnpm package:cli && node --import tsx scripts/cli/release.mjs",
+    "verify:npm": "node scripts/cli/verify-npm.mjs",
+    "package:npm": "pnpm package:cli && node scripts/cli/package-npm.mjs",
     "package:cli": "node --import tsx scripts/cli/package.mjs"
   },
   "dependencies": {

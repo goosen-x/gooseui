@@ -46,13 +46,11 @@ export default async function Page({ params }: Props) {
         <DocsSection id="install" title={toc[0].title}>
           <p className="leading-7">
             {ru
-              ? "Понадобятся Node.js 22.21 или новее и pnpm 9. Установите CLI из релиза на GitHub."
-              : "Use Node.js 22.21 or later and pnpm 9. Install the CLI from the GitHub release."}
+              ? "Понадобятся Node.js 22.21 или новее и pnpm 9. Установите CLI из npm."
+              : "Use Node.js 22.21 or later and pnpm 9. Install the CLI from npm."}
           </p>
           <CodeBlock language="bash">
-            {
-              "npm install --global https://github.com/gooselabs-x/gooseui/releases/download/cli-v0.2.1/gooseui-0.2.1.tgz"
-            }
+            {"npm install --global @goose-labs/gooseui"}
           </CodeBlock>
           <a
             className="inline-block cursor-pointer underline underline-offset-4"
