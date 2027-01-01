@@ -1,7 +1,7 @@
 {
   "slug": "form-css",
-  "verdict": "css-only",
-  "client": false,
+  "verdict": "js",
+  "client": true,
   "jsBefore": null,
   "jsAfter": null,
   "dependencies": [],

@@ -1,4 +1,4 @@
-/* Form: a column of fields with a row of actions; validation is native. */
+/* Form: a column of fields with a row of actions. */
 .form {
   display: flex;
   flex-direction: column;
