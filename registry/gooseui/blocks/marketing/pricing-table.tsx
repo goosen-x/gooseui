@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/registry/gooseui/ui/badge"
 import { Button } from "@/registry/gooseui/ui/button"
 import { Card } from "@/registry/gooseui/ui/card"
+import { OptionPicker } from "@/registry/gooseui/ui/option-picker"
+import { SlidingNumber } from "@/registry/gooseui/ui/sliding-number"
 
 export type PricingBilling = "monthly" | "yearly"
 
@@ -98,8 +100,7 @@ const defaultLabels: PricingTableLabels = {
 
 // Billing: two radio inputs. :has() on the root reads the checked one and
 // hides the elements of the other period, so the switch needs no JavaScript
-// and works in Server Components. Only the amount of the selected period is
-// in the layout, so "/ mo" always sits right after the price.
+// and works in Server Components. Only the selected period is announced.
 // Without :has() the switch is hidden and the default period is shown.
 // Layout: one column by default; from 44rem of container width every card spans
 // four rows of the parent grid via subgrid, so titles, prices, CTAs and feature
@@ -107,34 +108,71 @@ const defaultLabels: PricingTableLabels = {
 const css = `
 [data-slot="pricing-table"] {
   container: pricing-table / inline-size;
+  --pricing-year-track: 0fr;
+  --pricing-month-track: 1fr;
+  --pricing-year: 0;
+  --pricing-month: 1;
   --pricing-accent: var(--primary);
   --pricing-accent-fg: var(--primary-foreground);
 }
 
+[data-slot="pricing-table-switch"] .op-track {
+  --radius: 9999rem;
+  --control-height: 2.5rem;
+}
+[data-slot="pricing-table-switch"] label {
+  font-weight: 500;
+  gap: .375rem;
+}
+[data-slot="pricing-table-switch"] label > span:empty { display: none; }
+
+[data-slot="pricing-table"]:has(> [data-slot="pricing-table-switch"] input[value="yearly"]:checked),
+[data-slot="pricing-table"][data-billing="yearly"] {
+  --pricing-year-track: 1fr;
+  --pricing-month-track: 0fr;
+  --pricing-year: 1;
+  --pricing-month: 0;
+}
 [data-slot="pricing-table"]:has(> [data-slot="pricing-table-switch"] input[value="yearly"]:checked) [data-billing-only="monthly"],
 [data-slot="pricing-table"]:has(> [data-slot="pricing-table-switch"] input[value="monthly"]:checked) [data-billing-only="yearly"],
 [data-slot="pricing-table"][data-billing="yearly"] [data-billing-only="monthly"],
 [data-slot="pricing-table"][data-billing="monthly"] [data-billing-only="yearly"] {
-  display: none;
-}
-
-[data-slot="pricing-table"]:has(> [data-slot="pricing-table-switch"] input[value="yearly"]:checked) [data-billing-price="monthly"],
-[data-slot="pricing-table"]:has(> [data-slot="pricing-table-switch"] input[value="monthly"]:checked) [data-billing-price="yearly"],
-[data-slot="pricing-table"][data-billing="yearly"] [data-billing-price="monthly"],
-[data-slot="pricing-table"][data-billing="monthly"] [data-billing-price="yearly"] {
-  display: none;
+  visibility: hidden;
 }
 
 @supports not selector(:has(*)) {
   [data-slot="pricing-table-switch"] { display: none; }
+  [data-default-billing="yearly"] {
+    --pricing-year-track: 1fr;
+    --pricing-month-track: 0fr;
+    --pricing-year: 1;
+    --pricing-month: 0;
+  }
   [data-default-billing="yearly"] [data-billing-only="monthly"],
   [data-default-billing="monthly"] [data-billing-only="yearly"] {
-    display: none;
+    visibility: hidden;
   }
-  [data-default-billing="yearly"] [data-billing-price="monthly"],
-  [data-default-billing="monthly"] [data-billing-price="yearly"] {
-    display: none;
-  }
+}
+
+/* Stack both periods in one cell to reserve space for wrapped labels. */
+[data-slot="pricing-card"] :is([data-billing-only], [data-slot="pricing-card-amount"]) {
+  grid-area: 1 / 1;
+}
+/* Keep each reel mounted so reversing the switch mid-transition is smooth. */
+[data-slot="pricing-card-amount"] .gooseui-sn-col {
+  transform: translateY(calc((var(--d) * var(--pricing-month) + var(--year-digit) * var(--pricing-year)) * -10%));
+}
+[data-slot="pricing-card-amount"] .gooseui-sn-col > span { letter-spacing: normal; }
+[data-slot="pricing-card-amount"] :has(> .gooseui-sn-col) { width: .56em; }
+[data-price-extra] {
+  display: inline-grid;
+  opacity: 0;
+  transition: grid-template-columns 250ms ease-out, opacity 180ms;
+}
+[data-price-extra="yearly"] { grid-template-columns: var(--pricing-year-track); opacity: var(--pricing-year); }
+[data-price-extra="monthly"] { grid-template-columns: var(--pricing-month-track); opacity: var(--pricing-month); }
+@media (prefers-reduced-motion: reduce) {
+  [data-price-extra] { transition: none; }
 }
 
 [data-slot="pricing-table-grid"] {
@@ -232,14 +270,97 @@ function XIcon() {
   )
 }
 
-function formatMoney(amount: number, currency: string, locale: string) {
+function moneyFormatter(amount: number, currency: string, locale: string) {
   const whole = Number.isInteger(amount)
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     minimumFractionDigits: whole ? 0 : 2,
     maximumFractionDigits: whole ? 0 : 2,
-  }).format(amount)
+  })
+}
+
+function formatMoney(amount: number, currency: string, locale: string) {
+  return moneyFormatter(amount, currency, locale).format(amount)
+}
+
+// Align the two amounts at the decimal point, including grouped thousands.
+// Currency symbols, spacing and non-Latin numerals follow Intl unchanged.
+function priceParts(amount: number, currency: string, locale: string) {
+  const parts = moneyFormatter(amount, currency, locale).formatToParts(amount)
+  const whole = parts
+    .filter((p) => p.type === "integer" || p.type === "group")
+    .map((p) => p.value)
+    .join("")
+  const text = parts.map((p) => p.value).join("")
+  const start = text.indexOf(whole)
+  return {
+    prefix: text.slice(0, start),
+    whole,
+    suffix: text.slice(start + whole.length),
+  }
+}
+
+function PriceDigits({
+  monthly,
+  yearly,
+  currency,
+  locale,
+}: {
+  monthly: number
+  yearly: number
+  currency: string
+  locale: string
+}) {
+  const month = priceParts(monthly, currency, locale)
+  const year = priceParts(yearly, currency, locale)
+  const length = Math.max(month.whole.length, year.whole.length)
+
+  function change(a: string, b: string) {
+    if (a === b) return a
+    return (
+      <>
+        {a && (
+          <span data-price-extra="monthly">
+            <span className="overflow-hidden">{a}</span>
+          </span>
+        )}
+        {b && (
+          <span data-price-extra="yearly">
+            <span className="overflow-hidden">{b}</span>
+          </span>
+        )}
+      </>
+    )
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="pricing-card-amount"
+      className="pointer-events-none inline-flex items-center self-start whitespace-pre text-4xl font-semibold tracking-tight tabular-nums"
+    >
+      {change(month.prefix, year.prefix)}
+      {Array.from({ length }, (_, i) => {
+        const place = length - i
+        const a = month.whole.at(-place) ?? ""
+        const b = year.whole.at(-place) ?? ""
+        if (!/\d/.test(a) || !/\d/.test(b)) {
+          return <React.Fragment key={place}>{change(a, b)}</React.Fragment>
+        }
+        return (
+          <span
+            key={place}
+            className="inline-flex"
+            style={{ "--year-digit": Number(b) } as React.CSSProperties}
+          >
+            <SlidingNumber value={Number(a)} className="font-semibold" />
+          </span>
+        )
+      })}
+      {change(month.suffix, year.suffix)}
+    </span>
+  )
 }
 
 function perMonth(plan: PricingPlan, billing: PricingBilling) {
@@ -389,36 +510,46 @@ function PricingCard({
       </header>
 
       <div data-slot="pricing-card-price" className="space-y-1">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-            <span
-              data-slot="pricing-card-amount"
-              className="text-4xl font-semibold tracking-tight tabular-nums"
+        <div className="grid">
+          {(["monthly", "yearly"] as const).map((period) => (
+            <div
+              key={period}
+              data-billing-only={period}
+              className="flex flex-wrap items-baseline gap-x-2 gap-y-1"
             >
-              <span data-billing-price="monthly">
-                {formatMoney(monthly, plan.currency, locale)}
+              <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+                <span
+                  data-billing-price={period}
+                  className="text-4xl font-semibold tracking-tight tabular-nums opacity-0"
+                >
+                  {formatMoney(
+                    period === "monthly" ? monthly : yearly,
+                    plan.currency,
+                    locale,
+                  )}
+                </span>
+                {!free && (
+                  <span className="text-sm text-muted-foreground">
+                    {labels.perMonth}
+                  </span>
+                )}
               </span>
-              <span data-billing-price="yearly">
-                {formatMoney(yearly, plan.currency, locale)}
-              </span>
-            </span>
-            {!free ? (
-              <span className="text-sm text-muted-foreground">
-                {labels.perMonth}
-              </span>
-            ) : null}
-          </span>
-          {!free && saving > 0 ? (
-            <s
-              data-billing-only="yearly"
-              className="text-sm text-muted-foreground tabular-nums"
-            >
-              <span className="sr-only">{labels.was} </span>
-              {formatMoney(monthly, plan.currency, locale)}
-            </s>
-          ) : null}
+              {period === "yearly" && !free && saving > 0 && (
+                <s className="text-sm text-muted-foreground tabular-nums">
+                  <span className="sr-only">{labels.was} </span>
+                  {formatMoney(monthly, plan.currency, locale)}
+                </s>
+              )}
+            </div>
+          ))}
+          <PriceDigits
+            monthly={monthly}
+            yearly={yearly}
+            currency={plan.currency}
+            locale={locale}
+          />
         </div>
-        <p className="text-xs text-muted-foreground">
+        <p className="grid text-xs text-muted-foreground">
           {free ? (
             labels.free
           ) : (
@@ -441,7 +572,7 @@ function PricingCard({
         </p>
       </div>
 
-      <div data-slot="pricing-card-action" className="min-w-0">
+      <div data-slot="pricing-card-action" className="grid min-w-0">
         {cta}
       </div>
 
@@ -454,8 +585,33 @@ function PricingCard({
   )
 }
 
-const optionClass =
-  "relative inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-[background-color,color,box-shadow] hover:text-foreground has-[:checked]:bg-background has-[:checked]:text-foreground has-[:checked]:shadow-sm has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 dark:has-[:checked]:bg-input/50 motion-reduce:transition-none"
+function billingOption(
+  value: PricingBilling,
+  label: React.ReactNode,
+  discount?: React.ReactNode,
+) {
+  const badge = discount ? (
+    <Badge
+      variant="outline"
+      size="sm"
+      className="order-last border-current/30 font-semibold leading-4 text-current"
+    >
+      {discount}
+    </Badge>
+  ) : null
+  return typeof label === "string"
+    ? { value, label, icon: badge }
+    : {
+        value,
+        label: "",
+        icon: (
+          <>
+            {label}
+            {badge}
+          </>
+        ),
+      }
+}
 
 /**
  * Plan cards with a monthly/yearly switch built on radio inputs: CSS swaps the
@@ -500,45 +656,25 @@ function PricingTable({
       }
       {...props}
     >
-      <style href="gooseui-pricing-table" precedence="default">
+      <style
+        {...(process.env.NODE_ENV === "development"
+          ? {}
+          : { href: "gooseui-pricing-table", precedence: "default" })}
+      >
         {css}
       </style>
       {billing ? null : (
-        <fieldset
+        <OptionPicker
           data-slot="pricing-table-switch"
-          className="m-0 inline-flex min-w-0 gap-1 rounded-full border bg-muted p-1"
-        >
-          <legend className="sr-only">{labels.billingPeriod}</legend>
-          <label className={optionClass}>
-            <input
-              type="radio"
-              name={groupName}
-              value="monthly"
-              defaultChecked={initial === "monthly"}
-              className="sr-only"
-            />
-            {labels.monthly}
-          </label>
-          <label className={optionClass}>
-            <input
-              type="radio"
-              name={groupName}
-              value="yearly"
-              defaultChecked={initial === "yearly"}
-              className="sr-only"
-            />
-            {labels.yearly}
-            {yearlyDiscountLabel ? (
-              <Badge
-                variant="outline"
-                size="sm"
-                className="border-current/30 font-semibold leading-4 text-current"
-              >
-                {yearlyDiscountLabel}
-              </Badge>
-            ) : null}
-          </label>
-        </fieldset>
+          aria-label={labels.billingPeriod}
+          name={groupName}
+          defaultValue={initial}
+          className="w-fit max-w-full rounded-full border"
+          options={[
+            billingOption("monthly", labels.monthly),
+            billingOption("yearly", labels.yearly, yearlyDiscountLabel),
+          ]}
+        />
       )}
       <div data-slot="pricing-table-grid" className="w-full">
         {plans.map((plan) => (

@@ -1074,14 +1074,14 @@ export default function Page() {
 
 const pricingEn = {
   intro:
-    "Plan cards for a pricing page. The monthly/yearly switch is a pair of radio inputs, and CSS reads the checked one through :has() to show the matching prices, totals and links, so the table is a Server Component and ships no JavaScript. In a wide container every card spans the rows of a shared subgrid, so names, prices, buttons and feature lists line up across cards; in a narrow one the cards stack.",
+    "Choose monthly or yearly billing to see the price per month, the total and the discount for each plan. Cards line up side by side on wide screens and stack on narrow ones.",
   browserSupport: "Browser Support",
   s0: "Reads the checked period and swaps prices. Without it the switch is hidden and the default period is shown.",
   s1: "Lines up card rows across columns. Without it cards are flex columns of their own.",
   s2: "Stacks cards in a narrow container. Without it a 48rem media query is used.",
   s3: "Tints the highlighted card, the badge and the savings pill.",
   s4: "Picks a readable text color on a custom accent. Without it accentForeground is used.",
-  hint: "Switch to Yearly: prices, totals and the savings change with no script on the page.",
+  hint: "Select Yearly to see the discount and the total for the year.",
   compareTitle: "Feature comparison",
   compareText:
     "Pass features as objects to mark missing ones and add a hint under a line. locale formats the prices, here in euros for Germany.",
@@ -1171,7 +1171,7 @@ const pricingEn = {
   features: pairs([
     [
       "No JavaScript",
-      "a Server Component; the switch is native radio inputs read by :has()",
+      "The server sends both prices. CSS animates the digits and shows the checkout link for the selected period.",
     ],
     [
       "Keyboard",
@@ -1179,7 +1179,7 @@ const pricingEn = {
     ],
     [
       "Screen readers",
-      "a fieldset with a legend, only the visible price is announced, features read as included or not included",
+      "The switch has an accessible name. Screen readers announce only the selected price and whether each feature is included.",
     ],
     ["Forms", "the period and the plan arrive as regular form fields"],
     [
@@ -1191,14 +1191,14 @@ const pricingEn = {
 
 const pricingRu: typeof pricingEn = {
   intro:
-    "Карточки тарифов для страницы с ценами. Переключатель «месяц/год» сделан из двух радиокнопок, а CSS через :has() видит, какая выбрана, и показывает нужные цены, суммы и ссылки. Поэтому таблица остаётся серверным компонентом и не отправляет в браузер ни строчки JavaScript. В широком контейнере каждая карточка занимает строки общей subgrid-сетки, и названия, цены, кнопки и списки возможностей выстраиваются в линию; в узком карточки встают друг под другом.",
+    "Выберите оплату за месяц или за год. В каждой карточке появятся цена за месяц, сумма к оплате и скидка, если она есть. На широком экране тарифы стоят в ряд, на узком — друг под другом.",
   browserSupport: "Поддержка браузеров",
   s0: "Узнаёт выбранный период и меняет цены. Без него переключатель скрыт, показан период по умолчанию.",
   s1: "Выравнивает строки карточек между колонками. Без него каждая карточка просто flex-колонка.",
   s2: "Ставит карточки в столбик в узком контейнере. Без них работает медиазапрос на 48rem.",
   s3: "Подкрашивает выделенную карточку, бейдж и плашку скидки.",
   s4: "Подбирает читаемый цвет текста на своём акценте. Без него берётся accentForeground.",
-  hint: "Переключите на «Год»: цены, суммы и скидка меняются, а скриптов на странице нет.",
+  hint: "Выберите «Год», чтобы увидеть скидку и сумму за весь год.",
   compareTitle: "Сравнение возможностей",
   compareText:
     "Передайте возможности объектами, чтобы отметить недоступные и добавить подсказку под строкой. locale задаёт формат цен, здесь евро для Германии.",
@@ -1288,7 +1288,7 @@ const pricingRu: typeof pricingEn = {
   features: pairs([
     [
       "Без JavaScript",
-      "серверный компонент; переключатель — нативные радиокнопки, которые читает :has()",
+      "Сервер отдаёт обе цены. При смене периода браузер плавно меняет цифры и показывает нужную ссылку на оплату.",
     ],
     [
       "Клавиатура",
@@ -1296,7 +1296,7 @@ const pricingRu: typeof pricingEn = {
     ],
     [
       "Скринридеры",
-      "fieldset с legend, зачитывается только видимая цена, у возможностей слышно «входит» или «не входит»",
+      "Скринридер озвучивает название переключателя, выбранную цену и доступность каждой возможности.",
     ],
     ["Формы", "период и тариф уходят обычными полями формы"],
     [

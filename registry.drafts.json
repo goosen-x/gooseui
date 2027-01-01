@@ -12,7 +12,9 @@
       "registryDependencies": [
         "@gooseui/button",
         "@gooseui/badge",
-        "@gooseui/card"
+        "@gooseui/card",
+        "@gooseui/option-picker",
+        "@gooseui/sliding-number"
       ],
       "files": [
         {
