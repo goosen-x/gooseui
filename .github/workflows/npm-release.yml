@@ -1,0 +1,105 @@
+name: Publish GooseUI
+on:
+  push:
+    tags: ["cli-v*", "core-v*"]
+
+concurrency:
+  group: npm-release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      package: ${{ steps.tag.outputs.package }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Require an exact release tag
+        id: tag
+        run: |
+          cli=$(node -p "require('./scripts/cli/version.json').version")
+          core=$(node -p "require('./packages/core/package.json').version")
+          case "$GITHUB_REF_NAME" in
+            "cli-v$cli") echo "package=gooseui" >> "$GITHUB_OUTPUT" ;;
+            "core-v$core") echo "package=core" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 9
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec next typegen && pnpm typecheck
+      - run: pnpm test:cli && node --import tsx --test scripts/blocks/export.test.mjs
+      - run: pnpm release:cli
+      - name: Check CLI and Core together on a fresh starter
+        run: |
+          base="$PWD/.local-pages/release"
+          if [[ "$GITHUB_REF_NAME" == cli-* ]]; then
+            core=$(node -p "require('./packages/core/package.json').version")
+            npm view "@goose-labs/core@$core" version | grep -Fx "$core"
+          fi
+          cd "$(mktemp -d)"
+          npm install --ignore-scripts --no-fund --no-audit "$base"/goose-labs-gooseui-*.tgz
+          cli="$PWD/node_modules/.bin/gooseui"
+          "$cli" create site
+          cd site
+          if [[ "$GITHUB_REF_NAME" == core-* ]]; then
+            pnpm add --ignore-scripts "$base"/goose-labs-core-*.tgz
+          else
+            pnpm install --ignore-scripts
+            "$cli" doctor
+          fi
+          pnpm exec playwright install --with-deps chromium
+          pnpm check:ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: .local-pages/release/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: verify
+    environment: npm-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v5
+        with:
+          name: release
+      - name: Publish only the tagged package and verify registry bytes
+        env:
+          PACKAGE: ${{ needs.verify.outputs.package }}
+        run: |
+          sha256sum --check SHA256SUMS
+          version=${GITHUB_REF_NAME#*-v}
+          file="goose-labs-$PACKAGE-$version.tgz"
+          test -f "$file"
+          pkg="@goose-labs/$PACKAGE"
+          previous=$(npm view "$pkg@latest" version)
+          if [[ "$previous" != "$version" ]]; then
+            test "$(printf '%s\n' "$previous" "$version" | sort -V | tail -1)" = "$version"
+            npm publish "./$file" --access public --ignore-scripts --provenance
+          fi
+          digest="sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
+          for attempt in {1..30}; do
+            if [[ "$(npm view "$pkg@latest" dist.integrity --prefer-online)" == "$digest" ]]; then exit 0; fi
+            sleep 10
+          done
+          exit 1
