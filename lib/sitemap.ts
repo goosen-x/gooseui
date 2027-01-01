@@ -40,6 +40,10 @@ function collectEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     { path: "", changeFrequency: "weekly", priority: 1 },
     { path: "/docs/installation", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/docs/starter", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/docs/core", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/docs/checks", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/docs/ai-skills", changeFrequency: "monthly", priority: 0.8 },
     { path: "/docs/cli", changeFrequency: "monthly", priority: 0.7 },
     {
       path: "/docs/frameworks/html-vite",

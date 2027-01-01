@@ -7,6 +7,10 @@ description: Build, update and verify React sites using GooseUI registry control
 
 Turn the brief into a working page or flow in the current project. Follow the user's language, assets and constraints. For a short brief, infer the audience, primary action and a fitting visual direction. Make reversible design decisions and continue through implementation and testing. Ask only when a missing fact prevents a useful result or the next action requires permission.
 
+## Site defaults
+
+For Next.js App Router sites, check `gooseui --help` for `init` and `doctor` first. Use `gooseui create <directory> --app --install` for a new standalone Builder site. For an existing site adopting Core, review `gooseui init --dry-run --json` before applying `gooseui init --install --if-revision <revision>`. On projects with package.json `gooseui.core`, run `gooseui doctor` and `gooseui check` after UI changes. Without the CLI use the local `pnpm check:ui`. Keep brand overrides in the application and shared rules in GooseUI packages/core. Use `gooseui update --dry-run` before a requested upgrade. For Builder document validation use explicit `--project`.
+
 ## Choose the project workflow
 
 - For a small fix, keep the current stack and change only the requested area. For a component or one section, inspect the installed source and the public registry first. With shadcn MCP, check the project's registries, search `@gooseui` by behavior and type, view the item and get the add command. Review the CLI dry run for file conflicts. A registry slug such as `@gooseui/hero-cover` and a Builder variant such as `hero-15` belong to different catalogs. Resolve each in its own catalog.

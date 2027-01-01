@@ -1,8 +1,13 @@
 import { dependencies, devDependencies } from "../../../package.json"
 import { type ExportFile, rejectExport } from "./manifest"
+import { type coreBundle, projectDefaults } from "./site-core"
 
 export const json = (data: unknown) => JSON.stringify(data, null, 2) + "\n"
-export function projectPackage(names: Set<string>) {
+export function projectPackage(
+  names: Set<string>,
+  bundle: ReturnType<typeof coreBundle>,
+) {
+  const defaults = projectDefaults(bundle)
   const allowed: Record<string, string> = {
     ...dependencies,
     "class-variance-authority": devDependencies["class-variance-authority"],
@@ -19,25 +24,30 @@ export function projectPackage(names: Set<string>) {
     name: "my-site",
     version: "0.1.0",
     private: true,
+    gooseui: defaults.gooseui,
     scripts: {
+      ...defaults.scripts,
       dev: "next dev",
       build: "next build",
       start: "next start",
       typecheck: "tsc --noEmit",
     },
-    dependencies: deps,
-    devDependencies: Object.fromEntries(
-      (
-        [
-          "@tailwindcss/postcss",
-          "@types/node",
-          "@types/react",
-          "@types/react-dom",
-          "tailwindcss",
-          "typescript",
-        ] as const
-      ).map((name) => [name, devDependencies[name]]),
-    ),
+    dependencies: { ...deps, ...defaults.dependencies },
+    devDependencies: {
+      ...defaults.devDependencies,
+      ...Object.fromEntries(
+        (
+          [
+            "@tailwindcss/postcss",
+            "@types/node",
+            "@types/react",
+            "@types/react-dom",
+            "tailwindcss",
+            "typescript",
+          ] as const
+        ).map((name) => [name, devDependencies[name]]),
+      ),
+    },
   }
 }
 
@@ -122,6 +132,8 @@ ${commands}
 
 Откройте http://localhost:3000. Для запуска готовой сборки выполните \`pnpm build\`, затем \`pnpm start\`.
 
+Для проверки сайта на телефоне и компьютере выполните \`pnpm check:ui\`. Если Chrome не установлен, сначала выполните \`pnpm exec playwright install chromium\`.
+
 ## Как менять сайт
 
 - Тексты, порядок секций, ссылки и тема хранятся в \`gooseui.project.json\`. Этот файл можно снова открыть в GooseUI Builder.
@@ -138,6 +150,8 @@ ${commands}
 
 Open http://localhost:3000. Run \`pnpm build\` and then \`pnpm start\` for production.
 
+Run \`pnpm check:ui\` to test the site at phone and desktop sizes. If Chrome is unavailable, run \`pnpm exec playwright install chromium\` first.
+
 ## Editing the site
 
 - Edit content, section order, links and theme in \`gooseui.project.json\`. You can reopen that file in GooseUI Builder.
@@ -148,9 +162,13 @@ Open http://localhost:3000. Run \`pnpm build\` and then \`pnpm start\` for produ
 `
 }
 
-export function templates(packages: Set<string>, ru: boolean): ExportFile[] {
+export function templates(
+  packages: Set<string>,
+  ru: boolean,
+  bundle: ReturnType<typeof coreBundle>,
+): ExportFile[] {
   return [
-    { path: "package.json", content: json(projectPackage(packages)) },
+    { path: "package.json", content: json(projectPackage(packages, bundle)) },
     { path: "tsconfig.json", content: json(tsconfig) },
     { path: "next.config.mjs", content: config },
     {

@@ -307,12 +307,56 @@ const rawNavigation: NavSection[] = [
         keywords: ["install", "setup", "npm", "pnpm"],
       },
       {
+        slug: "starter",
+        title: "Starter",
+        href: "/docs/starter",
+        description: {
+          en: "Create a Next.js site with shared styles, components and browser checks for phones and desktops.",
+          ru: "Соберите сайт на Next.js с готовыми стилями, компонентами и проверками на телефоне и компьютере.",
+        },
+        icon: Layers,
+        keywords: ["gooseui", "starter", "стартер"],
+      },
+      {
+        slug: "core",
+        title: "Core",
+        href: "/docs/core",
+        description: {
+          en: "Shared defaults for Next.js App Router projects. Each site keeps its own theme and content.",
+          ru: "Общие правила для проектов на Next.js App Router. Внешний вид и содержимое каждого сайта остаются в приложении.",
+        },
+        icon: Settings,
+        keywords: ["gooseui", "core", "обновить"],
+      },
+      {
+        slug: "checks",
+        title: "Checks",
+        href: "/docs/checks",
+        description: {
+          en: "Check your site in Chromium at two viewport sizes and repeat the same checks in CI.",
+          ru: "Проверьте сайт в Chromium на двух размерах экрана и повторяйте те же проверки в CI.",
+        },
+        icon: ListChecks,
+        keywords: ["gooseui", "checks", "проверки"],
+      },
+      {
+        slug: "ai-skills",
+        title: "AI Skills",
+        href: "/docs/ai-skills",
+        description: {
+          en: "Give Codex the GooseUI instructions for finding existing components and testing the result.",
+          ru: "Подключите инструкции GooseUI к Codex, чтобы агент находил готовые компоненты и проверял результат.",
+        },
+        icon: Book,
+        keywords: ["gooseui", "ai-skills", "навыки"],
+      },
+      {
         slug: "cli",
         title: "CLI",
         href: "/docs/cli",
         description: {
-          en: "Use CLI to add components",
-          ru: "Добавляйте компоненты через CLI",
+          en: "Create, update and test sites",
+          ru: "Создавайте, обновляйте и проверяйте сайты",
         },
         icon: Terminal,
         keywords: ["command", "terminal", "shadcn"],

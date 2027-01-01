@@ -35,7 +35,7 @@ const many = ["button", "tabs", "details-accordion"]
 
 const en = {
   description:
-    "GooseUI has no CLI of its own. Components install with the shadcn CLI.",
+    "GooseUI CLI creates and checks sites. It uses shadcn to install components.",
   addOne: "Add a component",
   addOneText:
     "The add command copies the component into your project and installs what it depends on:",
@@ -58,7 +58,7 @@ const content: Dict<typeof en> = {
   en,
   ru: {
     description:
-      "Своего CLI у GooseUI нет. Компоненты ставятся через shadcn CLI.",
+      "GooseUI CLI создаёт и проверяет сайты. Для установки компонентов он вызывает shadcn.",
     addOne: "Добавить компонент",
     addOneText:
       "Команда add копирует компонент в проект и ставит то, от чего он зависит:",
@@ -95,6 +95,11 @@ export default async function CLIPage({ params }: Props) {
   const t = content[locale as Locale]
   const button = getInstallPackageName("button")
   const toc = [
+    {
+      id: "project",
+      title: locale === "ru" ? "Команды проекта" : "Project commands",
+      level: 2,
+    },
     { id: "adding-a-component", title: t.addOne, level: 2 },
     { id: "adding-multiple-components", title: t.addMany, level: 2 },
     { id: "preview", title: t.preview, level: 2 },
@@ -109,6 +114,27 @@ export default async function CLIPage({ params }: Props) {
         <DocsPageNav title="CLI" />
         <p className="text-lg text-muted-foreground">{t.description}</p>
 
+        <DocsSection id="project" title={toc[0].title}>
+          <Link
+            className="cursor-pointer underline underline-offset-4"
+            href="/docs/starter"
+          >
+            {locale === "ru" ? "Установка GooseUI CLI" : "Install GooseUI CLI"}
+          </Link>
+          <CodeBlock language="bash">
+            {
+              "gooseui create my-site --app --install\ncd my-site\ngooseui add badge --dry-run\ngooseui doctor\ngooseui check"
+            }
+          </CodeBlock>
+          <Link
+            className="cursor-pointer underline underline-offset-4"
+            href="/docs/core"
+          >
+            {locale === "ru"
+              ? "Подключить существующий сайт"
+              : "Connect an existing site"}
+          </Link>
+        </DocsSection>
         <DocsSection id="adding-a-component" title={t.addOne}>
           <p className="leading-7">{t.addOneText}</p>
           <InstallCommand packageName={button} />

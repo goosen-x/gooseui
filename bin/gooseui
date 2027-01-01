@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+// Load the checkout's TypeScript runtime without changing the project's cwd.
+const { spawnSync } = require("node:child_process")
+const { pathToFileURL } = require("node:url")
+const result = spawnSync(process.execPath, [
+  "--import", pathToFileURL(require.resolve("tsx")).href,
+  require.resolve("../scripts/gooseui.ts"), ...process.argv.slice(2)
+], { stdio: "inherit" })
+if (result.error) throw result.error
+process.exitCode = result.status ?? 1

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./fonts.css";
+@import "../packages/core/base.css";
 
 /* Not part of the site, their class names must not get into its stylesheet */
 @source not "../docs";
@@ -45,10 +46,10 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 0.25rem);
 }
 
 :root {
@@ -228,7 +229,6 @@
   html,
   body {
     @apply bg-background text-foreground;
-    overscroll-behavior: none;
     scrollbar-gutter: stable;
   }
   /* Accent scrollbars everywhere: scrollbar-color is inherited, so the page,

@@ -66,6 +66,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: PREVIEW ? {
     "/api/builder/export": [
       "./LICENSE", "./app/{globals,fonts}.css",
+      "./components.json", "./packages/core/*",
       "./components/builder/{site-renderer.tsx,site.module.css,composition-view.tsx}",
       "./components/blocks/{classic-header,header-actions,header-renderer}.tsx",
       "./components/ui/*.{ts,tsx}",

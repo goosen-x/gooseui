@@ -11,6 +11,7 @@ import {
   maxInput,
   rejectExport,
 } from "./manifest"
+import { coreBundle, cssImport, registryConfig } from "./site-core"
 import { sourceBytes, sources } from "./sources"
 import { json, templates } from "./templates"
 
@@ -44,10 +45,16 @@ export function buildExport(
   }
   const variants = new Set(sections.map((s) => s.variant))
   const { files, packages } = sources(variants)
-  files.push(...templates(packages, doc.locale === "ru"), {
-    path: "gooseui.project.json",
-    content: serializeProject(doc),
-  })
+  const bundle = coreBundle()
+  files.push(
+    ...bundle.files,
+    registryConfig("app/globals.css"),
+    ...templates(packages, doc.locale === "ru", bundle),
+    {
+      path: "gooseui.project.json",
+      content: serializeProject(doc),
+    },
+  )
   // Scan only trusted TSX. User text in the project JSON must not generate CSS.
   const css = sourceBytes("app/globals.css").toString("utf8")
   const tokens = css.indexOf("@custom-variant dark")
@@ -56,6 +63,7 @@ export function buildExport(
     '@import "tailwindcss" source(none);',
     '@import "tw-animate-css";',
     '@import "./fonts.css";',
+    cssImport,
     '@source "./*.tsx";',
     '@source "../components";',
     '@source "../registry";',

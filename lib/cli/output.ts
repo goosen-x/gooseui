@@ -47,7 +47,29 @@ export function output(
           : "") +
         "Run pnpm gooseui --help for usage.\n",
     )
-  } else if (command === "export" && Array.isArray(data.files)) {
+  } else if (
+    ["init", "update", "doctor", "check"].includes(command) &&
+    data.directory
+  ) {
+    const files = Array.isArray(data.files) ? data.files : []
+    const what = !files.length
+      ? "No changes"
+      : data.dryRun
+        ? "Would write"
+        : "Updated"
+    io.stdout.write(
+      `${command} · @gooseui/core ${data.version} · ${data.directory}\n` +
+        `${what}${files.length ? " " + files.length + " files\n" + files.join("\n") : ""}\n` +
+        (data.dryRun ? "Revision: " + data.revision + "\n" : "") +
+        (changed && !data.install
+          ? "Run pnpm install, then pnpm check:ui.\n"
+          : ""),
+    )
+  } else if (
+    (command === "export" || command === "create") &&
+    data.directory &&
+    Array.isArray(data.files)
+  ) {
     const preview = data.dryRun ? data.files.join("\n") + "\n" : ""
     const warnings = Array.isArray(data.warnings)
       ? data.warnings.map((line) => "- " + line + "\n").join("")

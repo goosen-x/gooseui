@@ -44,6 +44,17 @@ jobs:
       # The build skips the type check, typegen adds the route types that only a build has
       - run: pnpm exec next typegen
       - run: pnpm typecheck
+      - run: pnpm test:cli
+      - run: pnpm release:cli
+      - name: Smoke test the distributed CLI outside the checkout
+        run: |
+          tarball="$(realpath .local-pages/release/gooseui-[0-9]*.tgz)"
+          cd "$(mktemp -d)"
+          npm install --ignore-scripts --no-fund --no-audit "$tarball"
+          node_modules/.bin/gooseui create demo
+          test -f demo/app/page.tsx
+          test -f demo/vendor/gooseui-core/base.css
+      - run: node --import tsx --test scripts/blocks/export.test.mjs
       - run: pnpm lint
       - run: pnpm check:browser
 

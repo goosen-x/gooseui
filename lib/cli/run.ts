@@ -1,6 +1,7 @@
 import { stat } from "node:fs/promises"
+import { resolve } from "node:path"
 import { parseArgs } from "node:util"
-import { version } from "../../package.json"
+import { version } from "../../packages/core/package.json"
 import type { Company } from "../builder/company"
 import type { ProjectCore } from "../builder/core"
 import { ProjectError } from "../builder/document"
@@ -11,6 +12,12 @@ import { CliError, fail, type IO, output, type Report } from "./output"
 import { checkPath, parseJson, readText } from "./project-file"
 
 const help = `GooseUI local project CLI
+  create <directory> --app [--install] [--dry-run]  Next.js site with Core
+  init [directory] [--install] [--dry-run]           Connect an existing Next.js site
+  update [directory] [--install] [--dry-run]         Update the local Core package
+  doctor [directory]                               Check the installation
+  check --site <directory>                          Run the site UI tests
+  add <component> [--site <directory>] [--dry-run]  Install from @gooseui
   create <directory> [--preset local-business] [--locale ru|en] [--dry-run]
   list [--category headers]
   check [--project gooseui.project.json] [--release]
@@ -19,7 +26,7 @@ const help = `GooseUI local project CLI
   replace <section> <variant>
   auto [--id <section>] [--width 1280]
   company --content <fields.json>
-  All edits accept --project <file> and --dry-run. Use --if-revision <hash> to apply a preview.
+  Use --dry-run for previews. init, update and document edits support --if-revision <hash>.
   --help | --version
 Use --json for one machine-readable result. Release checks flag demo content, missing resources, unresolved links and disconnected forms.
 Document checks do not test a running website or form delivery.`
@@ -33,6 +40,9 @@ function args(argv: string[]) {
     allowPositionals: true,
     options: {
       json: flag,
+      site: value,
+      app: flag,
+      install: flag,
       help: flag,
       version: flag,
       category: value,
@@ -52,15 +62,26 @@ function args(argv: string[]) {
   const [name, ...params] = positionals
   const command = values.help ? "help" : values.version ? "version" : name
   const options: Record<string, string[]> = {
+    init: ["dry-run", "if-revision", "install"],
+    update: ["dry-run", "if-revision", "install"],
+    doctor: [],
     help: ["help"],
     version: ["version"],
     list: ["category"],
     auto: ["if-revision", "project", "dry-run", "id", "width"],
     company: ["if-revision", "project", "dry-run", "content"],
-    add: ["if-revision", "project", "dry-run", "id", "before", "content"],
+    add: [
+      "site",
+      "if-revision",
+      "project",
+      "dry-run",
+      "id",
+      "before",
+      "content",
+    ],
     replace: ["if-revision", "project", "dry-run"],
-    create: ["preset", "locale", "dry-run"],
-    check: ["project", "release"],
+    create: ["app", "install", "preset", "locale", "dry-run"],
+    check: ["project", "release", "site"],
     export: ["project", "out", "dry-run"],
   }
   if (!Object.hasOwn(options, command)) fail(2, "unknown_command", "command")
@@ -73,18 +94,27 @@ function args(argv: string[]) {
       fail(2, "invalid_option", token.name)
   }
   if (
-    params.length !==
-      (command === "replace"
-        ? 2
-        : command === "create" || command === "add"
-          ? 1
-          : 0) ||
+    (["init", "doctor", "update"].includes(command)
+      ? params.length > 1
+      : params.length !==
+        (command === "replace"
+          ? 2
+          : command === "create" || command === "add"
+            ? 1
+            : 0)) ||
     (command === "company" && !values.content) ||
     (command === "auto" &&
       values.width !== undefined &&
       (!Number.isSafeInteger(Number(values.width)) ||
         Number(values.width) < 1)) ||
-    (command === "add" && !values.id) ||
+    (command === "create" && values.install && !values.app) ||
+    (command === "add" &&
+      !values.id &&
+      (values.project ||
+        values.before ||
+        values.content ||
+        values["if-revision"])) ||
+    (values.site && (values.id || values.project || values.release)) ||
     (command === "export" && !values.out) ||
     params.some((p) => !p.trim()) ||
     ((values.help || values.version) && name)
@@ -98,6 +128,33 @@ async function execute(
 ): Promise<Report> {
   if (command === "help") return { data: { help } }
   if (command === "version") return { data: { version } }
+  if (
+    command === "check" &&
+    !values.site &&
+    !values.project &&
+    !values.release
+  ) {
+    const file = resolve("package.json")
+    await checkPath(file)
+    const { existsSync } = await import("node:fs")
+    if (
+      existsSync(file) &&
+      (parseJson(await readText(file)) as { gooseui?: { core?: string } })
+        ?.gooseui?.core
+    )
+      values.site = "."
+  }
+  if (
+    ["init", "doctor", "update"].includes(command) ||
+    (command === "check" && values.site)
+  ) {
+    const { site } = await import("./site")
+    return site(command, values.site ?? params[0] ?? ".", values)
+  }
+  if (command === "add" && !values.id) {
+    const { addComponent } = await import("./site")
+    return addComponent(resolve(values.site ?? "."), params[0], values)
+  }
   if (command === "list") {
     const category = values.category === "headers" ? "header" : values.category
     const variants = core
@@ -105,6 +162,28 @@ async function execute(
       .filter((v) => !category || v.category === category)
     if (!variants.length) fail(2, "unknown_category", "category")
     return { data: { variants } }
+  }
+  if (command === "create" && values.app) {
+    const locale = values.locale ?? "ru"
+    if (locale !== "ru" && locale !== "en") fail(2, "invalid_locale", "locale")
+    const doc = core.createProject(values.preset ?? "local-business", locale)
+    const { buildExport } = await import("../builder/export/generate.server")
+    const { writeExport } = await import("./export")
+    const { checkEmpty } = await import("./project-file")
+    const directory = resolve(params[0])
+    await checkPath(resolve(directory, "package.json"))
+    await checkEmpty(directory)
+    const files = buildExport(doc, "local")
+    const dryRun = !!values["dry-run"]
+    if (!dryRun) {
+      await writeExport(directory, files)
+      if (values.install)
+        (await import("./site")).install(directory, values.json)
+    }
+    return {
+      changed: !dryRun,
+      data: { directory, dryRun, files: files.map((f) => f.path) },
+    }
   }
   if (command === "create")
     return create(

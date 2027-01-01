@@ -16,6 +16,9 @@ export function localBusiness(locale: SiteDocument["locale"]): SiteDocument {
       {
         path: "/",
         title: brand,
+        description: ru
+          ? "Демонстрационный сайт семейной стоматологии. Осмотр, профилактика и лечение зубов."
+          : "A sample family dental practice offering examinations, preventive care and treatment.",
         sections: [
           { id: "top", variant: "header-16", contentId: "top", version: 1 },
           { id: "start", variant: "hero-02", contentId: "start", version: 1 },

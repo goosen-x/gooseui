@@ -1,0 +1,29 @@
+@layer base {
+	html,
+	body {
+		overscroll-behavior: none;
+	}
+
+	a[href],
+	button:enabled,
+	[role='button']:not([aria-disabled='true']),
+	summary,
+	input[type='checkbox']:enabled,
+	input[type='radio']:enabled {
+		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline: 0.16rem solid var(--ring, currentColor);
+		outline-offset: 0.22rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto !important;
+	}
+	* {
+		transition-duration: 0s !important;
+	}
+}

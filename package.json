@@ -30,7 +30,9 @@
     "check:browser": "node scripts/check-browser-checks.mjs",
     "html:build": "tsx scripts/generate-html-snippets.tsx",
     "html:check": "tsx scripts/generate-html-snippets.tsx --check",
-    "test:css-modules:drafts": "node scripts/check-css-modules.mjs --drafts"
+    "test:css-modules:drafts": "node scripts/check-css-modules.mjs --drafts",
+    "release:cli": "pnpm package:cli && node --import tsx scripts/cli/release.mjs",
+    "package:cli": "node --import tsx scripts/cli/package.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
@@ -59,6 +61,7 @@
     "@types/react-dom": "19.2.3",
     "axe-core": "^4.14.1",
     "class-variance-authority": "^0.7.1",
+    "esbuild": "0.28.2",
     "glob": "^15.0.0",
     "husky": "^9.1.7",
     "libphonenumber-js": "^1.13.17",

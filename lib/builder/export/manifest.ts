@@ -75,7 +75,7 @@ const pictures: Record<string, string[]> = {
   ],
   "demo/hero-split": ["cabin", "interior"],
 }
-const assets = new Set(
+export const assets = new Set(
   Object.entries(pictures).flatMap(([dir, names]) =>
     names.map(
       (name) =>

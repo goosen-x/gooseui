@@ -1,0 +1,20 @@
+{
+  "name": "@gooseui/core",
+  "version": "0.2.1",
+  "publishConfig": {"access":"public"},
+  "repository": {"type":"git","url":"git+https://github.com/gooselabs-x/gooseui.git","directory":"packages/core"},
+  "description": "Shared GooseUI browser defaults and Playwright checks",
+  "license": "MIT",
+  "files": ["base.css", "playwright.cjs", "playwright.d.cts", "playwright.config.cjs", "defaults.pw.cjs"],
+  "exports": {
+    "./base.css": "./base.css",
+    "./playwright": {
+      "types": "./playwright.d.cts",
+      "default": "./playwright.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "peerDependencies": { "@playwright/test": "^1.56.0" },
+  "peerDependenciesMeta": { "@playwright/test": { "optional": true } }
+}
