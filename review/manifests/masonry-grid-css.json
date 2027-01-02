@@ -1,6 +1,6 @@
 {
   "slug": "masonry-grid-css",
-  "verdict": "css-only",
+  "verdict": "css-first",
   "client": false,
   "jsBefore": null,
   "jsAfter": null,
@@ -21,7 +21,7 @@
   "features": [],
   "breaking": [],
   "how": {
-    "en": "Install Masonry Grid with scoped CSS Modules. No Tailwind setup is required.",
-    "ru": "Masonry Grid с локальными стилями CSS Modules. Работает без Tailwind."
+    "en": "CSS Grid Lanes, columns, grid and staggered rows. Optional React ref packs ordered cards via ResizeObserver.",
+    "ru": "CSS Grid Lanes, колонки и сетка с ровными рядами или смещением. Для плотной ленты можно подключить ResizeObserver через ref."
   }
 }

@@ -1985,7 +1985,7 @@
       "name": "masonry-grid",
       "type": "registry:ui",
       "title": "Masonry Grid",
-      "description": "Pinterest-style layout on CSS Grid Lanes with a multi-column fallback, no JavaScript.",
+      "description": "Masonry, staggered and aligned grids. CSS Grid Lanes with optional ordered packing for older browsers.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -3863,7 +3863,7 @@
       "name": "masonry-grid-css",
       "type": "registry:ui",
       "title": "Masonry Grid (CSS Modules)",
-      "description": "Pinterest-style layout on CSS Grid Lanes with a multi-column fallback, no JavaScript. Styled with CSS Modules.",
+      "description": "Masonry, staggered and aligned grids. CSS Grid Lanes with optional ordered packing for older browsers. Styled with CSS Modules.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [

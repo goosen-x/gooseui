@@ -11,6 +11,8 @@ import type { Locale } from "@/i18n/routing"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 import { MasonryGrid, MasonryItem } from "@/registry/gooseui/ui/masonry-grid"
 
+import { OrderedExample } from "./ordered-example"
+
 type Props = { params: Promise<{ locale: string }> }
 
 const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
@@ -18,7 +20,7 @@ const h2 = "scroll-m-20 border-b pb-2 text-2xl font-semibold tracking-tight"
 const en = {
   description: "Masonry layout on CSS Grid Lanes with a multi-column fallback",
   intro:
-    "A Pinterest-style layout for cards of different heights. Where the browser supports CSS Grid Lanes (display: grid-lanes), items go left to right into the shortest lane. Everywhere else the same markup falls back to multi-column layout. The browser picks the mode through @supports, so the component is a server component with no JavaScript at all.",
+    "The default auto layout uses CSS Grid Lanes where available and fills columns from top to bottom elsewhere. For chronological feeds choose masonry with masonryRef. Grid and staggered keep aligned rows and work without JavaScript.",
   browserSupport: "Browser Support",
   supportGridLanes:
     "Places items left to right into the shortest lane. Without it, the grid falls back to multi-column layout.",
@@ -37,6 +39,13 @@ const en = {
   notesTitle: "Notes wall",
   notesText:
     "Text cards of very different lengths: the classic case for masonry. gap accepts any CSS length.",
+  gridTitle: "Aligned rows",
+  staggeredTitle: "Staggered columns",
+  masonryTitle: "Ordered masonry",
+  masonryText:
+    "Use a React 19 client component and the optional ref to pack cards in browsers without Grid Lanes. Without the ref those browsers display a regular grid. Keep the direct children at their natural height.",
+  staggeredText:
+    "The offset follows the container width. Set --masonry-offset to adjust it.",
   columnsTitle: "Always columns",
   columnsText:
     'layout="columns" keeps the multi-column layout even where Grid Lanes is available, for example when the top-to-bottom order matters more than an even bottom edge.',
@@ -50,10 +59,10 @@ const en = {
     default: "Default",
     description: "Description",
   },
-  pMin: "Narrowest a column may get, in px. Columns stretch to fill the row",
+  pMin: "Minimum width as a number in px or a CSS length. Staggered uses one, two or three columns.",
   pGap: "Space between items: number in px or any CSS length",
   pLayout:
-    "auto picks Grid Lanes where supported, columns always uses multi-column layout",
+    "auto uses lanes or columns, columns forces columns, masonry preserves order, grid aligns rows and staggered offsets columns",
   pAs: 'Rendered element, for example ul together with MasonryItem as="li"',
   pClassName: "Additional CSS classes",
   components: "Components",
@@ -64,7 +73,7 @@ const en = {
   features: "Features",
   featureList: [
     [
-      "No JavaScript",
+      "No JavaScript by default",
       "the layout is chosen in CSS through @supports, so it is ready on the first paint and never shifts after hydration",
     ],
     [
@@ -128,7 +137,7 @@ const content: Dict<typeof en> = {
     description:
       "Masonry-раскладка на CSS Grid Lanes с запасным вариантом на колонках",
     intro:
-      "Раскладка в стиле Pinterest для карточек разной высоты. Если браузер знает CSS Grid Lanes (display: grid-lanes), элементы идут слева направо и каждый встаёт в самую короткую дорожку. В остальных браузерах та же разметка превращается в многоколоночную вёрстку. Режим браузер выбирает сам через @supports, поэтому это серверный компонент совсем без JavaScript.",
+      "По умолчанию auto использует CSS Grid Lanes, а в остальных браузерах заполняет колонки сверху вниз. Для ленты по дате выберите masonry с masonryRef. Режимы grid и staggered сохраняют порядок по строкам и работают без JavaScript.",
     browserSupport: "Поддержка браузеров",
     supportGridLanes:
       "Раскладывает элементы слева направо в самую короткую дорожку. Без неё сетка переходит на колонки.",
@@ -147,6 +156,13 @@ const content: Dict<typeof en> = {
     notesTitle: "Стена заметок",
     notesText:
       "Текстовые карточки очень разной длины: классический случай для masonry. gap принимает любую CSS-длину.",
+    gridTitle: "Ровные ряды",
+    staggeredTitle: "Колонки со смещением",
+    masonryTitle: "Masonry для ленты",
+    masonryText:
+      "В клиентском компоненте React 19 передайте ref для плотной раскладки в браузерах без Grid Lanes. Без ref они покажут ровную сетку. Оставьте карточкам естественную высоту.",
+    staggeredText:
+      "Смещение зависит от ширины контейнера. Меняйте его через --masonry-offset.",
     columnsTitle: "Всегда колонки",
     columnsText:
       'layout="columns" оставляет многоколоночную вёрстку даже там, где Grid Lanes есть. Пригодится, когда порядок сверху вниз важнее ровного нижнего края.',
@@ -160,10 +176,10 @@ const content: Dict<typeof en> = {
       default: "По умолчанию",
       description: "Описание",
     },
-    pMin: "Минимальная ширина колонки в px. Колонки растягиваются на всю строку",
+    pMin: "Минимальная ширина колонки числом в px или с единицей CSS. У staggered от одной до трёх колонок.",
     pGap: "Отступ между элементами: число в px или любая CSS-длина",
     pLayout:
-      "auto включает Grid Lanes, где они есть; columns всегда использует колонки",
+      "auto выбирает дорожки или колонки, columns оставляет колонки, masonry сохраняет порядок, grid выравнивает ряды, staggered смещает колонки",
     pAs: 'Какой элемент рендерить, например ul вместе с MasonryItem as="li"',
     pClassName: "Дополнительные CSS-классы",
     components: "Компоненты",
@@ -174,7 +190,7 @@ const content: Dict<typeof en> = {
     features: "Возможности",
     featureList: [
       [
-        "Без JavaScript",
+        "По умолчанию без JavaScript",
         "раскладка выбирается в CSS через @supports, поэтому готова к первой отрисовке и не прыгает после гидратации",
       ],
       [
@@ -335,9 +351,14 @@ export default async function MasonryGridPage({ params }: Props) {
   ]
 
   const rows: [string, string, string, string][] = [
-    ["minColumnWidth", "number", "240", t.pMin],
+    ["minColumnWidth", "number | string", "240", t.pMin],
     ["gap", "number | string", "16", t.pGap],
-    ["layout", '"auto" | "columns"', '"auto"', t.pLayout],
+    [
+      "layout",
+      '"auto" | "columns" | "masonry" | "grid" | "staggered"',
+      '"auto"',
+      t.pLayout,
+    ],
     ["as", '"div" | "ul" | "ol" | "section"', '"div"', t.pAs],
     ["className", "string", "-", t.pClassName],
   ]
@@ -364,7 +385,9 @@ export default async function MasonryGridPage({ params }: Props) {
     </MasonryGrid>
   )
 
-  const blocks = (layout: "auto" | "columns") => (
+  const blocks = (
+    layout: "auto" | "columns" | "masonry" | "grid" | "staggered",
+  ) => (
     <MasonryGrid
       minColumnWidth={140}
       gap={24}
@@ -527,6 +550,35 @@ export function Gallery({ photos }) {
 </MasonryGrid>`}</CodeBlock>
             </div>
 
+            <div>
+              <h3 className="mb-3 text-lg font-medium">{t.masonryTitle}</h3>
+              <p className="mb-4 text-sm text-muted-foreground">
+                {t.masonryText}
+              </p>
+              <OrderedExample />
+              <CodeBlock className="mt-4">{`"use client"
+import { MasonryGrid, masonryRef } from "@/components/ui/masonry-grid"
+
+export function Feed({ children }: { children: React.ReactNode }) {
+  return <MasonryGrid layout="masonry" ref={masonryRef} minColumnWidth="14rem">{children}</MasonryGrid>
+}`}</CodeBlock>
+            </div>
+            {(["grid", "staggered"] as const).map((mode) => (
+              <div key={mode}>
+                <h3 className="mb-3 text-lg font-medium">
+                  {mode === "grid" ? t.gridTitle : t.staggeredTitle}
+                </h3>
+                {mode === "staggered" && (
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    {t.staggeredText}
+                  </p>
+                )}
+                <div className="rounded-lg bg-muted/30 p-4 sm:p-6">
+                  {blocks(mode)}
+                </div>
+                <CodeBlock className="mt-4">{`<MasonryGrid layout="${mode}" minColumnWidth={140} gap={24}>{items}</MasonryGrid>`}</CodeBlock>
+              </div>
+            ))}
             <div>
               <h3 className="mb-3 text-lg font-medium">{t.columnsTitle}</h3>
               <p className="mb-4 text-sm text-muted-foreground">
