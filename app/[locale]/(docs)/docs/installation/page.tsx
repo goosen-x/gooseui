@@ -110,9 +110,9 @@ const en = {
     "After installation the files sit in your project. A component that needs JavaScript comes as two files: a server part and a small *.client.tsx island.",
   html: "Without React: HTML and CSS",
   htmlText:
-    'All 135 components also come as standalone HTML and CSS: no React, no Tailwind, no build step. The catalog has 145 standalone HTML examples: 135 components, 8 effects, Label and Textarea. On the component page, in the Installation section, switch Code to HTML. The markup uses readable goose- classes; the CSS is hand-written and already includes the GooseUI color tokens it needs and the dark theme (class="dark" on <html>). A short vanilla script is added only where the browser cannot do the job alone. Copy everything puts HTML, CSS and JS on the clipboard as one Markdown text, ready to paste or to give to an AI; Open in CodePen opens the same code in a new pen.',
+    'Each component includes a standalone HTML and CSS example that runs without React, Tailwind or a build step. You can also try selected effects, Label and Textarea in HTML. On the component page, in the Installation section, switch Code to HTML. The markup uses readable goose- classes; the CSS is hand-written and already includes the GooseUI color tokens it needs and the dark theme (class="dark" on <html>). A short vanilla script is added only where the browser cannot do the job alone. Copy everything puts HTML, CSS and JS on the clipboard as one Markdown text, ready to paste or to give to an AI; Open in CodePen opens the same code in a new pen.',
   htmlFormats:
-    "All 135 components ship in three formats: React + Tailwind (shadcn CLI, the default), React + CSS Modules (@gooseui/<name>-css) and standalone HTML + CSS.",
+    "Every component ships in three formats: React + Tailwind (shadcn CLI, the default), React + CSS Modules (@gooseui/<name>-css) and standalone HTML + CSS.",
   htmlGuide: "Step by step: a plain HTML site with Vite",
   htmlListText: "These components and effects have an HTML version:",
   htmlNoJs: "no script",
@@ -172,9 +172,9 @@ const content: Dict<typeof en> = {
       "После установки файлы лежат в вашем проекте. Компонент, которому нужен JavaScript, приходит двумя файлами: серверная часть и маленький остров *.client.tsx.",
     html: "Без React: HTML и CSS",
     htmlText:
-      'Все 135 компонентов есть в виде самостоятельных HTML и CSS: без React, Tailwind и сборки. В каталоге 145 независимых HTML-примеров: 135 компонентов, 8 эффектов, Label и Textarea. На странице компонента в разделе «Установка» переключите «Код» на HTML. В разметке понятные классы goose-, CSS написан руками и уже содержит нужные токены цветов GooseUI и тёмную тему (class="dark" на <html>). Короткий скрипт на чистом JS добавлен, только где браузер не справится сам. «Скопировать всё» кладёт HTML, CSS и JS в буфер одним Markdown-текстом: можно вставить в страницу или отдать ИИ. «Открыть в CodePen» открывает тот же код в новом пене.',
+      'У каждого компонента есть пример на HTML и CSS, который работает без React, Tailwind и сборки. Такие примеры есть и у части эффектов, а также у Label и Textarea. На странице компонента в разделе «Установка» переключите «Код» на HTML. В разметке понятные классы goose-, CSS написан руками и уже содержит нужные токены цветов GooseUI и тёмную тему (class="dark" на <html>). Короткий скрипт на чистом JS добавлен, только где браузер не справится сам. «Скопировать всё» кладёт HTML, CSS и JS в буфер одним Markdown-текстом: можно вставить в страницу или отдать ИИ. «Открыть в CodePen» открывает тот же код в новом пене.',
     htmlFormats:
-      "Все 135 компонентов доступны в трёх форматах: React + Tailwind (shadcn CLI, по умолчанию), React + CSS-модули (@gooseui/<name>-css) и самостоятельные HTML + CSS.",
+      "Каждый компонент доступен в трёх форматах: React + Tailwind (shadcn CLI, по умолчанию), React + CSS-модули (@gooseui/<name>-css) и самостоятельные HTML + CSS.",
     htmlGuide: "По шагам: сайт на обычном HTML с Vite",
     htmlListText: "HTML-версия есть у этих компонентов и эффектов:",
     htmlNoJs: "без скрипта",
