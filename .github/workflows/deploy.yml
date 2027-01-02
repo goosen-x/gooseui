@@ -40,6 +40,7 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - run: node skills/gooseui/scripts/check-local-fonts.mjs
       - run: pnpm install --frozen-lockfile
       # The build skips the type check, typegen adds the route types that only a build has
       - run: pnpm exec next typegen
