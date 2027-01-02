@@ -71,6 +71,7 @@
 .scroll {
   position: relative;
   overflow: auto;
+  overscroll-behavior-x: none;
   outline: none;
   /* A page-level scrollbar-color is inherited and makes Chrome ignore
      ::-webkit-scrollbar, so reset it on the scroll area */

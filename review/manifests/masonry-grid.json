@@ -1,6 +1,6 @@
 {
   "slug": "masonry-grid",
-  "verdict": "css-only",
+  "verdict": "css-first",
   "client": false,
   "jsBefore": null,
   "jsAfter": null,
@@ -19,7 +19,7 @@
     "no longer uses @gooseui/use-global-styles; styles are a React 19 <style href precedence> in @layer components"
   ],
   "how": {
-    "en": "display: grid-lanes inside @supports, CSS multi-column layout as the base, no JS",
-    "ru": "display: grid-lanes внутри @supports, многоколоночная вёрстка как основа, без JS"
+    "en": "CSS Grid Lanes, columns, grid and staggered rows. Optional React ref packs ordered cards via ResizeObserver.",
+    "ru": "CSS Grid Lanes, колонки и сетка с ровными рядами или смещением. Для плотной ленты можно подключить ResizeObserver через ref."
   }
 }

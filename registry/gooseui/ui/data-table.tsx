@@ -585,7 +585,7 @@ function DataTable<T>({
             tabIndex={0}
             role="region"
             aria-label={typeof caption === "string" ? caption : labels.table}
-            className="relative overflow-auto outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+            className="relative overflow-auto overscroll-x-none outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
             style={{ maxHeight }}
           >
             <table

@@ -1,31 +1,77 @@
-/* MasonryGrid: multi-column everywhere; Grid Lanes where the browser has it.
-   The tolerance property was renamed during spec work, so both spellings are set. */
 .grid {
   margin: 0;
   padding: 0;
   list-style: none;
-  columns: var(--masonry-min);
   column-gap: var(--masonry-gap);
 }
-.grid > * {
+.grid:is([data-mode="columns"], [data-mode="auto"]) {
+  columns: var(--masonry-min);
+}
+.grid:is([data-mode="columns"], [data-mode="auto"]) > * {
   break-inside: avoid;
   margin-block-end: var(--masonry-gap);
+}
+.grid:is([data-mode="grid"], [data-mode="masonry"], [data-mode="staggered"]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--masonry-min), 100%), 1fr));
+  row-gap: var(--masonry-gap);
+}
+.grid[data-mode="masonry"] {
+  align-items: start;
+}
+.grid[data-mode="masonry"][data-packed] {
+  grid-auto-rows: 0.125rem;
+  row-gap: 0;
+}
+.grid[data-packed] > * {
+  grid-row-end: span var(--masonry-span, 1);
+}
+.grid[data-mode="staggered"] {
+  container: goose-stagger / inline-size;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.grid[data-mode="staggered"] > * {
+  grid-column: span 6;
+}
+@container goose-stagger (36rem <= width < 58rem) {
+  .grid[data-mode="staggered"] > * {
+    grid-column: span 3;
+  }
+  .grid[data-mode="staggered"]:has(> :nth-child(3)) > :nth-child(even) {
+    --offset: var(--masonry-offset, 2rem);
+    margin-block: var(--offset) calc(-1 * var(--offset));
+  }
+  .grid[data-mode="staggered"]:has(> :nth-child(3)) > :nth-child(even):nth-last-child(-n + 2) {
+    margin-block-end: 0;
+  }
+}
+@container goose-stagger (width >= 58rem) {
+  .grid[data-mode="staggered"] > * {
+    grid-column: span 2;
+  }
+  .grid[data-mode="staggered"]:has(> :nth-child(3)) > :nth-child(3n + 2) {
+    --offset: var(--masonry-offset, 3.5rem);
+    margin-block: var(--offset) calc(-1 * var(--offset));
+  }
+  .grid[data-mode="staggered"]:has(> :nth-child(3)) > :nth-child(3n + 2):nth-last-child(-n + 3) {
+    margin-block-end: 0;
+  }
+}
+@supports (display: grid-lanes) {
+  .grid:is([data-mode="auto"], [data-mode="masonry"]) {
+    display: grid-lanes;
+    columns: auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--masonry-min), 100%), 1fr));
+    gap: var(--masonry-gap);
+    flow-tolerance: var(--masonry-tolerance, 1em);
+    fit-tolerance: var(--masonry-tolerance, 1em);
+  }
+  .grid[data-mode="auto"] > * {
+    margin-block-end: 0;
+  }
 }
 .item {
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
-}
-@supports (display: grid-lanes) {
-  .grid:not([data-mode="columns"]) {
-    display: grid-lanes;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--masonry-min), 100%), 1fr));
-    gap: var(--masonry-gap);
-    columns: auto;
-    flow-tolerance: var(--masonry-tolerance, 1em);
-    fit-tolerance: var(--masonry-tolerance, 1em);
-  }
-  .grid:not([data-mode="columns"]) > * {
-    margin-block-end: 0;
-  }
 }

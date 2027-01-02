@@ -306,9 +306,15 @@ export function DataTableController({
         (sum, cell) => sum + cell.offsetWidth,
         0,
       )
+    // The arrows refer to physical sides. In RTL the left edge is -max.
+    const scrollRange = () => {
+      const max = Math.max(0, scroller.scrollWidth - scroller.clientWidth)
+      const origin = getComputedStyle(scroller).direction === "rtl" ? -max : 0
+      const left = Math.min(max, Math.max(0, scroller.scrollLeft - origin))
+      return { max, origin, left }
+    }
     const sync = () => {
-      const max = scroller.scrollWidth - scroller.clientWidth
-      const left = Math.abs(scroller.scrollLeft)
+      const { max, left } = scrollRange()
       const nextOverflow = max > 1
       const nextStart = left <= 1
       const nextEnd = left >= max - 1
@@ -336,11 +342,15 @@ export function DataTableController({
     sync()
     const reduced = () =>
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const scrollBySide = (direction: number, distance: number) =>
-      scroller.scrollBy({
-        left: direction * distance,
-        behavior: reduced() ? "auto" : "smooth",
+    const scrollBySide = (direction: number, distance: number) => {
+      const { max, origin, left } = scrollRange()
+      const target = Math.min(max, Math.max(0, left + direction * distance))
+      if (Math.abs(target - left) <= 1) return
+      scroller.scrollTo({
+        left: origin + target,
+        behavior: reduced() ? "instant" : "smooth",
       })
+    }
     const onStep = (event: MouseEvent) => {
       const button = (
         event.target as Element | null
