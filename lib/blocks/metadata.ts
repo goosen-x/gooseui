@@ -1407,7 +1407,9 @@ export function getDisplayBlocks(): BlockMetadata[] {
   if (isDevelopment()) return blocksMetadata
   return blocksMetadata.filter(
     (block) =>
-      !block.isComingSoon && (LABS_ENABLED || publishedIds.has(block.id)),
+      block.id !== "marketing-02" &&
+      !block.isComingSoon &&
+      (LABS_ENABLED || publishedIds.has(block.id)),
   )
 }
 

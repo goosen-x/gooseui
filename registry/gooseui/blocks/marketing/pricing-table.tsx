@@ -119,10 +119,38 @@ const css = `
 [data-slot="pricing-table-switch"] .op-track {
   --radius: 9999rem;
   --control-height: 2.5rem;
+  --discount-gap: .375rem;
+}
+[data-slot="pricing-table-switch"] .op-pill {
+  border: .0625rem solid color-mix(in oklch, var(--foreground) 15%, transparent);
 }
 [data-slot="pricing-table-switch"] label {
   font-weight: 500;
-  gap: .375rem;
+  gap: var(--discount-gap);
+}
+[data-slot="pricing-table-switch"] label:has(> [data-slot="pricing-discount"]) {
+  justify-content: flex-end;
+  padding: var(--discount-gap);
+  padding-inline-start: 1rem;
+}
+[data-slot="pricing-discount"] {
+  --discount-color: var(--success, var(--pricing-accent));
+  align-self: stretch;
+  background: var(--discount-color);
+  color: var(--background);
+}
+@supports (color: oklch(from currentColor l c h)) {
+  [data-slot="pricing-discount"] {
+    background: oklch(from var(--discount-color) .81 .17 h);
+    color: oklch(from var(--discount-color) .22 .04 h);
+  }
+}
+@container pricing-table (width < 16rem) {
+  [data-slot="pricing-table-switch"] label { font-size: .75rem; }
+  [data-slot="pricing-table-switch"] label:has(> [data-slot="pricing-discount"]) {
+    padding-inline-start: .5rem;
+  }
+  [data-slot="pricing-discount"] { padding-inline: .25rem; }
 }
 [data-slot="pricing-table-switch"] label > span:empty { display: none; }
 
@@ -592,9 +620,10 @@ function billingOption(
 ) {
   const badge = discount ? (
     <Badge
+      data-slot="pricing-discount"
       variant="outline"
       size="sm"
-      className="order-last border-current/30 font-semibold leading-4 text-current"
+      className="order-last border-transparent font-semibold leading-4"
     >
       {discount}
     </Badge>

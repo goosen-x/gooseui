@@ -1238,7 +1238,9 @@ export function getBlock(slug: string): BlockItem | undefined {
  * Get blocks by category
  */
 export function getBlocksByCategory(category: string): BlockItem[] {
-  return getVisibleBlocks().filter((b) => b.category === category)
+  return getVisibleBlocks().filter(
+    (b) => b.category === category && (isDevelopment() || b.slug !== "pricing-table"),
+  )
 }
 
 /**
