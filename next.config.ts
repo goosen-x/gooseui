@@ -100,10 +100,19 @@ const nextConfig: NextConfig = {
   // There is no CDN: a browser keeps the page and asks every time whether it has changed.
   // With the default s-maxage Safari shows the previous version once after a release
   async headers() {
-    return ["/", "/ru", "/docs/:path*", "/ru/docs/:path*"].map((source) => ({
-      source,
-      headers: [{ key: "Cache-Control", value: "no-cache" }],
-    }))
+    const pageHeaders = ["/", "/ru", "/docs/:path*", "/ru/docs/:path*"].map(
+      (source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      }),
+    )
+    return [
+      ...pageHeaders,
+      {
+        source: "/fonts/:file([a-z0-9-]+).woff2",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+    ]
   },
 
   // Async Autocomplete was renamed to Searchbar

@@ -59,6 +59,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm check:browser
 
+      - run: node scripts/check-font-licenses.mjs
+
       # public/r is what the shadcn CLI downloads, rebuild it from the sources
       - run: pnpm registry:build
       - run: pnpm check:components
