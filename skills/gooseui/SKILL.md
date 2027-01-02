@@ -7,6 +7,12 @@ description: Build, update and verify React sites using GooseUI registry control
 
 Turn the brief into a working page or flow in the current project. Follow the user's language, assets and constraints. For a short brief, infer the audience, primary action and a fitting visual direction. Make reversible design decisions and continue through implementation and testing. Ask only when a missing fact prevents a useful result or the next action requires permission.
 
+## Local fonts on every site
+
+- Store all fonts and their redistribution licenses in the repository. Include every weight, style and language the site uses. Load files from the site origin via local CSS or `next/font/local`. Never use `next/font/google`, Google Fonts links, remote font CSS, third-party font files or preconnects. Apply this to existing sites, new sites, previews, demos and exports.
+- Run `node <skill>/scripts/check-local-fonts.mjs` from the site root before a build. Also inspect the browser network log on a cold and repeat visit. Check Cyrillic, digits and ₽ where relevant. Check the rendered face with the network offline after first load.
+- Use fingerprinted font URLs with `Cache-Control: public, max-age=31536000, immutable`. For stable filenames use a finite positive cache lifetime and revalidation. Never mark an unversioned, replaceable asset immutable. Ensure preload and CSS request the identical URL and use compatible CORS settings.
+
 ## Build the layout from GooseUI
 
 - For every screen, including the first mockup, demos and alternatives, select the actual GooseUI components and documented variants first. Build the layout around them. Use the same components in the approved design and implementation.
