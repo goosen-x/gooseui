@@ -44,10 +44,9 @@
   flex-shrink: 0;
   inline-size: var(--checkbox-size);
   block-size: var(--checkbox-size);
-  overflow: visible;
-  border-radius: 22%;
 }
 .input:focus-visible + .box {
+  border-radius: 16%;
   outline: 0.125rem solid var(--ring);
   outline-offset: 0.125rem;
 }

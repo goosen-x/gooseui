@@ -37,7 +37,8 @@ export type RotaryDialProps = Omit<
   ref?: React.Ref<HTMLDivElement>
 }
 
-const VIEW = 200
+// Include the pointer clearance in the viewBox so CSS's 50% pivot matches C.
+const VIEW = 216
 const C = VIEW / 2
 const WHEEL_STEP = 40
 
@@ -303,7 +304,7 @@ export function RotaryDial({
       {...rest}
     >
       <svg
-        viewBox={`-8 -8 ${VIEW + 16} ${VIEW + 16}`}
+        viewBox={`0 0 ${VIEW} ${VIEW}`}
         className={styles.svg}
         aria-hidden="true"
       >
@@ -363,8 +364,8 @@ export function RotaryDial({
         <div
           className={styles.centerBox}
           style={{
-            inlineSize: `${((hubRadius * 2 * 0.72) / (VIEW + 16)) * 100}%`,
-            blockSize: `${((hubRadius * 2 * 0.72) / (VIEW + 16)) * 100}%`,
+            inlineSize: `${((hubRadius * 2 * 0.72) / VIEW) * 100}%`,
+            blockSize: `${((hubRadius * 2 * 0.72) / VIEW) * 100}%`,
           }}
         >
           {renderCenter ? (
