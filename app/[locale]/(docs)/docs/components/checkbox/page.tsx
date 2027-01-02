@@ -34,7 +34,7 @@ const en = {
     "The animation is driven by :has(:checked) on the label, Baseline widely available. The input stays a real checkbox: keyboard, forms and screen readers work as usual.",
   form: "In a form",
   formText:
-    "Pass any input attribute: name, value, required, defaultChecked or onChange in a client component. The form below works with JavaScript turned off.",
+    "Pass any input attribute: name, value, required, defaultChecked or onChange in a client component. Form shows a FieldError below the checkbox if the user submits without accepting the terms.",
   inputProps: "Any other attribute goes to the native input",
   prop: "Prop",
   type: "Type",
@@ -66,7 +66,7 @@ const content: Dict<typeof en> = {
       "Анимацией управляет :has(:checked) на подписи, это Baseline widely available. Внутри остаётся настоящий чекбокс: клавиатура, формы и скринридеры работают как обычно.",
     form: "В форме",
     formText:
-      "Передавайте любые атрибуты input: name, value, required, defaultChecked или onChange в клиентском компоненте. Форма ниже работает и с выключенным JavaScript.",
+      "Передавайте любые атрибуты input: name, value, required, defaultChecked или onChange в клиентском компоненте. Если отправить форму без согласия, под флажком появится сообщение из FieldError.",
     inputProps: "Остальные атрибуты уходят в нативный input",
     prop: "Проп",
     type: "Тип",
@@ -218,12 +218,17 @@ export function MyComponent() {
             <CheckboxFormDemo />
           </div>
           <CodeBlock>{`import { Button } from "@/components/ui/button"
+import { Field, FieldError } from "@/components/ui/field"
+import { Form } from "@/components/ui/form"
 
-<form action={subscribe}>
+<Form action={subscribe}>
   <Checkbox name="news" value="yes" label="Send me the newsletter" defaultChecked />
-  <Checkbox name="terms" value="yes" label="I accept the terms" required />
+  <Field>
+    <Checkbox name="terms" value="yes" label="I accept the terms" required aria-describedby="terms-error" />
+    <FieldError id="terms-error">Accept the terms to continue</FieldError>
+  </Field>
   <Button type="submit">Submit</Button>
-</form>`}</CodeBlock>
+</Form>`}</CodeBlock>
         </div>
 
         <div className="space-y-4">

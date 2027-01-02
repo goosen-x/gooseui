@@ -661,6 +661,10 @@ async function exercise(page, slug) {
       await wait("[data-slot=field-error]")
       break
     case "form":
+      assert(await page.locator("form").evaluate((form) => form.noValidate))
+      await click("[type=submit]")
+      await wait("[data-slot=field-error]")
+      await wait("input[aria-invalid=true]:focus")
       await page.locator("input").fill("Al")
       await click("[type=submit]")
       await wait("[role=status]:not(:empty)")

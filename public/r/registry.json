@@ -2215,7 +2215,7 @@
       "name": "form",
       "type": "registry:ui",
       "title": "Form",
-      "description": "Form on native browser validation, composed with Field; no form library.",
+      "description": "Form with inline FieldError messages and focus on the first invalid control.",
       "dependencies": [],
       "registryDependencies": [
         "@gooseui/field"
@@ -3667,7 +3667,7 @@
       "name": "form-css",
       "type": "registry:ui",
       "title": "Form (CSS Modules)",
-      "description": "Form on native browser validation, composed with Field; no form library. Styled with CSS Modules.",
+      "description": "Form with inline FieldError messages and focus on the first invalid control. Styled with CSS Modules.",
       "dependencies": [],
       "registryDependencies": [
         "@gooseui/slot"

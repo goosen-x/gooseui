@@ -1388,8 +1388,8 @@ const rawNavigation: NavSection[] = [
         title: "Form",
         href: "/docs/components/form",
         description: {
-          en: "Form on native browser validation, no form library",
-          ru: "Форма на нативной валидации браузера, без библиотек форм",
+          en: "Form with inline field errors and focus on the first invalid control",
+          ru: "Форма с ошибками под полями и фокусом на первом неверно заполненном поле",
         },
         category: "Inputs",
         icon: ClipboardList,
