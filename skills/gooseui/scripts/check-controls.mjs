@@ -10,6 +10,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     inventory: { type: "boolean" },
+    overrides: { type: "boolean" },
     review: { type: "string" },
     theme: { type: "string", multiple: true },
     exclude: { type: "string", multiple: true },
@@ -33,7 +34,7 @@ function collect(path) {
 const files = [...new Set(positionals.flatMap(collect))].sort()
 if (!files.length) {
   console.error(
-    "Usage: node check-controls.mjs [--theme globals.css] [--inventory | --review controls.json] [--exclude components/ui] <files or directories...>",
+    "Usage: node check-controls.mjs [--overrides] [--theme globals.css] [--inventory | --review controls.json] [--exclude components/ui] <files or directories...>",
   )
   process.exit(2)
 }
@@ -250,6 +251,8 @@ for (const file of files) {
     const path = literal(statement.moduleSpecifier)
     if (clause?.name) imports.set(clause.name.text, path)
     const bindings = clause?.namedBindings
+    if (bindings && ts.isNamespaceImport(bindings))
+      imports.set(bindings.name.text, path)
     if (bindings && ts.isNamedImports(bindings)) {
       for (const binding of bindings.elements) {
         imports.set(binding.name.text, path)
@@ -315,10 +318,30 @@ for (const file of files) {
       const match =
         specialized(tag, props, label, attrs + " " + implementation) ??
         (plain ? control(tag, props) : null)
-      const origin = imports.get(tag)
-      const component = importedNames.get(tag) ?? tag
+      const [binding, member] = tag.split(".")
+      const origin = imports.get(binding)
+      const component = member ?? importedNames.get(binding) ?? tag
       const installed =
-        origin?.includes("/ui/") || origin?.startsWith("@gooseui/")
+        origin && /(?:^|\/)(?:ui|@?gooseui)(?:\/|$)/.test(origin)
+      // Surface styling even on nested slots with no event handlers.
+      // Report prop names only. A spread can supply both styles and handlers.
+      if (values.overrides && installed && !ts.isCallExpression(node)) {
+        const overrides = []
+        for (const attr of node.attributes.properties) {
+          if (ts.isJsxSpreadAttribute(attr)) overrides.push("...props")
+          else {
+            const key = attr.name.getText(source)
+            if (/(?:className|style)s?$/i.test(key)) overrides.push(key)
+          }
+        }
+        if (overrides.length) {
+          const { line } = source.getLineAndCharacterOfPosition(node.getStart(source))
+          console.error(
+            `${file}:${line + 1} <${tag}> — review ${overrides.join(", ")} against GooseUI defaults and explicit user approval`,
+          )
+          findings++
+        }
+      }
       const scrollToTop = /^ScrollToTop(?:Pill|Minimal|Text|Progress)?$/.test(
         component,
       )
