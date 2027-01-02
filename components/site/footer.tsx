@@ -1,3 +1,4 @@
+import { CodepenIcon } from "lucide-react"
 import { useLocale } from "next-intl"
 import type { Dict } from "@/i18n/dict"
 import { Link } from "@/i18n/navigation"
@@ -84,25 +85,101 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
       },
       {
         title: "21st.dev",
-        href: "https://21st.dev/@gooseui/library/gooseui",
-        icon: (
-          <img
-            src="/logos/directories/21st.png"
-            alt=""
-            className="size-4 rounded-[3px]"
-          />
-        ),
+        href: "https://21st.dev/@goosen-x/library/gooseui",
+        image: "21st.png",
+      },
+      {
+        title: "Poetry",
+        href: "https://poetryui.com/community/libraries/gooseui",
+        image: "poetry.png",
+      },
+      {
+        title: "registry.directory",
+        href: "https://registry.directory/goosen-x/gooseui",
+        image: "registry.png",
       },
       {
         title: "Shoogle",
         href: "https://shoogle.dev/directory/gooseui",
-        icon: (
-          <img
-            src="/logos/directories/shoogle.png"
-            alt=""
-            className="size-4 rounded-[3px]"
-          />
-        ),
+        image: "shoogle.png",
+      },
+      {
+        title: "shadcn.io",
+        href: "https://www.shadcn.io/awesome/item/gooseui",
+        image: "shadcnio.png",
+      },
+      {
+        title: "shadcnregistry",
+        href: "https://shadcnregistry.com/gooseui",
+        image: "shadcnregistry.png",
+      },
+      {
+        title: "shx.app",
+        href: "https://shx.app/r/gooseui",
+        image: "shx.svg",
+      },
+      {
+        title: "shadimage",
+        href: "https://shadimage.com/product/gooseui-goose-ui",
+        image: "shadimage.svg",
+      },
+      {
+        title: "Shadcn Templates",
+        href: "https://shadcntemplates.com/theme/gooseui-goose-ui",
+        image: "shadcntemplates.png",
+      },
+      {
+        title: "allui",
+        href: "https://www.allui.app/components/gooseui",
+        image: "allui.png",
+      },
+      {
+        title: "browsable",
+        href: "https://browsable.dev/?lib=%40gooseui",
+        image: "browsable.png",
+      },
+      {
+        title: "Kesai",
+        href: "https://kesai.dev/libraries/gooseui",
+        image: "kesai.png",
+      },
+      {
+        title: "Front Atlas",
+        href: "https://frontatlas.com/en/items/gooseui/",
+        image: "frontatlas.svg",
+      },
+      {
+        title: "dotstore",
+        href: "https://www.dotstore.io/apps/gooseui",
+        image: "dotstore.svg",
+      },
+      {
+        title: "Dotmira",
+        href:
+          locale === "ru"
+            ? "https://dotmira.ru/ru/e/gooseui--morphing-header"
+            : "https://dotmira.com/en/e/gooseui--morphing-header",
+        image: "dotmira.png",
+      },
+      {
+        title: "Bina",
+        href: "https://binauniverse.com/design/components/bg-dither",
+        image: "bina.png",
+      },
+      {
+        title: "jQueryScript",
+        href: "https://next.jqueryscript.net/shadcn-ui/next-js-goose-ui/",
+        image: "jquery.png",
+      },
+      {
+        title: "Awesome shadcn/ui",
+        href: "https://github.com/birobirobiro/awesome-shadcn-ui#registries:~:text=gooseui",
+        image: "github.png",
+      },
+      {
+        title: "CodePen",
+        href: "https://codepen.io/gooselabs",
+        icon: <CodepenIcon className="size-4 shrink-0" aria-hidden="true" />,
       },
     ],
   }
@@ -115,7 +192,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
           <div className="max-w-sm">
             <Link
               href="/"
-              className="flex items-center gap-2 font-bold text-xl"
+              className="flex cursor-pointer items-center gap-2 font-bold text-xl"
             >
               <img
                 src="/favicon/favicon.svg"
@@ -130,7 +207,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
           </div>
 
           {/* Link columns - grouped together on the right */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 md:gap-12 xl:gap-16">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10 md:gap-12 xl:gap-16">
             {/* Product */}
             <div>
               <p className="font-semibold mb-4">{t.product}</p>
@@ -156,7 +233,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                       {link.title}
                     </Link>
@@ -175,28 +252,8 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
-                      {link.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Find us on */}
-            <div>
-              <p className="font-semibold mb-4">{t.findUs}</p>
-              <ul className="space-y-3">
-                {footerLinks.directories.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {link.icon}
                       {link.title}
                     </a>
                   </li>
@@ -206,6 +263,32 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
           </div>
         </div>
 
+        <nav aria-label={t.findUs} className="mt-10 border-t pt-8">
+          <p className="mb-4 font-semibold">{t.findUs}</p>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+            {footerLinks.directories.map((link) => (
+              <li key={link.href} className="min-w-0">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex max-w-full cursor-pointer items-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  {link.icon ?? (
+                    <img
+                      src={`/logos/directories/${link.image}`}
+                      alt=""
+                      loading="lazy"
+                      className="size-4 shrink-0 rounded-[0.1875rem] bg-white"
+                    />
+                  )}
+                  <span className="min-w-0 wrap-anywhere">{link.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="mt-12 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
             <p className="text-sm text-muted-foreground">
@@ -213,7 +296,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="cursor-pointer text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {siteConfig.email}
             </a>
@@ -225,7 +308,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -248,7 +331,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
               target="_blank"
               rel="noreferrer"
               aria-label="X (Twitter)"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -266,7 +349,7 @@ export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Telegram"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
