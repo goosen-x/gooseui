@@ -35,8 +35,8 @@ try {
     const h = await page.locator("main h1").allTextContents()
     assert.deepEqual(h, [
       ru
-        ? "Готовые UI-компоненты для React"
-        : "Ready-to-use UI components for React",
+        ? "Готовые UI-компоненты и блоки"
+        : "Ready-to-use UI components and blocks",
     ])
     const overflow = async () =>
       assert.equal(
@@ -59,13 +59,37 @@ try {
     await opts.locator("pre").waitFor()
     for (const name of ["Tailwind", "CSS Modules", "HTML + CSS"]) {
       await radio("#formats", name)
-      await opts.locator("[data-slot=copy-button]").click()
+      const source = opts.locator("pre code")
+      assert.equal(
+        await source.getAttribute("data-language"),
+        name === "HTML + CSS" ? "html" : "tsx",
+      )
+      const colors = await source
+        .locator("[data-syntax-token]")
+        .evaluateAll(
+          (tokens) =>
+            new Set(tokens.map((token) => getComputedStyle(token).color)).size,
+        )
+      assert(
+        colors >= 3,
+        `Missing syntax colors for ${name} (${locale}, ${scheme})`,
+      )
+      await opts.locator("[data-slot=copy-button]:not([data-ai-task])").click()
       const code = await page.evaluate(() => navigator.clipboard.readText())
       assert.match(
         code,
         name === "HTML + CSS" ? /<!doctype html>/i : /import .*CompareSlider/,
       )
       assert(code.includes("boat.webp"))
+      await opts.locator("[data-ai-task]").click()
+      const task = await page.evaluate(() => navigator.clipboard.readText())
+      assert(task.includes(name) && task.includes(code))
+      if (name === "Tailwind") {
+        const dialog = page.locator("dialog.gooseui-gsd[open]")
+        await dialog.waitFor()
+        await page.keyboard.press("Escape")
+        await dialog.waitFor({ state: "hidden" })
+      }
       if (name === "HTML + CSS") {
         const doc = await ctx.newPage()
         await doc.route("https://gooseui.pro/**", (route) => route.abort())
@@ -86,6 +110,72 @@ try {
       await overflow()
     }
     await radio("#formats", ru ? "Пример" : "Preview")
+    const next = opts.locator("[data-carousel-next]")
+    const previous = opts.locator("[data-carousel-prev]")
+    const dots = opts.locator("[data-carousel-dot]")
+    assert.equal(await dots.count(), 3)
+    const currentDot = opts.locator('[data-carousel-dot][aria-current=true]')
+    const checkPage = async (name) => {
+      await opts.getByRole("link", { name, exact: true }).waitFor()
+      await currentDot.and(opts.getByRole("link", {
+        name: (ru ? "Показать " : "Show ") + name, exact: true,
+      })).waitFor()
+    }
+    await checkPage("Compare Slider")
+    const height = (await opts.boundingBox()).height
+    for (const [slug, name, component] of [
+      ["dynamic-grid-gallery", "Dynamic Grid Gallery", "DynamicGridGallery"],
+      ["chart", "Chart", "Chart"],
+    ]) {
+      await next.click()
+      const link = opts.getByRole("link", { name, exact: true })
+      await checkPage(name)
+      await page.waitForFunction((name) => {
+        const view = document.querySelector("#formats [data-slot=carousel-viewport]")
+        const item = view.querySelector('[data-carousel-item][aria-label="' + name + '"]')
+        return Math.abs(item.getBoundingClientRect().left - view.getBoundingClientRect().left) < 1
+      }, name)
+      assert(
+        (await link.getAttribute("href")).endsWith("/docs/components/" + slug),
+      )
+      assert.equal((await opts.boundingBox()).height, height)
+      const demo = opts.locator('[data-slot="' + slug + '"]')
+      if (slug === "chart") {
+        await demo.locator("[data-pt]").first().hover()
+        await demo.locator("[data-tip]:visible").first().waitFor()
+      } else {
+        const cell = demo.locator("[data-cell]").first()
+        await cell.hover()
+        await cell.press("Tab")
+        assert(
+          await demo.locator("[data-cell]").nth(1)
+            .evaluate((el) => el.matches(":focus-visible")),
+        )
+      }
+      for (const format of ["Tailwind", "CSS Modules", "HTML + CSS"]) {
+        await radio("#formats", format)
+        await opts.locator("[data-slot=copy-button]:not([data-ai-task])").click()
+        const code = await page.evaluate(() => navigator.clipboard.readText())
+        if (format === "HTML + CSS") {
+          assert(code.includes('class="goose-' + slug + '"'))
+        } else {
+          assert(code.includes("import { " + component + " }"))
+          const item = format === "CSS Modules" ? slug + "-css" : slug
+          assert(code.includes("/r/" + item + ".json"))
+        }
+      }
+      await radio("#formats", ru ? "Пример" : "Preview")
+      await overflow()
+    }
+    await previous.click()
+    await checkPage("Dynamic Grid Gallery")
+    await dots.first().click()
+    await checkPage("Compare Slider")
+    await dots.last().focus()
+    await page.keyboard.press("Enter")
+    await checkPage("Chart")
+    assert.equal((await opts.boundingBox()).height, height)
+    await overflow()
     const gallery = page.locator("#components")
     await gallery
       .locator(".gbc-day")
