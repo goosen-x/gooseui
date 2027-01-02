@@ -3,9 +3,8 @@ import { GitHubStars } from "@/components/github-stars"
 import { HeaderNav } from "@/components/site/header-nav"
 import { LanguageSwitcher } from "@/components/site/language-switcher"
 import { MobileNav } from "@/components/site/mobile-nav"
+import { SiteLogo } from "@/components/site/site-logo"
 import { SiteSearch } from "@/components/site/site-search"
-import { Link } from "@/i18n/navigation"
-import { siteConfig } from "@/lib/config/navigation"
 import { getGitHubStars } from "@/lib/github"
 
 export async function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
@@ -16,14 +15,7 @@ export async function DocsHeader({ pagesEnabled }: { pagesEnabled: boolean }) {
       {/* Main header row */}
       <div className="mx-auto flex h-14 max-w-screen-2xl items-center px-4 md:px-8">
         {/* Logo - visible when sidebar is hidden (<1024px) */}
-        <Link href="/" className="flex items-center gap-2 lg:hidden">
-          <img
-            src="/favicon/favicon.svg"
-            alt=""
-            className="h-5 w-auto dark:invert"
-          />
-          <span className="font-bold">{siteConfig.name}</span>
-        </Link>
+        <SiteLogo className="lg:hidden" />
 
         {/* Breadcrumbs - visible only on large screens (≥1440px) */}
         <div className="hidden min-w-0 pr-6 min-[1440px]:block">

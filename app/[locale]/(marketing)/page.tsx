@@ -12,8 +12,8 @@ import { pick } from "@/i18n/dict"
 import { pageMetadata } from "@/lib/seo/page-metadata"
 
 const title = {
-  en: "GooseUI — React UI component library for shadcn/ui",
-  ru: "GooseUI — библиотека UI-компонентов для React и shadcn/ui",
+  en: "GooseUI — UI components and blocks for HTML and React",
+  ru: "GooseUI — UI-компоненты и блоки для HTML и React",
 }
 
 const description = {

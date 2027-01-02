@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing"
 import { pagesTitle } from "@/lib/config/local-pages"
 import { siteConfig } from "@/lib/config/navigation"
 import { CurrentYear } from "./current-year"
+import { ShadcnLogo } from "./shadcn-logo"
 
 const en = {
   product: "Product",
@@ -39,20 +40,6 @@ const content: Dict<typeof en> = {
       "Библиотека компонентов с открытым кодом для современных веб-приложений на React.",
     license: "Открытый код.",
   },
-}
-
-/** Знак shadcn/ui (Simple Icons, CC0); цвет текста, чтобы работал в обеих темах. */
-function ShadcnLogo() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className="size-4 text-foreground"
-    >
-      <path d="M22.219 11.784 11.784 22.219c-.407.407-.407 1.068 0 1.476.407.407 1.068.407 1.476 0L23.695 13.26c.407-.408.407-1.069 0-1.476-.408-.407-1.069-.407-1.476 0ZM20.132.305.305 20.132c-.407.407-.407 1.068 0 1.476.408.407 1.069.407 1.476 0L21.608 1.781c.407-.407.407-1.068 0-1.476-.408-.407-1.069-.407-1.476 0Z" />
-    </svg>
-  )
 }
 
 export function SiteFooter({ pagesEnabled }: { pagesEnabled: boolean }) {
